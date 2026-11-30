@@ -2759,6 +2759,7 @@
                 <!-- Coluna 3 (Direita): Autenticação, Perfil e Ações Rápidas -->
                 <div class="header-col-auth w-auto lg:w-[220px] flex-shrink-0 flex items-center justify-end gap-2 sm:gap-2.5 z-10">
                     
+                    @include('components.header-preferences')
 
                     <!-- Entrar / Perfil do Utilizador Autenticado (Com Template x-if para remoção garantida do DOM quando autenticado) -->
                     @guest

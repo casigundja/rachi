@@ -548,6 +548,7 @@
             <!-- Coluna 3 (Direita): Autenticação e Ações Rápidas -->
             <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
                 
+                @include('components.header-preferences')
 
                 <!-- Header Auth State -->
                 @auth

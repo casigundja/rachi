@@ -1038,6 +1038,7 @@
                 <!-- Ações Direitas: Ajuda + Localização + Utilizador + Carrinho -->
                 <div class="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
                     
+                    @include('components.header-preferences')
 
                     <!-- Perfil de Utilizador Executivo & Moderno -->
                     <div class="relative">

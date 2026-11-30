@@ -1760,7 +1760,13 @@
         // 10. MONTAGEM AUTOMÁTICA NO CABEÇALHO (RECOMENDAÇÃO PRINCIPAL DE UX)
         // ==============================================================================
         function mountRachiHeaderControls() {
+            var existing = document.querySelector('.rachi-dock-header');
             var dock = document.getElementById('rachi-floating-dock');
+            if (existing && dock) {
+                // Header já possui os controles nativos de preferência
+                dock.style.display = 'none';
+                return;
+            }
             if (!dock) return;
 
             var headerTarget = document.querySelector('.site-header .header-col-auth') ||
@@ -1777,12 +1783,7 @@
                     dock.classList.add('rachi-dock-header');
                     dock.classList.remove('rachi-dock-topbar');
 
-                    var ref = headerTarget.querySelector('.btn-entrar-nav') ||
-                              headerTarget.querySelector('[x-show="!currentUser"]') ||
-                              headerTarget.querySelector('.relative') ||
-                              headerTarget.querySelector('button') ||
-                              headerTarget.firstChild;
-
+                    var ref = headerTarget.firstElementChild;
                     if (ref && ref !== dock) {
                         headerTarget.insertBefore(dock, ref);
                     } else {
