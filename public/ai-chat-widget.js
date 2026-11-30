@@ -611,12 +611,12 @@
             }
 
             @media (min-width: 640px) {
-                .rachi-fab-dock {
+                .rachi-fab-dock:not(.rachi-dock-header) {
                     right: 5.75rem !important;
                 }
             }
             @media (max-width: 639px) {
-                .rachi-fab-dock {
+                .rachi-fab-dock:not(.rachi-dock-header) {
                     bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
                     right: 1.25rem !important;
                 }
@@ -645,7 +645,7 @@
             body.modal-open #rachi-chat-widget-root,
             body.modal-open .rachi-chat-fab,
             body.modal-open .rachi-chat-callout,
-            body.modal-open .rachi-fab-dock {
+            body.modal-open .rachi-fab-dock:not(.rachi-dock-header) {
                 opacity: 0 !important;
                 pointer-events: none !important;
                 visibility: hidden !important;

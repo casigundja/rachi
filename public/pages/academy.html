@@ -2366,6 +2366,53 @@
                 applyDomTranslation(current);
             }
         }
+    
+        // ==============================================================================
+        // 10. MONTAGEM AUTOMÁTICA NO CABEÇALHO (RECOMENDAÇÃO PRINCIPAL DE UX)
+        // ==============================================================================
+        function mountRachiHeaderControls() {
+            var dock = document.getElementById('rachi-floating-dock');
+            if (!dock) return;
+
+            var headerTarget = document.querySelector('.site-header .header-col-auth') ||
+                               document.querySelector('#main-site-header .header-col-auth') ||
+                               document.querySelector('.store-main-header [class*="shrink-0"]:last-child') ||
+                               document.querySelector('.store-main-header .flex.items-center.gap-1\\.5') ||
+                               document.querySelector('.store-main-header .flex.items-center.gap-2\\.5') ||
+                               document.querySelector('.site-header [class*="justify-end"]') ||
+                               document.querySelector('#main-site-header [class*="justify-end"]') ||
+                               document.querySelector('header [class*="justify-end"]');
+
+            if (headerTarget) {
+                if (!dock.classList.contains('rachi-dock-header')) {
+                    dock.classList.add('rachi-dock-header');
+                    dock.classList.remove('rachi-dock-topbar');
+
+                    var ref = headerTarget.querySelector('.btn-entrar-nav') ||
+                              headerTarget.querySelector('[x-show="!currentUser"]') ||
+                              headerTarget.querySelector('.relative') ||
+                              headerTarget.querySelector('button') ||
+                              headerTarget.firstChild;
+
+                    if (ref && ref !== dock) {
+                        headerTarget.insertBefore(dock, ref);
+                    } else {
+                        headerTarget.appendChild(dock);
+                    }
+                }
+            } else {
+                dock.classList.add('rachi-dock-topbar');
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', mountRachiHeaderControls);
+        } else {
+            mountRachiHeaderControls();
+        }
+        window.addEventListener('load', mountRachiHeaderControls);
+        document.addEventListener('alpine:initialized', mountRachiHeaderControls);
+
     })();
 </script>
 
@@ -2487,87 +2534,109 @@
     visibility: visible !important;
 }
 
-/* 2. DOCK FLUTUANTE INFERIOR DIREITO */
+/* 2. DOCK DE PREFERÊNCIAS: IDIOMA E TEMA (POSICIONAMENTO NO HEADER / NAVBAR) */
 .rachi-fab-dock {
-    position: fixed !important;
-    bottom: 1.5rem !important;
-    right: 5.75rem !important;
-    z-index: 9999 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.65rem !important;
-}
-.rachi-fab-dock .rachi-theme-fab {
+    gap: 0.5rem !important;
+    z-index: 50 !important;
     position: relative !important;
-    bottom: auto !important;
-    right: auto !important;
-    z-index: auto !important;
-    display: inline-flex !important;
-}
-.rachi-fab-dock .rachi-lang-fab {
-    position: relative !important;
-    bottom: auto !important;
-    right: auto !important;
-    z-index: auto !important;
-    display: inline-flex !important;
 }
 
-/* 3. BOTÃO DO IDIOMA */
+/* Quando montado no cabeçalho (Recomendação Principal de UX) */
+.rachi-fab-dock.rachi-dock-header,
+.rachi-dock-header {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    margin-right: 0.35rem !important;
+    z-index: 50 !important;
+}
+
+/* Fallback caso a página não tenha cabeçalho padrão: fixado no topo direito */
+.rachi-fab-dock.rachi-dock-topbar,
+.rachi-dock-topbar {
+    position: fixed !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 9999 !important;
+    background: rgba(15, 23, 42, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    padding: 0.35rem 0.5rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 3. BOTÃO DO IDIOMA (COMPACTO E ELEGANTE PARA O HEADER) */
 .rachi-lang-fab {
-    height: 2.75rem !important;
-    padding: 0 1rem !important;
+    height: 38px !important;
+    padding: 0 0.85rem !important;
     border-radius: 9999px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 0.45rem !important;
+    gap: 0.4rem !important;
     cursor: pointer !important;
     user-select: none !important;
     white-space: nowrap !important;
     outline: none !important;
     box-sizing: border-box !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-size: 0.785rem !important;
+    font-weight: 700 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* LIGHT MODE DO IDIOMA */
 html:not(.dark) .rachi-lang-fab {
-    background: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(203, 213, 225, 0.95) !important;
-    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
     color: #1e293b !important;
 }
 html:not(.dark) .rachi-lang-fab:hover {
     background: #ffffff !important;
-    border-color: rgba(0, 163, 224, 0.5) !important;
-    box-shadow: 0 14px 32px -4px rgba(0, 163, 224, 0.22) !important;
-    transform: translateY(-2px) scale(1.02) !important;
+    border-color: #0050f0 !important;
+    color: #0050f0 !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.18) !important;
+    transform: translateY(-1px) !important;
 }
 
 /* DARK MODE DO IDIOMA */
 html.dark .rachi-lang-fab {
-    background: rgba(15, 23, 42, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6) !important;
-    color: #f1f5f9 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
+    color: #f8fafc !important;
 }
 html.dark .rachi-lang-fab:hover {
-    background: rgba(30, 41, 59, 0.98) !important;
-    border-color: rgba(0, 163, 224, 0.5) !important;
-    transform: translateY(-2px) scale(1.02) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #00a3e0 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 12px rgba(0, 163, 224, 0.25) !important;
 }
 
-/* 4. MENU POPOVER DO IDIOMA */
+/* 4. MENU POPOVER DO IDIOMA (ABRE PARA BAIXO DO HEADER) */
 .rachi-lang-menu {
     position: absolute !important;
-    bottom: calc(100% + 0.75rem) !important;
+    top: calc(100% + 0.5rem) !important;
+    bottom: auto !important;
     right: 0 !important;
-    width: 15rem !important;
-    border-radius: 1.25rem !important;
-    padding: 0.5rem !important;
+    width: 14.5rem !important;
+    border-radius: 1.15rem !important;
+    padding: 0.45rem !important;
     z-index: 10000 !important;
 }
 html:not(.dark) .rachi-lang-menu {
@@ -2575,17 +2644,17 @@ html:not(.dark) .rachi-lang-menu {
     backdrop-filter: blur(20px) saturate(190%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
     border: 1px solid rgba(226, 232, 240, 0.95) !important;
-    box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.18) !important;
+    box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.15) !important;
 }
 html.dark .rachi-lang-menu {
     background: rgba(7, 19, 38, 0.98) !important;
     backdrop-filter: blur(20px) saturate(190%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.6) !important;
+    box-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.7) !important;
 }
 .rachi-lang-menu-header {
-    padding: 0.5rem 0.75rem 0.35rem !important;
+    padding: 0.4rem 0.65rem 0.3rem !important;
     border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;
     margin-bottom: 0.25rem !important;
 }
@@ -2593,41 +2662,34 @@ html.dark .rachi-lang-menu {
     width: 100% !important;
     display: flex !important;
     align-items: center !important;
-    gap: 0.75rem !important;
-    padding: 0.6rem 0.75rem !important;
-    border-radius: 0.85rem !important;
-    text-align: left !important;
-    cursor: pointer !important;
-    transition: all 0.18s ease !important;
-    border: none !important;
+    gap: 0.65rem !important;
+    padding: 0.5rem 0.65rem !important;
+    border-radius: 0.75rem !important;
+    border: 1px solid transparent !important;
     background: transparent !important;
-}
-html:not(.dark) .rachi-lang-item {
-    color: #1e293b !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    transition: all 0.18s ease !important;
+    font-family: inherit !important;
 }
 html:not(.dark) .rachi-lang-item:hover {
-    background: #f1f5f9 !important;
-    color: #0077c2 !important;
-}
-html:not(.dark) .rachi-lang-item.active {
-    background: rgba(0, 163, 224, 0.12) !important;
-    color: #0077c2 !important;
-    font-weight: 700 !important;
-}
-html.dark .rachi-lang-item {
-    color: #e2e8f0 !important;
+    background: rgba(0, 80, 240, 0.07) !important;
+    border-color: rgba(0, 80, 240, 0.18) !important;
 }
 html.dark .rachi-lang-item:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #38bdf8 !important;
+    background: rgba(0, 163, 224, 0.12) !important;
+    border-color: rgba(0, 163, 224, 0.25) !important;
+}
+.rachi-lang-item.active {
+    background: rgba(0, 80, 240, 0.1) !important;
+    border-color: rgba(0, 80, 240, 0.25) !important;
 }
 html.dark .rachi-lang-item.active {
-    background: rgba(0, 163, 224, 0.2) !important;
-    color: #38bdf8 !important;
-    font-weight: 700 !important;
+    background: rgba(0, 163, 224, 0.15) !important;
+    border-color: rgba(0, 163, 224, 0.35) !important;
 }
 .rachi-lang-flag {
-    font-size: 1.25rem !important;
+    font-size: 1.15rem !important;
     line-height: 1 !important;
 }
 .rachi-lang-text {
@@ -2635,15 +2697,32 @@ html.dark .rachi-lang-item.active {
     display: flex !important;
     flex-direction: column !important;
 }
+.rachi-lang-text strong {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main, #0f172a) !important;
+}
+html.dark .rachi-lang-text strong {
+    color: #ffffff !important;
+}
+.rachi-lang-text span {
+    font-size: 0.65rem !important;
+    opacity: 0.7 !important;
+    color: var(--text-muted, #64748b) !important;
+}
 .rachi-lang-check {
-    color: #00a3e0 !important;
+    font-size: 0.85rem !important;
+    color: #0050f0 !important;
     font-weight: 900 !important;
 }
+html.dark .rachi-lang-check {
+    color: #38bdf8 !important;
+}
 
-/* 5. BOTÃO DO TEMA (CLARO/ESCURO) */
+/* 5. BOTÃO DO TEMA (CLARO/ESCURO) INTEGRADO AO HEADER */
 .rachi-theme-fab {
-    height: 2.75rem !important;
-    padding: 0 1.15rem !important;
+    height: 38px !important;
+    padding: 0 0.95rem !important;
     border-radius: 9999px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2652,7 +2731,9 @@ html.dark .rachi-lang-item.active {
     user-select: none !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-size: 0.785rem !important;
+    font-weight: 700 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
     outline: none !important;
 }
 .rachi-theme-fab:active {
@@ -2661,47 +2742,50 @@ html.dark .rachi-lang-item.active {
 .rachi-theme-fab .fab-label {
     line-height: 1 !important;
     white-space: nowrap !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
 }
 
-/* LIGHT MODE */
+/* LIGHT MODE DO TEMA */
 html:not(.dark) .rachi-theme-fab {
-    background: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(203, 213, 225, 0.95) !important;
-    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
     color: #1e293b !important;
 }
 html:not(.dark) .rachi-theme-fab:hover {
     background: #ffffff !important;
-    border-color: rgba(0, 80, 240, 0.45) !important;
-    box-shadow: 0 14px 32px -4px rgba(0, 80, 240, 0.22), 0 6px 12px -2px rgba(15, 23, 42, 0.1) !important;
-    transform: translateY(-2px) scale(1.03) !important;
+    border-color: #0050f0 !important;
+    color: #0050f0 !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.18) !important;
+    transform: translateY(-1px) !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-light-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.5rem !important;
+    gap: 0.4rem !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-dark-content {
     display: none !important;
 }
 
-/* DARK MODE */
+/* DARK MODE DO TEMA */
 html.dark .rachi-theme-fab {
-    background: rgba(15, 23, 42, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6), 0 0 16px rgba(245, 158, 11, 0.18) !important;
-    color: #fef08a !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
+    color: #f8fafc !important;
 }
 html.dark .rachi-theme-fab:hover {
-    background: rgba(30, 41, 59, 0.98) !important;
-    border-color: rgba(245, 158, 11, 0.55) !important;
-    box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.7), 0 0 24px rgba(245, 158, 11, 0.3) !important;
-    transform: translateY(-2px) scale(1.03) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #f5a800 !important;
     color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 12px rgba(245, 168, 0, 0.25) !important;
 }
 html.dark .rachi-theme-fab .fab-light-content {
     display: none !important;
@@ -2709,8 +2793,22 @@ html.dark .rachi-theme-fab .fab-light-content {
 html.dark .rachi-theme-fab .fab-dark-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.5rem !important;
+    gap: 0.4rem !important;
 }
+
+/* Responsividade Mobile: No mobile, botões tornam-se compactos */
+@media (max-width: 640px) {
+    .rachi-theme-fab {
+        padding: 0 0.6rem !important;
+    }
+    .rachi-theme-fab .fab-label {
+        display: none !important;
+    }
+    .rachi-lang-fab {
+        padding: 0 0.6rem !important;
+    }
+}
+
 
 /* 6. HIGIENIZAÇÃO COMPLETA DO GOOGLE TRANSLATE (SEM BANNERS NEM QUEBRAS DE LAYOUT) */
 .goog-te-banner-frame.skiptranslate,
