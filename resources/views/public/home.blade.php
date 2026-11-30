@@ -2628,10 +2628,10 @@
     <div x-show="currentView === 'public'">
 
         <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
-        <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 lg:py-4.5">
-            <div class="site-header-inner max-w-[1040px] mx-auto flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+        <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+            <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
                 <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
-                <div class="header-col-logo w-auto lg:w-[220px] flex-shrink-0 flex items-center justify-start z-10">
+                <div class="header-col-logo flex-1 flex items-center justify-start min-w-0 z-10">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false"
                         class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
@@ -2647,8 +2647,8 @@
                 </div>
 
                 <!-- Coluna 2 (Centro): Navegação em Cápsula (Centralizada e Protegida) -->
-                <div class="header-col-nav flex-1 hidden lg:flex items-center justify-center min-w-0 px-1">
-                    <nav class="flex items-center main-nav-capsule">
+                <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
+                    <nav class="flex items-center main-nav-capsule flex-shrink-0">
                         <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer"
                             :class="(!solutionsOpen && currentTab === 'home') ? 'active' : ''">
                             <span>Home</span>
@@ -2757,7 +2757,7 @@
                 </div>
 
                 <!-- Coluna 3 (Direita): Autenticação, Perfil e Ações Rápidas -->
-                <div class="header-col-auth w-auto lg:w-[220px] flex-shrink-0 flex items-center justify-end gap-2 sm:gap-2.5 z-10">
+                <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                     
                     @include('components.header-preferences')
 

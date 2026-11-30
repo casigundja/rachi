@@ -2628,10 +2628,10 @@
     <div x-show="currentView === 'public'">
 
         <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
-        <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 lg:py-4.5">
-            <div class="site-header-inner max-w-[1040px] mx-auto flex items-center justify-between gap-2 lg:gap-3 xl:gap-4">
+        <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+            <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
                 <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
-                <div class="header-col-logo w-auto lg:w-[220px] flex-shrink-0 flex items-center justify-start z-10">
+                <div class="header-col-logo flex-1 flex items-center justify-start min-w-0 z-10">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false"
                         class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
@@ -2647,8 +2647,8 @@
                 </div>
 
                 <!-- Coluna 2 (Centro): Navegação em Cápsula (Centralizada e Protegida) -->
-                <div class="header-col-nav flex-1 hidden lg:flex items-center justify-center min-w-0 px-1">
-                    <nav class="flex items-center main-nav-capsule">
+                <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
+                    <nav class="flex items-center main-nav-capsule flex-shrink-0">
                         <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer"
                             :class="(!solutionsOpen && currentTab === 'home') ? 'active' : ''">
                             <span>Home</span>
@@ -2757,7 +2757,7 @@
                 </div>
 
                 <!-- Coluna 3 (Direita): Autenticação, Perfil e Ações Rápidas -->
-                <div class="header-col-auth w-auto lg:w-[220px] flex-shrink-0 flex items-center justify-end gap-2 sm:gap-2.5 z-10">
+                <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                     
                     <!-- ============================================================================== -->
 <!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
@@ -3866,7 +3866,7 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
                  loading="eager">
 
             <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796062357"
+            <img src="/images/banner_modo_claro.png?v=1796062941"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
@@ -5640,8 +5640,8 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796062357" type="image/webp">
-                                        <img src="/images/areas/rachi-human-capital.png?v=1796062357"
+                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796062941" type="image/webp">
+                                        <img src="/images/areas/rachi-human-capital.png?v=1796062941"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-human-capital.png'"
                                             alt="RACHI Human Capital"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5706,8 +5706,8 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-academy.webp?v=1796062357" type="image/webp">
-                                        <img src="/images/areas/rachi-academy.png?v=1796062357"
+                                        <source srcset="/images/areas/rachi-academy.webp?v=1796062941" type="image/webp">
+                                        <img src="/images/areas/rachi-academy.png?v=1796062941"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-academy.png'"
                                             alt="RACHI Academy"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5772,8 +5772,8 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-tec.webp?v=1796062357" type="image/webp">
-                                        <img src="/images/areas/rachi-tec.png?v=1796062357"
+                                        <source srcset="/images/areas/rachi-tec.webp?v=1796062941" type="image/webp">
+                                        <img src="/images/areas/rachi-tec.png?v=1796062941"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-tec.png'"
                                             alt="RACHI Tec"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5839,8 +5839,8 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-print.webp?v=1796062357" type="image/webp">
-                                        <img src="/images/areas/rachi-print.png?v=1796062357"
+                                        <source srcset="/images/areas/rachi-print.webp?v=1796062941" type="image/webp">
+                                        <img src="/images/areas/rachi-print.png?v=1796062941"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-print.png'"
                                             alt="RACHI Print"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -8073,7 +8073,7 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
 <!-- RACHI FLOATING CONTROLS: TEMA (DARK/LIGHT) & TRADUTOR MULTI-IDIOMA (PT/EN/ZH)  -->
 <!-- ============================================================================== -->
 
-<div id="rachi-floating-dock" class="rachi-fab-dock notranslate" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
+<div id="rachi-floating-dock" class="rachi-fab-dock notranslate" style="display: none !important;" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
 
     <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH - MANDARIM) -->
     <div x-show="langMenuOpen"
