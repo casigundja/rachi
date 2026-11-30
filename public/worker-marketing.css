@@ -10,7 +10,7 @@
     z-index: 9999 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.65rem !important;
+    gap: 0.5rem !important;
 }
 .rachi-fab-dock .rachi-theme-fab,
 .rachi-theme-fab {
@@ -18,10 +18,13 @@
     bottom: auto !important;
     right: auto !important;
     z-index: auto !important;
-    width: auto !important;
-    min-width: unset !important;
-    height: 2.75rem !important;
-    padding: 0 1.15rem !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
     border-radius: 9999px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -34,48 +37,49 @@
     outline: none !important;
 }
 .rachi-theme-fab:active {
-    transform: translateY(0) scale(0.97) !important;
+    transform: translateY(0) scale(0.92) !important;
 }
 .rachi-theme-fab .fab-label {
-    line-height: 1 !important;
-    white-space: nowrap !important;
+    display: none !important;
 }
 html:not(.dark) .rachi-theme-fab {
-    background: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(203, 213, 225, 0.95) !important;
-    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.06) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
     color: #1e293b !important;
 }
 html:not(.dark) .rachi-theme-fab:hover {
     background: #ffffff !important;
-    border-color: rgba(0, 80, 240, 0.45) !important;
-    box-shadow: 0 14px 32px -4px rgba(0, 80, 240, 0.22), 0 6px 12px -2px rgba(15, 23, 42, 0.1) !important;
-    transform: translateY(-2px) scale(1.03) !important;
+    border-color: #0050f0 !important;
+    color: #0050f0 !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.22) !important;
+    transform: translateY(-1px) rotate(-12deg) !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-light-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.5rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-dark-content {
     display: none !important;
 }
 html.dark .rachi-theme-fab {
-    background: rgba(15, 23, 42, 0.95) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6), 0 0 16px rgba(245, 158, 11, 0.18) !important;
-    color: #fef08a !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(245, 168, 0, 0.35) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), 0 0 8px rgba(245, 168, 0, 0.15) !important;
+    color: #f5a800 !important;
 }
 html.dark .rachi-theme-fab:hover {
-    background: rgba(30, 41, 59, 0.98) !important;
-    border-color: rgba(245, 158, 11, 0.55) !important;
-    box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.7), 0 0 24px rgba(245, 158, 11, 0.3) !important;
-    transform: translateY(-2px) scale(1.03) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: #f5a800 !important;
     color: #ffffff !important;
+    transform: translateY(-1px) rotate(45deg) !important;
+    box-shadow: 0 0 16px rgba(245, 168, 0, 0.35) !important;
 }
 html.dark .rachi-theme-fab .fab-light-content {
     display: none !important;
@@ -83,7 +87,8 @@ html.dark .rachi-theme-fab .fab-light-content {
 html.dark .rachi-theme-fab .fab-dark-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.5rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 @media (max-width: 640px) {
     .rachi-fab-dock {
@@ -92,9 +97,11 @@ html.dark .rachi-theme-fab .fab-dark-content {
         gap: 0.45rem !important;
     }
     .rachi-theme-fab {
-        width: auto !important;
-        height: 2.5rem !important;
-        padding: 0 0.95rem !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
     }
 }
 }

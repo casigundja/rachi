@@ -1242,6 +1242,50 @@
 
         <!-- Mobile Drawer Menu -->
         <div x-show="mobileNavOpen" @click.outside="mobileNavOpen = false" x-cloak class="lg:hidden bg-white dark:bg-[#071326] border-t border-slate-200 dark:border-white/10 px-4 py-4 space-y-3 shadow-lg text-slate-800 dark:text-slate-200">
+            <!-- Top Bar de Preferências Mobile: Idioma & Tema (Recomendação Principal de UX) -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
+                <div class="flex items-center gap-2">
+                    <!-- Idioma Mobile Dropdown -->
+                    <div class="relative" x-data="{ mobileLangOpen: false }" @click.outside="mobileLangOpen = false">
+                        <button type="button" @click="mobileLangOpen = !mobileLangOpen"
+                                class="flex items-center gap-1.5 h-8.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white transition"
+                                title="Alterar Idioma">
+                            <svg class="w-3.5 h-3.5 text-[#00a3e0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            <span class="rachi-lang-fab-label">PT</span>
+                            <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="mobileLangOpen" x-cloak class="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-xl shadow-2xl p-1.5 z-50 text-xs space-y-1">
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('pt')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇦🇴 Português (PT)</span>
+                            </button>
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('en')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇬🇧 English (EN)</span>
+                            </button>
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('zh-CN')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇨🇳 中文 (ZH)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tema Mobile Toggle Circular -->
+                    <button type="button"
+                            onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}"
+                            class="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-amber-400 transition cursor-pointer"
+                            aria-label="Alternar Tema" title="Alternar entre Modo Claro e Modo Escuro">
+                        <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
             <div class="font-bold text-xs uppercase text-slate-400 tracking-wider">Departamentos</div>
             <div class="grid grid-cols-2 gap-2">
                 <template x-for="cat in categories" :key="cat.id">
@@ -4941,21 +4985,21 @@
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua + "Modo Escuro" -->
+        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
-            <span class="fab-label text-slate-800 group-hover:text-slate-950 font-bold text-xs tracking-wide">Modo Escuro</span>
+            <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol + "Modo Claro" -->
+        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <span class="fab-label text-amber-100 group-hover:text-white font-bold text-xs tracking-wide">Modo Claro</span>
+            <span class="fab-label sr-only">Modo Claro</span>
         </span>
     </button>
 
@@ -5167,10 +5211,15 @@ html.dark .rachi-lang-check {
     color: #38bdf8 !important;
 }
 
-/* 5. BOTÃO DO TEMA (CLARO/ESCURO) INTEGRADO AO HEADER */
+/* 5. BOTÃO DO TEMA (CLARO/ESCURO) CIRCULAR COM EFEITO TOGGLE */
 .rachi-theme-fab {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
     height: 38px !important;
-    padding: 0 0.95rem !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
     border-radius: 9999px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -5179,19 +5228,15 @@ html.dark .rachi-lang-check {
     user-select: none !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
-    font-size: 0.785rem !important;
-    font-weight: 700 !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
     outline: none !important;
+    position: relative !important;
 }
 .rachi-theme-fab:active {
-    transform: translateY(0) scale(0.97) !important;
+    transform: translateY(0) scale(0.92) !important;
 }
 .rachi-theme-fab .fab-label {
-    line-height: 1 !important;
-    white-space: nowrap !important;
-    font-size: 0.75rem !important;
-    font-weight: 700 !important;
+    display: none !important;
 }
 
 /* LIGHT MODE DO TEMA */
@@ -5207,13 +5252,14 @@ html:not(.dark) .rachi-theme-fab:hover {
     background: #ffffff !important;
     border-color: #0050f0 !important;
     color: #0050f0 !important;
-    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.18) !important;
-    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.22) !important;
+    transform: translateY(-1px) rotate(-12deg) !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-light-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-dark-content {
     display: none !important;
@@ -5221,19 +5267,19 @@ html:not(.dark) .rachi-theme-fab .fab-dark-content {
 
 /* DARK MODE DO TEMA */
 html.dark .rachi-theme-fab {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
-    color: #f8fafc !important;
+    border: 1px solid rgba(245, 168, 0, 0.35) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), 0 0 8px rgba(245, 168, 0, 0.15) !important;
+    color: #f5a800 !important;
 }
 html.dark .rachi-theme-fab:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
     border-color: #f5a800 !important;
     color: #ffffff !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 0 12px rgba(245, 168, 0, 0.25) !important;
+    transform: translateY(-1px) rotate(45deg) !important;
+    box-shadow: 0 0 16px rgba(245, 168, 0, 0.35) !important;
 }
 html.dark .rachi-theme-fab .fab-light-content {
     display: none !important;
@@ -5241,19 +5287,24 @@ html.dark .rachi-theme-fab .fab-light-content {
 html.dark .rachi-theme-fab .fab-dark-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 
-/* Responsividade Mobile: No mobile, botões tornam-se compactos */
+/* Responsividade Mobile */
 @media (max-width: 640px) {
     .rachi-theme-fab {
-        padding: 0 0.6rem !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
     }
     .rachi-theme-fab .fab-label {
         display: none !important;
     }
     .rachi-lang-fab {
-        padding: 0 0.6rem !important;
+        padding: 0 0.65rem !important;
     }
 }
 
@@ -5320,7 +5371,12 @@ body {
     .btn-entrar-nav[style*="display:none"] {
         display: none !important;
     }
-    .rachi-fab-dock {
+    .site-header .rachi-dock-header,
+    header .rachi-dock-header,
+    #main-site-header .rachi-dock-header {
+        display: none !important;
+    }
+    .rachi-fab-dock:not(.rachi-dock-header) {
         bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
         right: 1.25rem !important;
         gap: 0.45rem !important;

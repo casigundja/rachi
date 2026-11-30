@@ -1079,7 +1079,7 @@
                  loading="eager">
 
             <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796060595"
+            <img src="/images/banner_modo_claro.png?v=1796061692"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
@@ -2083,21 +2083,21 @@
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua + "Modo Escuro" -->
+        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
-            <span class="fab-label text-slate-800 group-hover:text-slate-950 font-bold text-xs tracking-wide">Modo Escuro</span>
+            <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol + "Modo Claro" -->
+        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <span class="fab-label text-amber-100 group-hover:text-white font-bold text-xs tracking-wide">Modo Claro</span>
+            <span class="fab-label sr-only">Modo Claro</span>
         </span>
     </button>
 
@@ -2309,10 +2309,15 @@ html.dark .rachi-lang-check {
     color: #38bdf8 !important;
 }
 
-/* 5. BOTÃO DO TEMA (CLARO/ESCURO) INTEGRADO AO HEADER */
+/* 5. BOTÃO DO TEMA (CLARO/ESCURO) CIRCULAR COM EFEITO TOGGLE */
 .rachi-theme-fab {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
     height: 38px !important;
-    padding: 0 0.95rem !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
     border-radius: 9999px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2321,19 +2326,15 @@ html.dark .rachi-lang-check {
     user-select: none !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
-    font-size: 0.785rem !important;
-    font-weight: 700 !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
     outline: none !important;
+    position: relative !important;
 }
 .rachi-theme-fab:active {
-    transform: translateY(0) scale(0.97) !important;
+    transform: translateY(0) scale(0.92) !important;
 }
 .rachi-theme-fab .fab-label {
-    line-height: 1 !important;
-    white-space: nowrap !important;
-    font-size: 0.75rem !important;
-    font-weight: 700 !important;
+    display: none !important;
 }
 
 /* LIGHT MODE DO TEMA */
@@ -2349,13 +2350,14 @@ html:not(.dark) .rachi-theme-fab:hover {
     background: #ffffff !important;
     border-color: #0050f0 !important;
     color: #0050f0 !important;
-    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.18) !important;
-    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.22) !important;
+    transform: translateY(-1px) rotate(-12deg) !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-light-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 html:not(.dark) .rachi-theme-fab .fab-dark-content {
     display: none !important;
@@ -2363,19 +2365,19 @@ html:not(.dark) .rachi-theme-fab .fab-dark-content {
 
 /* DARK MODE DO TEMA */
 html.dark .rachi-theme-fab {
-    background: rgba(255, 255, 255, 0.06) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
-    color: #f8fafc !important;
+    border: 1px solid rgba(245, 168, 0, 0.35) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), 0 0 8px rgba(245, 168, 0, 0.15) !important;
+    color: #f5a800 !important;
 }
 html.dark .rachi-theme-fab:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
     border-color: #f5a800 !important;
     color: #ffffff !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 0 12px rgba(245, 168, 0, 0.25) !important;
+    transform: translateY(-1px) rotate(45deg) !important;
+    box-shadow: 0 0 16px rgba(245, 168, 0, 0.35) !important;
 }
 html.dark .rachi-theme-fab .fab-light-content {
     display: none !important;
@@ -2383,19 +2385,24 @@ html.dark .rachi-theme-fab .fab-light-content {
 html.dark .rachi-theme-fab .fab-dark-content {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    justify-content: center !important;
+    gap: 0 !important;
 }
 
-/* Responsividade Mobile: No mobile, botões tornam-se compactos */
+/* Responsividade Mobile */
 @media (max-width: 640px) {
     .rachi-theme-fab {
-        padding: 0 0.6rem !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
     }
     .rachi-theme-fab .fab-label {
         display: none !important;
     }
     .rachi-lang-fab {
-        padding: 0 0.6rem !important;
+        padding: 0 0.65rem !important;
     }
 }
 
@@ -2462,7 +2469,12 @@ body {
     .btn-entrar-nav[style*="display:none"] {
         display: none !important;
     }
-    .rachi-fab-dock {
+    .site-header .rachi-dock-header,
+    header .rachi-dock-header,
+    #main-site-header .rachi-dock-header {
+        display: none !important;
+    }
+    .rachi-fab-dock:not(.rachi-dock-header) {
         bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
         right: 1.25rem !important;
         gap: 0.45rem !important;
