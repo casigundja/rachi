@@ -520,6 +520,7 @@
 
             <!-- Botões da Direita -->
             <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                @include("components.header-preferences")
                 <!-- Botão Portal do Aluno -->
                 <a href="/academy/login" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 transition inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                     <i data-lucide="user" class="w-3.5 h-3.5"></i>
@@ -561,6 +562,42 @@
              @click.outside="mobileMenuOpen = false" 
              x-cloak
              class="header-dropdown lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 mt-1.5 p-5 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl rounded-2xl border border-slate-200/90 dark:border-white/15 space-y-3 text-sm shadow-2xl transition-all z-50 text-slate-800 dark:text-white">
+            <!-- Top Bar de Preferências Mobile: Idioma & Tema -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
+                <div class="flex items-center gap-2">
+                    <div class="relative" x-data="{ mobileLangOpen: false }" @click.outside="mobileLangOpen = false">
+                        <button type="button" @click="mobileLangOpen = !mobileLangOpen"
+                                class="flex items-center gap-1.5 h-8.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white transition"
+                                title="Alterar Idioma">
+                            <svg class="w-3.5 h-3.5 text-[#00a3e0]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                            <span class="rachi-lang-fab-label">PT</span>
+                            <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="mobileLangOpen" x-cloak class="absolute right-0 top-full mt-2 w-48 bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-xl shadow-2xl p-1.5 z-50 text-xs space-y-1">
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('pt')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇦🇴 Português (PT)</span>
+                            </button>
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('en')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇬🇧 English (EN)</span>
+                            </button>
+                            <button type="button" @click="mobileLangOpen = false; if(typeof window.setRachiLanguage==='function') window.setRachiLanguage('zh-CN')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 text-slate-800 dark:text-white font-medium text-left">
+                                <span>🇨🇳 中文 (ZH)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button"
+                            onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}"
+                            class="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-amber-400 transition cursor-pointer"
+                            aria-label="Alternar Tema" title="Alternar entre Modo Claro e Modo Escuro">
+                        <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    </button>
+                </div>
+            </div>
             
             <a href="/" class="block font-medium py-1 text-slate-800 dark:text-white hover:text-[#0050f0] dark:hover:text-[#00a3e0] transition-colors">Home (Portal RACHI)</a>
 
@@ -771,16 +808,55 @@
         solicitanteEmail: '',
         solicitanteTelefone: '',
         solicitanteMensagem: '',
-        enviarWhatsApp() {
-            let msg = `*Solicitação de Inscrição / Proposta — RACHI Academy*%0A%0A` +
-                      `*Curso:* Engenharia Social Institucional%0A` +
-                      `*Modalidade:* ${this.modalidadeSelecionada}%0A` +
-                      `*Nome:* ${this.solicitanteNome || 'Não informado'}%0A` +
-                      `*Instituição/Empresa:* ${this.solicitanteEmpresa || 'Não informado'}%0A` +
-                      `*Telefone:* ${this.solicitanteTelefone || 'Não informado'}%0A` +
-                      `*E-mail:* ${this.solicitanteEmail || 'Não informado'}%0A` +
-                      (this.solicitanteMensagem ? `*Observações:* ${this.solicitanteMensagem}%0A` : '');
-            window.open(`https://wa.me/972888585?text=${msg}`, '_blank');
+        submitting: false,
+        submittedProtocol: '',
+        errorMessage: '',
+        async submeterInscricao() {
+            if (this.submitting) return;
+            this.errorMessage = '';
+            if (!this.solicitanteNome.trim() || !this.solicitanteTelefone.trim()) {
+                this.errorMessage = 'Por favor, indique o seu nome e telefone.';
+                return;
+            }
+            this.submitting = true;
+            try {
+                const res = await fetch('/api/academy/inscrever', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        solicitanteNome: this.solicitanteNome,
+                        solicitanteTelefone: this.solicitanteTelefone,
+                        solicitanteEmail: this.solicitanteEmail,
+                        solicitanteEmpresa: this.solicitanteEmpresa,
+                        modalidadeSelecionada: this.modalidadeSelecionada,
+                        solicitanteMensagem: this.solicitanteMensagem
+                    })
+                });
+                const data = await res.json();
+                if (data.success && data.protocol) {
+                    this.submittedProtocol = data.protocol;
+                    let msg = `*Solicitação de Inscrição Oficial — RACHI Academy*%0A%0A` +
+                              `*Protocolo:* ${data.protocol}%0A` +
+                              `*Curso:* Engenharia Social Institucional%0A` +
+                              `*Modalidade:* ${this.modalidadeSelecionada}%0A` +
+                              `*Nome:* ${this.solicitanteNome}%0A` +
+                              `*Empresa:* ${this.solicitanteEmpresa || 'N/A'}%0A` +
+                              `*Telefone:* ${this.solicitanteTelefone}%0A` +
+                              `*E-mail:* ${this.solicitanteEmail || 'N/A'}%0A` +
+                              (this.solicitanteMensagem ? `*Observações:* ${this.solicitanteMensagem}%0A` : '');
+                    window.open(`https://wa.me/244972888585?text=${msg}`, '_blank');
+                } else {
+                    this.errorMessage = data.message || 'Ocorreu um erro ao registar a inscrição.';
+                }
+            } catch(e) {
+                let msg = `*Solicitação de Inscrição — RACHI Academy*%0A%0A` +
+                          `*Modalidade:* ${this.modalidadeSelecionada}%0A` +
+                          `*Nome:* ${this.solicitanteNome}%0A` +
+                          `*Telefone:* ${this.solicitanteTelefone}%0A`;
+                window.open(`https://wa.me/244972888585?text=${msg}`, '_blank');
+            } finally {
+                this.submitting = false;
+            }
         }
     }">
         
@@ -1266,7 +1342,18 @@
                     </p>
                 </div>
 
-                <form @submit.prevent="enviarWhatsApp()" class="space-y-4">
+                <div x-show="submittedProtocol" x-cloak class="p-6 text-center space-y-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/50 rounded-2xl">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white">Inscrição Registada com Sucesso!</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">O seu protocolo oficial foi emitido e a nossa equipa entrará em contacto:</p>
+                    <div class="py-2 px-4 rounded-xl bg-white dark:bg-[#071326] border border-emerald-400 font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 select-all" x-text="submittedProtocol"></div>
+                    <button type="button" @click="modalOpen = false; submittedProtocol = ''" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 text-xs font-bold transition">Concluir</button>
+                </div>
+
+                <form x-show="!submittedProtocol" @submit.prevent="submeterInscricao()" class="space-y-4">
+                    <p x-show="errorMessage" x-text="errorMessage" class="text-xs text-rose-500 font-semibold"></p>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Modalidade Selecionada</label>
                         <select x-model="modalidadeSelecionada" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]">
@@ -1307,7 +1394,7 @@
                             Cancelar
                         </button>
                         <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#0050f0] to-[#00a3e0] hover:from-[#0042c7] hover:to-[#008ec4] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#0050f0]/30 cursor-pointer inline-flex items-center gap-2">
-                            <span>Confirmar via WhatsApp</span>
+                            <span x-text="submitting ? 'A Registar Inscrição...' : 'Confirmar Inscrição Oficial'">Confirmar Inscrição Oficial</span>
                             <i data-lucide="send" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>

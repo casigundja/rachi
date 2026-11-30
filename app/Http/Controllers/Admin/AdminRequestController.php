@@ -71,6 +71,16 @@ class AdminRequestController extends Controller
         return response()->json(['requests' => $this->tecRequests()]);
     }
 
+    public function academyRequests(): Collection
+    {
+        return $this->unitRequests('academy');
+    }
+
+    public function academyIndex(): JsonResponse
+    {
+        return response()->json(['requests' => $this->academyRequests()]);
+    }
+
     public function sendMessage(Request $request, ServiceRequest $serviceRequest): JsonResponse
     {
         $validated = $request->validate([

@@ -9322,10 +9322,16 @@ Instruções:
 
 import { receivePrintQuote } from './print-quotes.js';
 import { receiveCapitalRequest } from './capital-requests.js';
+import { receiveTecRequest } from './tec-requests.js';
+import { receiveAcademyEnrollment } from './academy-requests.js';
 catalog.post('/print/solicitar-cotacao', (c) => receivePrintQuote(c, { body, text, email, limit, randomToken, fail }));
 catalog.post('/api/print/solicitar-cotacao', (c) => receivePrintQuote(c, { body, text, email, limit, randomToken, fail }));
 catalog.post('/capital/solicitar-cotacao', (c) => receiveCapitalRequest(c, { body, text, email, limit, randomToken, digest, fail }));
 catalog.post('/api/capital/solicitar-cotacao', (c) => receiveCapitalRequest(c, { body, text, email, limit, randomToken, digest, fail }));
+catalog.post('/tec/solicitar-proposta', (c) => receiveTecRequest(c, { body, text, limit, randomToken, fail }));
+catalog.post('/api/tec/solicitar-proposta', (c) => receiveTecRequest(c, { body, text, limit, randomToken, fail }));
+catalog.post('/academy/inscrever', (c) => receiveAcademyEnrollment(c, { body, text, limit, randomToken, fail }));
+catalog.post('/api/academy/inscrever', (c) => receiveAcademyEnrollment(c, { body, text, limit, randomToken, fail }));
 
 // worker/requests.ts
 var requests = new Hono2();

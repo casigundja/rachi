@@ -91,9 +91,9 @@ Route::prefix('print')->name('print.')->group(function () {
     Route::get('/', [BusinessUnitController::class, 'print'])->name('index');
     Route::get('/servicos', [ServiceController::class, 'byUnit'])->defaults('unit', 'print')->name('services');
     Route::get('/servicos/{slug}', [BusinessUnitController::class, 'printService'])->name('service.show');
-    Route::post('/solicitar-cotacao', [BusinessUnitController::class, 'requestQuote'])->name('quote.request');
+    Route::post('/solicitar-cotacao', [BusinessUnitController::class, 'requestQuote'])->middleware('throttle:30,1')->name('quote.request');
 });
-Route::post('/api/print/solicitar-cotacao', [BusinessUnitController::class, 'requestQuote'])->name('api.print.quote');
+Route::post('/api/print/solicitar-cotacao', [BusinessUnitController::class, 'requestQuote'])->middleware('throttle:30,1')->name('api.print.quote');
 
 
 Route::prefix('academy')->name('academy.')->group(function () {
@@ -663,15 +663,20 @@ Route::post('/admin/tec/stock/toggle-status', function (\Illuminate\Http\Request
 })->middleware(['auth', 'role:admin|super_admin']);
 
 Route::get('/admin/tec/requests', [AdminRequestController::class, 'tecIndex'])->middleware(['auth', 'role:admin|super_admin']);
-Route::post('/tec/solicitar-proposta', [\App\Http\Controllers\Public\TecRequestController::class, 'store'])->name('tec.request.store');
-Route::post('/api/tec/solicitar-proposta', [\App\Http\Controllers\Public\TecRequestController::class, 'store'])->name('api.tec.request');
+Route::get('/admin/academy/requests', [AdminRequestController::class, 'academyIndex'])->middleware(['auth', 'role:admin|super_admin']);
+Route::middleware('throttle:30,1')->group(function () {
+    Route::post('/tec/solicitar-proposta', [\App\Http\Controllers\Public\TecRequestController::class, 'store'])->name('tec.request.store');
+    Route::post('/api/tec/solicitar-proposta', [\App\Http\Controllers\Public\TecRequestController::class, 'store'])->name('api.tec.request');
+    Route::post('/academy/inscrever', [\App\Http\Controllers\Public\AcademyRequestController::class, 'store'])->name('academy.enroll.store');
+    Route::post('/api/academy/inscrever', [\App\Http\Controllers\Public\AcademyRequestController::class, 'store'])->name('api.academy.enroll');
+    Route::post('/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
+    Route::post('/api/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
+});
 Route::post('/api/loja/pedidos', [\App\Http\Controllers\Public\StoreOrderController::class, 'store'])->name('api.loja.order');
 Route::get('/admin/tec/orders', [\App\Http\Controllers\Public\StoreOrderController::class, 'getTecOrders'])->middleware(['auth', 'role:admin|super_admin']);
 
 Route::get('/admin/print/requests', [AdminRequestController::class, 'printIndex'])->middleware(['auth', 'role:admin|super_admin']);
 Route::get('/admin/capital/requests', [AdminRequestController::class, 'capitalIndex'])->middleware(['auth', 'role:admin|super_admin']);
-Route::post('/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
-Route::post('/api/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
 
 Route::post('/admin/print/orders/create', function (\Illuminate\Http\Request $request) {
     $raw = json_decode($request->getContent(), true);
