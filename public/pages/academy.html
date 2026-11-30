@@ -414,11 +414,10 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070f1e] dark:text-white selection:bg-[#00a3e0] selection:text-white transition-colors duration-300" x-data="rachiAcademyPlans()">
 
     <!-- ============================================================== -->
-    <!-- 1. NAVBAR SUPERIOR OFICIAL (EXATA DO MODELO DO PRINT DA ALURA) -->
+    <!-- 1. NAVBAR SUPERIOR OFICIAL                                     -->
     <!-- ============================================================== -->
-    <header id="main-site-header"
-        class="site-header relative w-full bg-white dark:bg-[#071326] border-b border-slate-200/90 dark:border-white/10 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 sticky top-0 z-50 backdrop-blur-2xl transition-all duration-300 shadow-[0_4px_25px_rgba(15,23,42,0.09),0_1px_4px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.45)]">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+    <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
 
             <!-- Logo Oficial & Voltar para Início -->
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -428,26 +427,27 @@
                 </a>
                 <span class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block"></span>
                 <a href="/"
-                    class="flex items-center gap-2 sm:gap-2.5 group cursor-pointer transition-transform duration-200 hover:scale-[1.02] select-none"
+                    class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer transition-transform duration-200 hover:scale-[1.02] select-none"
                     title="Ir para a página inicial (Portal RACHI)">
                     <picture class="flex items-center shrink-0">
                         <source srcset="/images/areas/rachi-academy.webp" type="image/webp">
                         <img src="/images/areas/rachi-academy.png" 
                              onerror="this.onerror=null; this.src='/images/areas/rachi-academy.png'" 
                              alt="RACHI Academy" 
-                             class="h-7 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,80,240,0.35)]">
+                             class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,80,240,0.35)]">
                     </picture>
                 </a>
             </div>
 
-                        <!-- Menu Central Cápsula Escura Premium -->
-            <nav
-                class="hidden lg:flex items-center justify-center bg-slate-100 dark:bg-white/[0.08] border border-slate-200/90 dark:border-white/15 rounded-full p-1 shadow-xs dark:shadow-md shadow-slate-950/20 gap-0.5 text-[13px] tracking-tight transition-all">
-                <a href="#home" class="px-4 py-1.5 rounded-full bg-white dark:bg-white/15 text-[#0050f0] dark:text-white font-bold transition-all shadow-xs border border-slate-200/60 dark:border-transparent">Home</a>
+                        <!-- Menu Central Cápsula Padronizada -->
+            <nav class="hidden lg:flex items-center main-nav-capsule">
+                <a href="/" class="nav-link cursor-pointer">
+                    <span>Home</span>
+                </a>
 
                 <!-- Soluções Dropdown -->
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false">
-                    <button type="button" @click.stop="openSol = !openSol" class="px-3.5 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10 font-semibold transition-all flex items-center gap-1.5 select-none focus:outline-none cursor-pointer" :class="openSol ? 'bg-white shadow-xs font-bold dark:bg-white/15 text-[#0050f0] dark:text-white' : ''">
+                    <button type="button" @click.stop="openSol = !openSol" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
                         <span>Soluções</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-70 transition-transform duration-200" :class="openSol ? 'rotate-180 text-[#0050f0]' : ''">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -461,8 +461,8 @@
                          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                          x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                          x-cloak 
-                         class="header-dropdown absolute top-full left-0 mt-3 w-80 bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-2xl p-2.5 z-50 text-sm space-y-1.5 text-left">
-                        <a href="/capital" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-500/15 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-300 transition group">
+                         class="header-dropdown absolute top-full left-0 mt-3 w-80 bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-2xl p-2.5 z-50 text-sm space-y-1.5 text-left transition-colors">
+                        <a href="/capital" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-300 transition group">
                             <div class="flex items-center gap-3">
                                 <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-black text-xs">01</span>
                                 <div>
@@ -508,13 +508,25 @@
                     </div>
                 </div>
 
-                <a href="#cursos" class="px-3.5 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10 font-semibold transition-all">Curso Especializado</a>
-                <a href="#modalidades" class="px-3.5 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10 font-semibold transition-all">Modalidades &amp; Preços</a>
-                <a href="#contactos" class="px-3.5 py-1.5 rounded-full text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10 font-semibold transition-all">Contactos</a>
+                <a href="#cursos" class="nav-link">
+                    <span>Cursos</span>
+                </a>
+
+                <a href="#modalidades" class="nav-link">
+                    <span>Modalidades</span>
+                </a>
+
+                <a href="/loja" class="nav-link">
+                    <span>Loja</span>
+                </a>
+
+                <a href="#contactos" class="nav-link">
+                    <span>Contacto</span>
+                </a>
             </nav>
 
-            <!-- Botões da Direita -->
-            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <!-- Header Actions: Preferências & Acesso -->
+            <div class="header-col-auth flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 z-10">
                 <!-- ============================================================================== -->
 <!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
 <!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
@@ -815,30 +827,25 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
         </span>
     </button>
 </div>
-                <!-- Botão Portal do Aluno -->
-                <a href="/academy/login" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 transition inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap">
-                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">Portal do Aluno</span>
-                    <span class="sm:hidden">Portal</span>
-                </a>
 
-                <!-- Botão Busca Circular -->
-                <a href="#cursos"
-                    class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.12] text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200/80 hover:border-[#0050f0]/40 dark:border-white/[0.12] dark:hover:border-[#00a3e0]/40 shadow-sm"
-                    title="Buscar Cursos">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                <a href="/?login=1" class="btn-entrar-nav group">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
                     </svg>
+                    <span>ENTRAR</span>
+                </a>
+                
+                <a href="/academy/login" class="btn-cta-unit btn-cta-academy hidden sm:inline-flex">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    <span>Portal do Aluno</span>
                 </a>
 
-                <!-- Botão Menu Mobile -->
-                <button @click.stop="mobileMenuOpen = !mobileMenuOpen"
-                    class="mobile-menu-btn lg:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/[0.05] dark:hover:bg-white/[0.12] text-slate-700 dark:text-white flex items-center justify-center transition border border-slate-200/80 dark:border-white/[0.12] cursor-pointer"
-                    aria-label="Abrir Menu">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16" />
+                <!-- Mobile Menu Button -->
+                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] dark:hover:text-[#00a3e0] focus:outline-none cursor-pointer" aria-label="Menu Principal">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
             </div>

@@ -2698,8 +2698,8 @@
     <!-- ============================================================ -->
     <!-- NAVIGATION (Standardized RACHI Capsule Header System)         -->
     <!-- ============================================================ -->
-    <header class="site-header" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between">
+    <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
             
             <!-- Logo Oficial & Voltar para Início -->
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
@@ -2827,7 +2827,7 @@
                     </div>
                 </div>
                 @else
-                <a href="/?login=1" class="btn-entrar-nav group hidden md:inline-flex">
+                <a href="/?login=1" class="btn-entrar-nav group">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
                         <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
                         <polyline points="10 17 15 12 10 7"/>
@@ -2840,8 +2840,8 @@
                 <button type="button"
                         @click="openQuoteModal('Orçamento Personalizado RACHI Print', 'RACHI Print', '')"
                         onclick="return window.rachiOpenQuoteModal('Orçamento Personalizado RACHI Print', 'RACHI Print', '')"
-                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#f5a800] to-[#d97706] text-[#071326] shadow-md hover:brightness-105 transition cursor-pointer">
-                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        class="btn-cta-unit btn-cta-print hidden sm:inline-flex">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                     <span>Pedir Orçamento</span>
                 </button>
 

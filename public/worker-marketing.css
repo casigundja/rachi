@@ -108,6 +108,217 @@ html.dark .rachi-theme-fab .fab-dark-content {
         padding: 0 !important;
     }
 }
+
+/* ==========================================================================
+   RACHI STANDARDIZED NAVBAR & ACTION SYSTEM (DARK & LIGHT MODE)
+   ========================================================================== */
+
+/* Main Navigation Capsule */
+.main-nav-capsule {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.15rem !important;
+    border-radius: 9999px !important;
+    padding: 0.24rem 0.38rem !important;
+    box-sizing: border-box !important;
+}
+html.dark .main-nav-capsule,
+.site-header.header-top-dark .main-nav-capsule {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+html:not(.dark) .main-nav-capsule {
+    background: rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Nav Links inside Capsule */
+.main-nav-capsule .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.35rem !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.015em !important;
+    padding: 0.36rem 0.75rem !important;
+    border-radius: 9999px !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+html.dark .main-nav-capsule .nav-link,
+.site-header.header-top-dark .main-nav-capsule .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+html.dark .main-nav-capsule .nav-link:hover,
+.site-header.header-top-dark .main-nav-capsule .nav-link:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+html:not(.dark) .main-nav-capsule .nav-link {
+    color: #334155 !important;
+}
+html:not(.dark) .main-nav-capsule .nav-link:hover {
+    color: #0050f0 !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Active Nav Link inside Capsule */
+.main-nav-capsule .nav-link.active,
+.main-nav-capsule .nav-link.active-unit {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #0077c2 0%, #00a3e0 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 2px 14px rgba(0, 163, 224, 0.45) !important;
+    font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   BUTTON ENTRAR (PORTAL & AUTH ACTION) - 100% STANDARDIZED ACROSS ALL PAGES
+   ========================================================================== */
+.btn-entrar-nav {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 1.15rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    user-select: none !important;
+}
+.btn-entrar-nav svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke-width: 2.2 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Dark Mode ENTRAR */
+html.dark .btn-entrar-nav,
+.site-header.header-top-dark .btn-entrar-nav {
+    border: 1px solid rgba(0, 163, 224, 0.45) !important;
+    background: linear-gradient(135deg, rgba(0, 163, 224, 0.18) 0%, rgba(5, 25, 55, 0.6) 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0, 163, 224, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+html.dark .btn-entrar-nav:hover,
+.site-header.header-top-dark .btn-entrar-nav:hover {
+    background: linear-gradient(135deg, #00a3e0 0%, #0077c2 100%) !important;
+    border-color: #00a3e0 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 20px rgba(0, 163, 224, 0.45) !important;
+}
+
+/* Light Mode ENTRAR */
+html:not(.dark) .btn-entrar-nav {
+    border: 1px solid #0050f0 !important;
+    background: #0050f0 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 12px rgba(0, 80, 240, 0.25) !important;
+}
+html:not(.dark) .btn-entrar-nav:hover {
+    background: #0040d0 !important;
+    border-color: #0040d0 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 18px rgba(0, 80, 240, 0.35) !important;
+}
+
+/* ==========================================================================
+   UNIT CTA BUTTONS (STANDARDIZED PILL, 38px HEIGHT, MATCHING NAVBAR)
+   ========================================================================== */
+.btn-cta-unit {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 1.15rem !important;
+    border-radius: 9999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    user-select: none !important;
+}
+
+/* Print CTA (Gold/Amber) */
+.btn-cta-print {
+    background: linear-gradient(135deg, #f5a800 0%, #d97706 100%) !important;
+    color: #071326 !important;
+    border: 1px solid rgba(245, 168, 0, 0.6) !important;
+    box-shadow: 0 3px 12px rgba(245, 168, 0, 0.35) !important;
+}
+.btn-cta-print:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #f5a800 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 18px rgba(245, 168, 0, 0.5) !important;
+}
+
+/* Tec CTA (Cyan/Blue) */
+.btn-cta-tec {
+    background: linear-gradient(135deg, #00a3e0 0%, #0050f0 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(0, 163, 224, 0.6) !important;
+    box-shadow: 0 3px 12px rgba(0, 163, 224, 0.35) !important;
+}
+.btn-cta-tec:hover {
+    background: linear-gradient(135deg, #38bdf8 0%, #00a3e0 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 18px rgba(0, 163, 224, 0.5) !important;
+}
+
+/* Capital CTA (Emerald) */
+.btn-cta-capital {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(16, 185, 129, 0.6) !important;
+    box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35) !important;
+}
+.btn-cta-capital:hover {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 18px rgba(16, 185, 129, 0.5) !important;
+}
+
+/* Academy CTA (Indigo/Blue) */
+.btn-cta-academy {
+    background: linear-gradient(135deg, #0050f0 0%, #003cb8 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(0, 80, 240, 0.6) !important;
+    box-shadow: 0 3px 12px rgba(0, 80, 240, 0.35) !important;
+}
+.btn-cta-academy:hover {
+    background: linear-gradient(135deg, #1d63ff 0%, #0050f0 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 5px 18px rgba(0, 80, 240, 0.5) !important;
 }
 
 /* ==========================================================================
