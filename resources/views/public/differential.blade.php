@@ -1,4 +1,4 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -7,21 +7,21 @@
     <script src="/auth-session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Que Fazemos ‚Äî RACHI</title>
+    <title>O Que Fazemos ó RACHI</title>
 
     <link rel="canonical" href="https://rachi.ao/diferencial">
-    <meta property="og:title" content="O Nosso Diferencial ‚Äî RACHI">
-    <meta property="og:description" content="Integramos solu√ß√µes. Transformamos neg√≥cios. Saiba o que nos torna diferentes.">
+    <meta property="og:title" content="O Nosso Diferencial ó RACHI">
+    <meta property="og:description" content="Integramos soluÁıes. Transformamos negÛcios. Saiba o que nos torna diferentes.">
     <meta property="og:url" content="https://rachi.ao/diferencial">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://rachi.ao/images/differential-hero.png">
-    <meta name="description" content="RACHI ‚Äî solu√ß√µes inteligentes em tecnologia, educa√ß√£o e servi√ßos empresariais.">
+    <meta name="description" content="RACHI ó soluÁıes inteligentes em tecnologia, educaÁ„o e serviÁos empresariais.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="style" href="/build/assets/app-DkjvvEo1.css" /><link rel="modulepreload" href="/build/assets/app-Dn06r9IG.js" /><link rel="stylesheet" href="/build/assets/app-DkjvvEo1.css" />    <script defer src="/libs/alpine.js"></script>
     <script src="/libs/lucide.js"></script>
-    <!-- Script de Inicializa√ß√£o Imediata do Tema (Anti-Flash Dark Mode) -->
+    <!-- Script de InicializaÁ„o Imediata do Tema (Anti-Flash Dark Mode) -->
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -381,13 +381,13 @@
 
 </style>
     <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/worker-marketing.css?v=20261030-2"></head>
+<link rel="stylesheet" href="/worker-marketing.css?v=20261130-3"></head>
 <body x-data="{ currentTab: 'what-we-do', mobileMenuOpen: false, solutionsOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
         <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-5 lg:py-6 transition-all duration-300">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Log√≥tipo RACHI -->
+                <!-- Coluna 1 (Esquerda): LogÛtipo RACHI -->
                 <div class="flex-1 flex items-center justify-start min-w-0">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
@@ -403,17 +403,17 @@
                     </a>
                 </div>
 
-                <!-- Coluna 2 (Centro): Navega√ß√£o em C√°psula (Perfeitamente Centralizada) -->
+                <!-- Coluna 2 (Centro): NavegaÁ„o em C·psula (Perfeitamente Centralizada) -->
                 <div class="flex-shrink-0 flex items-center justify-center">
                     <nav class="hidden lg:flex items-center main-nav-capsule">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
-                    <!-- Sobre N√≥s Dropdown -->
+                    <!-- Sobre NÛs Dropdown -->
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click="open = !open; solutionsOpen = false" class="nav-link flex items-center gap-1.5 focus:outline-none" :class="open ? 'nav-link-open' : ''">
-                            <span>Sobre N√≥s</span>
+                            <span>Sobre NÛs</span>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-70 transition-transform duration-200" :class="open ? 'rotate-180 text-[#00a3e0]' : ''">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
@@ -448,7 +448,7 @@
                                 <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="compass" class="w-4 h-4"></i>
                                 </span>
-                                <span class="font-medium text-xs dropdown-title">Miss√£o, vis√£o e valores</span>
+                                <span class="font-medium text-xs dropdown-title">Miss„o, vis„o e valores</span>
                             </a>
 <a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
@@ -465,15 +465,15 @@
                         </div>
                     </div>
 
-                    <!-- Solu√ß√µes (Mega Menu Ecossistema RACHI) -->
+                    <!-- SoluÁıes (Mega Menu Ecossistema RACHI) -->
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
                         class="nav-link solutions-trigger-btn relative flex items-center gap-1.5 focus:outline-none cursor-pointer transition-all duration-200"
                         :class="solutionsOpen ? 'text-[#0077c2] dark:text-white font-semibold' : ''">
                         <span class="relative py-1">
-                            Solu√ß√µes
-                            <!-- Linha ciano brilhante sob a palavra Solu√ß√µes (id√™ntica √† imagem) -->
+                            SoluÁıes
+                            <!-- Linha ciano brilhante sob a palavra SoluÁıes (idÍntica ‡ imagem) -->
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -488,7 +488,7 @@
                     </button>
 
                     <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="nav-link" :class="currentTab === 'etica' ? 'active' : ''">
-                        <span>√âtica e Compliance</span>
+                        <span>…tica e Compliance</span>
                     </a>
                     <a href="#loja" @click.prevent="openStore(); solutionsOpen = false" class="nav-link" :class="currentTab === 'loja' ? 'active' : ''">
                         <span>Loja</span>
@@ -499,7 +499,7 @@
                 </nav>
             </div>
 
-            <!-- Coluna 3 (Direita): Autentica√ß√£o e A√ß√µes R√°pidas -->
+            <!-- Coluna 3 (Direita): AutenticaÁ„o e AÁıes R·pidas -->
             <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
                 
 
@@ -532,7 +532,7 @@
                         <form method="POST" action="/logout">
                             @csrf
                             <button type="submit" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 font-medium cursor-pointer">
-                                <span>Terminar Sess√£o</span>
+                                <span>Terminar Sess„o</span>
                             </button>
                         </form>
                     </div>
@@ -561,7 +561,7 @@
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-[#071326]/95 backdrop-blur-2xl border-t border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl">
                 <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre N√≥s</span>
+                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre NÛs</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="#sobre" @click.prevent="scrollToSection('sobre')" class="block text-sm text-slate-400 hover:text-white">Quem somos</a>
                         <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos')" class="block text-sm text-slate-400 hover:text-white">O que fazemos</a>
@@ -571,13 +571,13 @@
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">O nosso diferencial</span>
                             </a>
-                        <a href="/#missao" class="block text-sm text-slate-400 hover:text-white transition">Miss√£o, vis√£o e valores</a>
+                        <a href="/#missao" class="block text-sm text-slate-400 hover:text-white transition">Miss„o, vis„o e valores</a>
 <a href="#parceiros" @click.prevent="scrollToSection('parceiros')" class="block text-sm text-slate-400 hover:text-white">Parceiros</a>
                         <a href="#depoimentos" @click.prevent="scrollToSection('depoimentos')" class="block text-sm text-slate-400 hover:text-white">Testemunhos</a>
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">Solu√ß√µes</span>
+                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">SoluÁıes</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="/capital" @click.prevent="openUnitPage('capital')" class="block text-sm text-slate-400 hover:text-emerald-400">RACHI Human Capital</a>
                         <a href="/academy" @click.prevent="openUnitPage('academy')" class="block text-sm text-slate-400 hover:text-indigo-400">RACHI Academy</a>
@@ -586,14 +586,14 @@
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2 space-y-2">
-                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">√âtica e Compliance</a>
+                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">…tica e Compliance</a>
                     <a href="#loja" @click.prevent="openStore(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Loja</a>
                     <a href="/contacto" @click.prevent="openContacto(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]" :class="currentTab === 'contacto' ? 'text-[#00a3e0]' : ''">Contacto</a>
                 </div>
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLU√á√ïES (ECOSSISTEMA RACHI) -->
+        <!-- MEGA PAINEL DE SOLU«’ES (ECOSSISTEMA RACHI) -->
         @include('components.solutions-mega-menu')
 
         <!-- Script de Rolagem Inteligente (Estilo Klasse.ao): Escuro em cima, Claro ao rolar -->
@@ -980,10 +980,10 @@
                         <!-- Subtitle -->
                         <div class="space-y-1">
                             <p class="diff-hero-sub text-xl sm:text-2xl font-semibold">
-                                Integramos solu√ß√µes.
+                                Integramos soluÁıes.
                             </p>
                             <p class="diff-hero-sub text-xl sm:text-2xl font-semibold">
-                                Transformamos neg√≥cios.
+                                Transformamos negÛcios.
                             </p>
                         </div>
                     </div>
@@ -994,11 +994,11 @@
                             <div class="diff-visual-card relative">
                                 <img src="/images/differential-team-clean.png?v=8"
                                      onerror="this.onerror=null; this.src='/images/differential-team.jpg'"
-                                     alt="O Nosso Diferencial ‚Äî Equipa RACHI"
+                                     alt="O Nosso Diferencial ó Equipa RACHI"
                                      class="diff-img-light object-cover select-none">
                                 <img src="/images/differential-team-dark.jpg?v=8"
                                      onerror="this.onerror=null; this.src='/images/differential-team-clean.png'"
-                                     alt="O Nosso Diferencial ‚Äî Equipa RACHI"
+                                     alt="O Nosso Diferencial ó Equipa RACHI"
                                      class="diff-img-dark object-cover select-none">
                             </div>
                         </div>
@@ -1031,13 +1031,13 @@
                     <!-- Right: 3 Text Paragraphs with Bold Emphasis -->
                     <div class="diff-text-col space-y-6 text-base sm:text-lg leading-relaxed">
                         <p>
-                            O diferencial da RACHI est√° na capacidade de <strong class="font-bold">integrar</strong>, num s√≥ ecossistema, <strong class="font-bold">solu√ß√µes essenciais</strong> para a estrutura√ß√£o, moderniza√ß√£o e crescimento das empresas.
+                            O diferencial da RACHI est· na capacidade de <strong class="font-bold">integrar</strong>, num sÛ ecossistema, <strong class="font-bold">soluÁıes essenciais</strong> para a estruturaÁ„o, modernizaÁ„o e crescimento das empresas.
                         </p>
                         <p>
-                            N√£o actuamos apenas sobre <strong class="font-bold">problemas isolados</strong>. Analisamos a realidade de cada neg√≥cio, identificamos os seus principais desafios e desenvolvemos <strong class="font-bold">solu√ß√µes ajustadas</strong> √†s suas necessidades, combinando formaliza√ß√£o empresarial, gest√£o, recursos humanos, forma√ß√£o, tecnologia e comunica√ß√£o institucional.
+                            N„o actuamos apenas sobre <strong class="font-bold">problemas isolados</strong>. Analisamos a realidade de cada negÛcio, identificamos os seus principais desafios e desenvolvemos <strong class="font-bold">soluÁıes ajustadas</strong> ‡s suas necessidades, combinando formalizaÁ„o empresarial, gest„o, recursos humanos, formaÁ„o, tecnologia e comunicaÁ„o institucional.
                         </p>
                         <p>
-                            A RACHI diferencia-se tamb√©m, pela <strong class="font-bold">abordagem pr√°tica, integrada e orientada para resultados</strong>, oferecendo aos seus clientes uma resposta completa para transformar ideias em neg√≥cios estruturados e empresas tradicionais em organiza√ß√µes mais <strong class="font-bold">modernas, competitivas e sustent√°veis</strong>.
+                            A RACHI diferencia-se tambÈm, pela <strong class="font-bold">abordagem pr·tica, integrada e orientada para resultados</strong>, oferecendo aos seus clientes uma resposta completa para transformar ideias em negÛcios estruturados e empresas tradicionais em organizaÁıes mais <strong class="font-bold">modernas, competitivas e sustent·veis</strong>.
                         </p>
                     </div>
 
@@ -1062,68 +1062,68 @@
                     <!-- 5 Columns Grid -->
                     <div class="diff-cards-grid">
                         
-                        <!-- 1. INTEGRA√á√ÉO -->
+                        <!-- 1. INTEGRA«√O -->
                         <div class="diff-pillar-item flex flex-col items-center text-center group">
                             <div class="diff-icon-blue w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                 <i data-lucide="puzzle" class="w-6 h-6"></i>
                             </div>
                             <h3 class="diff-pillar-title font-[850] text-xs sm:text-sm tracking-wider uppercase mb-2">
-                                INTEGRA√á√ÉO
+                                INTEGRA«√O
                             </h3>
                             <p class="diff-pillar-desc text-xs leading-relaxed">
-                                Todas as solu√ß√µes que o seu neg√≥cio precisa, num s√≥ ecossistema.
+                                Todas as soluÁıes que o seu negÛcio precisa, num sÛ ecossistema.
                             </p>
                         </div>
 
-                        <!-- 2. ABORDAGEM PR√ÅTICA -->
+                        <!-- 2. ABORDAGEM PR¡TICA -->
                         <div class="diff-pillar-item flex flex-col items-center text-center group">
                             <div class="diff-icon-amber w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                 <i data-lucide="user" class="w-6 h-6"></i>
                             </div>
                             <h3 class="diff-pillar-title font-[850] text-xs sm:text-sm tracking-wider uppercase mb-2">
-                                ABORDAGEM PR√ÅTICA
+                                ABORDAGEM PR¡TICA
                             </h3>
                             <p class="diff-pillar-desc text-xs leading-relaxed">
-                                Solu√ß√µes aplic√°veis √† realidade do seu neg√≥cio.
+                                SoluÁıes aplic·veis ‡ realidade do seu negÛcio.
                             </p>
                         </div>
 
-                        <!-- 3. ORIENTA√á√ÉO PARA RESULTADOS -->
+                        <!-- 3. ORIENTA«√O PARA RESULTADOS -->
                         <div class="diff-pillar-item flex flex-col items-center text-center group">
                             <div class="diff-icon-emerald w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                 <i data-lucide="trending-up" class="w-6 h-6"></i>
                             </div>
                             <h3 class="diff-pillar-title font-[850] text-xs sm:text-sm tracking-wider uppercase mb-2">
-                                ORIENTA√á√ÉO PARA RESULTADOS
+                                ORIENTA«√O PARA RESULTADOS
                             </h3>
                             <p class="diff-pillar-desc text-xs leading-relaxed">
-                                Foco em gerar valor, efici√™ncia e crescimento sustent√°vel.
+                                Foco em gerar valor, eficiÍncia e crescimento sustent·vel.
                             </p>
                         </div>
 
-                        <!-- 4. SOLU√á√ïES AJUSTADAS -->
+                        <!-- 4. SOLU«’ES AJUSTADAS -->
                         <div class="diff-pillar-item flex flex-col items-center text-center group">
                             <div class="diff-icon-purple w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                 <i data-lucide="user-check" class="w-6 h-6"></i>
                             </div>
                             <h3 class="diff-pillar-title font-[850] text-xs sm:text-sm tracking-wider uppercase mb-2">
-                                SOLU√á√ïES AJUSTADAS
+                                SOLU«’ES AJUSTADAS
                             </h3>
                             <p class="diff-pillar-desc text-xs leading-relaxed">
-                                Analisamos o seu neg√≥cio e criamos solu√ß√µes √† medida.
+                                Analisamos o seu negÛcio e criamos soluÁıes ‡ medida.
                             </p>
                         </div>
 
-                        <!-- 5. PARCEIRA DE CONFIAN√áA -->
+                        <!-- 5. PARCEIRA DE CONFIAN«A -->
                         <div class="diff-pillar-item flex flex-col items-center text-center group">
                             <div class="diff-icon-cyan w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                 <i data-lucide="shield-check" class="w-6 h-6"></i>
                             </div>
                             <h3 class="diff-pillar-title font-[850] text-xs sm:text-sm tracking-wider uppercase mb-2">
-                                PARCEIRA DE CONFIAN√áA
+                                PARCEIRA DE CONFIAN«A
                             </h3>
                             <p class="diff-pillar-desc text-xs leading-relaxed">
-                                Compromisso com a transpar√™ncia, √©tica e o sucesso dos nossos clientes.
+                                Compromisso com a transparÍncia, Ètica e o sucesso dos nossos clientes.
                             </p>
                         </div>
 
@@ -1145,7 +1145,7 @@
                     Pronto para impulsionar a sua empresa?
                 </h2>
                 <p class="text-slate-300 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-                    Descubra como o modelo integrado da RACHI pode simplificar a gest√£o, acelerar a digitaliza√ß√£o e potencializar os resultados do seu neg√≥cio.
+                    Descubra como o modelo integrado da RACHI pode simplificar a gest„o, acelerar a digitalizaÁ„o e potencializar os resultados do seu negÛcio.
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <a href="/contacto" class="px-8 py-3.5 rounded-xl bg-[#0050f0] hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5">
@@ -1166,42 +1166,42 @@
                 <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'" alt="RACHI" class="h-10 mb-4 hidden dark:block">
                 <img src="/images/logo-rachi-dark.png" onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI" class="h-10 mb-4 dark:hidden">
                 <p class="text-sm">
-                    Solu√ß√µes inteligentes em tecnologia, comunica√ß√£o visual, forma√ß√£o profissional e recursos humanos.
+                    SoluÁıes inteligentes em tecnologia, comunicaÁ„o visual, formaÁ„o profissional e recursos humanos.
                 </p>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase mb-3">Unidades</h4>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="/solucoes/tec" class="transition">RACHI Tec ‚Äî Loja de TI</a></li>
-                    <li><a href="/solucoes/print" class="transition">RACHI Print ‚Äî Artes &amp; Log√≥tipos</a></li>
-                    <li><a href="/solucoes/academy" class="transition">RACHI Academy ‚Äî Cursos</a></li>
-                    <li><a href="/solucoes/capital" class="transition">RACHI Capital ‚Äî Sites &amp; Suporte TI</a></li>
+                    <li><a href="/solucoes/tec" class="transition">RACHI Tec ó Loja de TI</a></li>
+                    <li><a href="/solucoes/print" class="transition">RACHI Print ó Artes &amp; LogÛtipos</a></li>
+                    <li><a href="/solucoes/academy" class="transition">RACHI Academy ó Cursos</a></li>
+                    <li><a href="/solucoes/capital" class="transition">RACHI Capital ó Sites &amp; Suporte TI</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-sm tracking-wider uppercase mb-3">Links √öteis</h4>
+                <h4 class="font-bold text-sm tracking-wider uppercase mb-3">Links ⁄teis</h4>
                 <ul class="space-y-2 text-sm">
                     <li><a href="/loja" class="transition">Loja Online</a></li>
-                    <li><a href="/#etica" class="transition">√âtica e Compliance</a></li>
+                    <li><a href="/#etica" class="transition">…tica e Compliance</a></li>
                     <li><a href="/contacto" class="transition">Contactos</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase mb-3">Contacto</h4>
-                <p class="text-sm">Rua Ndunduma, Miramar ‚Äî Luanda, Angola</p>
-                <p class="text-sm mt-0.5">Por detr√°s do BFA</p>
+                <p class="text-sm">Rua Ndunduma, Miramar ó Luanda, Angola</p>
+                <p class="text-sm mt-0.5">Por detr·s do BFA</p>
                 <p class="text-sm mt-1">geral@rachi.ao</p>
                 <p class="text-sm mt-1">+244 972 888 585</p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> ‚Äî Solu√ß√µes Inteligentes. Todos os direitos reservados.</div>
+            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> ó SoluÁıes Inteligentes. Todos os direitos reservados.</div>
             <div class="flex gap-3 items-center text-xs">
-                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Portugu√™s">PT</button>
+                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="PortuguÍs">PT</button>
                         <span class="text-slate-500 opacity-60">|</span>
                         <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
                         <span class="text-slate-500 opacity-60">|</span>
-                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="√§¬∏¬≠√¶‚Äì‚Ä° (Mandarim)">√§¬∏¬≠√¶‚Äì‚Ä°</button>
+                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="‰∏≠Êñá (Mandarim)">‰∏≠Êñá</button>
                     </div>
         </div>
     </footer>

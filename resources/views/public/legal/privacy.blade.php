@@ -26,7 +26,7 @@
     <script src="/libs/lucide.js"></script>
 
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261030-2">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261130-3">
 
     <!-- Script Anti-Flash de Tema -->
     <script>

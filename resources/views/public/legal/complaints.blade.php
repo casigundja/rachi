@@ -23,7 +23,7 @@
     <script src="/auth-session.js"></script>
     <script defer src="/libs/alpine.js"></script>
     <script src="/libs/lucide.js"></script>
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261030-2">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261130-3">
 
     <!-- Anti-Flash de Tema -->
     <script>
