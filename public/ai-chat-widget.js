@@ -610,16 +610,13 @@
                 stroke-width: 2.5 !important;
             }
 
-            @media (min-width: 640px) {
-                .rachi-fab-dock:not(.rachi-dock-header) {
-                    right: 5.75rem !important;
-                }
+            #rachi-floating-dock,
+            .rachi-fab-dock:not(.rachi-dock-header) {
+                display: none !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+                opacity: 0 !important;
             }
-            @media (max-width: 639px) {
-                .rachi-fab-dock:not(.rachi-dock-header) {
-                    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
-                    right: 1.25rem !important;
-                }
                 .rachi-chat-window {
                     right: 12px !important;
                     bottom: 84px !important;

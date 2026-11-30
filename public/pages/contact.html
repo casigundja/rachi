@@ -1355,7 +1355,7 @@
                  loading="eager">
 
             <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796065490"
+            <img src="/images/banner_modo_claro.png?v=1796067240"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
@@ -2640,41 +2640,12 @@
         }
     
         // ==============================================================================
-        // 10. MONTAGEM AUTOMÁTICA NO CABEÇALHO (RECOMENDAÇÃO PRINCIPAL DE UX)
+        // 10. ELIMINAÇÃO DEFINITIVA DO DOCK FLUTUANTE DUPLICADO
         // ==============================================================================
         function mountRachiHeaderControls() {
-            var existing = document.querySelector('.rachi-dock-header');
             var dock = document.getElementById('rachi-floating-dock');
-            if (existing && dock) {
-                // Header já possui os controles nativos de preferência
-                dock.style.display = 'none';
-                return;
-            }
-            if (!dock) return;
-
-            var headerTarget = document.querySelector('.site-header .header-col-auth') ||
-                               document.querySelector('#main-site-header .header-col-auth') ||
-                               document.querySelector('.store-main-header [class*="shrink-0"]:last-child') ||
-                               document.querySelector('.store-main-header .flex.items-center.gap-1\\.5') ||
-                               document.querySelector('.store-main-header .flex.items-center.gap-2\\.5') ||
-                               document.querySelector('.site-header [class*="justify-end"]') ||
-                               document.querySelector('#main-site-header [class*="justify-end"]') ||
-                               document.querySelector('header [class*="justify-end"]');
-
-            if (headerTarget) {
-                if (!dock.classList.contains('rachi-dock-header')) {
-                    dock.classList.add('rachi-dock-header');
-                    dock.classList.remove('rachi-dock-topbar');
-
-                    var ref = headerTarget.firstElementChild;
-                    if (ref && ref !== dock) {
-                        headerTarget.insertBefore(dock, ref);
-                    } else {
-                        headerTarget.appendChild(dock);
-                    }
-                }
-            } else {
-                dock.classList.add('rachi-dock-topbar');
+            if (dock) {
+                dock.remove();
             }
         }
 
@@ -2688,103 +2659,6 @@
 
     })();
 </script>
-
-<!-- ============================================================================== -->
-<!-- RACHI FLOATING CONTROLS: TEMA (DARK/LIGHT) & TRADUTOR MULTI-IDIOMA (PT/EN/ZH)  -->
-<!-- ============================================================================== -->
-
-<div id="rachi-floating-dock" class="rachi-fab-dock notranslate" style="display: none !important;" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
-
-    <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH - MANDARIM) -->
-    <div x-show="langMenuOpen"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 translate-y-3 scale-95"
-         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-         x-transition:leave-end="opacity-0 translate-y-3 scale-95"
-         x-cloak
-         class="rachi-lang-menu shadow-2xl">
-        <div class="rachi-lang-menu-header">
-            <span class="text-[10px] font-black uppercase tracking-widest text-[#00a3e0]">Idioma / Language / 语言</span>
-        </div>
-        <div class="rachi-lang-menu-list">
-            <!-- Português -->
-            <button type="button" @click="changeLang('pt')" onclick="setRachiLanguage('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
-                <span class="rachi-lang-flag">🇦🇴</span>
-                <div class="rachi-lang-text">
-                    <strong class="text-xs">Português</strong>
-                    <span class="text-[10px] opacity-70">Padrão Oficial (PT)</span>
-                </div>
-                <span x-show="currentLang === 'pt'" class="rachi-lang-check">✓</span>
-            </button>
-
-            <!-- English -->
-            <button type="button" @click="changeLang('en')" onclick="setRachiLanguage('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
-                <span class="rachi-lang-flag">🇬🇧</span>
-                <div class="rachi-lang-text">
-                    <strong class="text-xs">English</strong>
-                    <span class="text-[10px] opacity-70">English (EN)</span>
-                </div>
-                <span x-show="currentLang === 'en'" class="rachi-lang-check">✓</span>
-            </button>
-
-            <!-- Mandarim (中文) -->
-            <button type="button" @click="changeLang('zh-CN')" onclick="setRachiLanguage('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
-                <span class="rachi-lang-flag">🇨🇳</span>
-                <div class="rachi-lang-text">
-                    <strong class="text-xs">中文 (Mandarim)</strong>
-                    <span class="text-[10px] opacity-70">Simplified Chinese (ZH)</span>
-                </div>
-                <span x-show="currentLang === 'zh-CN'" class="rachi-lang-check">✓</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- 2. BOTÃO DO TRADUTOR FLUTUANTE -->
-    <button type="button"
-            id="rachi-lang-fab-btn"
-            @click="langMenuOpen = !langMenuOpen"
-            class="rachi-lang-fab group"
-            aria-label="Alterar Idioma (Português, English, 中文)"
-            title="Alterar Idioma / Change Language / 更改语言">
-        <svg class="w-4 h-4 text-[#00a3e0] group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-        </svg>
-        <span class="rachi-lang-fab-label font-bold text-xs tracking-wide" x-text="langLabels[currentLang] || 'PT'">PT</span>
-        <svg class="w-3 h-3 opacity-60 transition-transform duration-200" :class="langMenuOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-        </svg>
-    </button>
-
-    <!-- 3. BOTÃO FLUTUANTE DE TEMA (CLARO / ESCURO) -->
-    <button type="button"
-        id="rachi-theme-toggle-fab"
-        onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}else{var d=document.documentElement.classList.toggle('dark');localStorage.setItem('rachi_theme',d?'dark':'light');window.dispatchEvent(new CustomEvent('rachi-theme-changed',{detail:{dark:d}}));}"
-        class="rachi-theme-fab group"
-        aria-label="Alternar entre Modo Claro e Modo Escuro"
-        title="Alternar entre Modo Claro e Modo Escuro">
-        
-        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
-        <span class="fab-light-content">
-            <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-            </svg>
-            <span class="fab-label sr-only">Modo Escuro</span>
-        </span>
-
-        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
-        <span class="fab-dark-content">
-            <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="4"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-            </svg>
-            <span class="fab-label sr-only">Modo Claro</span>
-        </span>
-    </button>
-
-</div>
 
 <!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
@@ -2807,13 +2681,18 @@
     visibility: visible !important;
 }
 
-/* 2. DOCK DE PREFERÊNCIAS: IDIOMA E TEMA (POSICIONAMENTO NO HEADER / NAVBAR) */
-.rachi-fab-dock {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-    z-index: 50 !important;
-    position: relative !important;
+/* 2. DOCK FLUTUANTE PERMANENTEMENTE DESATIVADO (CONTROLES EXCLUSIVAMENTE NO HEADER) */
+#rachi-floating-dock,
+.rachi-fab-dock:not(.rachi-dock-header),
+.rachi-dock-floating,
+.rachi-dock-topbar {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
 }
 
 /* Quando montado no cabeçalho (Recomendação Principal de UX) */
@@ -3152,16 +3031,16 @@ body {
     .btn-entrar-nav[style*="display:none"] {
         display: none !important;
     }
-    .site-header .rachi-dock-header,
-    header .rachi-dock-header,
-    #main-site-header .rachi-dock-header {
+    #rachi-floating-dock,
+    .rachi-fab-dock:not(.rachi-dock-header),
+    .rachi-dock-floating,
+    .rachi-dock-topbar {
         display: none !important;
-    }
-    .rachi-fab-dock:not(.rachi-dock-header) {
-        bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
-        right: 1.25rem !important;
-        gap: 0.45rem !important;
-        z-index: 9999 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
     }
     .rachi-lang-fab {
         height: 2.35rem !important;
