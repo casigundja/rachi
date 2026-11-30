@@ -179,27 +179,61 @@
 
         #main-site-header > div,
         .site-header-inner {
-            max-width: 1040px !important;
+            max-width: 1360px !important;
             margin-left: auto !important;
             margin-right: auto !important;
+            width: 100% !important;
         }
 
         @media (min-width: 1024px) {
             #main-site-header .header-col-logo {
-                width: 140px !important;
-                flex-shrink: 0 !important;
+                flex: 1 1 0% !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                min-width: 140px !important;
             }
             #main-site-header .header-col-nav {
-                flex: 1 !important;
+                flex: 0 0 auto !important;
                 display: flex !important;
+                align-items: center !important;
                 justify-content: center !important;
-                min-width: 0 !important;
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
             }
             #main-site-header .header-col-auth {
-                width: 140px !important;
-                flex-shrink: 0 !important;
+                flex: 1 1 0% !important;
                 display: flex !important;
+                align-items: center !important;
                 justify-content: flex-end !important;
+                min-width: 240px !important;
+                gap: 0.6rem !important;
+            }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1279px) {
+            #main-site-header {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            #main-site-header .site-header-inner {
+                gap: 0.5rem !important;
+            }
+            #main-site-header .main-nav-capsule {
+                gap: 0.08rem !important;
+                padding: 0.18rem 0.25rem !important;
+            }
+            #main-site-header .main-nav-capsule .nav-link {
+                font-size: 0.74rem !important;
+                padding: 0.25rem 0.45rem !important;
+                letter-spacing: 0.01em !important;
+            }
+            #main-site-header .header-col-auth {
+                gap: 0.4rem !important;
+                min-width: 210px !important;
+            }
+            #main-site-header .brand-logo-img {
+                height: 36px !important;
             }
         }
 
