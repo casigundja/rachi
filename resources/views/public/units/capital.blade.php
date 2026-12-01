@@ -397,13 +397,8 @@
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial & Voltar para Início -->
+            <!-- Logo Oficial -->
             <div class="header-col-logo flex-1 flex items-center gap-2 sm:gap-4 justify-start min-w-0 z-10">
-                <a href="/" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#10b981] dark:hover:text-[#10b981] transition-colors group" title="Voltar para a página inicial">
-                    <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
-                    <span class="sr-only">Voltar para Início</span>
-                </a>
-                <span class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block"></span>
                 <a href="/" class="flex items-center gap-2.5 sm:gap-3 group text-decoration-none select-none" title="Ir para a página inicial (Portal RACHI)">
                     <picture class="flex items-center shrink-0">
                         <source srcset="/images/areas/rachi-human-capital.webp" type="image/webp">
