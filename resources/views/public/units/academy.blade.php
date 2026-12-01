@@ -140,7 +140,7 @@
     </style>
 
     <!-- Tailwind CSS CDN -->
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261130-3">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261201-1">
     <!-- Alpine.js -->
     <script defer src="/libs/alpine.js"></script>
     <!-- Lucide Icons -->
@@ -287,45 +287,6 @@
             }
         }
 
-        /* CAPSULA CENTRAL COESA */
-        .site-header .main-nav-capsule {
-            display: flex;
-            align-items: center;
-            gap: 0.15rem;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 9999px;
-            padding: 0.25rem 0.35rem;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .site-header .main-nav-capsule .nav-link {
-            position: relative;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.75) !important;
-            padding: 0.4rem 0.8rem !important;
-            border-radius: 9999px;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: 0.01em;
-        }
-
-        .site-header .main-nav-capsule .nav-link:hover {
-            color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .site-header .main-nav-capsule .nav-link.active {
-            color: #ffffff !important;
-            background: linear-gradient(135deg, rgba(0, 163, 224, 0.28), rgba(0, 163, 224, 0.14));
-            border: 1px solid rgba(0, 163, 224, 0.45);
-            box-shadow: 0 0 14px rgba(0, 163, 224, 0.25);
-            font-weight: 600;
-            padding: 0.4rem 0.95rem !important;
-        }
-
         /* BOTAO DE PERFIL REFINADO & PROXIMO */
         .profile-action-btn {
             display: inline-flex;
@@ -417,10 +378,10 @@
     <!-- 1. NAVBAR SUPERIOR OFICIAL                                     -->
     <!-- ============================================================== -->
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
 
             <!-- Logo Oficial & Voltar para Início -->
-            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+            <div class="header-col-logo flex-1 flex items-center gap-2 sm:gap-4 justify-start min-w-0 z-10">
                 <a href="/" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#0050f0] dark:hover:text-[#00a3e0] transition-colors group" title="Voltar para a página inicial">
                     <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
                     <span class="sr-only">Voltar para Início</span>
@@ -445,7 +406,8 @@
                     : \App\Models\Course::where('status', 'published')->with('category')->get();
             @endphp
             <!-- Menu Central Cápsula Padronizada -->
-            <nav class="hidden lg:flex items-center main-nav-capsule">
+            <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
+            <nav class="flex items-center main-nav-capsule flex-shrink-0">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
@@ -529,9 +491,10 @@
                     <span>Contacto</span>
                 </a>
             </nav>
+            </div>
 
             <!-- Header Actions: Preferências & Acesso -->
-            <div class="header-col-auth flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 z-10">
+            <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                 @include('components.header-preferences')
 
                 @auth

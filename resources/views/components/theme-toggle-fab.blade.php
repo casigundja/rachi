@@ -1023,4 +1023,4 @@ body {
 </style>
 
 <!-- Assistente IA CRM Chat Widget (GundjaTech) -->
-<script src="/ai-chat-widget.js" defer></script>
+<script src="/ai-chat-widget.js?v=20261201-1" defer></script>

@@ -113,8 +113,66 @@ html.dark .rachi-theme-fab .fab-dark-content {
    RACHI STANDARDIZED NAVBAR & ACTION SYSTEM (DARK & LIGHT MODE)
    ========================================================================== */
 
+#main-site-header > div,
+.site-header-inner {
+    max-width: 1360px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+}
+
+@media (min-width: 1024px) {
+    #main-site-header .header-col-logo {
+        flex: 1 1 0% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        min-width: 140px !important;
+    }
+    #main-site-header .header-col-nav {
+        flex: 0 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+    #main-site-header .header-col-auth {
+        flex: 1 1 0% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        min-width: 240px !important;
+        gap: 0.6rem !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    #main-site-header {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    #main-site-header .site-header-inner {
+        gap: 0.5rem !important;
+    }
+    #main-site-header .main-nav-capsule {
+        gap: 0.08rem !important;
+        padding: 0.18rem 0.25rem !important;
+    }
+    #main-site-header .main-nav-capsule .nav-link {
+        font-size: 0.74rem !important;
+        padding: 0.25rem 0.45rem !important;
+        letter-spacing: 0.01em !important;
+    }
+    #main-site-header .header-col-auth {
+        gap: 0.4rem !important;
+        min-width: 210px !important;
+    }
+}
+
 /* Main Navigation Capsule */
-.main-nav-capsule {
+.main-nav-capsule,
+.site-header .main-nav-capsule {
     display: inline-flex !important;
     align-items: center !important;
     gap: 0.15rem !important;
@@ -122,6 +180,7 @@ html.dark .rachi-theme-fab .fab-dark-content {
     padding: 0.24rem 0.38rem !important;
     box-sizing: border-box !important;
 }
+html.dark .site-header .main-nav-capsule,
 html.dark .main-nav-capsule,
 .site-header.header-top-dark .main-nav-capsule {
     background: rgba(255, 255, 255, 0.05) !important;
@@ -130,6 +189,7 @@ html.dark .main-nav-capsule,
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
 }
+html:not(.dark) .site-header .main-nav-capsule,
 html:not(.dark) .main-nav-capsule {
     background: rgba(15, 23, 42, 0.04) !important;
     border: 1px solid rgba(15, 23, 42, 0.08) !important;
@@ -139,6 +199,7 @@ html:not(.dark) .main-nav-capsule {
 }
 
 /* Nav Links inside Capsule */
+.site-header .main-nav-capsule .nav-link,
 .main-nav-capsule .nav-link {
     display: inline-flex !important;
     align-items: center !important;
@@ -155,18 +216,22 @@ html:not(.dark) .main-nav-capsule {
     border: 1px solid transparent !important;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
+html.dark .site-header .main-nav-capsule .nav-link,
 html.dark .main-nav-capsule .nav-link,
 .site-header.header-top-dark .main-nav-capsule .nav-link {
     color: rgba(255, 255, 255, 0.85) !important;
 }
+html.dark .site-header .main-nav-capsule .nav-link:hover,
 html.dark .main-nav-capsule .nav-link:hover,
 .site-header.header-top-dark .main-nav-capsule .nav-link:hover {
     color: #ffffff !important;
     background: rgba(255, 255, 255, 0.12) !important;
 }
+html:not(.dark) .site-header .main-nav-capsule .nav-link,
 html:not(.dark) .main-nav-capsule .nav-link {
     color: #334155 !important;
 }
+html:not(.dark) .site-header .main-nav-capsule .nav-link:hover,
 html:not(.dark) .main-nav-capsule .nav-link:hover {
     color: #0050f0 !important;
     background: rgba(255, 255, 255, 0.8) !important;
@@ -174,6 +239,9 @@ html:not(.dark) .main-nav-capsule .nav-link:hover {
 }
 
 /* Active Nav Link inside Capsule */
+html.dark .site-header .main-nav-capsule .nav-link.active,
+html:not(.dark) .site-header .main-nav-capsule .nav-link.active,
+.site-header .main-nav-capsule .nav-link.active,
 .main-nav-capsule .nav-link.active,
 .main-nav-capsule .nav-link.active-unit {
     color: #ffffff !important;

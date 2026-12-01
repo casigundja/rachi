@@ -64,8 +64,7 @@ html:not(.dark) .rachi-dock-header .rachi-lang-fab {
     box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
     color: #1e293b !important;
 }
-html:not(.dark) .site-header.header-top-dark .rachi-dock-header .rachi-lang-fab,
-html:not(.dark) header#main-site-header:not(.header-scrolled-light) .rachi-dock-header .rachi-lang-fab {
+html:not(.dark) .site-header.header-top-dark .rachi-dock-header .rachi-lang-fab {
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
@@ -150,8 +149,7 @@ html:not(.dark) .rachi-dock-header .rachi-theme-fab {
     box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
     color: #1e293b !important;
 }
-html:not(.dark) .site-header.header-top-dark .rachi-dock-header .rachi-theme-fab,
-html:not(.dark) header#main-site-header:not(.header-scrolled-light) .rachi-dock-header .rachi-theme-fab {
+html:not(.dark) .site-header.header-top-dark .rachi-dock-header .rachi-theme-fab {
     background: rgba(255, 255, 255, 0.08) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;

@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="/toast.css">
     <script src="/toast.js"></script>
     <script src="/auth-session.js"></script>
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261130-3">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261201-1">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -766,6 +766,6 @@
     @stack('scripts')
     @include('components.theme-toggle-fab')
     <!-- Assistente IA CRM Chat Widget (GundjaTech) -->
-    <script src="/ai-chat-widget.js" defer></script>
+    <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

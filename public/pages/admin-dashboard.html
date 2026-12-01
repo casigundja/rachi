@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/toast.css">
 <script src="/toast.js"></script>
 <script src="/auth-session.js"></script>
-<link rel="stylesheet" href="/worker-marketing.css?v=20261130-3">
+<link rel="stylesheet" href="/worker-marketing.css?v=20261201-1">
 
 <!-- Alpine.js & Lucide Icons -->
 <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>

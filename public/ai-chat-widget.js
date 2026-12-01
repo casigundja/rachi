@@ -617,6 +617,8 @@
                 pointer-events: none !important;
                 opacity: 0 !important;
             }
+
+            @media (max-width: 480px) {
                 .rachi-chat-window {
                     right: 12px !important;
                     bottom: 84px !important;
