@@ -9745,6 +9745,153 @@ management.post("/admin/academy/enrollments/create", async (c) => {
   });
   return done(c, { enrollment: row });
 });
+function formatAdminCourse(courseRow, catName, extra = {}) {
+  const levelMap = { beginner: "Iniciante", intermediate: "Interm\xE9dio", advanced: "Avan\xE7ado" };
+  const statusMap = { published: "Ativo", draft: "Rascunho", archived: "Inativo" };
+  const durHours = parseInt(courseRow.duration_hours ?? 0, 10) || 0;
+  const priceNum = Number(courseRow.price || 0);
+  return {
+    id: courseRow.id,
+    titulo: courseRow.name,
+    name: courseRow.name,
+    slug: courseRow.slug,
+    cat: catName || "Tecnologia da Informa\xE7\xE3o",
+    preco: "AOA " + priceNum.toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
+    preco_raw: priceNum,
+    dur: durHours + "h",
+    dur_raw: durHours,
+    nivel: levelMap[courseRow.level] || "Interm\xE9dio",
+    level: courseRow.level || "intermediate",
+    status: statusMap[courseRow.status] || (courseRow.status === "published" ? "Ativo" : "Inativo"),
+    raw_status: courseRow.status || "published",
+    alunos: Number(extra.alunos ?? courseRow.alunos ?? 0),
+    taxa: Number(extra.taxa ?? 0),
+    modulos: Number(extra.modulos ?? courseRow.modulos ?? 0),
+    prof: String(extra.prof || "Corpo Docente RACHI"),
+    desc: courseRow.description || courseRow.short_description || ""
+  };
+}
+management.get("/admin/academy/courses", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  const rows = await db.query(
+    `SELECT c2.*, cat.name cat_name,
+      (SELECT count(*) FROM course_enrollments ce WHERE ce.course_id=c2.id AND ce.status='active') alunos,
+      (SELECT count(*) FROM course_modules cm WHERE cm.course_id=c2.id AND cm.status='active') modulos
+     FROM courses c2
+     LEFT JOIN categories cat ON cat.id=c2.category_id
+     WHERE c2.deleted_at IS NULL
+     ORDER BY c2.id DESC`
+  );
+  return c.json({ courses: rows.map((r) => formatAdminCourse(r, r.cat_name)) });
+});
+management.post("/admin/academy/courses/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  const nome = text({ nome: d.nome ?? d.titulo ?? d.name }, "nome", 255);
+  const preco = Number(d.preco ?? d.price ?? 0);
+  if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o curso.");
+  const cat = String(d.cat ?? "Tecnologia & TI").trim() || "Tecnologia & TI";
+  const dur = Math.max(0, parseInt(d.dur ?? d.duration_hours ?? 40, 10) || 0);
+  const modulos = Math.max(0, parseInt(d.modulos ?? 4, 10) || 0);
+  const prof = String(d.prof ?? "Corpo Docente RACHI").trim() || "Corpo Docente RACHI";
+  const desc = String(d.desc ?? d.description ?? "").trim();
+  const shortDesc = desc.slice(0, 240);
+  const levelRaw = String(d.level ?? "intermediate").toLowerCase();
+  const level = ["beginner", "intermediate", "advanced"].includes(levelRaw) ? levelRaw : "intermediate";
+  const statusRaw = String(d.status ?? "published").toLowerCase();
+  const dbStatus = ["draft", "archived", "inativo", "inactive"].includes(statusRaw) ? (statusRaw === "draft" ? "draft" : "archived") : "published";
+  const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "curso";
+  const catSlug = slugify(cat);
+  const baseSlug = slugify(nome);
+
+  const created = await db.transaction(async () => {
+    const unit = await db.one("SELECT id FROM business_units WHERE slug='academy' LIMIT 1");
+    const buId = unit ? unit.id : 2;
+    let catRow = await db.one("SELECT id, name FROM categories WHERE lower(name)=lower($1) OR (business_unit_id=$2 AND slug=$3) LIMIT 1", [cat, buId, catSlug]);
+    if (!catRow) {
+      catRow = await db.one(
+        `INSERT INTO categories(business_unit_id, name, slug, type, status, created_at, updated_at)
+         VALUES($1, $2, $3, 'course', 'active', now(), now()) RETURNING id, name`,
+        [buId, cat, catSlug]
+      );
+    }
+    const existingSlug = await db.one("SELECT id FROM courses WHERE slug=$1", [baseSlug]);
+    const finalSlug = existingSlug ? (baseSlug + "-" + Math.floor(100 + Math.random() * 900)) : baseSlug;
+    const course = await db.one(
+      `INSERT INTO courses(business_unit_id, category_id, name, slug, description, short_description, price, duration_hours, level, status, published_at, created_at, updated_at)
+       VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, ${dbStatus === "published" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
+      [buId, catRow.id, nome, finalSlug, desc, shortDesc, preco, dur, level, dbStatus]
+    );
+    return { course, catName: catRow.name };
+  });
+
+  const formatted = formatAdminCourse(created.course, created.catName, { modulos, prof });
+  await logActivity(db, currentUser.id, "course_created", "App\\Models\\Course", created.course.id, `Curso '${created.course.name}' registado na RACHI Academy.`, c.req);
+  return done(c, { message: `Curso '${created.course.name}' registado com sucesso!`, course: formatted });
+});
+management.post("/admin/academy/courses/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const courseId = integer(c.req.param("id"), "curso");
+  const d = await body(c), db = c.get("db");
+  const existing = await db.one("SELECT * FROM courses WHERE id=$1 AND deleted_at IS NULL", [courseId]);
+  if (!existing) return fail(404, "Curso n\xE3o encontrado.");
+  const nome = text({ nome: d.nome ?? d.titulo ?? d.name ?? existing.name }, "nome", 255);
+  const preco = d.preco !== undefined || d.price !== undefined ? Number(d.preco ?? d.price) : Number(existing.price);
+  if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o curso.");
+  const cat = String(d.cat ?? "").trim();
+  const dur = d.dur !== undefined || d.duration_hours !== undefined ? Math.max(0, parseInt(d.dur ?? d.duration_hours ?? 0, 10) || 0) : Number(existing.duration_hours || 0);
+  const modulos = Math.max(0, parseInt(d.modulos ?? 0, 10) || 0);
+  const prof = String(d.prof ?? "Corpo Docente RACHI").trim() || "Corpo Docente RACHI";
+  const desc = d.desc !== undefined || d.description !== undefined ? String(d.desc ?? d.description ?? "").trim() : (existing.description || "");
+  const shortDesc = desc.slice(0, 240);
+  const levelRaw = String(d.level ?? existing.level ?? "intermediate").toLowerCase();
+  const level = ["beginner", "intermediate", "advanced"].includes(levelRaw) ? levelRaw : "intermediate";
+  const statusRaw = String(d.status ?? existing.status ?? "published").toLowerCase();
+  const dbStatus = ["draft", "archived", "inativo", "inactive"].includes(statusRaw) ? (statusRaw === "draft" ? "draft" : "archived") : "published";
+  const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "curso";
+
+  const updated = await db.transaction(async () => {
+    let catId = existing.category_id;
+    let catName = cat || "Tecnologia da Informa\xE7\xE3o";
+    if (cat) {
+      const catSlug = slugify(cat);
+      let catRow = await db.one("SELECT id, name FROM categories WHERE lower(name)=lower($1) OR (business_unit_id=$2 AND slug=$3) LIMIT 1", [cat, existing.business_unit_id || 2, catSlug]);
+      if (!catRow) {
+        catRow = await db.one(
+          `INSERT INTO categories(business_unit_id, name, slug, type, status, created_at, updated_at)
+           VALUES($1, $2, $3, 'course', 'active', now(), now()) RETURNING id, name`,
+          [existing.business_unit_id || 2, cat, catSlug]
+        );
+      }
+      catId = catRow.id;
+      catName = catRow.name;
+    } else if (catId) {
+      const catRow = await db.one("SELECT name FROM categories WHERE id=$1", [catId]);
+      if (catRow) catName = catRow.name;
+    }
+    const course = await db.one(
+      `UPDATE courses SET category_id=$1, name=$2, description=$3, short_description=$4, price=$5, duration_hours=$6, level=$7, status=$8, updated_at=now()
+       WHERE id=$9 RETURNING *`,
+      [catId, nome, desc, shortDesc, preco, dur, level, dbStatus, courseId]
+    );
+    return { course, catName };
+  });
+
+  const formatted = formatAdminCourse(updated.course, updated.catName, { modulos, prof });
+  await logActivity(db, currentUser.id, "course_updated", "App\\Models\\Course", courseId, `Curso '${updated.course.name}' atualizado.`, c.req);
+  return done(c, { message: `Curso '${updated.course.name}' atualizado com sucesso!`, course: formatted });
+});
+management.post("/admin/academy/courses/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const courseId = integer(c.req.param("id"), "curso");
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, name FROM courses WHERE id=$1 AND deleted_at IS NULL", [courseId]);
+  if (!existing) return fail(404, "Curso n\xE3o encontrado.");
+  await db.query("UPDATE courses SET deleted_at=now(), status='archived', updated_at=now() WHERE id=$1", [courseId]);
+  await logActivity(db, currentUser.id, "course_deleted", "App\\Models\\Course", courseId, `Curso '${existing.name}' exclu\xEDdo do cat\xE1logo.`, c.req);
+  return done(c, { message: `Curso '${existing.name}' exclu\xEDdo com sucesso!`, id: courseId });
+});
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
     employees: "SELECT e.id, u.name, u.email, e.position, e.department, e.status FROM employees e JOIN users u ON u.id=e.user_id WHERE e.deleted_at IS NULL",
