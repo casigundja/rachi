@@ -2281,9 +2281,9 @@
                                     </div>
                                 </div>
                                 <div class="relative flex items-center">
-                                    <span x-show="checkoutData.phoneCountry === 'AO'" class="absolute left-3.5 text-slate-400 font-bold select-none">+244</span>
+                                    <span x-show="checkoutData.phoneCountry === 'AO'" class="absolute left-3.5 text-slate-400 font-bold select-none pointer-events-none">+244</span>
                                     <input type="tel" x-model="checkoutData.phone" required :placeholder="checkoutData.phoneCountry === 'AO' ? '9xx xxx xxx' : '+000 000 000'"
-                                        :class="checkoutData.phoneCountry === 'AO' ? 'pl-16' : 'pl-3.5'"
+                                        :style="checkoutData.phoneCountry === 'AO' ? 'padding-left: 3.75rem;' : 'padding-left: 0.875rem;'"
                                         class="w-full pr-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">
                                 </div>
                             </div>
@@ -3921,10 +3921,6 @@
                     return (this.cartTotalAmount * this.discountPercent) / 100;
                 },
 
-                get finalTotal() {
-                    return Math.max(0, this.cartTotalAmount - this.discountAmount);
-                },
-
                 get userInitials() {
                     if (!this.currentUser || !this.currentUser.name) return 'CC';
                     const parts = this.currentUser.name.trim().split(/s+/);
@@ -4083,6 +4079,179 @@
                     this.checkoutStep = 2;
                     this.checkoutModal = true;
                     this.$nextTick(() => lucide.createIcons());
+                },
+
+                validateIdentificationStep() {
+                    const email = String(this.checkoutData.email || '').trim();
+                    const first = String(this.checkoutData.firstName || '').trim();
+                    const last = String(this.checkoutData.lastName || '').trim();
+                    const phone = String(this.checkoutData.phone || '').trim();
+                    if (!email || !email.includes('@')) {
+                        this.showToast('Informe um e-mail válido para envio da fatura.', 'Dados Pessoais', 'warning', 3500);
+                        return false;
+                    }
+                    if (!first || !last) {
+                        this.showToast('Preencha o Nome Pessoal e o Apelido.', 'Dados Pessoais', 'warning', 3500);
+                        return false;
+                    }
+                    if (phone.replace(/\D/g, '').length < 6) {
+                        this.showToast('Informe um número de telemóvel válido.', 'Dados Pessoais', 'warning', 3500);
+                        return false;
+                    }
+                    if (!this.checkoutData.termsAccepted) {
+                        this.showToast('Aceite os termos e condições de compra para continuar.', 'Termos Obrigatórios', 'warning', 3500);
+                        return false;
+                    }
+                    return true;
+                },
+
+                validateDeliveryStep() {
+                    if (this.checkoutData.deliveryType === 'address' && !String(this.checkoutData.address || '').trim()) {
+                        this.showToast('Informe o endereço completo para entrega.', 'Endereço Obrigatório', 'warning', 3500);
+                        return false;
+                    }
+                    return true;
+                },
+
+                goToStep(step) {
+                    if (step === 1) {
+                        this.checkoutModal = false;
+                        this.cartDrawerOpen = true;
+                        return;
+                    }
+                    if (step >= 3 && !this.validateIdentificationStep()) return;
+                    if (step >= 4 && !this.validateDeliveryStep()) return;
+                    this.checkoutStep = step;
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                goToDeliveryStep() {
+                    if (!this.validateIdentificationStep()) return;
+                    this.checkoutStep = 3;
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                goToPaymentStep() {
+                    if (!this.validateDeliveryStep()) return;
+                    this.checkoutStep = 4;
+                    this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                },
+
+                startExpressTimer() {
+                    if (this.expressTimerInterval) clearInterval(this.expressTimerInterval);
+                    this.expressTimer = 1800;
+                    const updateLabel = () => {
+                        const m = String(Math.floor(this.expressTimer / 60)).padStart(2, '0');
+                        const s = String(this.expressTimer % 60).padStart(2, '0');
+                        this.expressTimerFormatted = m + ':' + s;
+                    };
+                    updateLabel();
+                    this.expressTimerInterval = setInterval(() => {
+                        if (this.expressTimer > 0) {
+                            this.expressTimer--;
+                            updateLabel();
+                        } else {
+                            clearInterval(this.expressTimerInterval);
+                        }
+                    }, 1000);
+                },
+
+                async submitCheckout() {
+                    if (this.isSubmittingOrder) return;
+                    if (!this.validateIdentificationStep() || !this.validateDeliveryStep()) return;
+                    this.isSubmittingOrder = true;
+
+                    const orderTotal = this.finalTotal;
+                    const fullName = `${this.checkoutData.firstName} ${this.checkoutData.lastName}`.trim();
+                    const fullPhone = this.checkoutData.phoneCountry === 'AO'
+                        ? ('+244 ' + String(this.checkoutData.phone || '').replace(/^\+?244\s*/, '').trim())
+                        : String(this.checkoutData.phone || '').trim();
+                    const fullAddress = this.checkoutData.deliveryType === 'pickup'
+                        ? 'Levantamento na Loja (Rua Ndunduma, Miramar, Luanda)'
+                        : [this.checkoutData.address, this.checkoutData.municipality, this.checkoutData.province, this.checkoutData.referencePoint].filter(Boolean).join(', ');
+
+                    try {
+                        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                        const res = await fetch('/api/loja/pedidos', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': token || ''
+                            },
+                            body: JSON.stringify({
+                                customer_name: fullName,
+                                customer_email: this.checkoutData.email,
+                                customer_phone: fullPhone,
+                                customer_nif: this.checkoutData.showCompanyData && this.checkoutData.companyNif ? this.checkoutData.companyNif : (this.checkoutData.personalNif || ''),
+                                company_name: this.checkoutData.showCompanyData ? this.checkoutData.companyName : '',
+                                company_nif: this.checkoutData.showCompanyData ? this.checkoutData.companyNif : '',
+                                delivery_type: this.checkoutData.deliveryType,
+                                delivery_province: this.checkoutData.province,
+                                delivery_municipality: this.checkoutData.municipality,
+                                delivery_address: fullAddress,
+                                delivery_reference: this.checkoutData.referencePoint,
+                                delivery_recipient: this.checkoutData.recipient || fullName,
+                                delivery_shipping_option: this.checkoutData.shippingOption,
+                                payment_method: this.checkoutData.paymentMethod,
+                                items: this.cart,
+                                total: orderTotal,
+                                subtotal: this.cartTotalAmount,
+                                discount: this.discountAmount,
+                                shipping_cost: this.shippingCost
+                            })
+                        });
+
+                        const data = await res.json();
+                        if (!res.ok || data.success === false) {
+                            throw new Error(data.message || 'Falha ao processar o pedido.');
+                        }
+
+                        if (Array.isArray(data.updated_stock)) {
+                            data.updated_stock.forEach(us => {
+                                const prod = this.products.find(p => p.id === us.id || p.slug === us.slug);
+                                if (prod) {
+                                    prod.est = us.stock_quantity;
+                                    prod.stock_quantity = us.stock_quantity;
+                                    prod.isUnavailable = us.status !== 'active' || us.stock_quantity <= 0;
+                                    prod.stockText = us.stock_quantity <= 0 ? 'Esgotado' : `Disponível (${us.stock_quantity} unidades)`;
+                                }
+                            });
+                        }
+
+                        const orderNum = data.order_number || (data.order && data.order.number) || ('PED-2026-' + Math.floor(100000 + Math.random() * 900000));
+                        this.confirmedOrder = {
+                            id: (data.order && data.order.id) || Math.floor(1000 + Math.random() * 9000),
+                            numero: orderNum,
+                            total: this.formatKz(orderTotal),
+                            paymentMethod: this.checkoutData.paymentMethod
+                        };
+
+                        const pm = this.checkoutData.paymentMethod;
+                        this.paymentTab = pm === 'multicaixa_ref' ? 'multicaixa' : ((pm === 'bai' || pm === 'bfa' || pm === 'proforma') ? 'transfer' : 'express');
+
+                        this.cart = [];
+                        localStorage.setItem('rachi_loja_cart', JSON.stringify([]));
+                        this.checkoutModal = false;
+                        this.cartDrawerOpen = false;
+                        this.paymentModalOpen = true;
+                        this.startExpressTimer();
+
+                        try {
+                            if (window.BroadcastChannel) {
+                                const ch = new BroadcastChannel('rachi_orders_channel');
+                                ch.postMessage({ action: 'new_order', order: data.order, timestamp: Date.now() });
+                            }
+                        } catch (e) {}
+
+                        this.showToast(`Pedido ${orderNum} registado com sucesso!`, 'Pedido Registado', 'success', 5000);
+                    } catch (err) {
+                        this.showToast(err.message || 'Erro ao submeter pedido.', 'Erro no Pedido', 'error', 4500);
+                    } finally {
+                        this.isSubmittingOrder = false;
+                        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                    }
                 },
 
                 submitOrderForm() {
