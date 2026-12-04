@@ -1120,17 +1120,6 @@
                         </div>
                     </div>
 
-                    <!-- Sacola / Carrinho com Contador -->
-                    <button type="button" @click="cartDrawerOpen = true"
-                        class="relative p-2 text-slate-600 dark:text-slate-300 hover:text-[#071326] dark:hover:text-white transition flex items-center justify-center cursor-pointer"
-                        title="Sacola de Compras">
-                        <i data-lucide="shopping-bag" class="w-5 sm:w-6 h-5 sm:h-6"></i>
-                        <span x-show="cartCount > 0" 
-                              x-text="cartCount"
-                              class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-[#f5a800] text-[#071326] text-[10px] font-black rounded-full flex items-center justify-center px-1 shadow-sm">
-                        </span>
-                    </button>
-
                     <!-- Mobile Hamburger -->
                     <button @click.stop="mobileNavOpen = !mobileNavOpen" class="lg:hidden p-1.5 text-slate-600 dark:text-slate-300 hover:text-[#071326] dark:hover:text-white">
                         <i data-lucide="menu" class="w-6 h-6"></i>
