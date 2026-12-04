@@ -580,14 +580,6 @@
                     </div>
                 </div>
                 @else
-                <a href="/?login=1" class="btn-entrar-nav group">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
-                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                        <polyline points="10 17 15 12 10 7"/>
-                        <line x1="15" y1="12" x2="3" y2="12"/>
-                    </svg>
-                    <span>ENTRAR</span>
-                </a>
                 @endauth
 
                 <!-- Mobile Menu Button -->
