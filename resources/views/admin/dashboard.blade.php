@@ -3916,10 +3916,18 @@ html.dark .panze-hdr-pill {
                     <span class="badge2" :class="g.status==='Ativo'?'s-ativo':'s-inativo'" x-text="g.status"></span>
                   </td>
                   <td class="text-right">
-                    <button type="button" @click="showAlert('info', 'Produto Gráfico', 'Configurar produto ' + g.nome)" 
-                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
-                      <span>Editar</span>
-                    </button>
+                    <div class="inline-flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openEditPrintModal(g)"
+                              class="px-2.5 py-1 rounded-lg border border-[#0050f0]/30 bg-blue-50/70 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:bg-[#0050f0]/10 dark:text-[#38bdf8] dark:hover:bg-[#0050f0] dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                        <span>Editar</span>
+                      </button>
+                      <button type="button" @click="openDeleteConfirm('print', g)"
+                              class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                        <span>Excluir</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -6234,8 +6242,8 @@ html.dark .panze-hdr-pill {
               <i data-lucide="printer" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit">Novo Item / Ordem Gráfica</h3>
-              <p class="text-xs text-slate-500 mt-0.5">RACHI Print — Cadastrar tiragem gráfica, material ou acabamento.</p>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="editingPrintId ? 'Editar Item Gráfico' : 'Novo Item / Ordem Gráfica'"></h3>
+              <p class="text-xs text-slate-500 mt-0.5" x-text="editingPrintId ? 'RACHI Print — Atualizar produto, preço ou prazo no catálogo.' : 'RACHI Print — Cadastrar tiragem gráfica, material ou acabamento.'"></p>
             </div>
           </div>
           <button @click="showCreatePrintModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
@@ -6275,16 +6283,25 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Especificações Adicionais</label>
-            <textarea x-model="newPrint.desc" rows="2" placeholder="Cores, verniz, corte vinco ou orientações..." class="ia w-full"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-start">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Especificações Adicionais</label>
+              <textarea x-model="newPrint.desc" rows="2" placeholder="Cores, verniz, corte vinco ou orientações..." class="ia w-full"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estado</label>
+              <select x-model="newPrint.status" class="ia w-full">
+                <option value="active">Ativo</option>
+                <option value="inactive">Inativo</option>
+              </select>
+            </div>
           </div>
 
           <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-white/10">
             <button type="button" @click="showCreatePrintModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
             <button type="submit" :disabled="newPrint.isSubmitting" class="bap px-5 py-2 cursor-pointer flex items-center gap-1.5">
               <i data-lucide="check" class="w-4 h-4" x-show="!newPrint.isSubmitting"></i>
-              <span x-text="newPrint.isSubmitting ? 'A registar...' : 'Registar Item Gráfico'"></span>
+              <span x-text="newPrint.isSubmitting ? 'A guardar...' : (editingPrintId ? 'Guardar Alterações' : 'Registar Item Gráfico')"></span>
             </button>
           </div>
         </form>
@@ -7725,6 +7742,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showCreateProductModal: false,
     editingProductId: null,
     editingCourseId: null,
+    editingPrintId: null,
     editingTemplateId: null,
     activeProductTemplate: 'clear',
     showNewTemplateForm: false,
@@ -8733,6 +8751,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.refreshAdminRequests();
       this.refreshAdminProducts();
       this.refreshAdminCourses();
+      this.refreshAdminPrintProducts();
       window.setInterval(() => this.refreshAdminRequests(), 5000);
       this.initLiveChatSync();
 
@@ -9602,6 +9621,16 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           subtitle: `${item.titulo}${item.cat ? ' (' + item.cat + ')' : ''}`,
           isDeleting: false
         };
+      } else if (type === 'print') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'print',
+          item,
+          title: 'Excluir Item RACHI Print',
+          message: 'Tem a certeza que deseja excluir este item gráfico? Ele será removido do catálogo administrativo e da página pública RACHI Print.',
+          subtitle: `${item.nome}${item.mat ? ' (' + item.mat + ')' : ''}`,
+          isDeleting: false
+        };
       }
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -9673,6 +9702,36 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
           this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o curso.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'print') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/print/orders/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({})
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok || !data || !data.success) {
+            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir o item gráfico (HTTP ' + res.status + ').');
+            return;
+          }
+          this.gProducts = (this.gProducts || []).filter(g => g.id !== item.id);
+          this.deleteConfirm.open = false;
+          this.showAlert('success', 'Item Excluído', data.message || `Item '${item.nome}' excluído com sucesso.`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } catch (err) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o item gráfico.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -9810,8 +9869,45 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
     },
 
+    async refreshAdminPrintProducts() {
+      try {
+        const res = await fetch('/admin/print/products', {
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store',
+          credentials: 'same-origin'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          this.gProducts = data.items;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (e) {}
+    },
+
     openCreatePrintModal() {
-      this.newPrint = { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', isSubmitting: false };
+      this.editingPrintId = null;
+      this.newPrint = { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', status: 'active', isSubmitting: false };
+      this.showCreatePrintModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openEditPrintModal(g) {
+      this.editingPrintId = g.id;
+      const precoNum = g.preco_raw !== undefined
+        ? Number(g.preco_raw)
+        : Number(String(g.preco || '0').replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+      this.newPrint = {
+        nome: g.nome || '',
+        mat: g.mat || 'Impressão Digital / UV',
+        tam: g.tam || 'Personalizado',
+        qtm: Number(g.qtm ?? 1),
+        preco: precoNum,
+        prazo: g.prazo || '3 dias úteis',
+        desc: g.desc || '',
+        status: g.raw_status || (g.status === 'Inativo' ? 'inactive' : 'active'),
+        isSubmitting: false
+      };
       this.showCreatePrintModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -9822,9 +9918,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         return;
       }
       this.newPrint.isSubmitting = true;
+      const isEditing = Boolean(this.editingPrintId);
+      const endpoint = isEditing ? `/admin/print/orders/${this.editingPrintId}/update` : '/admin/print/orders/create';
       try {
-        const res = await fetch('/admin/print/orders/create', {
+        const res = await fetch(endpoint, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -9834,12 +9933,22 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         const data = await res.json();
         if (data.success && data.item) {
-          this.gProducts.unshift(data.item);
+          if (isEditing) {
+            const idx = (this.gProducts || []).findIndex(p => String(p.id) === String(data.item.id) || String(p.id) === String(this.editingPrintId));
+            if (idx !== -1) {
+              this.gProducts[idx] = Object.assign({}, this.gProducts[idx], data.item);
+            } else {
+              this.gProducts.unshift(data.item);
+            }
+          } else {
+            this.gProducts.unshift(data.item);
+          }
+          this.editingPrintId = null;
           this.showCreatePrintModal = false;
-          this.showAlert('success', 'Ordem Gráfica', data.message || 'Item adicionado à produção da RACHI Print!');
+          this.showAlert('success', isEditing ? 'Item Atualizado' : 'Ordem Gráfica', data.message || (isEditing ? 'Item gráfico atualizado com sucesso!' : 'Item adicionado à produção da RACHI Print!'));
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } else {
-          this.showAlert('error', 'Erro', data.message || 'Não foi possível adicionar o item gráfico.');
+          this.showAlert('error', 'Erro', data.message || 'Não foi possível guardar o item gráfico.');
         }
       } catch (err) {
         this.showAlert('error', 'Erro de Conexão', 'Falha ao conectar ao servidor.');

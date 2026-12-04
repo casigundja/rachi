@@ -9015,7 +9015,7 @@ catalog.get("/api/catalog", async (c) => {
     c2.name category_name,
     (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id WHERE p.status='active' AND p.deleted_at IS NULL ORDER BY p.featured DESC,p.id DESC`);
   const courses = await db.query("SELECT id,name,slug,description,short_description,price,duration_hours,level,thumbnail,business_unit_id FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id DESC");
-  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL ORDER BY id");
+  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,estimated_days,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL ORDER BY id");
   return c.json({ products, courses, services, units: await db.query("SELECT id,name,slug FROM business_units WHERE status='active' AND deleted_at IS NULL"), categories: await db.query("SELECT id,name,slug,type,business_unit_id FROM categories WHERE deleted_at IS NULL") });
 });
 catalog.get("/api/academy/enrollments", async (c) => {
@@ -9891,6 +9891,104 @@ management.post("/admin/academy/courses/:id/delete", async (c) => {
   await db.query("UPDATE courses SET deleted_at=now(), status='archived', updated_at=now() WHERE id=$1", [courseId]);
   await logActivity(db, currentUser.id, "course_deleted", "App\\Models\\Course", courseId, `Curso '${existing.name}' exclu\xEDdo do cat\xE1logo.`, c.req);
   return done(c, { message: `Curso '${existing.name}' exclu\xEDdo com sucesso!`, id: courseId });
+});
+function formatPrintItem(s) {
+  const priceNum = Number(s.base_price || 0);
+  const days = parseInt(s.estimated_days ?? 3, 10) || 3;
+  return {
+    id: s.id,
+    nome: s.name,
+    slug: s.slug,
+    desc: s.description || s.short_description || "",
+    mat: s.short_description || "Impress\xE3o Digital / UV",
+    tam: "Personalizado",
+    qtm: 1,
+    preco: "AOA " + priceNum.toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
+    preco_raw: priceNum,
+    prazo: days + (days === 1 ? " dia" : " dias"),
+    prazo_dias: days,
+    status: s.status === "active" ? "Ativo" : "Inativo",
+    raw_status: s.status || "active"
+  };
+}
+function parsePrintId(rawId) {
+  const s = String(rawId || "").trim();
+  const num = parseInt(s.replace(/^[a-zA-Z]+_/, ""), 10);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
+management.get("/admin/print/products", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  const unit = await db.one("SELECT id FROM business_units WHERE slug='print' LIMIT 1");
+  const buId = unit ? unit.id : 2;
+  const rows = await db.query("SELECT * FROM services WHERE business_unit_id=$1 AND deleted_at IS NULL ORDER BY id DESC", [buId]);
+  return c.json({ items: rows.map(formatPrintItem) });
+});
+management.post("/admin/print/orders/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
+  const preco = Number(d.preco ?? d.base_price ?? 0);
+  if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o item gr\xE1fico.");
+  const mat = String(d.mat ?? "Impress\xE3o Digital / UV").trim() || "Impress\xE3o Digital / UV";
+  const desc = String(d.desc ?? d.description ?? "").trim();
+  const prazoDias = Math.max(1, parseInt(String(d.prazo_dias ?? d.prazo ?? "3").replace(/[^0-9]/g, ""), 10) || 3);
+  const statusRaw = String(d.status ?? "active").toLowerCase();
+  const dbStatus = ["inactive", "inativo", "archived"].includes(statusRaw) ? "inactive" : "active";
+  const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "print-item";
+  const baseSlug = slugify(nome);
+
+  const created = await db.transaction(async () => {
+    const unit = await db.one("SELECT id FROM business_units WHERE slug='print' LIMIT 1");
+    const buId = unit ? unit.id : 2;
+    const existingSlug = await db.one("SELECT id FROM services WHERE slug=$1", [baseSlug]);
+    const finalSlug = existingSlug ? (baseSlug + "-" + Math.floor(100 + Math.random() * 900)) : baseSlug;
+    return db.one(
+      `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, status, featured, created_at, updated_at)
+       VALUES($1, $2, $3, $4, $5, $6, 'fixed', $7, $8, 0, now(), now()) RETURNING *`,
+      [buId, nome, finalSlug, desc || mat, mat, preco, prazoDias, dbStatus]
+    );
+  });
+
+  const item = formatPrintItem(created);
+  await logActivity(db, currentUser.id, "print_product_created", "App\\Models\\Service", created.id, `Item gr\xE1fico '${created.name}' adicionado \xE0 RACHI Print.`, c.req);
+  return done(c, { message: `Item '${created.name}' adicionado \xE0 RACHI Print com sucesso!`, item });
+});
+management.post("/admin/print/orders/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const serviceId = parsePrintId(c.req.param("id"));
+  if (!serviceId) return fail(422, "ID de item gr\xE1fico inv\xE1lido.");
+  const d = await body(c), db = c.get("db");
+  const existing = await db.one("SELECT * FROM services WHERE id=$1 AND deleted_at IS NULL", [serviceId]);
+  if (!existing) return fail(404, "Item gr\xE1fico n\xE3o encontrado.");
+  const nome = text({ nome: d.nome ?? d.name ?? existing.name }, "nome", 255);
+  const preco = d.preco !== undefined || d.base_price !== undefined ? Number(d.preco ?? d.base_price) : Number(existing.base_price || 0);
+  if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido.");
+  const mat = d.mat !== undefined ? String(d.mat).trim() : (existing.short_description || "Impress\xE3o Digital / UV");
+  const desc = d.desc !== undefined || d.description !== undefined ? String(d.desc ?? d.description ?? "").trim() : (existing.description || "");
+  const prazoDias = d.prazo_dias !== undefined || d.prazo !== undefined ? Math.max(1, parseInt(String(d.prazo_dias ?? d.prazo ?? existing.estimated_days ?? "3").replace(/[^0-9]/g, ""), 10) || 3) : Number(existing.estimated_days || 3);
+  const statusRaw = String(d.status ?? existing.status ?? "active").toLowerCase();
+  const dbStatus = ["inactive", "inativo", "archived"].includes(statusRaw) ? "inactive" : "active";
+
+  const updated = await db.one(
+    `UPDATE services SET name=$1, description=$2, short_description=$3, base_price=$4, estimated_days=$5, status=$6, updated_at=now()
+     WHERE id=$7 RETURNING *`,
+    [nome, desc || mat, mat, preco, prazoDias, dbStatus, serviceId]
+  );
+  const item = formatPrintItem(updated);
+  await logActivity(db, currentUser.id, "print_product_updated", "App\\Models\\Service", serviceId, `Item gr\xE1fico '${updated.name}' atualizado.`, c.req);
+  return done(c, { message: `Item '${updated.name}' atualizado com sucesso!`, item });
+});
+management.post("/admin/print/orders/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const serviceId = parsePrintId(c.req.param("id"));
+  if (!serviceId) return fail(422, "ID de item gr\xE1fico inv\xE1lido.");
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, name FROM services WHERE id=$1 AND deleted_at IS NULL", [serviceId]);
+  if (!existing) return fail(404, "Item gr\xE1fico n\xE3o encontrado.");
+  await db.query("UPDATE services SET deleted_at=now(), status='inactive', updated_at=now() WHERE id=$1", [serviceId]);
+  await logActivity(db, currentUser.id, "print_product_deleted", "App\\Models\\Service", serviceId, `Item gr\xE1fico '${existing.name}' exclu\xEDdo.`, c.req);
+  return done(c, { message: `Item '${existing.name}' exclu\xEDdo com sucesso!`, id: c.req.param("id") });
 });
 management.get("/admin/data/:entity", async (c) => {
   const sql = {

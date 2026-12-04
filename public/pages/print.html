@@ -2348,6 +2348,7 @@
                 quoteSuccess: false,
                 quoteProtocol: '',
                 quoteErrorMsg: '',
+                dynamicPrintCatalog: [],
                 quoteForm: {
                     name: '',
                     empresa: '',
@@ -2517,6 +2518,20 @@
                     };
                     window.addEventListener('scroll', handleScroll, { passive: true });
                     handleScroll();
+
+                    (async () => {
+                        try {
+                            const res = await fetch('/api/catalog', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            const units = Array.isArray(data.units) ? data.units : [];
+                            const printUnit = units.find(u => u.slug === 'print');
+                            const printUnitId = printUnit ? Number(printUnit.id) : 2;
+                            const svcs = Array.isArray(data.services) ? data.services : [];
+                            this.dynamicPrintCatalog = svcs.filter(s => Number(s.business_unit_id) === printUnitId);
+                            this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+                        } catch (e) {}
+                    })();
                 }
             };
         }
@@ -3675,6 +3690,43 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </span>
                     </div>
                 </a>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DINÂMICO SINCRONIZADO COM D1 / ADMIN -->
+        <section x-show="dynamicPrintCatalog.length > 0" x-cloak class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="rprint-pill">Catálogo Atualizado em Tempo Real</span>
+                    <h2 class="rprint-sec-title" style="text-align:left; margin-top:0.6rem;">
+                        Produtos &amp; Serviços <span class="rprint-gradient-text">Disponíveis</span>
+                    </h2>
+                </div>
+                <span class="text-xs font-bold text-slate-500" x-text="dynamicPrintCatalog.length + ' item(ns) no catálogo'"></span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <template x-for="item in dynamicPrintCatalog" :key="item.id">
+                    <div class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#0050f0]/40 transition flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-blue-50 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="item.short_description || 'RACHI Print'"></span>
+                                <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap" x-text="item.estimated_days ? (item.estimated_days + (item.estimated_days == 1 ? ' dia' : ' dias')) : 'Sob consulta'"></span>
+                            </div>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5" style="font-family:Outfit" x-text="item.name"></h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3" x-text="item.description || item.short_description || 'Produção gráfica corporativa com padrão RACHI Print.'"></p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-white/10">
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">A partir de</div>
+                                <div class="font-black text-base text-slate-900 dark:text-white" style="font-family:Outfit" x-text="Number(item.base_price || 0) > 0 ? ('AOA ' + Number(item.base_price).toLocaleString('pt-AO', { minimumFractionDigits: 2 })) : 'Sob Orçamento'"></div>
+                            </div>
+                            <button type="button" @click="openQuoteModal(item.name, item.short_description || 'RACHI Print', item.slug)"
+                                    class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                                Solicitar Cotação
+                            </button>
+                        </div>
+                    </div>
+                </template>
             </div>
         </section>
 
