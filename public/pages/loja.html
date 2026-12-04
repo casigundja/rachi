@@ -1447,7 +1447,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                     <!-- Perfil de Utilizador Executivo & Moderno -->
                     <div class="relative">
-                        <button type="button" @click.stop="userMenuOpen = !userMenuOpen"
+                        <button type="button" @click.stop="if (userLoggedIn) { userMenuOpen = !userMenuOpen; } else { loginModalOpen = true; authTab = 'login'; userMenuOpen = false; }"
                             class="store-user-btn flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 sm:px-3 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 border border-transparent hover:border-slate-200 dark:hover:border-white/10 transition-all cursor-pointer select-none"
                             title="Conta RACHI">
                             <div class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 sm:hidden">
@@ -1456,14 +1456,14 @@ html:not(.dark) .btn-entrar-nav:hover {
                             <div class="hidden sm:block text-left text-xs leading-tight">
                                 <div class="flex items-center gap-1">
                                     <span class="store-user-name text-xs font-bold text-slate-800 dark:text-white" x-text="userLoggedIn ? 'Olá, ' + currentUserFirstName : 'Iniciar Sessão'">Iniciar Sessão</span>
-                                    <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" :class="{ 'rotate-180': userMenuOpen }"></i>
+                                    <i x-show="userLoggedIn" x-cloak data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200" :class="{ 'rotate-180': userMenuOpen }"></i>
                                 </div>
                                 <span class="store-user-sub text-[11px] text-slate-500 dark:text-slate-400 font-medium" x-text="userLoggedIn ? 'Minha Conta' : 'Conta RACHI'">Conta RACHI</span>
                             </div>
                         </button>
 
-                        <!-- Popover Dropdown Estilo Executivo Moderno -->
-                        <div x-show="userMenuOpen"
+                        <!-- Popover Dropdown Estilo Executivo Moderno (Apenas quando autenticado) -->
+                        <div x-show="userMenuOpen && userLoggedIn"
                              @click.outside="userMenuOpen = false"
                              x-transition:enter="transition ease-out duration-150"
                              x-transition:enter-start="opacity-0 translate-y-1 scale-95"
@@ -1529,16 +1529,6 @@ html:not(.dark) .btn-entrar-nav:hover {
                                             <span>Sair</span>
                                         </button>
                                     </div>
-                                </div>
-                            </template>
-
-                            <!-- Caso Deslogado -->
-                            <template x-if="!userLoggedIn">
-                                <div>
-                                    <button type="button" @click="loginModalOpen = true; authTab = 'login'; userMenuOpen = false"
-                                        class="w-full py-2.5 px-4 bg-[#f5a800] hover:bg-[#e09900] active:bg-[#c88200] text-[#071326] font-black text-xs rounded-xl shadow-md hover:shadow-lg transition text-center flex items-center justify-center cursor-pointer">
-                                        Aceder à minha conta
-                                    </button>
                                 </div>
                             </template>
                         </div>
