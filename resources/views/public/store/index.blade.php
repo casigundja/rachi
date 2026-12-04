@@ -1779,6 +1779,8 @@
                     <select x-model="sortBy" @change="sortProducts()"
                         class="text-xs font-semibold bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-[#f5a800]">
                         <option value="destaque">Mais Relevantes</option>
+                        <option value="recent_edited">Editados recentemente</option>
+                        <option value="oldest">Mais antigos</option>
                         <option value="menor_preco">Menor Preço</option>
                         <option value="maior_preco">Maior Preço</option>
                         <option value="nome">Nome (A–Z)</option>
@@ -3883,7 +3885,16 @@
                     if (this.onlyFavorites) {
                         list = list.filter(p => this.favorites.includes(p.slug));
                     }
-                    if (this.sortBy === 'menor_preco') {
+                    const parseTs = (v) => {
+                        if (!v) return 0;
+                        const t = new Date(v).getTime();
+                        return Number.isFinite(t) ? t : 0;
+                    };
+                    if (this.sortBy === 'recent_edited') {
+                        list = [...list].sort((a, b) => (parseTs(b.updated_at) || parseTs(b.created_at) || Number(b.id || 0)) - (parseTs(a.updated_at) || parseTs(a.created_at) || Number(a.id || 0)));
+                    } else if (this.sortBy === 'oldest') {
+                        list = [...list].sort((a, b) => (parseTs(a.created_at) || parseTs(a.updated_at) || Number(a.id || 0)) - (parseTs(b.created_at) || parseTs(b.updated_at) || Number(b.id || 0)));
+                    } else if (this.sortBy === 'menor_preco') {
                         list = [...list].sort((a, b) => a.priceNum - b.priceNum);
                     } else if (this.sortBy === 'maior_preco') {
                         list = [...list].sort((a, b) => b.priceNum - a.priceNum);
@@ -4372,7 +4383,9 @@
                                     shortDesc: lp.short_description || lp.description || found?.shortDesc || 'Produto oficial do catálogo RACHI Tec.',
                                     fullDesc: lp.description || lp.short_description || found?.fullDesc || '',
                                     specs: Array.isArray(found?.specs) ? found.specs : [],
-                                    image: lp.image || found?.image || '/images/hp-elitebook-studio.png'
+                                    image: lp.image || found?.image || '/images/hp-elitebook-studio.png',
+                                    created_at: lp.created_at || null,
+                                    updated_at: lp.updated_at || null
                                 });
                             });
 

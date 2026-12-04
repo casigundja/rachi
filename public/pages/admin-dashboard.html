@@ -3469,13 +3469,20 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
-        <div class="flex items-center gap-2.5 w-full md:w-auto">
-          <div class="relative w-full md:w-72">
+        <!-- SEARCH BAR & ORDENAÇÃO -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full sm:w-64">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
             <input type="text" x-model="productSearch" placeholder="Buscar por produto, SKU ou categoria..."
                    class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
           </div>
+          <select x-model="productSort" aria-label="Ordenar produtos"
+                  class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] cursor-pointer">
+            <option value="default">Ordenar: Padrão</option>
+            <option value="recent_edited">Editados recentemente</option>
+            <option value="oldest">Mais antigos</option>
+            <option value="newest">Cadastrados recentemente</option>
+          </select>
           <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="filteredProducts.length + ' produtos'"></span>
         </div>
       </div>
@@ -9648,7 +9655,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           status: p.status === 'active' ? 'Ativo' : 'Inativo',
           image: p.image || '/images/hp-elitebook-studio.png',
           shortDesc: p.short_description || '',
-          fullDesc: p.description || ''
+          fullDesc: p.description || '',
+          created_at: p.created_at || null,
+          updated_at: p.updated_at || null
         }));
 
         const merged = [...mapped];
@@ -9881,6 +9890,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     stockFilter: 'all',
     productSearch: '',
     productCategoryTab: 'all',
+    productSort: 'default',
     get filteredProducts() {
       let list = this.sProducts || [];
       if (this.productCategoryTab && this.productCategoryTab !== 'all') {
@@ -9894,6 +9904,30 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           (p.cat && p.cat.toLowerCase().includes(q)) ||
           (p.marca && p.marca.toLowerCase().includes(q))
         );
+      }
+      const parseTs = (v) => {
+        if (!v) return 0;
+        const t = new Date(v).getTime();
+        return Number.isFinite(t) ? t : 0;
+      };
+      if (this.productSort === 'recent_edited') {
+        list = [...list].sort((a, b) => {
+          const ta = parseTs(a.updated_at) || parseTs(a.created_at) || Number(a.id || 0);
+          const tb = parseTs(b.updated_at) || parseTs(b.created_at) || Number(b.id || 0);
+          return tb - ta;
+        });
+      } else if (this.productSort === 'oldest') {
+        list = [...list].sort((a, b) => {
+          const ta = parseTs(a.created_at) || parseTs(a.updated_at) || Number(a.id || 0);
+          const tb = parseTs(b.created_at) || parseTs(b.updated_at) || Number(b.id || 0);
+          return ta - tb;
+        });
+      } else if (this.productSort === 'newest') {
+        list = [...list].sort((a, b) => {
+          const ta = parseTs(a.created_at) || Number(a.id || 0);
+          const tb = parseTs(b.created_at) || Number(b.id || 0);
+          return tb - ta;
+        });
       }
       return list;
     },

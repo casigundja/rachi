@@ -9011,7 +9011,7 @@ __name(renderCourseShow, "renderCourseShow");
 var catalog = new Hono2();
 catalog.get("/api/catalog", async (c) => {
   const db = c.get("db");
-  const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,
+  const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
     c2.name category_name,
     (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id WHERE p.status='active' AND p.deleted_at IS NULL ORDER BY p.featured DESC,p.id DESC`);
   const courses = await db.query("SELECT id,name,slug,description,short_description,price,duration_hours,level,thumbnail,business_unit_id FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id DESC");
@@ -9837,7 +9837,9 @@ management.post("/admin/tec/products/create", async (c) => {
     fullDesc,
     specs,
     rating,
-    reviews
+    reviews,
+    created_at: p.created_at || (new Date()).toISOString(),
+    updated_at: p.updated_at || (new Date()).toISOString()
   };
   await logActivity(db, currentUser.id, "product_created", "App\\Models\\Product", p.id, `Produto '${p.name}' (${p.sku}) adicionado ao cat\xE1logo.`, c.req);
   return done(c, { message: `Produto '${p.name}' adicionado ao cat\xE1logo com sucesso!`, product: formatted });
@@ -9917,7 +9919,9 @@ management.post("/admin/tec/products/:id/update", async (c) => {
     fullDesc,
     specs,
     rating: String(d.rating ?? "5.0"),
-    reviews: parseInt(d.reviews ?? 0, 10) || 0
+    reviews: parseInt(d.reviews ?? 0, 10) || 0,
+    created_at: p.created_at || existing.created_at || null,
+    updated_at: p.updated_at || (new Date()).toISOString()
   };
   await logActivity(db, currentUser.id, "product_updated", "App\\Models\\Product", p.id, `Produto '${p.name}' (${p.sku}) atualizado.`, c.req);
   return done(c, { message: `Produto '${p.name}' atualizado com sucesso!`, product: formatted });
