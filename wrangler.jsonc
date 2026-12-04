@@ -36,7 +36,12 @@
     "staging": {
       "name": "rachi-staging",
       "workers_dev": true,
-      "routes": [],
+      "routes": [
+        {
+          "pattern": "hom.rachi.ao",
+          "custom_domain": true
+        }
+      ],
       "d1_databases": [
         {
           "binding": "DB",
