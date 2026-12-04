@@ -369,7 +369,7 @@
 
 </style>
     <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/worker-marketing.css?v=20261201-1"></head>
+<link rel="stylesheet" href="/worker-marketing.css?v=20261204-1"></head>
 <body x-data="{ currentTab: 'partners', mobileMenuOpen: false, solutionsOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->

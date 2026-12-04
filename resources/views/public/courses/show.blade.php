@@ -36,7 +36,7 @@
     @if (file_exists(public_path('build/manifest.json')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261201-1">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-1">
 
     <!-- Tailwind Config (MUST BE BEFORE TAILWIND CDN SCRIPT) -->
     <script>
