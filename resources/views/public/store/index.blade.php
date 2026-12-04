@@ -3958,13 +3958,17 @@
                 },
 
                 openQuickView(p) {
+                    if (!p) {
+                        this.showToast('Este produto não está mais disponível no catálogo.', 'Produto Indisponível', 'error', 3000);
+                        return;
+                    }
                     this.selectedProduct = p;
                     this.quickViewOpen = true;
                     this.$nextTick(() => lucide.createIcons());
                 },
 
                 addToCart(p) {
-                    if (p && (p.isUnavailable || (p.stock_quantity !== undefined && p.stock_quantity <= 0))) {
+                    if (!p || p.isUnavailable || (p.stock_quantity !== undefined && p.stock_quantity <= 0)) {
                         this.showToast('Este produto está indisponível ou esgotado no momento.', 'Produto Indisponível', 'error', 3000);
                         return;
                     }
@@ -4304,17 +4308,18 @@
                         console.error('Erro ao sincronizar stock:', e);
                     }
 
-                    // Sincronização em tempo real com catálogo D1/API (exibe novos produtos criados no Admin)
+                    // Sincronização em tempo real com catálogo D1/API (cadastrados, editados e excluídos/pausados no Admin)
                     (async () => {
                         try {
                             const res = await fetch('/api/catalog', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
                             if (!res.ok) return;
                             const data = await res.json();
-                            const apiList = Array.isArray(data.products) ? data.products : [];
-                            if (apiList.length === 0) return;
+                            if (!Array.isArray(data.products)) return;
+                            const apiList = data.products;
 
-                            const mapCatId = (catName) => {
+                            const mapCatId = (catName, fallbackCatId) => {
                                 const lower = String(catName || '').toLowerCase();
+                                if (!lower) return fallbackCatId || 'informatica';
                                 if (lower.includes('smartwatch')) return 'smartwatches';
                                 if (lower.includes('cabo') || lower.includes('conectiv') || lower.includes('rede')) return 'conectividade';
                                 if (lower.includes('tv')) return 'tvbox';
@@ -4324,60 +4329,55 @@
                                 return 'informatica';
                             };
 
-                            const additions = [];
+                            const syncedProducts = [];
                             apiList.forEach(lp => {
+                                if (lp.status && lp.status !== 'active') return;
                                 const found = this.products.find(p =>
                                     (lp.slug && p.slug && lp.slug === p.slug) ||
                                     (lp.id && p.id && Number(lp.id) === Number(p.id)) ||
                                     (lp.sku && p.sku && lp.sku === p.sku) ||
                                     (lp.name && p.title && lp.name.toLowerCase().trim() === p.title.toLowerCase().trim())
                                 );
-                                if (found) {
-                                    found.id = lp.id;
-                                    found.sku = lp.sku || found.sku;
-                                    found.stock_quantity = Number(lp.stock_quantity ?? found.stock_quantity ?? 0);
-                                    found.status = lp.status || 'active';
-                                    found.isUnavailable = found.status !== 'active' || found.stock_quantity <= 0;
-                                    found.stockText = found.status !== 'active'
-                                        ? 'Indisponível'
-                                        : (found.stock_quantity <= 0 ? 'Esgotado' : `Disponível (${found.stock_quantity} unidades)`);
-                                } else if (lp.status === 'active') {
-                                    const priceNum = Number(lp.price || 0);
-                                    const oldNum = lp.cost_price ? Number(lp.cost_price) : null;
-                                    const stockQty = Number(lp.stock_quantity ?? 0);
-                                    let disc = '';
-                                    if (oldNum && oldNum > priceNum) {
-                                        disc = '-' + Math.round((1 - (priceNum / oldNum)) * 100) + '% OFF';
-                                    }
-                                    additions.push({
-                                        id: lp.id,
-                                        sku: lp.sku || ('TEC-' + lp.id),
-                                        title: lp.name,
-                                        category: lp.category_name || 'Equipamentos TI',
-                                        catId: mapCatId(lp.category_name),
-                                        price: priceNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA',
-                                        priceNum: priceNum,
-                                        oldPrice: oldNum ? (oldNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA') : null,
-                                        discountPercent: disc,
-                                        badge: lp.featured ? 'Destaque' : 'Novo',
-                                        stock_quantity: stockQty,
-                                        status: lp.status,
-                                        isUnavailable: stockQty <= 0,
-                                        stockText: stockQty <= 0 ? 'Esgotado' : `Disponível (${stockQty} unidades)`,
-                                        rating: '5.0',
-                                        reviews: 0,
-                                        shortDesc: lp.short_description || lp.description || 'Produto oficial do catálogo RACHI Tec.',
-                                        fullDesc: lp.description || lp.short_description || '',
-                                        specs: [],
-                                        image: lp.image || '/images/hp-elitebook-studio.png',
-                                        slug: lp.slug
-                                    });
+
+                                const priceNum = Number(lp.price ?? found?.priceNum ?? 0);
+                                const hasOld = lp.cost_price !== null && lp.cost_price !== undefined && Number(lp.cost_price) > 0;
+                                const oldNum = hasOld ? Number(lp.cost_price) : null;
+                                const stockQty = Number(lp.stock_quantity ?? found?.stock_quantity ?? 0);
+                                const status = lp.status || 'active';
+                                let disc = '';
+                                if (oldNum && oldNum > priceNum) {
+                                    disc = '-' + Math.round((1 - (priceNum / oldNum)) * 100) + '% OFF';
                                 }
+
+                                syncedProducts.push({
+                                    id: lp.id,
+                                    sku: lp.sku || found?.sku || ('TEC-' + lp.id),
+                                    slug: lp.slug || found?.slug,
+                                    title: lp.name || found?.title || 'Produto RACHI Tec',
+                                    category: lp.category_name || found?.category || 'Equipamentos TI',
+                                    catId: mapCatId(lp.category_name, found?.catId),
+                                    price: priceNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA',
+                                    priceNum: priceNum,
+                                    oldPrice: oldNum ? (oldNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA') : null,
+                                    discountPercent: disc,
+                                    badge: lp.featured ? 'Destaque' : (found?.badge && found.badge !== 'Destaque' ? found.badge : 'Novo'),
+                                    stock_quantity: stockQty,
+                                    status: status,
+                                    isUnavailable: status !== 'active' || stockQty <= 0,
+                                    stockText: status !== 'active'
+                                        ? 'Indisponível'
+                                        : (stockQty <= 0 ? 'Esgotado' : `Disponível (${stockQty} unidades)`),
+                                    rating: found?.rating || '5.0',
+                                    reviews: found?.reviews ?? 0,
+                                    shortDesc: lp.short_description || lp.description || found?.shortDesc || 'Produto oficial do catálogo RACHI Tec.',
+                                    fullDesc: lp.description || lp.short_description || found?.fullDesc || '',
+                                    specs: Array.isArray(found?.specs) ? found.specs : [],
+                                    image: lp.image || found?.image || '/images/hp-elitebook-studio.png'
+                                });
                             });
-                            if (additions.length > 0) {
-                                this.products = [...additions, ...this.products];
-                                this.filterProducts();
-                            }
+
+                            this.products = syncedProducts;
+                            this.filterProducts();
                         } catch (err) {
                             console.error('Erro ao carregar catálogo dinâmico:', err);
                         }
