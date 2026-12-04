@@ -9269,12 +9269,22 @@ catalog.post("/api/chat", async (c) => {
   const leadData = typeof d.leadData === "object" && d.leadData !== null ? d.leadData : {};
   const lastUserMsg = [...messages].reverse().find(m => m.role === "user" || m.sender === "user")?.content || d.message || "";
 
-  let aiReply = null;
+  let savedSettings = {};
+  try {
+    const row = await c.get("db").one("SELECT value FROM worker_settings WHERE key='ai_agent_settings'");
+    if (row && row.value) savedSettings = JSON.parse(row.value) || {};
+  } catch (e) {}
 
-  // 1. Tentar executar Cloudflare Workers AI se disponível
-  if (c.env && c.env.AI) {
-    try {
-      const systemPrompt = `Você é o Consultor Virtual Executivo da RACHI — Soluções Inteligentes em Angola (rachi.ao).
+  if (!d.testMode && savedSettings.globalPilot === false) {
+    return c.json({
+      success: true,
+      paused: true,
+      reply: "O atendimento automático está pausado no momento. Nossa equipa responderá em breve ou contacte-nos pelo WhatsApp (+244 972 888 585).",
+      isWhatsAppSuggested: true
+    });
+  }
+
+  const defaultPrompt = `Você é o Consultor Virtual Executivo da RACHI — Soluções Inteligentes em Angola (rachi.ao).
 Atue como um consultor e atendente humano experiente, caloroso, altamente profissional, conhecedor profundo de Angola e do ecossistema empresarial da RACHI.
 Converse de forma natural, fluida, interativa e empática (NÃO use questionários mecânicos ou listas robóticas).
 
@@ -9291,12 +9301,58 @@ Instruções:
 - Faça perguntas de acompanhamento naturais e convide o usuário a partilhar o nome ou contacto de WhatsApp quando oportuno.
 - Se o usuário pedir para falar com humano ou WhatsApp, responda prontamente indicando o WhatsApp oficial (+244 972 888 585).`;
 
+  const systemPrompt = (d.testMode && typeof d.systemPrompt === "string" && d.systemPrompt.trim())
+    ? d.systemPrompt.trim()
+    : (typeof savedSettings.systemPrompt === "string" && savedSettings.systemPrompt.trim() ? savedSettings.systemPrompt.trim() : defaultPrompt);
+
+  const activeModel = (d.testMode && d.model) ? String(d.model) : String(savedSettings.model || "gemini-2.5-flash");
+  const geminiKey = (d.testMode && d.apiKey) ? String(d.apiKey).trim() : String(savedSettings.apiKey || c.env?.GEMINI_API_KEY || "").trim();
+
+  let aiReply = null;
+  let usedEngine = "fallback";
+
+  // 1. Tentar Google Gemini se houver API Key configurada e modelo Gemini selecionado
+  if (geminiKey && activeModel.startsWith("gemini")) {
+    try {
+      const geminiPayload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [
+          ...messages.slice(-6).map(m => ({
+            role: (m.role === "assistant" || m.sender === "bot") ? "model" : "user",
+            parts: [{ text: String(m.content || m.text || "") }]
+          })),
+          ...(messages.length === 0 && lastUserMsg ? [{ role: "user", parts: [{ text: String(lastUserMsg) }] }] : [])
+        ],
+        generationConfig: { temperature: 0.65, maxOutputTokens: 350 }
+      };
+      const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(geminiPayload)
+      });
+      if (gRes.ok) {
+        const gData = await gRes.json();
+        const textOut = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (textOut && textOut.trim()) {
+          aiReply = textOut.trim();
+          usedEngine = activeModel;
+        }
+      }
+    } catch (e) {
+      console.warn("Gemini API indisponível, tentando Workers AI:", e);
+    }
+  }
+
+  // 2. Fallback para Cloudflare Workers AI
+  if (!aiReply && c.env && c.env.AI) {
+    try {
       const aiMessages = [
         { role: "system", content: systemPrompt },
         ...messages.slice(-6).map(m => ({
           role: m.role || (m.sender === "bot" ? "assistant" : "user"),
           content: m.content || m.text || ""
-        }))
+        })),
+        ...(messages.length === 0 && lastUserMsg ? [{ role: "user", content: String(lastUserMsg) }] : [])
       ];
 
       const aiRes = await c.env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
@@ -9306,19 +9362,21 @@ Instruções:
       });
       if (aiRes && aiRes.response) {
         aiReply = aiRes.response.trim();
+        usedEngine = "workers-ai";
       }
     } catch (e) {
       console.warn("Workers AI indisponível, usando fallback conversacional RACHI:", e);
     }
   }
 
-  // 2. Se a IA externa não respondeu, usar o motor conversacional contextual RACHI
+  // 3. Se a IA externa não respondeu, usar o motor conversacional contextual RACHI
   if (!aiReply) {
     aiReply = generateRachiConversationalReply(lastUserMsg, messages, leadData);
+    usedEngine = "rachi-rules";
   }
 
-  // 3. Extração automática de lead para o CRM
-  const phoneDetected = lastUserMsg.match(/(?:\+?244\s*)?(?:9\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|9\d{8})/);
+  // 4. Extração automática de lead para o CRM (ignora testMode do admin)
+  const phoneDetected = !d.testMode ? lastUserMsg.match(/(?:\+?244\s*)?(?:9\d{2}[\s.-]?\d{3}[\s.-]?\d{3}|9\d{8})/) : null;
   if (phoneDetected) {
     const rawPhone = phoneDetected[0].trim();
     const cleanDigits = rawPhone.replace(/\D/g, "");
@@ -9336,6 +9394,7 @@ Instruções:
   return c.json({
     success: true,
     reply: aiReply,
+    engine: usedEngine,
     isWhatsAppSuggested
   });
 });
@@ -10033,6 +10092,34 @@ management.post("/admin/customers/:id/category", async (c) => {
   await db.query("UPDATE customers SET status=$1, updated_at=now() WHERE id=$2", [dbStatus, cu.id]);
   await logActivity(db, currentUser.id, "customer_category_updated", "App\\Models\\Customer", cu.id, `Cliente #${cu.id} movido para ${cat}.`, c.req);
   return done(c, { message: `Cliente movido para ${cat}.`, categoria: cat, status: cat === "LEAD" ? "Lead" : "Ativo" });
+});
+management.get("/admin/ai/settings", async (c) => {
+  const db = c.get("db");
+  await db.query("CREATE TABLE IF NOT EXISTS worker_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)");
+  const row = await db.one("SELECT value, updated_at FROM worker_settings WHERE key='ai_agent_settings'");
+  let settings = null;
+  if (row && row.value) {
+    try { settings = JSON.parse(row.value); } catch (e) {}
+  }
+  return c.json({ success: true, settings, updated_at: row?.updated_at || null });
+});
+management.post("/admin/ai/settings", async (c) => {
+  const d = await body(c);
+  const db = c.get("db");
+  await db.query("CREATE TABLE IF NOT EXISTS worker_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)");
+  const payload = {
+    globalPilot: d.globalPilot !== false,
+    autoDraft: Boolean(d.autoDraft),
+    model: text(d, "model", 80, false) || "gemini-2.5-flash",
+    apiKey: text(d, "apiKey", 255, false) || "",
+    systemPrompt: text(d, "systemPrompt", 8000, false) || "",
+    channels: typeof d.channels === "object" && d.channels !== null ? d.channels : {}
+  };
+  await db.query(
+    "INSERT INTO worker_settings(key,value,updated_at) VALUES('ai_agent_settings',$1,now()) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=now()",
+    [JSON.stringify(payload)]
+  );
+  return done(c, { settings: payload, message: "Diretrizes do Agente IA guardadas no banco D1." });
 });
 management.get("/admin/data/:entity", async (c) => {
   const sql = {

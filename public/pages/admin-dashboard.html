@@ -2243,9 +2243,9 @@ html.dark .panze-hdr-pill {
 
           <!-- BOTÕES DE AÇÃO DO AGENTE IA -->
           <div class="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2.5">
-            <button @click="saveAiAgentSettings()" type="button" class="bap flex-1 cursor-pointer text-xs py-2.5 px-4 justify-center">
+            <button @click="saveAiAgentSettings()" :disabled="aiAgent.saving" type="button" class="bap flex-1 cursor-pointer text-xs py-2.5 px-4 justify-center disabled:opacity-60">
               <i data-lucide="check" class="w-3.5 h-3.5"></i>
-              <span>Salvar Diretrizes</span>
+              <span x-text="aiAgent.saving ? 'Salvando...' : 'Salvar Diretrizes'">Salvar Diretrizes</span>
             </button>
             <button @click="aiAgent.testPromptModal = true" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -7226,7 +7226,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       testPromptModal: false,
       testQuestion: '',
       testAnswer: '',
-      testLoading: false
+      testLoading: false,
+      saving: false
     },
     messengerSearch: '',
     activeChatId: 1,
@@ -7500,37 +7501,80 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
       }
     },
-    toggleChannel(channelKey) {
+    async toggleChannel(channelKey) {
       if (this.aiAgent.channels[channelKey]) {
         this.aiAgent.channels[channelKey].active = !this.aiAgent.channels[channelKey].active;
-        if (typeof showToast === 'function') {
-          showToast(this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.'), 'info');
-        }
+        const msg = this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.');
+        this.showAlert('info', 'Canal Atualizado', msg);
+        if (window.RachiToast) window.RachiToast.info(msg);
+        await this.saveAiAgentSettings(true);
       }
     },
-    saveAiAgentSettings() {
+    async saveAiAgentSettings(silent = false) {
+      this.aiAgent.saving = true;
+      const payload = {
+        globalPilot: Boolean(this.aiAgent.globalPilot),
+        autoDraft: Boolean(this.aiAgent.autoDraft),
+        model: this.aiAgent.model || 'gemini-2.5-flash',
+        apiKey: this.aiAgent.apiKey || '',
+        systemPrompt: this.aiAgent.systemPrompt || '',
+        channels: this.aiAgent.channels || {}
+      };
       try {
-        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(this.aiAgent));
+        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(payload));
       } catch(e) {}
-      if (typeof showToast === 'function') {
-        showToast('Diretrizes e configurações do Agente IA salvas com sucesso!', 'success');
+
+      try {
+        const res = await fetch('/admin/ai/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Erro ao guardar diretrizes no servidor.');
+        }
+        if (!silent) {
+          this.showAlert('success', 'Diretrizes Salvas', 'As diretrizes e configurações do Agente IA foram guardadas no banco D1.');
+          if (window.RachiToast) window.RachiToast.success('Diretrizes do Agente IA salvas com sucesso!');
+        }
+      } catch (err) {
+        if (!silent) {
+          this.showAlert('error', 'Erro ao Salvar', err.message || 'Não foi possível guardar no servidor.');
+          if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
+        }
+      } finally {
+        this.aiAgent.saving = false;
       }
     },
-    runAiAgentTest() {
-      if (!this.aiAgent.testQuestion.trim()) return;
+    async runAiAgentTest() {
+      if (!this.aiAgent.testQuestion.trim() || this.aiAgent.testLoading) return;
       this.aiAgent.testLoading = true;
       this.aiAgent.testAnswer = '';
-      setTimeout(() => {
-        const q = this.aiAgent.testQuestion.toLowerCase();
-        if (q.includes('preço') || q.includes('custo') || q.includes('loja') || q.includes('site') || q.includes('quanto')) {
-          this.aiAgent.testAnswer = 'Olá! A RACHI desenvolve lojas virtuais completas com integração de Multicaixa Express e gestão de estoque em tempo real a partir de 180.000 Kz. Qual é o ramo de produtos da sua loja para ajustarmos o orçamento?';
-        } else if (q.includes('erp') || q.includes('sistema') || q.includes('software')) {
-          this.aiAgent.testAnswer = 'Excelente! Os sistemas ERP da RACHI contam com módulos customizados para faturação certificada pela AGT, controle de compras, estoque e financeiro. Deseja agendar uma demonstração técnica com o nosso consultor executivo?';
-        } else {
-          this.aiAgent.testAnswer = 'Com certeza! A RACHI é especialista em transformação digital e soluções corporativas em Angola. Como podemos acelerar os resultados do seu negócio hoje?';
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            message: this.aiAgent.testQuestion.trim(),
+            testMode: true,
+            model: this.aiAgent.model || 'gemini-2.5-flash',
+            apiKey: this.aiAgent.apiKey || '',
+            systemPrompt: this.aiAgent.systemPrompt || ''
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Falha ao consultar o motor de IA.');
         }
+        this.aiAgent.testAnswer = data.reply || 'Sem resposta gerada.';
+      } catch (err) {
+        this.aiAgent.testAnswer = 'Erro ao testar IA: ' + (err.message || 'Verifique a ligação com o servidor.');
+      } finally {
         this.aiAgent.testLoading = false;
-      }, 600);
+      }
     },
     assumeChat(conv) {
       if (!conv) return;
@@ -9125,6 +9169,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           if (Array.isArray(ed.enrollments)) this.academyEnrollments = ed.enrollments;
           else if (Array.isArray(ed.items)) this.academyEnrollments = ed.items;
         }
+        try {
+          const aiRes = await fetch('/admin/ai/settings', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+          if (aiRes.ok) {
+            const ad = await aiRes.json();
+            if (ad.settings) {
+              Object.assign(this.aiAgent, ad.settings);
+            }
+          }
+        } catch (e) {}
       } catch (e) {
         console.warn('Falha ao sincronizar resumo geral:', e);
       }
