@@ -890,103 +890,6 @@
                     </div>
                 </div>
 
-                <!-- Ecossistema RACHI (Dropdown Moderno & Elegante) -->
-                <div class="relative" x-data="{ openGrupo: false }" @click.outside="openGrupo = false" @keydown.escape.window="openGrupo = false" >
-                    <button @click="openGrupo = !openGrupo; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
-                            :class="openGrupo ? 'text-[#071326] dark:text-white' : 'text-slate-600 hover:text-[#071326] dark:text-slate-300 dark:hover:text-white'"
-                            class="flex items-center gap-1.5 transition cursor-pointer font-medium py-0.5">
-                        <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-500"></i>
-                        <span>Ecossistema RACHI</span>
-                        <i data-lucide="chevron-down" class="w-3 h-3 opacity-70 transition-transform duration-200" :class="openGrupo ? 'rotate-180' : ''"></i>
-                    </button>
-                    <div x-show="openGrupo" x-cloak 
-                         x-transition:enter="transition ease-out duration-200"
-                         x-transition:enter-start="opacity-0 -translate-y-2 scale-95"
-                         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-                         x-transition:leave="transition ease-in duration-150"
-                         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-                         x-transition:leave-end="opacity-0 -translate-y-2 scale-95"
-                         class="absolute top-full left-0 mt-2 bg-white dark:bg-[#071326]/98 text-slate-800 dark:text-slate-200 rounded-2xl shadow-2xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-2.5 z-50 text-xs w-[340px] sm:w-[360px] border border-slate-200/80 dark:border-white/10 ring-1 ring-slate-900/5 dark:ring-white/5 backdrop-blur-xl">
-                        
-                        <!-- Top Header -->
-                        <div class="px-3 py-2 border-b border-slate-100 dark:border-white/10 mb-1.5">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Ecossistema RACHI</span>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Unidades e soluções corporativas integradas</p>
-                        </div>
-
-                        <div class="space-y-1">
-                            <!-- 0. Portal Principal -->
-                            <a href="/" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition duration-150">
-                                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800/90 text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                                    <i data-lucide="globe" class="w-4 h-4"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition block">Portal Principal</span>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Visão institucional completa do grupo</p>
-                                </div>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:text-amber-400 transition-all shrink-0"></i>
-                            </a>
-
-                            <!-- 1. RACHI Tec -->
-                            <a href="/tec" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-sky-50/60 dark:hover:bg-sky-500/10 transition duration-150">
-                                <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-200/50 dark:border-sky-500/30 flex items-center justify-center shrink-0 group-hover:bg-sky-600 dark:group-hover:bg-sky-500 group-hover:text-white transition">
-                                    <i data-lucide="cpu" class="w-4 h-4"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-400 transition block">RACHI Tec</span>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Infraestrutura, suporte &amp; soluções corporativas</p>
-                                </div>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-                            </a>
-
-                            <!-- 2. RACHI Human Capital -->
-                            <a href="/capital" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-emerald-50/60 dark:hover:bg-emerald-500/10 transition duration-150">
-                                <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-500/30 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 dark:group-hover:bg-emerald-500 group-hover:text-white transition">
-                                    <i data-lucide="users" class="w-4 h-4"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition block">RACHI Human Capital</span>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Recrutamento executivo, hunting &amp; gestão</p>
-                                </div>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-emerald-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-                            </a>
-
-                            <!-- 3. RACHI Academy -->
-                            <a href="/academy" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10 transition duration-150">
-                                <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-500/30 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 group-hover:text-white transition">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400 transition block">RACHI Academy</span>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cursos práticos, certificações &amp; bootcamps</p>
-                                </div>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-indigo-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-                            </a>
-
-                            <!-- 4. RACHI Print -->
-                            <a href="/print" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50/60 dark:hover:bg-amber-500/10 transition duration-150">
-                                <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-200/50 dark:border-amber-500/30 flex items-center justify-center shrink-0 group-hover:bg-amber-600 dark:group-hover:bg-amber-500 group-hover:text-white transition">
-                                    <i data-lucide="printer" class="w-4 h-4"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition block">RACHI Print</span>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Impressão corporativa, brindes &amp; comunicação visual</p>
-                                </div>
-                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-amber-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-                            </a>
-                        </div>
-
-                        <!-- Footer -->
-                        <div class="mt-2 pt-2 border-t border-slate-100 dark:border-white/10 px-3 py-2 flex items-center justify-between text-[11px] bg-slate-50/80 dark:bg-white/5 rounded-xl">
-                            <span class="text-slate-500 dark:text-slate-400">Precisa de proposta multi-serviços?</span>
-                            <a href="/contacto" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-bold flex items-center gap-1 transition">
-                                <span>Falar com o Grupo</span>
-                                <span>&rarr;</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Precisa de ajuda? (Abre Chat Online ao Clicar) -->
                 <button @click="openChatModal()" class="hover:text-[#071326] dark:hover:text-white transition cursor-pointer flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300">
                     <i data-lucide="headphones" class="w-3 h-3 text-amber-500"></i>
@@ -1030,9 +933,102 @@
                     </div>
                 </div>
 
-                <!-- Ações Direitas: Ajuda + Localização + Utilizador + Carrinho -->
+                <!-- Ações Direitas: Ecossistema + Localização + Utilizador + Carrinho -->
                 <div class="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
-                    
+
+                    <!-- Ecossistema RACHI (App Switcher no Cabeçalho Principal) -->
+                    <div class="relative" x-data="{ openGrupo: false }" @click.outside="openGrupo = false" @keydown.escape.window="openGrupo = false">
+                        <button type="button"
+                                @click="openGrupo = !openGrupo; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
+                                :class="openGrupo ? 'border-[#0050f0] bg-[#0050f0]/5 text-[#0050f0] dark:border-[#38bdf8] dark:bg-[#00a3e0]/10 dark:text-[#38bdf8]' : 'border-slate-200 dark:border-white/10 bg-slate-50 hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8]'"
+                                class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full border text-xs font-bold transition-all cursor-pointer select-none"
+                                title="Ecossistema RACHI">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                            <span class="hidden md:inline">Ecossistema</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-60 hidden sm:inline transition-transform duration-200" :class="openGrupo ? 'rotate-180' : ''"></i>
+                        </button>
+
+                        <div x-show="openGrupo" x-cloak
+                             x-transition:enter="transition ease-out duration-200"
+                             x-transition:enter-start="opacity-0 translate-y-1 scale-95"
+                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave="transition ease-in duration-150"
+                             x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                             x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                             class="absolute top-full right-0 mt-2 bg-white dark:bg-[#0c1527] text-slate-800 dark:text-slate-200 rounded-2xl shadow-2xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-2.5 z-50 text-xs w-[320px] sm:w-[360px] border border-slate-200 dark:border-white/10 text-left">
+
+                            <div class="px-3 py-2 border-b border-slate-100 dark:border-white/10 mb-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Ecossistema RACHI</span>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Unidades e soluções corporativas integradas</p>
+                            </div>
+
+                            <div class="space-y-1">
+                                <a href="/" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 transition duration-150">
+                                    <div class="w-9 h-9 rounded-xl bg-[#071326] text-[#f5a800] border border-[#f5a800]/20 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition block">Portal Principal</span>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Visão institucional completa do grupo</p>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                                </a>
+
+                                <a href="/tec" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/10 transition duration-150">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-[#00a3e0]/30 flex items-center justify-center shrink-0 group-hover:bg-[#0050f0] group-hover:text-white transition">
+                                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition block">RACHI Tec</span>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Infraestrutura, suporte &amp; soluções corporativas</p>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                                </a>
+
+                                <a href="/capital" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/10 transition duration-150">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-[#00a3e0]/30 flex items-center justify-center shrink-0 group-hover:bg-[#0050f0] group-hover:text-white transition">
+                                        <i data-lucide="users" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition block">RACHI Human Capital</span>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Recrutamento executivo, hunting &amp; gestão</p>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                                </a>
+
+                                <a href="/academy" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/10 transition duration-150">
+                                    <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-[#00a3e0]/30 flex items-center justify-center shrink-0 group-hover:bg-[#0050f0] group-hover:text-white transition">
+                                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition block">RACHI Academy</span>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Cursos práticos, certificações &amp; bootcamps</p>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                                </a>
+
+                                <a href="/print" class="group flex items-center gap-3 p-2 rounded-xl hover:bg-amber-50/70 dark:hover:bg-[#f5a800]/10 transition duration-150">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] border border-amber-200/60 dark:border-[#f5a800]/30 flex items-center justify-center shrink-0 group-hover:bg-[#f5a800] group-hover:text-slate-950 transition">
+                                        <i data-lucide="printer" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#d97706] dark:group-hover:text-[#f5a800] transition block">RACHI Print</span>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Impressão corporativa, brindes &amp; comunicação visual</p>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#d97706] dark:text-[#f5a800] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                                </a>
+                            </div>
+
+                            <div class="mt-2 pt-2 border-t border-slate-100 dark:border-white/10 px-3 py-2 flex items-center justify-between text-[11px] bg-slate-50 dark:bg-white/5 rounded-xl">
+                                <span class="text-slate-500 dark:text-slate-400">Precisa de proposta multi-serviços?</span>
+                                <a href="/contacto" class="text-[#0050f0] dark:text-[#38bdf8] hover:underline font-bold flex items-center gap-1 transition">
+                                    <span>Falar com o Grupo</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                     @include('components.header-preferences')
 
                     <!-- Perfil de Utilizador Executivo & Moderno -->
