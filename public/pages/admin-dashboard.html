@@ -7217,11 +7217,7 @@ Nossas soluções:
 4. RACHI Academy (Cursos e Formações Tecnológicas).
 5. Serviços Gráficos & Marketing Digital.
 Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o cliente solicitar reunião com a diretoria ou negociação de descontos, acione o transbordo humano imediatamente.`,
-      pipelineLeads: [
-        { id: 101, name: "Dr. António Silva", company: "Banco de Fomento Angola", channel: "whatsapp", score: 95, scope: "Implantação ERP Corporativo", quoteEstimate: "Kz 3.850.000", status: "Transbordo Solicitado", time: "15:28" },
-        { id: 102, name: "Laurindo Augusto Cakoyi", company: "Instituto Técnico Saber", channel: "livechat", score: 88, scope: "Formação Cibersegurança 15 vagas", quoteEstimate: "Kz 950.000", status: "Transbordo Solicitado", time: "15:15" },
-        { id: 103, name: "Visitante Comercial (Luanda)", company: "Lead do Site", channel: "whatsapp", score: 72, scope: "Loja Virtual + Multicaixa Express", quoteEstimate: "Kz 240.000", status: "IA Qualificando", time: "13:30" }
-      ],
+      pipelineLeads: [],
       showApiKeyInput: false,
       testPromptModal: false,
       testQuestion: '',
@@ -7230,134 +7226,10 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       saving: false
     },
     messengerSearch: '',
-    activeChatId: 1,
+    activeChatId: null,
     chatReplyText: '',
-    messengerStats: { today: 64, whatsapp: 38, livechat: 18, portal: 8 },
-    conversations: [
-      {
-        id: 1,
-        name: "Dr. António Silva",
-        company: "Banco de Fomento Angola",
-        channel: "whatsapp",
-        aiMode: "waiting_human",
-        handoffReason: "Solicitou reunião executiva de alinhamento",
-        phone: "+244 972 888 585",
-        avatar: "AS",
-        avatarBg: "bg-[#071326]",
-        status: "online",
-        unread: 2,
-        lastTime: "15:28",
-        subject: "Implantação ERP Corporativo",
-        messages: [
-          { sender: "customer", text: "Boa tarde! A IA me explicou sobre a arquitetura do ERP, mas preciso fechar os prazos de entrega e assinar o aditivo contratual com o Dr. Casimiro.", time: "15:22" },
-          { sender: "bot", text: "Com certeza, Dr. António! Como a aprovação de prazos e aditivos contratuais exige validação executiva da nossa direção, estou a transferir o seu atendimento agora mesmo para o Dr. Casimiro Gundja. Um momento!", time: "15:24" },
-          { sender: "system", text: "🚨 [Sistema]: Transbordo para Humano acionado via WhatsApp. Aguardando assunção do atendente.", time: "15:25" },
-          { sender: "customer", text: "Perfeito, fico no aguardo.", time: "15:28" }
-        ]
-      },
-      {
-        id: 2,
-        name: "Laurindo Augusto Cakoyi",
-        company: "Instituto Técnico Saber",
-        channel: "livechat",
-        aiMode: "waiting_human",
-        handoffReason: "Pediu proposta com desconto para 15 colaboradores",
-        phone: "+244 930 133 850",
-        avatar: "LA",
-        avatarBg: "bg-[#0050f0]",
-        status: "online",
-        unread: 1,
-        lastTime: "15:15",
-        subject: "Dúvida sobre Formação Academy",
-        messages: [
-          { sender: "customer", text: "Olá! A IA já me passou o valor individual da Formação em Cibersegurança, mas nossa direção quer fechar uma turma in-company de 15 pessoas com proposta formal.", time: "15:10" },
-          { sender: "bot", text: "Excelente iniciativa! Para turmas corporativas fechadas com condições comerciais diferenciadas e fatura proforma, estou a transferir este chat diretamente para um consultor executivo da RACHI.", time: "15:12" },
-          { sender: "system", text: "🚨 [Sistema]: Transbordo para Humano acionado via Live Chat do Site.", time: "15:13" },
-          { sender: "customer", text: "Obrigado, aguardo o consultor.", time: "15:15" }
-        ]
-      },
-      {
-        id: 3,
-        name: "Diretoria GundjaTech",
-        company: "GundjaTech (Portal do Cliente)",
-        channel: "portal",
-        aiMode: "waiting_human",
-        handoffReason: "Solicitou alteração de escopo no projeto ativo",
-        phone: "+244 923 000 000",
-        avatar: "GU",
-        avatarBg: "bg-[#1e293b]",
-        status: "online",
-        unread: 1,
-        lastTime: "14:50",
-        subject: "Alteração de Escopo no Portal",
-        messages: [
-          { sender: "customer", text: "Boa tarde! Estou logado no portal e notei que precisamos adicionar o módulo de faturamento em multimoedas no projeto em andamento.", time: "14:45" },
-          { sender: "bot", text: "Olá Diretoria GundjaTech! O assistente virtual registrou a sua solicitação. Como se trata de alteração de escopo em projeto ativo, transferi para o gestor técnico responsável.", time: "14:48" },
-          { sender: "system", text: "🚨 [Sistema]: Transbordo para Humano acionado a partir do Portal do Cliente.", time: "14:49" }
-        ]
-      },
-      {
-        id: 4,
-        name: "Cotech Contabilidade",
-        company: "Cotech Contabilidade",
-        channel: "livechat",
-        aiMode: "ai_handling",
-        handoffReason: null,
-        phone: "+244 923 000 111",
-        avatar: "CO",
-        avatarBg: "bg-[#0b2246]",
-        status: "online",
-        unread: 0,
-        lastTime: "14:15",
-        subject: "Emissão de Guias no Portal",
-        messages: [
-          { sender: "customer", text: "Boa tarde, onde consigo emitir a segunda via do recibo do serviço?", time: "14:12" },
-          { sender: "bot", text: "Boa tarde! Você pode emitir no Portal do Cliente acessando o menu 'Financeiro > Facturas & Recibos'. Deseja que eu gere o link direto para download?", time: "14:15" },
-          { sender: "customer", text: "Já encontrei aqui, muito obrigado!", time: "14:16" }
-        ]
-      },
-      {
-        id: 5,
-        name: "Visitante Comercial (Luanda)",
-        company: "Lead do Site",
-        channel: "whatsapp",
-        aiMode: "ai_handling",
-        handoffReason: null,
-        phone: "+244 923 888 777",
-        avatar: "VW",
-        avatarBg: "bg-slate-600",
-        status: "online",
-        unread: 0,
-        lastTime: "13:30",
-        subject: "Informações sobre criação de Loja Virtual",
-        messages: [
-          { sender: "customer", text: "Olá! Quanto custa criar uma loja virtual com catálogo e pagamentos Multicaixa Express?", time: "13:28" },
-          { sender: "bot", text: "Olá! A RACHI desenvolve e-commerces completos com integração de Multicaixa Express e gestão de estoque a partir de 180.000 Kz. Qual é o ramo de produtos da sua loja?", time: "13:30" }
-        ]
-      },
-      {
-        id: 6,
-        name: "Laurinita Distribuidora",
-        company: "Laurinita Distribuidora (Portal do Cliente)",
-        channel: "portal",
-        aiMode: "human_handling",
-        handoffReason: "Atendimento assumido por Casimiro Gundja",
-        phone: "+244 923 333 804",
-        avatar: "LA",
-        avatarBg: "bg-[#071326]",
-        status: "online",
-        unread: 0,
-        lastTime: "12:40",
-        subject: "Renovação de Domínio e Hospedagem",
-        messages: [
-          { sender: "customer", text: "Bom dia, o nosso domínio laurinita.co.ao vence no próximo mês.", time: "12:20" },
-          { sender: "bot", text: "O domínio laurinita.co.ao está registrado sob gestão da RACHI. Transferindo para o consultor financeiro...", time: "12:22" },
-          { sender: "system", text: "👤 [Sistema]: O consultor Casimiro Gundja assumiu o atendimento.", time: "12:25" },
-          { sender: "agent", text: "Olá, Sr. Laurindo! Já emitimos a fatura proforma da renovação anual com 10% de desconto.", time: "12:35" },
-          { sender: "customer", text: "Excelente, Casimiro! Pagamento efetuado via transferência bancária.", time: "12:40" }
-        ]
-      }
-    ],
+    messengerStats: { today: 0, whatsapp: 0, livechat: 0, portal: 0 },
+    conversations: [],
     get waitingHumanCount() {
       return (this.conversations || []).filter(c => c.aiMode === 'waiting_human').length;
     },
