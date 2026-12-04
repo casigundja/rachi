@@ -2898,58 +2898,109 @@ html.dark .panze-hdr-pill {
     <section x-show="currentPage==='solicitacoes'" x-cloak>
       <template x-if="selectedRequest">
         <div class="space-y-6">
-          <div class="flex items-center gap-3">
-            <button @click="selectedRequest=null" class="p-2.5 rounded-2xl bg-white dark:bg-white/5 hover:bg-slate-100 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 shadow-sm transition">
-              <i data-lucide="arrow-left" class="w-5 h-5"></i>
-            </button>
-            <div>
-              <h1 class="text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="'Solicitação #' + selectedRequest.id"></h1>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="badge2" :class="selectedRequest.sc" x-text="selectedRequest.status"></span>
-                <span class="text-xs text-slate-500 font-semibold" x-text="selectedRequest.servico + ' —¢ ' + selectedRequest.data"></span>
+          <!-- HEADER EXECUTIVO DA SOLICITAÇÃO -->
+          <div class="sc2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <button type="button" @click="selectedRequest=null" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition cursor-pointer shrink-0" title="Voltar">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-xs font-black px-2.5 py-0.5 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="selectedRequest.protocol || ('SOL-' + selectedRequest.id)"></span>
+                  <span class="badge2" :class="selectedRequest.sc" x-text="selectedRequest.status"></span>
+                  <span class="text-[11px] text-slate-500 font-semibold" x-text="[(selectedRequest.servico || selectedRequest.unit), (selectedRequest.data || selectedRequest.created_at)].filter(Boolean).join(' • ')"></span>
+                </div>
+                <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1 truncate" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
               </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" @click="openRequestWhatsApp(selectedRequest)"
+                      class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Contactar via WhatsApp</span>
+              </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <div class="space-y-5 lg:col-span-2">
+              <!-- INFORMAÇÕES DO PEDIDO -->
               <div class="sc2">
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Informações do Pedido</h3>
-                <div class="grid grid-cols-2 gap-4 text-sm">
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/5"><div class="text-xs text-slate-500 mb-1 font-semibold">Cliente Solicitante</div><div class="font-extrabold text-slate-900 dark:text-white" x-text="selectedRequest.cliente"></div></div>
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/5"><div class="text-xs text-slate-500 mb-1 font-semibold">Empresa / Razão Social</div><div class="font-extrabold text-slate-900 dark:text-white" x-text="selectedRequest.empresa"></div></div>
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/5"><div class="text-xs text-slate-500 mb-1 font-semibold">Unidade de Negócio</div><div class="font-extrabold text-slate-900 dark:text-white" x-text="selectedRequest.servico"></div></div>
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/5"><div class="text-xs text-slate-500 mb-1 font-semibold">Técnico / Responsável</div><div class="font-extrabold text-slate-900 dark:text-white" x-text="selectedRequest.responsavel"></div></div>
+                <div class="flex items-center gap-2 mb-4">
+                  <i data-lucide="clipboard-list" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Informações do Pedido</h3>
                 </div>
-                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-white/5">
-                  <div class="text-xs text-slate-500 font-bold mb-2">Escopo da Demanda</div>
-                  <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed p-3.5 rounded-xl bg-slate-50 dark:bg-white/5" x-text="selectedRequest.descricao"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="user" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] text-slate-500 font-semibold">Cliente Solicitante</div>
+                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.cliente || 'Cliente Direto'"></div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="building-2" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] text-slate-500 font-semibold">Empresa / Razão Social</div>
+                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.empresa || selectedRequest.cliente || '—'"></div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#00a3e0]/10 text-[#00a3e0] flex items-center justify-center shrink-0">
+                      <i data-lucide="layers" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] text-slate-500 font-semibold">Unidade de Negócio</div>
+                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.servico || selectedRequest.unit || 'RACHI'"></div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
+                      <i data-lucide="user-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-[11px] text-slate-500 font-semibold">Técnico / Responsável</div>
+                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.responsavel || 'Por atribuir'"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-white/10">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-extrabold mb-2">Escopo da Demanda</div>
+                  <div class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 whitespace-pre-line break-words" x-text="selectedRequest.description || selectedRequest.descricao || 'Sem descrição adicional.'"></div>
                 </div>
               </div>
 
+              <!-- FLUXO DE ATENDIMENTO & ORÇAMENTO -->
               <div class="sc2 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Atualizar Etapa do Fluxo</h3>
-                  <button type="button" @click="openRequestWhatsApp(selectedRequest)"
-                          class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Contactar via WhatsApp</span>
-                  </button>
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="git-branch" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atualizar Etapa do Fluxo</h3>
+                  </div>
+                  <span class="text-[11px] font-semibold text-slate-400">Clique para avançar estado</span>
                 </div>
-                <div class="flex flex-wrap gap-2.5">
+                <div class="flex flex-wrap gap-2">
                   <template x-for="s in wfStatuses" :key="s.key">
                     <button @click="updReqStatus(selectedRequest,s)" 
-                            class="px-4 py-2 rounded-xl text-xs font-bold border transition shadow-sm cursor-pointer" 
-                            :class="selectedRequest.status===s.label?'border-[#0050f0] bg-[#0050f0] text-white shadow-md shadow-blue-500/25':'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 bg-white dark:bg-white/5 hover:border-[#0050f0]'" 
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition shadow-xs cursor-pointer" 
+                            :class="selectedRequest.status===s.label?'border-[#0050f0] bg-[#0050f0] text-white shadow-md shadow-blue-500/20':'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 bg-slate-50/70 dark:bg-white/5 hover:border-[#0050f0] hover:text-[#0050f0]'" 
                             x-text="s.label"></button>
                   </template>
                 </div>
 
                 <!-- EMITIR ORÇAMENTO FORMAL (AOA) -->
-                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="pt-4 border-t border-slate-100 dark:border-white/10">
-                  <div class="flex items-center justify-between mb-2.5">
-                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Emitir Orçamento / Proposta Comercial</div>
-                    <span class="text-[11px] font-semibold text-slate-400">Altera estado para Orçamentada</span>
+                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="p-4 rounded-2xl bg-slate-50/90 dark:bg-[#071326]/50 border border-slate-200/80 dark:border-white/10">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Emitir Orçamento / Proposta Comercial</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8]">Altera estado para Orçamentada</span>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                     <div class="sm:col-span-3">
@@ -3039,23 +3090,33 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <div class="sc2">
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Histórico & Prazos</h3>
-              <div class="space-y-4">
-                <template x-for="(ev,idx) in selectedRequest.timeline" :key="idx">
+            <div class="sc2 lg:sticky lg:top-6">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="history" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Histórico &amp; Prazos</h3>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500" x-text="(selectedRequest.timeline || []).length + ' reg.'"></span>
+              </div>
+              <div class="space-y-4 max-h-96 overflow-y-auto pr-1">
+                <template x-for="(ev,idx) in (selectedRequest.timeline || [])" :key="idx">
                   <div class="tl">
-                    <div class="tldot" :class="ev.dot"></div>
+                    <div class="tldot" :class="ev.dot || 'bg-[#0050f0]'"></div>
                     <div>
-                      <div class="text-xs text-slate-500 font-bold" x-text="ev.data"></div>
-                      <div class="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-text="ev.desc"></div>
+                      <div class="text-[11px] text-slate-400 font-bold" x-text="ev.data || ev.date"></div>
+                      <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-text="ev.desc || ev.title"></div>
                     </div>
                   </div>
                 </template>
+                <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
               </div>
-              <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 space-y-2">
-                <textarea placeholder="Adicionar nota técnica interna..." class="ia resize-none h-20 text-xs"></textarea>
-                <button class="bap w-full justify-center text-xs">Guardar Nota Interna</button>
-              </div>
+              <form @submit.prevent="saveInternalRequestNote(selectedRequest)" class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2.5">
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Nota Técnica Interna</label>
+                <textarea x-model="internalNoteDraft" rows="3" placeholder="Registar observação interna da equipa..." class="ia resize-none text-xs"></textarea>
+                <button type="submit" :disabled="!internalNoteDraft || !internalNoteDraft.trim()" class="bap w-full justify-center text-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                  Guardar Nota Interna
+                </button>
+              </form>
             </div>
           </div>
         </div>
@@ -8026,6 +8087,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     selectedOrderModal: null,
     updatingOrderStatus: false,
     uploadingRequestFile: false,
+    internalNoteDraft: '',
     requestQuoteForm: { amount: '', valid_until: '', notes: '', isSubmitting: false },
     editingTemplateId: null,
     activeProductTemplate: 'clear',
@@ -8842,9 +8904,25 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    saveInternalRequestNote(req) {
+      const note = String(this.internalNoteDraft || '').trim();
+      if (!req || !note) return;
+      const now = new Date();
+      req.timeline = req.timeline || [];
+      req.timeline.unshift({
+        data: now.toLocaleDateString('pt-AO') + ' ' + now.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' }),
+        desc: 'Nota interna: ' + note,
+        dot: 'bg-[#00a3e0]'
+      });
+      this.internalNoteDraft = '';
+      this.showAlert('success', 'Nota Guardada', 'A nota técnica interna foi adicionada ao histórico.');
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
     async openReq(r) {
       this.selectedRequest = r;
       this.adminReplyDraft = '';
+      this.internalNoteDraft = '';
       this.requestQuoteForm = {
         amount: '',
         valid_until: new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10),
