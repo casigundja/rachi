@@ -9471,7 +9471,7 @@ requests.post("/api/requests/:id/files", async (c) => {
   if (!file || typeof file === "string" || file.size > 25 * 1024 * 1024 || file.size === 0) return fail(422, "Anexe um arquivo de at\xE9 25 MB.");
   const ext = file.name.split(".").pop()?.toLowerCase();
   if (!ext || !["jpg", "jpeg", "png", "webp", "pdf", "docx", "zip", "ai", "psd"].includes(ext)) return fail(422, "Formato n\xE3o permitido.");
-  const row = await c.get("db").one("INSERT INTO worker_attachments(service_request_id,user_id,name,mime_type,content) VALUES($1,$2,$3,$4,$5) RETURNING id", [r.id, u.id, file.name.slice(0, 255), "application/octet-stream", Buffer.from(await file.arrayBuffer())]);
+  const row = await c.get("db").one("INSERT INTO worker_attachments(service_request_id,user_id,name,mime_type,content) VALUES($1,$2,$3,$4,$5) RETURNING id,name,created_at", [r.id, u.id, file.name.slice(0, 255), "application/octet-stream", Buffer.from(await file.arrayBuffer())]);
   return c.json({ success: true, file: row });
 });
 requests.get("/api/files/:id", async (c) => {
@@ -10000,6 +10000,21 @@ management.post("/admin/requests/:id/delete", async (c) => {
   await logActivity(db, currentUser.id, "service_request_deleted", "App\\Models\\ServiceRequest", reqId, `Solicita\xE7\xE3o '${existing.protocol}' exclu\xEDda pelo administrador.`, c.req);
   return done(c, { message: `Solicita\xE7\xE3o '${existing.protocol}' exclu\xEDda com sucesso!`, id: reqId });
 });
+management.post("/admin/customers/:id/category", async (c) => {
+  const currentUser = user(c, "admin");
+  const targetId = integer(c.req.param("id"), "cliente");
+  const d = await body(c), db = c.get("db");
+  const cat = String(d.categoria ?? d.status ?? "ATIVO").toUpperCase() === "LEAD" ? "LEAD" : "ATIVO";
+  const dbStatus = cat === "LEAD" ? "lead" : "active";
+  let cu = await db.one("SELECT id, user_id FROM customers WHERE id=$1 AND deleted_at IS NULL", [targetId]);
+  if (!cu) {
+    cu = await db.one("SELECT id, user_id FROM customers WHERE user_id=$1 AND deleted_at IS NULL", [targetId]);
+  }
+  if (!cu) return fail(404, "Cliente n\xE3o encontrado.");
+  await db.query("UPDATE customers SET status=$1, updated_at=now() WHERE id=$2", [dbStatus, cu.id]);
+  await logActivity(db, currentUser.id, "customer_category_updated", "App\\Models\\Customer", cu.id, `Cliente #${cu.id} movido para ${cat}.`, c.req);
+  return done(c, { message: `Cliente movido para ${cat}.`, categoria: cat, status: cat === "LEAD" ? "Lead" : "Ativo" });
+});
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
     employees: "SELECT e.id, u.name, u.email, e.position, e.department, e.status FROM employees e JOIN users u ON u.id=e.user_id WHERE e.deleted_at IS NULL",
@@ -10454,20 +10469,96 @@ commerce.get("/admin/tec/orders", async (c) => {
   const db = c.get("db");
   try {
     const orders = await db.query(
-      "SELECT o.*, cu.trade_name, cu.company_name, u.name as user_name, u.email as user_email FROM orders o LEFT JOIN customers cu ON cu.id = o.customer_id LEFT JOIN users u ON u.id = cu.user_id WHERE o.business_unit_id = 1 OR o.business_unit_id IS NULL ORDER BY o.id DESC LIMIT 200"
+      "SELECT o.*, cu.trade_name, cu.company_name, cu.phone as customer_phone, u.name as user_name, u.email as user_email, u.phone as user_phone FROM orders o LEFT JOIN customers cu ON cu.id = o.customer_id LEFT JOIN users u ON u.id = cu.user_id WHERE o.business_unit_id = 1 OR o.business_unit_id IS NULL ORDER BY o.id DESC LIMIT 200"
     );
-    const formatted = orders.map(o => ({
-      id: o.id,
-      numero: o.number || ("PED-" + String(o.id).padStart(5, '0')),
-      cliente: o.trade_name || o.company_name || o.user_name || "Cliente Particular",
-      total: "AOA " + Number(o.total || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      status: (o.status || "Pendente").charAt(0).toUpperCase() + (o.status || "Pendente").slice(1),
-      data: o.created_at ? new Date(o.created_at).toLocaleString('pt-PT') : "—"
-    }));
+    const orderIds = orders.map((o) => o.id).filter((id) => Number.isFinite(Number(id)));
+    const itemsByOrder = {};
+    if (orderIds.length > 0) {
+      const items = await db.query(`SELECT i.*, p.name as product_name, p.sku FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id IN (${orderIds.map((id) => Number(id)).join(",")}) ORDER BY i.id`);
+      for (const item of items) {
+        itemsByOrder[item.order_id] = itemsByOrder[item.order_id] || [];
+        itemsByOrder[item.order_id].push({
+          id: item.id,
+          product_id: item.product_id,
+          name: item.product_name || item.description || "Produto RACHI Tec",
+          sku: item.sku || "",
+          quantity: Number(item.quantity || 1),
+          unit_price: Number(item.unit_price || 0),
+          total: Number(item.total || (Number(item.unit_price || 0) * Number(item.quantity || 1)))
+        });
+      }
+    }
+    const statusLabels = { pending: "Pendente", confirmed: "Confirmado", processing: "Em Separa\xE7\xE3o", shipped: "Enviado", delivered: "Entregue", cancelled: "Cancelado" };
+    const payLabels = { pending: "Pendente", paid: "Pago", refunded: "Reembolsado" };
+    const formatted = orders.map((o) => {
+      const st = String(o.status || "pending").toLowerCase();
+      const ps = String(o.payment_status || "pending").toLowerCase();
+      return {
+        id: o.id,
+        numero: o.number || ("PED-" + String(o.id).padStart(5, "0")),
+        cliente: o.trade_name || o.company_name || o.user_name || "Cliente Particular",
+        email: o.user_email || "",
+        telefone: o.customer_phone || o.user_phone || "",
+        total: "AOA " + Number(o.total || 0).toLocaleString("pt-AO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        total_raw: Number(o.total || 0),
+        status: statusLabels[st] || (st.charAt(0).toUpperCase() + st.slice(1)),
+        status_key: st,
+        payment_status: payLabels[ps] || "Pendente",
+        payment_status_key: ps,
+        notes: o.notes || "",
+        shipping_address: o.shipping_address || "",
+        items: itemsByOrder[o.id] || [],
+        data: o.created_at ? new Date(o.created_at).toLocaleString("pt-PT") : "\u2014"
+      };
+    });
     return c.json({ orders: formatted });
-  } catch(e) {
+  } catch (e) {
     return c.json({ orders: [] });
   }
+});
+commerce.post("/admin/tec/orders/:id/status", async (c) => {
+  const currentUser = user(c, "admin");
+  const orderId = integer(c.req.param("id"), "pedido");
+  const d = await body(c), db = c.get("db");
+  const allowedStatus = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
+  const allowedPay = ["pending", "paid", "refunded"];
+  const nextStatus = d.status ? choice(String(d.status).toLowerCase(), allowedStatus) : null;
+  const nextPay = d.payment_status ? choice(String(d.payment_status).toLowerCase(), allowedPay) : null;
+  if (!nextStatus && !nextPay) return fail(422, "Informe o estado do pedido ou pagamento.");
+
+  const updated = await db.transaction(async () => {
+    const existing = await db.one("SELECT * FROM orders WHERE id=$1", [orderId]);
+    if (!existing) return fail(404, "Pedido n\xE3o encontrado.");
+    const finalStatus = nextStatus || existing.status || "pending";
+    const finalPay = nextPay || existing.payment_status || "pending";
+    if (finalStatus === "cancelled" && existing.status !== "cancelled") {
+      const items = await db.query("SELECT product_id, quantity FROM order_items WHERE order_id=$1", [orderId]);
+      for (const it of items) {
+        if (it.product_id && Number(it.quantity) > 0) {
+          await db.query("UPDATE products SET stock_quantity=stock_quantity+$1, updated_at=now() WHERE id=$2", [Number(it.quantity), it.product_id]);
+        }
+      }
+    }
+    const row = await db.one(
+      "UPDATE orders SET status=$1, payment_status=$2, updated_at=now() WHERE id=$3 RETURNING *",
+      [finalStatus, finalPay, orderId]
+    );
+    return row;
+  });
+
+  const statusLabels = { pending: "Pendente", confirmed: "Confirmado", processing: "Em Separa\xE7\xE3o", shipped: "Enviado", delivered: "Entregue", cancelled: "Cancelado" };
+  const payLabels = { pending: "Pendente", paid: "Pago", refunded: "Reembolsado" };
+  await logActivity(db, currentUser.id, "order_status_updated", "App\\Models\\Order", orderId, `Pedido #${updated.number || orderId} atualizado para ${statusLabels[updated.status] || updated.status} (Pagamento: ${payLabels[updated.payment_status] || updated.payment_status}).`, c.req);
+  return done(c, {
+    message: `Pedido atualizado para ${statusLabels[updated.status] || updated.status}!`,
+    order: {
+      id: updated.id,
+      status: statusLabels[updated.status] || updated.status,
+      status_key: updated.status,
+      payment_status: payLabels[updated.payment_status] || updated.payment_status,
+      payment_status_key: updated.payment_status
+    }
+  });
 });
 
 commerce.get("/api/orders", async (c) => {

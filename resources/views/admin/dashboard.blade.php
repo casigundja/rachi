@@ -2975,6 +2975,35 @@ html.dark .panze-hdr-pill {
               </div>
 
               <div class="sc2">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Anexos &amp; Arte Final</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Arquivos, artes gráficas e comprovativos vinculados ao protocolo.</p>
+                  </div>
+                  <label class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                    <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                    <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Arquivo'"></span>
+                    <input type="file" class="hidden" :disabled="uploadingRequestFile" @change="uploadRequestFile(selectedRequest, $event)">
+                  </label>
+                </div>
+                <div class="space-y-2" x-show="selectedRequest.files && selectedRequest.files.length > 0">
+                  <template x-for="f in (selectedRequest.files || [])" :key="f.id">
+                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <i data-lucide="file-text" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8] shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate" x-text="f.name"></span>
+                      </div>
+                      <a :href="'/api/files/' + f.id" target="_blank"
+                         class="px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:bg-blue-50 transition shrink-0">
+                        Descarregar
+                      </a>
+                    </div>
+                  </template>
+                </div>
+                <p x-show="!selectedRequest.files || selectedRequest.files.length === 0" class="text-xs text-slate-400">Nenhum anexo enviado para esta solicitação ainda.</p>
+              </div>
+
+              <div class="sc2">
                 <div class="flex items-center justify-between gap-3 mb-4">
                   <div>
                     <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Conversa com o cliente</h3>
@@ -4566,14 +4595,38 @@ html.dark .panze-hdr-pill {
             <button @click="tecOrderStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                     type="button"
                     :class="tecOrderStatusTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
               Todos (<span x-text="tecOrders.length"></span>)
             </button>
-            <button @click="tecOrderStatusTab = 'Pago'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+            <button @click="tecOrderStatusTab = 'pending'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                     type="button"
-                    :class="tecOrderStatusTab === 'Pago' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                    :class="tecOrderStatusTab === 'pending' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+              Pendentes
+            </button>
+            <button @click="tecOrderStatusTab = 'paid'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                    type="button"
+                    :class="tecOrderStatusTab === 'paid' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
               Pagos
+            </button>
+            <button @click="tecOrderStatusTab = 'shipping'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                    type="button"
+                    :class="tecOrderStatusTab === 'shipping' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+              Em Envio
+            </button>
+            <button @click="tecOrderStatusTab = 'delivered'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                    type="button"
+                    :class="tecOrderStatusTab === 'delivered' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+              Entregues
+            </button>
+            <button @click="tecOrderStatusTab = 'cancelled'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                    type="button"
+                    :class="tecOrderStatusTab === 'cancelled' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+              Cancelados
             </button>
           </div>
 
@@ -4616,12 +4669,20 @@ html.dark .panze-hdr-pill {
                       <span class="text-slate-500 text-xs font-medium" x-text="o.data"></span>
                     </td>
                     <td>
-                      <span class="badge2 s-ativo" x-text="o.status"></span>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
+                              :class="(o.status_key==='delivered' || o.status_key==='confirmed') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40' : (o.status_key==='cancelled' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/40' : (o.status_key==='pending' ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40'))"
+                              x-text="o.status"></span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                              :class="o.payment_status_key==='paid' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-white/5 text-slate-500'"
+                              x-text="o.payment_status || 'Pendente'"></span>
+                      </div>
                     </td>
                     <td class="text-right">
-                      <button type="button" @click="showAlert('info', 'Pedido', 'Visualização do pedido ' + o.numero)" 
-                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
-                        <span>Detalhes</span>
+                      <button type="button" @click="openOrderModal(o)" 
+                              class="bap cursor-pointer text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Gerir Pedido</span>
                       </button>
                     </td>
                   </tr>
@@ -6307,7 +6368,7 @@ html.dark .panze-hdr-pill {
     <div x-show="showCreatePrintModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreatePrintModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
@@ -6384,7 +6445,7 @@ html.dark .panze-hdr-pill {
     <div x-show="showCreateCourseModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateCourseModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -6464,6 +6525,81 @@ html.dark .panze-hdr-pill {
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- MODAL 14: GESTÃO DE PEDIDO DE VENDA (RACHI TEC) -->
+    <div x-show="selectedOrderModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
+      <div @click="selectedOrderModal = null" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0] rounded-t-3xl"></div>
+        <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-mono text-xs font-black px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8]" x-text="selectedOrderModal?.numero"></span>
+              <span class="text-xs text-slate-400 font-semibold" x-text="selectedOrderModal?.data"></span>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1.5" style="font-family:Outfit" x-text="selectedOrderModal?.cliente"></h3>
+            <p class="text-xs text-slate-500 mt-0.5" x-text="[selectedOrderModal?.email, selectedOrderModal?.telefone].filter(Boolean).join(' • ') || 'Compra na Loja RACHI Tec'"></p>
+          </div>
+          <button type="button" @click="selectedOrderModal = null" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="space-y-5">
+          <!-- ITENS DO PEDIDO -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Itens do Pedido</div>
+            <div class="rounded-2xl border border-slate-200/80 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5 overflow-hidden">
+              <template x-for="it in (selectedOrderModal?.items || [])" :key="it.id">
+                <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-50/60 dark:bg-white/[0.02]">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 dark:text-white" x-text="it.name"></div>
+                    <div class="text-[11px] text-slate-400 font-mono" x-text="(it.sku ? it.sku + ' • ' : '') + it.quantity + 'x AOA ' + Number(it.unit_price || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
+                  </div>
+                  <div class="font-black text-xs text-slate-900 dark:text-white whitespace-nowrap" style="font-family:Outfit" x-text="'AOA ' + Number(it.total || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
+                </div>
+              </template>
+              <div x-show="!selectedOrderModal?.items || selectedOrderModal.items.length === 0" class="px-4 py-4 text-xs text-slate-400 text-center">
+                Detalhes dos itens indisponíveis para este pedido.
+              </div>
+            </div>
+          </div>
+
+          <!-- TOTAL & PAGAMENTO -->
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
+            <div>
+              <div class="text-[11px] font-bold text-slate-400 uppercase">Valor Total do Pedido</div>
+              <div class="text-xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="selectedOrderModal?.total"></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" :disabled="updatingOrderStatus" @click="updateOrderStatus(selectedOrderModal, { payment_status: selectedOrderModal?.payment_status_key === 'paid' ? 'pending' : 'paid' })"
+                      class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer border"
+                      :class="selectedOrderModal?.payment_status_key === 'paid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' : 'bg-[#f5a800] text-slate-950 border-[#f5a800]'">
+                <span x-text="selectedOrderModal?.payment_status_key === 'paid' ? '✓ Pagamento Confirmado' : 'Marcar como Pago'"></span>
+              </button>
+              <button type="button" @click="openOrderWhatsApp(selectedOrderModal)"
+                      class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ETAPAS DE ENTREGA -->
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Estado do Pedido &amp; Entrega</div>
+            <div class="flex flex-wrap gap-2">
+              <template x-for="st in [{k:'pending',l:'Pendente'},{k:'confirmed',l:'Confirmado'},{k:'processing',l:'Em Separação'},{k:'shipped',l:'Enviado'},{k:'delivered',l:'Entregue'},{k:'cancelled',l:'Cancelado'}]" :key="st.k">
+                <button type="button" :disabled="updatingOrderStatus" @click="updateOrderStatus(selectedOrderModal, { status: st.k })"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer"
+                        :class="selectedOrderModal?.status_key === st.k ? (st.k === 'cancelled' ? 'bg-rose-600 text-white border-rose-600' : 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs') : 'bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-[#0050f0]'"
+                        x-text="st.l"></button>
+              </template>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -7815,6 +7951,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     editingProductId: null,
     editingCourseId: null,
     editingPrintId: null,
+    selectedOrderModal: null,
+    updatingOrderStatus: false,
+    uploadingRequestFile: false,
     requestQuoteForm: { amount: '', valid_until: '', notes: '', isSubmitting: false },
     editingTemplateId: null,
     activeProductTemplate: 'clear',
@@ -8512,12 +8651,25 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.openResetPasswordModal(userObj);
     },
 
-    toggleClientCategory(c) {
+    async toggleClientCategory(c) {
       const isLead = (c.categoria === 'LEAD' || c.status === 'Lead');
-      c.categoria = isLead ? 'ATIVO' : 'LEAD';
+      const nextCat = isLead ? 'ATIVO' : 'LEAD';
+      c.categoria = nextCat;
       c.status = isLead ? 'Ativo' : 'Lead';
       c.sk = isLead ? 'ativo' : 'lead';
-      this.showAlert('info', 'Categoria Atualizada', `${c.nome} foi movido para ${c.categoria}.`);
+      try {
+        await fetch(`/admin/customers/${c.id}/category`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({ categoria: nextCat })
+        });
+      } catch (e) {}
+      this.showAlert('success', 'Categoria Atualizada', `${c.nome} foi movido para ${c.categoria}.`);
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
@@ -8618,7 +8770,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
-    openReq(r) {
+    async openReq(r) {
       this.selectedRequest = r;
       this.adminReplyDraft = '';
       this.requestQuoteForm = {
@@ -8629,6 +8781,102 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       };
       this.currentPage = 'solicitacoes';
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      try {
+        const res = await fetch(`/api/requests/${r.id}`, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.files)) {
+            r.files = data.files;
+            if (this.selectedRequest && this.selectedRequest.id === r.id) {
+              this.selectedRequest = Object.assign({}, this.selectedRequest, { files: data.files });
+            }
+          }
+        }
+      } catch (e) {}
+    },
+
+    async uploadRequestFile(req, evt) {
+      const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+      if (!file || !req || !req.id) return;
+      this.uploadingRequestFile = true;
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const res = await fetch(`/api/requests/${req.id}/files`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: fd
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.file) {
+          this.showAlert('error', 'Erro no envio', (data && data.message) || 'Não foi possível enviar o arquivo.');
+          return;
+        }
+        const nextFiles = [...(req.files || []), data.file];
+        req.files = nextFiles;
+        if (this.selectedRequest && this.selectedRequest.id === req.id) {
+          this.selectedRequest = Object.assign({}, this.selectedRequest, { files: nextFiles });
+        }
+        this.showAlert('success', 'Arquivo Anexado', `'${file.name}' foi anexado à solicitação.`);
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao enviar o anexo.');
+      } finally {
+        this.uploadingRequestFile = false;
+        if (evt && evt.target) evt.target.value = '';
+      }
+    },
+
+    openOrderModal(o) {
+      this.selectedOrderModal = o;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openOrderWhatsApp(o) {
+      if (!o) return;
+      const rawPhone = String(o.telefone || '').replace(/[^0-9]/g, '');
+      if (rawPhone.length < 9) {
+        this.showAlert('warning', 'Sem WhatsApp registado', 'Este pedido não possui um número de telefone válido.');
+        return;
+      }
+      const waNum = rawPhone.startsWith('244') ? rawPhone : ('244' + rawPhone);
+      const msg = encodeURIComponent(`Olá ${o.cliente || ''}! Sobre o seu pedido ${o.numero} (${o.total}) na RACHI Tec, gostaríamos de confirmar os detalhes de entrega.`);
+      window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
+    },
+
+    async updateOrderStatus(order, payload) {
+      if (!order || !order.id || this.updatingOrderStatus) return;
+      this.updatingOrderStatus = true;
+      try {
+        const res = await fetch(`/admin/tec/orders/${order.id}/status`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.order) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível atualizar o pedido.');
+          return;
+        }
+        Object.assign(order, data.order);
+        if (this.selectedOrderModal && this.selectedOrderModal.id === order.id) {
+          this.selectedOrderModal = Object.assign({}, this.selectedOrderModal, data.order);
+        }
+        this.showAlert('success', 'Pedido Atualizado', data.message || 'Estado do pedido atualizado!');
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao atualizar o pedido.');
+      } finally {
+        this.updatingOrderStatus = false;
+      }
     },
 
     extractPrintSummary(r) {
@@ -10488,7 +10736,13 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     get filteredTecOrders() {
       let list = this.tecOrders || [];
       if (this.tecOrderStatusTab && this.tecOrderStatusTab !== 'all') {
-        list = list.filter(o => o.status === this.tecOrderStatusTab);
+        if (this.tecOrderStatusTab === 'paid') {
+          list = list.filter(o => o.payment_status_key === 'paid' || o.status === 'Pago');
+        } else if (this.tecOrderStatusTab === 'shipping') {
+          list = list.filter(o => ['confirmed', 'processing', 'shipped'].includes(o.status_key));
+        } else {
+          list = list.filter(o => (o.status_key || '').toLowerCase() === this.tecOrderStatusTab || (o.status || '').toLowerCase() === this.tecOrderStatusTab);
+        }
       }
       if (this.tecOrderSearch && this.tecOrderSearch.trim()) {
         const q = this.tecOrderSearch.toLowerCase().trim();
