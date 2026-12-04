@@ -11095,13 +11095,17 @@ var pages = {
   "/parceiros": "partners", "/parceiros.html": "partners", "/partners": "partners", "/partners.html": "partners",
   "/depoimentos": "testimonials", "/depoimentos.html": "testimonials", "/testimonials": "testimonials", "/testimonials.html": "testimonials",
   "/etica": "ethics", "/etica.html": "ethics", "/ethics": "ethics", "/ethics.html": "ethics",
+  "/privacidade": "privacy", "/privacidade.html": "privacy", "/privacy": "privacy",
+  "/termos": "terms", "/termos.html": "terms", "/terms": "terms",
+  "/cookies": "cookies", "/cookies.html": "cookies",
+  "/reclamacoes-e-denuncia": "complaints", "/reclamacoes-e-denuncia.html": "complaints",
   "/contacto": "contact", "/contacto.html": "contact", "/contato": "contact", "/contato.html": "contact", "/contact": "contact", "/contact.html": "contact",
   "/tec": "tec", "/tec.html": "tec",
   "/print": "print", "/print.html": "print",
   "/academy": "academy", "/academy.html": "academy",
   "/capital": "capital", "/capital.html": "capital",
   "/academy/login": "academy-login", "/academy-login": "academy-login", "/academy-login.html": "academy-login", "/academy/matricula": "academy-login",
-  "/aluno-dashboard": "aluno-dashboard", "/aluno-dashboard.html": "aluno-dashboard", "/dashboard-aluno": "aluno-dashboard", "/aluno": "aluno-dashboard", "/academy/dashboard": "aluno-dashboard",
+  "/aluno-dashboard": "aluno-dashboard", "/aluno-dashboard.html": "aluno-dashboard", "/dashboard-aluno": "aluno-dashboard", "/aluno": "aluno-dashboard", "/academy/dashboard": "aluno-dashboard", "/dashboard": "aluno-dashboard",
   "/admin-dashboard": "admin-dashboard", "/admin/dashboard": "admin-dashboard", "/admin-dashboard.html": "admin-dashboard",
   "/cliente-dashboard": "cliente-dashboard", "/cliente-dashboard.html": "cliente-dashboard",
   "/cliente/dashboard": "cliente-dashboard", "/cliente": "cliente-dashboard",
@@ -11170,6 +11174,12 @@ var index_default = {
       if (path === "/carrinho" || path === "/checkout") return html(cartPage());
       if (/^\/(tec|print|capital)\/(servicos|produtos)$/.test(path)) return html(catalogPage(path.endsWith("produtos") ? "products" : "services"));
       if (/^\/solucoes\/(tec|print|academy|capital)$/.test(path)) return Response.redirect(new URL("/" + path.split("/")[2], url).toString(), 302);
+      if (["/diferencial", "/o-nosso-diferencial", "/sobre/diferencial"].includes(path)) return Response.redirect(new URL("/#diferencial", url).toString(), 302);
+      if (["/missao", "/visao", "/valores", "/identidade", "/missao-visao-valores"].includes(path)) return Response.redirect(new URL("/#missao", url).toString(), 302);
+      if (["/formacoes", "/formacao", "/cursos", "/curso"].includes(path)) return Response.redirect(new URL("/academy", url).toString(), 302);
+      if (path === "/reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia", url).toString(), 302);
+      if (path === "/livro-de-reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=reclamacao", url).toString(), 302);
+      if (["/denuncia", "/denuncias", "/canal-de-denuncia"].includes(path)) return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=denuncia", url).toString(), 302);
       if (/^\/cliente\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/solicitacoes", url).toString(), 302);
       if (/^\/cliente\/pedidos\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/pedidos", url).toString(), 302);
       if (/^\/funcionario\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/dashboard#solicitacoes", url).toString(), 302);

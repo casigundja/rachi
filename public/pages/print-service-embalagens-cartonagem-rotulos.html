@@ -1,0 +1,3349 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta name="csrf-token" content="">
+    <link rel="stylesheet" href="/toast.css">
+    <script src="/toast.js"></script>
+    <script src="/auth-session.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embalagens, Cartonagem, Sacolas &amp; Rótulos — RACHI Print (Gráfica &amp; Produção)</title>
+    <meta name="description" content="Produção de embalagens em cartonagem, caixas rígidas personalizadas, sacolas corporativas e rótulos adesivos em alta definição.">
+
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261201-1">
+    <!-- Alpine.js -->
+    <script defer src="/libs/alpine.js"></script>
+    <!-- Lucide Icons -->
+    <script src="/libs/lucide.js"></script>
+
+    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('rachi_theme');
+            if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+
+        window.toggleRachiTheme = function() {
+            var isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('rachi_theme', isDark ? 'dark' : 'light');
+            window.dispatchEvent(new CustomEvent('rachi-theme-changed', { detail: { dark: isDark } }));
+            return isDark;
+        };
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'rachi_theme') {
+                if (e.newValue === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+                window.dispatchEvent(new CustomEvent('rachi-theme-changed', { detail: { dark: e.newValue === 'dark' } }));
+            }
+        });
+    </script>
+
+    <link rel="stylesheet" href="/css/site.css?v=1790340043">
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; }
+        section[id], div[id] { scroll-margin-top: 95px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #0b1a2e;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html.dark body {
+            background-color: #080c16;
+            color: #f8fafc;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* HEADER THEME SYSTEM (LIGHT & DARK MODES) */
+        .site-header {
+            position: fixed !important;
+            top: 0 !important; left: 0 !important; right: 0 !important;
+            z-index: 1030 !important;
+            width: 100% !important;
+            transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        backdrop-filter 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        /* 1. DARK MODE (html.dark) */
+        html.dark .site-header {
+            background: rgba(7, 19, 38, 0.94) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35) !important;
+        }
+        html.dark .site-header.header-scrolled {
+            background: rgba(7, 19, 38, 0.98) !important;
+            box-shadow: 0 6px 35px rgba(0, 0, 0, 0.5) !important;
+        }
+        html.dark .site-header .brand-logo-box {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+        html.dark .site-header .brand-logo-text {
+            color: #ffffff !important;
+        }
+        html.dark .site-header .brand-subtitle {
+            color: #94a3b8 !important;
+        }
+        html.dark .site-header .main-nav-capsule {
+            display: flex; align-items: center; gap: 0.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 9999px; padding: 0.3rem 0.5rem;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        html.dark .site-header .main-nav-capsule .nav-link {
+            position: relative; font-size: 0.88rem; font-weight: 500;
+            color: rgba(255, 255, 255, 0.8) !important;
+            padding: 0.45rem 0.9rem !important; border-radius: 9999px;
+            white-space: nowrap; text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        html.dark .site-header .main-nav-capsule .nav-link:hover {
+            color: #ffffff !important; background: rgba(255, 255, 255, 0.08);
+        }
+        html.dark .site-header .main-nav-capsule .nav-link.active {
+            color: #f5a800 !important;
+            background: rgba(245, 168, 0, 0.2);
+            border: 1px solid rgba(245, 168, 0, 0.4);
+            box-shadow: 0 2px 8px rgba(245, 168, 0, 0.2);
+            font-weight: 700;
+        }
+        html.dark .site-header .theme-toggle-btn {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #f8fafc !important;
+        }
+        html.dark .site-header .mobile-menu-btn {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        /* 2. LIGHT MODE (html:not(.dark)) */
+        html:not(.dark) .site-header {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border-bottom: 1px solid rgba(11, 26, 46, 0.08) !important;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.06) !important;
+        }
+        html:not(.dark) .site-header.header-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.1) !important;
+        }
+        html:not(.dark) .site-header .brand-logo-box {
+            background: rgba(11, 26, 46, 0.04) !important;
+            border: 1px solid rgba(11, 26, 46, 0.08) !important;
+        }
+        html:not(.dark) .site-header .brand-logo-text {
+            color: #071326 !important;
+        }
+        html:not(.dark) .site-header .brand-subtitle {
+            color: #64748b !important;
+        }
+        html:not(.dark) .site-header .main-nav-capsule {
+            display: flex; align-items: center; gap: 0.25rem;
+            background: rgba(11, 26, 46, 0.04);
+            border: 1px solid rgba(11, 26, 46, 0.08);
+            border-radius: 9999px; padding: 0.3rem 0.5rem;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+        html:not(.dark) .site-header .main-nav-capsule .nav-link {
+            font-size: 0.88rem; font-weight: 600;
+            color: #0b1a2e !important;
+            padding: 0.45rem 0.9rem !important; border-radius: 9999px;
+            white-space: nowrap; text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        html:not(.dark) .site-header .main-nav-capsule .nav-link:hover {
+            color: #d97706 !important; background: rgba(245, 168, 0, 0.08);
+        }
+        html:not(.dark) .site-header .main-nav-capsule .nav-link.active {
+            color: #d97706 !important;
+            background: rgba(245, 168, 0, 0.12);
+            border: 1px solid rgba(245, 168, 0, 0.3);
+            font-weight: 700;
+        }
+        html:not(.dark) .site-header .theme-toggle-btn {
+            background: rgba(11, 26, 46, 0.04) !important;
+            border: 1px solid rgba(11, 26, 46, 0.08) !important;
+            color: #0b1a2e !important;
+        }
+        html:not(.dark) .site-header .mobile-menu-btn {
+            color: #0b1a2e !important;
+            background: rgba(11, 26, 46, 0.05) !important;
+            border: 1px solid rgba(11, 26, 46, 0.08) !important;
+        }
+        html:not(.dark) .site-header .header-dropdown {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+        }
+        html:not(.dark) .site-header .header-dropdown a {
+            color: #334155 !important;
+        }
+        html:not(.dark) .site-header .header-dropdown a:hover {
+            background-color: #f8fafc !important;
+        }
+
+        .dropdown-title {
+            color: #0b1a2e;
+            transition: color 0.2s ease;
+        }
+        html.dark .dropdown-title {
+            color: #f8fafc !important;
+        }
+        .dropdown-desc {
+            color: #64748b;
+            transition: color 0.2s ease;
+        }
+        html.dark .dropdown-desc {
+            color: #94a3b8 !important;
+        }
+
+        .btn-cta-amber {
+            background: linear-gradient(135deg, #f5a800 0%, #e08b00 100%);
+            color: #080c16;
+            font-weight: 700;
+            border-radius: 9999px;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.8125rem;
+            box-shadow: 0 4px 15px rgba(245, 168, 0, 0.35);
+            transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            text-decoration: none;
+        }
+        .btn-cta-amber:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(245, 168, 0, 0.5);
+            color: #050d1a;
+        }
+        .header-theme-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+        html:not(.dark) .header-theme-pill {
+            background: rgba(15, 23, 42, 0.04) !important;
+            border: 1px solid rgba(15, 23, 42, 0.10) !important;
+            color: #0f172a !important;
+        }
+        html:not(.dark) .header-theme-pill:hover {
+            background: rgba(245, 158, 11, 0.12) !important;
+            border-color: rgba(217, 119, 6, 0.35) !important;
+            color: #b45309 !important;
+        }
+        html.dark .header-theme-pill {
+            background: rgba(255, 255, 255, 0.07) !important;
+            border: 1px solid rgba(251, 191, 36, 0.32) !important;
+            color: #fbbf24 !important;
+        }
+        html.dark .header-theme-pill:hover {
+            background: rgba(251, 191, 36, 0.16) !important;
+            border-color: #fbbf24 !important;
+            color: #fef08a !important;
+        }
+        html:not(.dark) .header-theme-pill .icon-for-light { display: block !important; }
+        html:not(.dark) .header-theme-pill .icon-for-dark { display: none !important; }
+        html.dark .header-theme-pill .icon-for-light { display: none !important; }
+        html.dark .header-theme-pill .icon-for-dark { display: block !important; }
+    
+        @media (max-width: 1023px) {
+            .site-header .main-nav-capsule, html.dark .site-header .main-nav-capsule, html:not(.dark) .site-header .main-nav-capsule { display: none !important; }
+        }
+
+        @media (max-width: 640px) {
+            .site-header .brand-logo-box { display: none !important; }
+            .site-header .brand-logo-text { font-size: 1rem !important; }
+            .site-header .brand-subtitle { font-size: 8.5px !important; }
+        }
+</style>
+    <link rel="stylesheet" href="/css/print-services.css?v=20261011-2">
+
+    <!-- Alpine Store & Global Modal Logic (Loaded before body parsing) -->
+    <script>
+        function printServiceStudio() {
+            return {
+                mobileMenuOpen: false, 
+                solutionsOpen: false, 
+                activeModalImage: null,
+                activeModalTitle: '',
+                activeModalDesc: '',
+                activeModalTag: '',
+                showQuoteModal: false,
+                quoteProduct: '',
+                quoteCategory: "Embalagens, Cartonagem, Sacolas \u0026 R\u00f3tulos",
+                quoteServiceSlug: "embalagens-cartonagem-rotulos",
+                quoteSubmitting: false,
+                quoteSuccess: false,
+                quoteProtocol: '',
+                quoteErrorMsg: '',
+                quoteForm: {
+                    name: '',
+                    empresa: '',
+                    phone: '',
+                    email: '',
+                    quantidade: '',
+                    prazo: 'padrao',
+                    message: ''
+                },
+                openModal: function(img, title, desc, tag) {
+                    this.activeModalImage = img;
+                    this.activeModalTitle = title;
+                    this.activeModalDesc = desc;
+                    this.activeModalTag = tag;
+                    document.body.style.overflow = 'hidden';
+                    this.$nextTick(function() {
+                        if (window.lucide) window.lucide.createIcons();
+                    });
+                },
+                closeModal: function() {
+                    this.activeModalImage = null;
+                    if (!this.showQuoteModal) {
+                        document.body.style.overflow = '';
+                    }
+                },
+                openQuoteModal: function(productName) {
+                    this.quoteProduct = productName || "Embalagens, Cartonagem, Sacolas \u0026 R\u00f3tulos";
+                    this.quoteSubmitting = false;
+                    this.quoteSuccess = false;
+                    this.quoteErrorMsg = '';
+                    this.quoteProtocol = '';
+                    this.showQuoteModal = true;
+                    document.body.style.overflow = 'hidden';
+
+                    // Update DOM fallback inputs
+                    var titleEl = document.getElementById('modal-quote-product-display');
+                    if (titleEl) titleEl.textContent = this.quoteProduct;
+                    var prodInput = document.getElementById('modal-quote-product-input');
+                    if (prodInput) prodInput.value = this.quoteProduct;
+
+                    var formBox = document.getElementById('quote-modal-form-content');
+                    if (formBox) formBox.style.display = 'block';
+                    var successBox = document.getElementById('quote-modal-success-content');
+                    if (successBox) successBox.style.display = 'none';
+
+                    this.$nextTick(function() {
+                        if (window.lucide) window.lucide.createIcons();
+                    });
+                },
+                closeQuoteModal: function() {
+                    this.showQuoteModal = false;
+                    var modalEl = document.getElementById('rachi-quote-modal');
+                    if (modalEl) modalEl.style.display = 'none';
+                    if (!this.activeModalImage) {
+                        document.body.style.overflow = '';
+                    }
+                },
+                submitQuote: async function() {
+                    if (this.quoteSubmitting || this.quoteSuccess) return;
+                    if (!this.quoteForm.name || !this.quoteForm.email || !this.quoteForm.phone) {
+                        this.quoteErrorMsg = 'Por favor preencha os campos obrigatórios (Nome, E-mail e Telefone).';
+                        return;
+                    }
+                    this.quoteSubmitting = true;
+                    this.quoteErrorMsg = '';
+
+                    try {
+                        var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                        var token = csrfMeta ? csrfMeta.getAttribute('content') : '';
+                        var res = await fetch('/print/solicitar-cotacao', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': token
+                            },
+                            body: JSON.stringify({
+                                name: this.quoteForm.name,
+                                empresa: this.quoteForm.empresa,
+                                phone: this.quoteForm.phone,
+                                email: this.quoteForm.email,
+                                produto: this.quoteProduct,
+                                linha: this.quoteCategory,
+                                service_slug: this.quoteServiceSlug,
+                                quantidade: this.quoteForm.quantidade,
+                                prazo: this.quoteForm.prazo,
+                                message: this.quoteForm.message
+                            })
+                        });
+
+                        var data = await res.json();
+                        if (res.ok && data.success) {
+                            this.quoteSuccess = true;
+                            this.quoteProtocol = data.protocol;
+                            var protoEl = document.getElementById('quote-protocol-display');
+                            if (protoEl) protoEl.textContent = data.protocol;
+                            var prodSuccessEl = document.getElementById('quote-success-product-display');
+                            if (prodSuccessEl) prodSuccessEl.textContent = this.quoteProduct;
+                            var formBox = document.getElementById('quote-modal-form-content');
+                            if (formBox) formBox.style.display = 'none';
+                            var successBox = document.getElementById('quote-modal-success-content');
+                            if (successBox) successBox.style.display = 'block';
+
+                            if (window.toast) {
+                                window.toast.success(data.message || 'Solicitação registada com sucesso!');
+                            }
+                        } else {
+                            this.quoteErrorMsg = data.message || (data.errors ? Object.values(data.errors).flat().join(', ') : 'Erro ao processar solicitação. Tente novamente.');
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        this.quoteErrorMsg = 'Erro de comunicação com o servidor. Verifique a sua ligação.';
+                    } finally {
+                        this.quoteSubmitting = false;
+                        this.$nextTick(function() {
+                            if (window.lucide) window.lucide.createIcons();
+                        });
+                    }
+                },
+                requestProduct: function(prodName) {
+                    this.openQuoteModal(prodName);
+                },
+                init: function() {
+                    window.rachiPrintServiceInstance = this;
+                    var self = this;
+                    window.rachiOpenQuote = function(name) { self.openQuoteModal(name); };
+
+                    var params = new URLSearchParams(window.location.search);
+                    var prod = params.get('produto');
+                    if (prod) {
+                        this.$nextTick(function() {
+                            self.openQuoteModal(decodeURIComponent(prod));
+                        });
+                    }
+                }
+            };
+        }
+
+        window.printServiceStudio = printServiceStudio;
+        document.addEventListener('alpine:init', function() {
+            if (window.Alpine) {
+                Alpine.data('printServiceStudio', printServiceStudio);
+            }
+        });
+
+        window.rachiOpenQuoteModal = function(productName) {
+            productName = productName || "Embalagens, Cartonagem, Sacolas \u0026 R\u00f3tulos";
+            if (window.rachiPrintServiceInstance && typeof window.rachiPrintServiceInstance.openQuoteModal === 'function') {
+                window.rachiPrintServiceInstance.openQuoteModal(productName);
+                return false;
+            }
+            try {
+                var bodyEl = document.querySelector('body[x-data]');
+                if (bodyEl && window.Alpine) {
+                    var d = Alpine.$data(bodyEl);
+                    if (d && typeof d.openQuoteModal === 'function') {
+                        d.openQuoteModal(productName);
+                        return false;
+                    }
+                }
+            } catch(e) {}
+
+            var modalEl = document.getElementById('rachi-quote-modal');
+            if (modalEl) {
+                modalEl.removeAttribute('x-cloak');
+                modalEl.style.display = 'flex';
+                var titleEl = document.getElementById('modal-quote-product-display');
+                if (titleEl) titleEl.textContent = productName;
+                var prodInput = document.getElementById('modal-quote-product-input');
+                if (prodInput) prodInput.value = productName;
+                var formBox = document.getElementById('quote-modal-form-content');
+                if (formBox) formBox.style.display = 'block';
+                var successBox = document.getElementById('quote-modal-success-content');
+                if (successBox) successBox.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            }
+            return false;
+        };
+
+        window.rachiCloseQuoteModal = function() {
+            if (window.rachiPrintServiceInstance && typeof window.rachiPrintServiceInstance.closeQuoteModal === 'function') {
+                window.rachiPrintServiceInstance.closeQuoteModal();
+                return false;
+            }
+            try {
+                var bodyEl = document.querySelector('body[x-data]');
+                if (bodyEl && window.Alpine) {
+                    var d = Alpine.$data(bodyEl);
+                    if (d && typeof d.closeQuoteModal === 'function') {
+                        d.closeQuoteModal();
+                        return false;
+                    }
+                }
+            } catch(e) {}
+
+            var modalEl = document.getElementById('rachi-quote-modal');
+            if (modalEl) {
+                modalEl.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+            return false;
+        };
+    </script>
+</head>
+<body x-data="printServiceStudio()" class="print-service-page antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- ============================================================ -->
+    <!-- DUAL THEME HEADER                                            -->
+    <!-- ============================================================ -->
+    <header id="main-site-header" class="site-header py-3.5 px-4 sm:px-6 lg:px-8 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Logo Oficial & Voltar para Unidade -->
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <a href="/print" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#f5a800] dark:hover:text-[#f5a800] transition-colors group" title="Voltar para RACHI Print">
+                    <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                    <span class="sr-only">Voltar para RACHI Print</span>
+                </a>
+                <span class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block"></span>
+                <a href="/print" class="flex items-center gap-2.5 sm:gap-3 group text-decoration-none select-none" title="Voltar à página RACHI Print">
+                    <picture class="flex items-center shrink-0">
+                        <source srcset="/images/areas/rachi-print.webp" type="image/webp">
+                        <img src="/images/areas/rachi-print.png" 
+                             onerror="this.onerror=null; this.src='/images/areas/rachi-print.png'" 
+                             alt="RACHI Print" 
+                             class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(245,168,0,0.35)]">
+                    </picture>
+                </a>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="hidden lg:flex items-center main-nav-capsule">
+                <a href="/" class="nav-link cursor-pointer">
+                    <span>Home</span>
+                </a>
+                
+                <!-- Solutions Dropdown -->
+                <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false">
+                    <button type="button" @click="openSol = !openSol; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
+                        <span>Soluções</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-70 transition-transform duration-200" :class="openSol ? 'rotate-180 text-amber-500' : ''">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div x-show="openSol" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                         x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                         x-cloak 
+                         class="header-dropdown absolute top-full left-0 mt-3 w-80 bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-2xl p-2.5 z-50 text-sm space-y-1.5 transition-colors">
+                        <a href="/capital" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-500/15 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-300 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-500 dark:text-emerald-400 flex items-center justify-center font-black text-xs">01</span>
+                                <div>
+                                    <div class="font-bold text-xs dropdown-title">RACHI Human Capital</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 dropdown-desc">Recrutamento &amp; RH</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition"></i>
+                        </a>
+                        <a href="/academy" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-indigo-500/15 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-500 dark:text-indigo-400 flex items-center justify-center font-black text-xs">02</span>
+                                <div>
+                                    <div class="font-bold text-xs dropdown-title">RACHI Academy</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 dropdown-desc">Educação &amp; Formação</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition"></i>
+                        </a>
+                        <a href="/tec" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-sky-500/15 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-300 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-500 dark:text-sky-400 flex items-center justify-center font-black text-xs">03</span>
+                                <div>
+                                    <div class="font-bold text-xs dropdown-title">RACHI Tec</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 dropdown-desc">Sistemas &amp; TI</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition"></i>
+                        </a>
+                        <a href="/print" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 transition group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-500 dark:text-amber-400 flex items-center justify-center font-black text-xs">04</span>
+                                <div>
+                                    <div class="font-bold text-xs dropdown-title text-amber-600 dark:text-amber-300">RACHI Print</div>
+                                    <div class="text-[11px] text-amber-600/80 dark:text-amber-400/80 dropdown-desc">Gráfica &amp; Produção</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 opacity-100 transition"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/print#servicos-print" class="nav-link">
+                    <span>Serviços Gráficos</span>
+                </a>
+
+                <a href="/loja" class="nav-link">
+                    <span>Loja</span>
+                </a>
+
+                <a href="/contacto" class="nav-link">
+                    <span>Contacto</span>
+                </a>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button type="button"
+                        onclick="toggleRachiTheme()"
+                        class="header-theme-pill"
+                        aria-label="Alternar entre Modo Claro e Modo Escuro"
+                        title="Alternar Modo Claro / Modo Escuro">
+                    <svg class="icon-for-light w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <svg class="icon-for-dark w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                </button>
+
+                <button type="button" @click="openQuoteModal()" class="btn-cta-amber group cursor-pointer hidden sm:inline-flex">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Solicitar Cotação</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-700 dark:text-white hover:text-amber-500 focus:outline-none" aria-label="Menu Principal">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden absolute top-full left-3 right-3 mt-2 bg-white/98 dark:bg-[#080c16]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl transition-colors z-50">
+            <a href="/" class="block font-medium py-1.5 text-slate-800 dark:text-white hover:text-amber-600 dark:hover:text-amber-400">Home</a>
+            <div class="border-t border-slate-200 dark:border-white/10 pt-2">
+                <span class="text-xs uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">Soluções</span>
+                <div class="pl-3 mt-1 space-y-1.5">
+                    <a href="/capital" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-emerald-500">RACHI Human Capital</a>
+                    <a href="/academy" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-500">RACHI Academy</a>
+                    <a href="/tec" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-sky-500">RACHI Tec</a>
+                    <a href="/print" class="block text-sm text-amber-600 dark:text-amber-400 font-bold">RACHI Print</a>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-white/10 pt-2 space-y-1">
+                <a href="/print#produtos-graficos" @click="mobileMenuOpen = false" class="block font-medium py-1 text-slate-700 dark:text-slate-300 hover:text-amber-600 dark:hover:text-white">Catálogo de Produtos</a>
+                <button type="button" @click="mobileMenuOpen = false; openQuoteModal()" class="block w-full text-left font-medium py-1 text-amber-600 dark:text-amber-400 font-bold cursor-pointer">Pedir Cotação / Proposta</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
+    <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
+<!-- Suporte Completo, Dinâmico, Otimizado e Equilibrado para Modo Escuro e Modo Claro -->
+<style>
+    /* Container Principal do Painel */
+    .solutions-mega-panel {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
+        z-index: 1025;
+        background: #ffffff;
+        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.12);
+        border-bottom: 1px solid rgba(11, 26, 46, 0.08);
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    html.dark .solutions-mega-panel {
+        background: #000818;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Bloco Superior (Hero Ecossistema na Proporção Ideal) */
+    .solutions-mega-hero {
+        position: relative;
+        width: 100%;
+        background: radial-gradient(circle at 60% 50%, #eff6ff 0%, #f8faff 55%, #ffffff 100%);
+        overflow: hidden;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        padding: 16px 20px 18px 20px;
+        transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    html.dark .solutions-mega-hero {
+        background: #000818;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 14px 20px 16px 20px;
+    }
+
+    /* Alternância e Estilização dos Banners (Dark vs Light - Altura Ajustada e Equilibrada) */
+    .solutions-banner-dark {
+        display: none !important;
+    }
+    .solutions-banner-light {
+        display: block !important;
+        width: 100%;
+        max-width: 1140px;
+        height: auto;
+        max-height: 330px;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+    }
+    html.dark .solutions-banner-dark {
+        display: block !important;
+        width: 100%;
+        max-width: 1140px;
+        height: auto;
+        max-height: 330px;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+    }
+    html.dark .solutions-banner-light {
+        display: none !important;
+    }
+
+    /* Botão de Fechar o Menu (X) */
+    .solutions-close-btn {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        z-index: 40;
+        width: 38px;
+        height: 38px;
+        border-radius: 9999px;
+        background: rgba(11, 26, 46, 0.06);
+        border: 1px solid rgba(11, 26, 46, 0.12);
+        color: #0b1a2e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .solutions-close-btn:hover {
+        background: rgba(11, 26, 46, 0.14);
+        color: #000000;
+        transform: scale(1.06);
+    }
+    html.dark .solutions-close-btn {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #cbd5e1;
+    }
+    html.dark .solutions-close-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        transform: scale(1.06);
+    }
+
+    /* Divisor Elegante */
+    .solutions-mega-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 4%, rgba(0, 163, 224, 0.3) 30%, rgba(212, 160, 23, 0.35) 70%, transparent 96%);
+        opacity: 0.9;
+    }
+
+    /* Bloco Inferior (Áreas de Actuação) */
+    .solutions-mega-bottom {
+        width: 100%;
+        background-color: #f8fafc;
+        color: #071326;
+        padding: 28px 0 36px 0;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    html.dark .solutions-mega-bottom {
+        background-color: #030814;
+        color: #f8fafc;
+    }
+
+    /* Kicker e Título das 4 Áreas */
+    .solutions-mega-kicker {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #0284c7;
+    }
+    html.dark .solutions-mega-kicker {
+        color: #38bdf8;
+    }
+    .solutions-mega-heading {
+        font-size: 16px;
+        font-weight: 750;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.015em;
+        transition: color 0.3s ease;
+    }
+    html.dark .solutions-mega-heading {
+        color: #f8fafc;
+    }
+
+    /* Estilo Base dos 4 Cards (Idêntico ao Print do Usuário) */
+    .solutions-unit-card {
+        background-color: #ffffff;
+        border-radius: 24px;
+        padding: 22px 20px 22px 20px;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+    }
+    html.dark .solutions-unit-card {
+        background: #071326;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Barra Superior Colorida (Top Accent Line do Print) */
+    .solutions-card-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3.5px;
+    }
+
+    /* Top Row do Card: Tag Pill + Watermark 01..04 */
+    .solutions-card-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: 6px;
+    }
+    .solutions-card-tag {
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        padding: 3.5px 12px;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .solutions-card-num {
+        font-size: 28px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        user-select: none;
+        pointer-events: none;
+    }
+
+    /* Container do Logo 3D com Glow Radial Circular */
+    .solutions-card-visual {
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin: 8px 0 12px 0;
+    }
+    .solutions-visual-glow {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .solutions-card-visual img {
+        max-height: 110px;
+        max-width: 140px;
+        object-fit: contain;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .solutions-unit-card:hover .solutions-card-visual img {
+        transform: scale(1.06);
+    }
+
+    /* Título das Unidades nos Cards (Alinhado à Esquerda) */
+    .solutions-card-title {
+        font-size: 18px;
+        font-weight: 850;
+        color: #0f172a;
+        margin: 0 0 8px 0;
+        letter-spacing: -0.02em;
+        text-align: left;
+        line-height: 1.25;
+        transition: color 0.25s ease;
+    }
+    html.dark .solutions-card-title {
+        color: #ffffff;
+    }
+
+    /* Descrição nos Cards (Alinhada à Esquerda) */
+    .solutions-unit-desc {
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.5;
+        min-height: 48px;
+        margin: 0 0 16px 0;
+        text-align: left;
+        font-weight: 450;
+        transition: color 0.3s ease;
+    }
+    html.dark .solutions-unit-desc {
+        color: #94a3b8;
+    }
+
+    /* Checklist / Bullet Points (Idêntico ao Print) */
+    .solutions-card-checklist {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    .solutions-check-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #1e293b;
+    }
+    html.dark .solutions-check-item {
+        color: #e2e8f0;
+    }
+
+    /* Linha de Ações Inferior (Botão Principal + Botão de Ícone) */
+    .solutions-card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 10px;
+    }
+    .solutions-card-main-btn {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #0f172a;
+        border: 1px solid transparent;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 750;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-decoration: none;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+    }
+    html.dark .solutions-card-main-btn {
+        background: #0c182c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+    }
+    .solutions-card-icon-btn {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: #f1f5f9;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+    }
+    html.dark .solutions-card-icon-btn {
+        background: #0c182c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* 01: Human Capital (Verde / Esmeralda)                         */
+    /* ------------------------------------------------------------- */
+    .solutions-bar-capital { background: linear-gradient(90deg, #10b981, #059669); }
+    .solutions-tag-capital {
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    html.dark .solutions-tag-capital {
+        background: #022c22;
+        color: #10b981;
+        border: 1px solid #059669;
+    }
+    .solutions-num-capital { color: #cbd5e1; }
+    html.dark .solutions-card-capital { border-color: rgba(16, 185, 129, 0.32); }
+    .solutions-glow-capital {
+        background: radial-gradient(circle, rgba(0, 229, 255, 0.42) 0%, rgba(16, 185, 129, 0.16) 45%, transparent 70%);
+    }
+    .solutions-check-capital { color: #10b981; }
+    .solutions-unit-card.solutions-card-capital:hover {
+        border-color: #10b981;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
+    }
+    html.dark .solutions-unit-card.solutions-card-capital:hover {
+        border-color: #10b981;
+        box-shadow: 0 14px 32px rgba(16, 185, 129, 0.25);
+    }
+    .solutions-unit-card.solutions-card-capital:hover .solutions-card-main-btn {
+        background: #10b981;
+        border-color: #10b981;
+        color: #ffffff;
+    }
+    .solutions-unit-card.solutions-card-capital:hover .solutions-card-icon-btn {
+        border-color: #10b981;
+        color: #10b981;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* 02: Academy (Índigo / Roxo)                                   */
+    /* ------------------------------------------------------------- */
+    .solutions-bar-academy { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+    .solutions-tag-academy {
+        background: rgba(99, 102, 241, 0.1);
+        color: #4f46e5;
+        border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+    html.dark .solutions-tag-academy {
+        background: #1e1b4b;
+        color: #818cf8;
+        border: 1px solid #4338ca;
+    }
+    html.dark .solutions-card-academy { border-color: rgba(99, 102, 241, 0.32); }
+    .solutions-glow-academy {
+        background: radial-gradient(circle, rgba(129, 140, 248, 0.42) 0%, rgba(99, 102, 241, 0.16) 45%, transparent 70%);
+    }
+    .solutions-check-academy { color: #818cf8; }
+    .solutions-unit-card.solutions-card-academy:hover {
+        border-color: #6366f1;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+    }
+    html.dark .solutions-unit-card.solutions-card-academy:hover {
+        border-color: #6366f1;
+        box-shadow: 0 14px 32px rgba(99, 102, 241, 0.25);
+    }
+    .solutions-unit-card.solutions-card-academy:hover .solutions-card-main-btn {
+        background: #6366f1;
+        border-color: #6366f1;
+        color: #ffffff;
+    }
+    .solutions-unit-card.solutions-card-academy:hover .solutions-card-icon-btn {
+        border-color: #6366f1;
+        color: #818cf8;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* 03: Tec (Azul Celeste / Ciano)                                */
+    /* ------------------------------------------------------------- */
+    .solutions-bar-tec { background: linear-gradient(90deg, #0ea5e9, #0284c7); }
+    .solutions-tag-tec {
+        background: rgba(14, 165, 233, 0.1);
+        color: #0284c7;
+        border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+    html.dark .solutions-tag-tec {
+        background: #082f49;
+        color: #38bdf8;
+        border: 1px solid #0284c7;
+    }
+    .solutions-num-tec { color: #cbd5e1; }
+    html.dark .solutions-card-tec { border-color: rgba(14, 165, 233, 0.32); }
+    .solutions-glow-tec {
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.45) 0%, rgba(2, 132, 199, 0.16) 45%, transparent 70%);
+    }
+    .solutions-check-tec { color: #38bdf8; }
+    .solutions-unit-card.solutions-card-tec:hover {
+        border-color: #0284c7;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(14, 165, 233, 0.15);
+    }
+    html.dark .solutions-unit-card.solutions-card-tec:hover {
+        border-color: #0284c7;
+        box-shadow: 0 14px 32px rgba(14, 165, 233, 0.25);
+    }
+    .solutions-unit-card.solutions-card-tec:hover .solutions-card-main-btn {
+        background: #0284c7;
+        border-color: #0284c7;
+        color: #ffffff;
+    }
+    .solutions-unit-card.solutions-card-tec:hover .solutions-card-icon-btn {
+        border-color: #0284c7;
+        color: #38bdf8;
+    }
+
+    /* ------------------------------------------------------------- */
+    /* 04: Print (Laranja / Âmbar)                                   */
+    /* ------------------------------------------------------------- */
+    .solutions-bar-print { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+    .solutions-tag-print {
+        background: rgba(245, 158, 11, 0.1);
+        color: #d97706;
+        border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    html.dark .solutions-tag-print {
+        background: #451a03;
+        color: #fbbf24;
+        border: 1px solid #b45309;
+    }
+    .solutions-num-print { color: #cbd5e1; }
+    html.dark .solutions-card-print { border-color: rgba(245, 158, 11, 0.32); }
+    .solutions-glow-print {
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.45) 0%, rgba(217, 119, 6, 0.16) 45%, transparent 70%);
+    }
+    .solutions-check-print { color: #f59e0b; }
+    .solutions-unit-card.solutions-card-print:hover {
+        border-color: #f59e0b;
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(245, 158, 11, 0.15);
+    }
+    html.dark .solutions-unit-card.solutions-card-print:hover {
+        border-color: #f59e0b;
+        box-shadow: 0 14px 32px rgba(245, 158, 11, 0.25);
+    }
+    .solutions-unit-card.solutions-card-print:hover .solutions-card-main-btn {
+        background: #f59e0b;
+        border-color: #f59e0b;
+        color: #0f172a;
+    }
+    .solutions-unit-card.solutions-card-print:hover .solutions-card-icon-btn {
+        border-color: #f59e0b;
+        color: #f59e0b;
+    }
+</style>
+
+<!-- Backdrop inteligente com suporte a tema e blur cinematográfico -->
+<div x-show="solutionsOpen"
+     x-transition:enter="transition-opacity ease-out duration-300"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition-opacity ease-in duration-200"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     @click="solutionsOpen = false"
+     style="position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1020;"
+     x-cloak></div>
+
+<!-- Painel Expansível de Soluções -->
+<div x-show="solutionsOpen"
+     x-transition:enter="transition ease-out duration-350"
+     x-transition:enter-start="opacity-0 -translate-y-4 scale-[0.99]"
+     x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+     x-transition:leave="transition ease-in duration-200"
+     x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+     x-transition:leave-end="opacity-0 -translate-y-3 scale-[0.99]"
+     @keydown.escape.window="solutionsOpen = false"
+     @click.outside="solutionsOpen = false"
+     class="solutions-mega-panel"
+     x-cloak>
+
+    <!-- ============================================================== -->
+    <!-- 1. BLOCO SUPERIOR: HERO ECOSSISTEMA RACHI                      -->
+    <!-- Alterna perfeitamente entre Dark Mode e Light Mode             -->
+    <!-- ============================================================== -->
+    <div class="solutions-mega-hero">
+        <!-- Botão Fechar Painel (X) -->
+        <button type="button"
+                @click="solutionsOpen = false"
+                class="solutions-close-btn group"
+                title="Fechar painel de soluções"
+                aria-label="Fechar painel de soluções">
+            <svg style="width: 17px; height: 17px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <!-- Banner Hero Seamless com Transição Perfeita em Ambos os Temas -->
+        <div style="width: 100%; max-width: 1220px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
+            <!-- Versão Dark Mode -->
+            <img src="/images/solutions-mega-banner-feathered.png?v=8"
+                 alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
+                 class="solutions-banner-dark"
+                 loading="eager">
+
+            <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
+            <img src="/images/banner_modo_claro.png?v=1796395414"
+                 alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
+                 class="solutions-banner-light"
+                 loading="eager">
+        </div>
+    </div>
+
+    <!-- Divisor Sutil -->
+    <div class="solutions-mega-divider"></div>
+
+    <!-- ============================================================== -->
+    <!-- 2. BLOCO INFERIOR: AS QUATRO ÁREAS DE ACTUAÇÃO (CARDS)         -->
+    <!-- ============================================================== -->
+    <div class="solutions-mega-bottom">
+        <div style="width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;">
+            
+            <!-- Título e Kicker das Áreas -->
+            <div style="text-align: center; margin-bottom: 26px;">
+                <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                    <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
+                    <span class="solutions-mega-kicker">ECOSSISTEMA INTEGRADO</span>
+                    <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
+                </div>
+                <h3 class="solutions-mega-heading">
+                    Quatro áreas de actuação que unem pessoas, tecnologia, formação e comunicação.
+                </h3>
+            </div>
+
+            <!-- Grid com os 4 Cards das Soluções (Réplica Fiel do Print) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch;">
+                
+                <!-- CARD 01: RACHI HUMAN CAPITAL -->
+                <div class="group solutions-unit-card solutions-card-capital cursor-pointer" @click="solutionsOpen = false; window.location.href = '/capital'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/capital'">
+                    <!-- Barra de Destaque Superior -->
+                    <div class="solutions-card-accent-bar solutions-bar-capital"></div>
+
+                    <div>
+                        <!-- Topo: Pill Badge + Número D'Água -->
+                        <div class="solutions-card-header-row">
+                            <span class="solutions-card-tag solutions-tag-capital">
+                                PESSOAS &amp; GESTÃO
+                            </span>
+                            <span class="solutions-card-num solutions-num-capital">
+                                01
+                            </span>
+                        </div>
+
+                        <!-- Gráfico 3D com Aura Radial -->
+                        <div class="solutions-card-visual">
+                            <div class="solutions-visual-glow solutions-glow-capital"></div>
+                            <img src="/images/areas/rachi-3d-capital-trans.png?v=11"
+                                 alt="RACHI Human Capital"
+                                 loading="lazy">
+                        </div>
+
+                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        <h4 class="solutions-card-title">
+                            RACHI Human<br>Capital
+                        </h4>
+                        <p class="solutions-unit-desc">
+                            Serviços empresariais, recursos humanos, contabilidade e regularização documental.
+                        </p>
+
+                        </div>
+
+                    <!-- Botões de Ação Inferiores -->
+                    <div class="solutions-card-actions">
+                        <a href="/capital"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-main-btn">
+                           <span>Saber mais</span>
+                           <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                               <path d="M5 12h14M12 5l7 7-7 7" />
+                           </svg>
+                        </a>
+                        <a href="/capital"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-icon-btn"
+                           title="Pedir proposta">
+                           <svg style="width: 15px; height: 15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                               <line x1="22" y1="2" x2="11" y2="13" />
+                               <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 02: RACHI ACADEMY -->
+                <div class="group solutions-unit-card solutions-card-academy cursor-pointer" @click="solutionsOpen = false; window.location.href = '/academy'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/academy'">
+                    <!-- Barra de Destaque Superior -->
+                    <div class="solutions-card-accent-bar solutions-bar-academy"></div>
+
+                    <div>
+                        <!-- Topo: Pill Badge + Número D'Água -->
+                        <div class="solutions-card-header-row">
+                            <span class="solutions-card-tag solutions-tag-academy">
+                                CAPACITAÇÃO &amp; ENSINO
+                            </span>
+                            <span class="solutions-card-num solutions-num-academy">
+                                02
+                            </span>
+                        </div>
+
+                        <!-- Gráfico 3D com Aura Radial -->
+                        <div class="solutions-card-visual">
+                            <div class="solutions-visual-glow solutions-glow-academy"></div>
+                            <img src="/images/areas/rachi-3d-academy-trans.png?v=11"
+                                 alt="RACHI Academy"
+                                 loading="lazy">
+                        </div>
+
+                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        <h4 class="solutions-card-title">
+                            RACHI Academy
+                        </h4>
+                        <p class="solutions-unit-desc">
+                            Formação profissional e corporativa em gestão, liderança, cibersegurança e competências digitais.
+                        </p>
+
+                        </div>
+
+                    <!-- Botões de Ação Inferiores -->
+                    <div class="solutions-card-actions">
+                        <a href="/academy"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-main-btn">
+                           <span>Saber mais</span>
+                           <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                               <path d="M5 12h14M12 5l7 7-7 7" />
+                           </svg>
+                        </a>
+                        <a href="/academy"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-icon-btn"
+                           title="Pedir formação">
+                           <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                               <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                               <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 03: RACHI TEC -->
+                <div class="group solutions-unit-card solutions-card-tec cursor-pointer" @click="solutionsOpen = false; window.location.href = '/tec'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/tec'">
+                    <!-- Barra de Destaque Superior -->
+                    <div class="solutions-card-accent-bar solutions-bar-tec"></div>
+
+                    <div>
+                        <!-- Topo: Pill Badge + Número D'Água -->
+                        <div class="solutions-card-header-row">
+                            <span class="solutions-card-tag solutions-tag-tec">
+                                TECNOLOGIA &amp; TI
+                            </span>
+                            <span class="solutions-card-num solutions-num-tec">
+                                03
+                            </span>
+                        </div>
+
+                        <!-- Gráfico 3D com Aura Radial -->
+                        <div class="solutions-card-visual">
+                            <div class="solutions-visual-glow solutions-glow-tec"></div>
+                            <img src="/images/areas/rachi-3d-tec-trans.png?v=11"
+                                 alt="RACHI Tec"
+                                 loading="lazy">
+                        </div>
+
+                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        <h4 class="solutions-card-title">
+                            RACHI Tec
+                        </h4>
+                        <p class="solutions-unit-desc">
+                            Digitalização, sistemas de gestão, websites, transformação digital e suporte técnico.
+                        </p>
+
+                        </div>
+
+                    <!-- Botões de Ação Inferiores -->
+                    <div class="solutions-card-actions">
+                        <a href="/tec"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-main-btn">
+                           <span>Saber mais</span>
+                           <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                               <path d="M5 12h14M12 5l7 7-7 7" />
+                           </svg>
+                        </a>
+                        <a href="/tec"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-icon-btn"
+                           title="Pedir orçamento">
+                           <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                               <rect x="4" y="4" width="16" height="16" rx="2" />
+                               <rect x="9" y="9" width="6" height="6" />
+                               <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
+                               <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
+                               <line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" />
+                               <line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" />
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 04: RACHI PRINT -->
+                <div class="group solutions-unit-card solutions-card-print cursor-pointer" @click="solutionsOpen = false; window.location.href = '/print'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/print'">
+                    <!-- Barra de Destaque Superior -->
+                    <div class="solutions-card-accent-bar solutions-bar-print"></div>
+
+                    <div>
+                        <!-- Topo: Pill Badge + Número D'Água -->
+                        <div class="solutions-card-header-row">
+                            <span class="solutions-card-tag solutions-tag-print">
+                                GRÁFICA &amp; PRODUÇÃO
+                            </span>
+                            <span class="solutions-card-num solutions-num-print">
+                                04
+                            </span>
+                        </div>
+
+                        <!-- Gráfico 3D com Aura Radial -->
+                        <div class="solutions-card-visual">
+                            <div class="solutions-visual-glow solutions-glow-print"></div>
+                            <img src="/images/areas/rachi-3d-print-trans.png?v=11"
+                                 alt="RACHI Print"
+                                 loading="lazy">
+                        </div>
+
+                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        <h4 class="solutions-card-title">
+                            RACHI Print
+                        </h4>
+                        <p class="solutions-unit-desc">
+                            Produção gráfica, impressão institucional, materiais promocionais e eventos.
+                        </p>
+
+                        </div>
+
+                    <!-- Botões de Ação Inferiores -->
+                    <div class="solutions-card-actions">
+                        <a href="/print"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-main-btn">
+                           <span>Saber mais</span>
+                           <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                               <path d="M5 12h14M12 5l7 7-7 7" />
+                           </svg>
+                        </a>
+                        <a href="/print"
+                           @click="solutionsOpen = false"
+                           class="solutions-card-icon-btn"
+                           title="Produção Gráfica & Brindes">
+                           <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                               <polyline points="6 9 6 2 18 2 18 9" />
+                               <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                               <rect x="6" y="14" width="12" height="8" />
+                           </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <main class="pt-28 pb-16">
+
+        <!-- ======================================================== -->
+        <!-- BREADCRUMB                                               -->
+        <!-- ======================================================== -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
+                <a href="/" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Portal RACHI</a>
+                <span class="text-slate-400">/</span>
+                <a href="/print" class="hover:text-amber-600 dark:hover:text-amber-400 transition">RACHI Print</a>
+                <span class="text-slate-400">/</span>
+                <a href="/print#produtos-graficos" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Serviços Gráficos</a>
+                <span class="text-slate-400">/</span>
+                <span class="text-slate-900 dark:text-white font-semibold truncate">Embalagens, Cartonagem, Sacolas &amp; Rótulos</span>
+            </nav>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- 1. HERO DO SERVIÇO                                       -->
+        <!-- ======================================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <div class="print-service-hero relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#080c16] via-[#101a2f] to-[#080c16] border border-amber-500/25 overflow-hidden shadow-2xl text-white">
+                <div class="hidden md:block absolute -top-24 -right-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="hidden md:block absolute -bottom-24 -left-24 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="print-service-badge text-xs font-bold uppercase tracking-widest text-amber-400 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30">
+                                EMBALAGENS, CARTONAGEM &amp; RÓTULOS
+                            </span>
+                            <span class="print-service-brand text-xs font-bold uppercase tracking-widest text-slate-300 px-3 py-1 rounded-full bg-white/10 border border-white/15">
+                                RACHI Print • Gráfica &amp; Produção
+                            </span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+                            Embalagens, Cartonagem, Sacolas &amp; Rótulos
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Valorize a apresentação e protecção dos seus produtos e presentes institucionais com soluções de embalagem sob medida. Produzimos caixas em cartonagem estruturada, caixas rígidas magnéticas de luxo, sacolas personalizadas em papel couché ou kraft com alças em cordão trançado, além de rótulos adesivos resistentes à humidade, etiquetas em bobina e selos de garantia.
+                        </p>
+
+
+                        <!-- Botões de Ação Imediata -->
+                        <div class="print-service-actions pt-4 flex flex-col sm:flex-row items-center gap-4">
+                            <button type="button" @click="openQuoteModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#f5a800] to-[#e08b00] hover:from-[#e08b00] hover:to-[#c67a00] text-[#080c16] font-bold text-sm transition shadow-lg shadow-amber-500/25 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Solicitar Proposta / Cotação</span>
+                            </button>
+                            <a href="https://wa.me/244972888585?text=Ol%C3%A1%21+Gostaria+de+solicitar+cota%C3%A7%C3%A3o+para+Embalagens%2C+Cartonagem%2C+Sacolas+ou+R%C3%B3tulos+na+RACHI+Print." target="_blank" class="print-service-whatsapp w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition shadow-lg shadow-green-500/20">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Falar no WhatsApp Directo</span>
+                            </a>
+                            <a href="/print#produtos-graficos" class="print-service-back text-xs text-slate-400 hover:text-amber-400 transition flex items-center gap-1 py-2">
+                                <span>&larr; Voltar aos serviços Print</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card Visual em Destaque -->
+                    <div class="lg:col-span-4">
+                        <div class="print-service-visual relative rounded-3xl overflow-hidden p-6 bg-gradient-to-b from-white/10 to-white/5 border border-white/15 backdrop-blur-xl shadow-2xl flex flex-col items-center text-center group">
+                                                            <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden mb-6 relative border border-white/10 shadow-lg">
+                                    <img src="/images/services/service-print-embalagens-rotulos.jpg" alt="Embalagens, Cartonagem, Sacolas &amp; Rótulos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f5a800] text-[#080c16] shadow">Oficial RACHI</span>
+                                        <span class="text-[11px] font-semibold text-white/90 drop-shadow">Qualidade Offset/Digital</span>
+                                    </div>
+                                </div>
+                            
+                            <span class="print-service-certification text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Produção Certificada</span>
+                            <h3 class="text-xl font-bold text-white mb-3">Embalagens, Cartonagem, Sacolas &amp; Rótulos</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                                Maquinário de ponta, calibração densitométrica e papéis nobres para as principais empresas de Luanda e de Angola.
+                            </p>
+
+                            <div class="print-service-guarantee w-full py-3 px-4 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-between text-xs text-slate-200">
+                                <span class="flex items-center gap-1.5 font-semibold">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f5a800]"></i>
+                                    Prova de Cor Gratuita
+                                </span>
+                                <span class="text-[#f5a800] font-bold">100% Garantido</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- 3. CATÁLOGO DE PRODUTOS & AMOSTRAS DESTA LINHA          -->
+        <!-- ======================================================== -->
+                <section id="catalogo-produtos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-500 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800">
+                    Catálogo de Produtos da Linha
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3 tracking-tight">
+                    Produtos & Amostras de Embalagens, Cartonagem, Sacolas &amp; Rótulos
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
+                    Consulte as especificações detalhadas, clique para ampliar amostras reais e solicite uma cotação sob medida para a sua empresa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                                    <div id="produto-caixas-rigidas-magneticas-cartonagem-vip" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                        <div>
+                            <!-- Imagem do Produto com Botão de Zoom -->
+                            <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
+                                 @click="openModal('/images/services/service-print-embalagens-rotulos.jpg', 'Caixas Rígidas Magnéticas &amp; Cartonagem VIP', 'Caixas estruturadas rígidas em cartão empastado para kits executivos, lançamentos de produtos e presentes institucionais de alto prestígio.', 'Fecho Magnético &amp; Hot-Stamping')">
+                                <img src="/images/services/service-print-embalagens-rotulos.jpg" alt="Caixas Rígidas Magnéticas &amp; Cartonagem VIP" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                                
+                                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 shadow-md">
+                                    Fecho Magnético &amp; Hot-Stamping
+                                </span>
+
+                                <div class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white dark:bg-white/20 dark:hover:bg-white/30 dark:text-white backdrop-blur-md text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                                    <span>Ver Amostra</span>
+                                </div>
+                            </div>
+
+                            <!-- Informações do Produto -->
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
+                                    Caixas Rígidas Magnéticas &amp; Cartonagem VIP
+                                </h3>
+
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                                    Caixas estruturadas rígidas em cartão empastado para kits executivos, lançamentos de produtos e presentes institucionais de alto prestígio.
+                                </p>
+
+                                                                    <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Especificações Técnicas:</div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Estrutura: Cartão rígido 2.0mm a 2.5mm forrado</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Fecho: Íman oculto na pala frontal ou tampa e fundo</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Interior: Berço em EVA ou cartão moldado sob medida</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Acabamento: Soft-Touch + Hot-Stamping dourado/prateado</span>
+                                            </div>
+                                                                            </div>
+                                                            </div>
+                        </div>
+
+                        <!-- Ações para Solicitar -->
+                        <div class="p-6 pt-0 space-y-2.5">
+                            <button type="button"
+                                    @click="requestProduct('Caixas Rígidas Magnéticas &amp; Cartonagem VIP')"
+                                    class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white dark:bg-slate-800 dark:border dark:border-white/10 dark:hover:bg-amber-500 dark:hover:text-slate-950 font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Solicitar Cotação</span>
+                            </button>
+
+                            <a href="https://wa.me/244972888585?text=Ol%C3%A1%21+Gostaria+de+solicitar+cota%C3%A7%C3%A3o+para+o+produto%3A+Caixas+R%C3%ADgidas+Magn%C3%A9ticas+%26+Cartonagem+VIP+da+linha+Embalagens%2C+Cartonagem%2C+Sacolas+%26+R%C3%B3tulos+da+RACHI+Print."
+                               target="_blank"
+                               class="w-full py-2.5 px-4 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 font-bold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Pedir via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                                    <div id="produto-sacolas-corporativas-de-luxo-kraft" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                        <div>
+                            <!-- Imagem do Produto com Botão de Zoom -->
+                            <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
+                                 @click="openModal('/images/portfolio-print/kit-corporativo-vip.jpg', 'Sacolas Corporativas de Luxo &amp; Kraft', 'Sacolas institucionais personalizadas em múltiplos tamanhos para eventos, lojas, conferências e entrega de propostas e brindes.', 'Cordão Trançado &amp; Fundo Reforçado')">
+                                <img src="/images/portfolio-print/kit-corporativo-vip.jpg" alt="Sacolas Corporativas de Luxo &amp; Kraft" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                                
+                                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 shadow-md">
+                                    Cordão Trançado &amp; Fundo Reforçado
+                                </span>
+
+                                <div class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white dark:bg-white/20 dark:hover:bg-white/30 dark:text-white backdrop-blur-md text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                                    <span>Ver Amostra</span>
+                                </div>
+                            </div>
+
+                            <!-- Informações do Produto -->
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
+                                    Sacolas Corporativas de Luxo &amp; Kraft
+                                </h3>
+
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                                    Sacolas institucionais personalizadas em múltiplos tamanhos para eventos, lojas, conferências e entrega de propostas e brindes.
+                                </p>
+
+                                                                    <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Especificações Técnicas:</div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Papel: Couché 250g plastificado ou Kraft natural</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Alças: Cordão sintético, algodão torcido ou fita gorgurão</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Acabamento: Ilhós metálicos opcionais e reforço de fundo</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Formatos: Pequeno (brindes), Médio (A4) e Grande (kits)</span>
+                                            </div>
+                                                                            </div>
+                                                            </div>
+                        </div>
+
+                        <!-- Ações para Solicitar -->
+                        <div class="p-6 pt-0 space-y-2.5">
+                            <button type="button"
+                                    @click="requestProduct('Sacolas Corporativas de Luxo &amp; Kraft')"
+                                    class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white dark:bg-slate-800 dark:border dark:border-white/10 dark:hover:bg-amber-500 dark:hover:text-slate-950 font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Solicitar Cotação</span>
+                            </button>
+
+                            <a href="https://wa.me/244972888585?text=Ol%C3%A1%21+Gostaria+de+solicitar+cota%C3%A7%C3%A3o+para+o+produto%3A+Sacolas+Corporativas+de+Luxo+%26+Kraft+da+linha+Embalagens%2C+Cartonagem%2C+Sacolas+%26+R%C3%B3tulos+da+RACHI+Print."
+                               target="_blank"
+                               class="w-full py-2.5 px-4 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 font-bold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Pedir via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                                    <div id="produto-rotulos-em-vinil-bopp-etiquetas-adesivas" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                        <div>
+                            <!-- Imagem do Produto com Botão de Zoom -->
+                            <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
+                                 @click="openModal('/images/print-products/vinil-adesivo.png', 'Rótulos em Vinil, BOPP &amp; Etiquetas Adesivas', 'Rótulos autocolantes de alta aderência para garrafas, cosméticos, produtos alimentares, embalagens logísticas e selos de autenticidade.', 'À Prova de Água &amp; Recorte Especial')">
+                                <img src="/images/print-products/vinil-adesivo.png" alt="Rótulos em Vinil, BOPP &amp; Etiquetas Adesivas" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
+                                
+                                <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500 text-slate-950 shadow-md">
+                                    À Prova de Água &amp; Recorte Especial
+                                </span>
+
+                                <div class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white dark:bg-white/20 dark:hover:bg-white/30 dark:text-white backdrop-blur-md text-xs font-semibold transition shadow-sm">
+                                    <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                                    <span>Ver Amostra</span>
+                                </div>
+                            </div>
+
+                            <!-- Informações do Produto -->
+                            <div class="p-6">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
+                                    Rótulos em Vinil, BOPP &amp; Etiquetas Adesivas
+                                </h3>
+
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+                                    Rótulos autocolantes de alta aderência para garrafas, cosméticos, produtos alimentares, embalagens logísticas e selos de autenticidade.
+                                </p>
+
+                                                                    <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Especificações Técnicas:</div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Substrato: Vinil branco/transparente, BOPP ou Couché adesivo</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Resistência: Impermeável, resistente a refrigeração e fricção</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Corte: Meio-corte computadorizado em qualquer contorno</span>
+                                            </div>
+                                                                                    <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                                                <span class="w-3.5 h-3.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center text-[9px] shrink-0 font-bold">✓</span>
+                                                <span class="line-clamp-1 font-medium">Fornecimento: Cartelas planas ou rolos/bobinas</span>
+                                            </div>
+                                                                            </div>
+                                                            </div>
+                        </div>
+
+                        <!-- Ações para Solicitar -->
+                        <div class="p-6 pt-0 space-y-2.5">
+                            <button type="button"
+                                    @click="requestProduct('Rótulos em Vinil, BOPP &amp; Etiquetas Adesivas')"
+                                    class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white dark:bg-slate-800 dark:border dark:border-white/10 dark:hover:bg-amber-500 dark:hover:text-slate-950 font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Solicitar Cotação</span>
+                            </button>
+
+                            <a href="https://wa.me/244972888585?text=Ol%C3%A1%21+Gostaria+de+solicitar+cota%C3%A7%C3%A3o+para+o+produto%3A+R%C3%B3tulos+em+Vinil%2C+BOPP+%26+Etiquetas+Adesivas+da+linha+Embalagens%2C+Cartonagem%2C+Sacolas+%26+R%C3%B3tulos+da+RACHI+Print."
+                               target="_blank"
+                               class="w-full py-2.5 px-4 rounded-xl border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 font-bold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Pedir via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                            </div>
+        </section>
+        
+        <!-- ======================================================== -->
+        <!-- 5. OUTROS SERVIÇOS DO CATÁLOGO RACHI PRINT               -->
+        <!-- ======================================================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Catálogo Completo</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">Outros Serviços RACHI Print</h2>
+                </div>
+                <a href="/print#servicos-print" class="text-xs font-bold text-amber-500 hover:underline flex items-center gap-1">
+                    <span>Ver todos</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <a href="/print/servicos/design-identidade-visual" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/services/service-print-identidade-branding.jpg" alt="Design de Identidade Visual &amp; Branding" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    BRANDING &amp; IDENTIDADE VISUAL
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Design de Identidade Visual &amp; Branding</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Criação de logótipos exclusivos, rebranding corporativo, Manual de Identidade Visual (Brandbook) e universo gráfico institucional.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">120.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/documentos-institucionais" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/services/service-print-documentos-institucionais.jpg" alt="Impressão de documentos institucionais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    01 • DOCUMENTOS OFICIAIS
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Impressão de documentos institucionais</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Impressão de relatórios, brochuras, manuais, propostas e documentos oficiais com qualidade institucional.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">18.500 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/materiais-promocionais" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/services/service-print-materiais-promocionais.jpg" alt="Materiais promocionais &amp; Brindes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    02 • BRINDES &amp; ATIVAÇÃO
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Materiais promocionais &amp; Brindes</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Criação e produção de brindes e materiais promocionais para campanhas, activações e fidelização.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">24.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/producao-grafica-corporativa" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/services/service-print-producao-corporativa.jpg" alt="Produção gráfica corporativa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    03 • PAPELARIA &amp; IDENTIDADE
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Produção gráfica corporativa</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Produção de materiais gráficos e papelaria corporativa alinhados à identidade visual da sua organização.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">15.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/grafica-eventos" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/services/service-print-grafica-eventos.jpg" alt="Produção gráfica para eventos &amp; sinalética" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    04 • GRANDES FORMATOS &amp; EVENTOS
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Produção gráfica para eventos &amp; sinalética</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Produção de banners, convites, credenciais, sinalética e materiais para eventos corporativos.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">22.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/vestuario-bordados-textil" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/portfolio-print/prancha-vestuario-branding.jpg" alt="Vestuário Corporativo, Bordados &amp; Estampagem" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    VESTUÁRIO CORPORATIVO &amp; BORDADOS
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Vestuário Corporativo, Bordados &amp; Estampagem</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Polos, camisas sociais, coletes, t-shirts e bonés personalizados com bordado computadorizado, DTF têxtil e serigrafia.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">28.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                                    <a href="/print/servicos/sinaletica-comunicacao-visual" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                                                    <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
+                                <img src="/images/portfolio-print/sinaletica-fachada-recepcao.jpg" alt="Sinalética Corporativa, Letras 3D &amp; Frotas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c1322] via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 text-[10px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/10">
+                                    SINALÉTICA, LETRAS 3D &amp; FROTAS
+                                </span>
+                            </div>
+                                                <div class="p-5">
+                                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">Sinalética Corporativa, Letras 3D &amp; Frotas</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Fachadas em ACM, logótipos 3D retroiluminados para recepção, placas direccionais, películas jateadas, decoração de frotas e outdoors.</p>
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                                <span class="font-bold text-slate-900 dark:text-white">45.000 Kz</span>
+                                <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
+                                    Ver Detalhes &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- LIGHTBOX MODAL DE PRODUTO / AMOSTRA                          -->
+        <!-- ============================================================ -->
+        <div x-show="activeModalImage !== null" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md"
+             @click.self="closeModal()"
+             @keydown.escape.window="closeModal()"
+             x-cloak>
+            
+            <div x-show="activeModalImage !== null"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+                 x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+                 class="relative w-full max-w-4xl bg-white dark:bg-[#0c1322] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10">
+                
+                <!-- Close Button -->
+                <button @click="closeModal()" 
+                        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white flex items-center justify-center transition shadow-lg cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Modal Content Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="relative bg-gradient-to-b from-slate-900 via-[#0a1424] to-[#060c18] flex items-center justify-center p-8 min-h-[300px] md:min-h-[420px] max-h-[500px] overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,168,0,0.14),transparent_65%)] pointer-events-none"></div>
+                        <img :src="activeModalImage" :alt="activeModalTitle" class="relative z-10 max-h-[420px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-transform duration-300">
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 mb-3"
+                                 x-text="activeModalTag">
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-tight" 
+                                x-text="activeModalTitle">
+                            </h3>
+                            <p class="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal" 
+                               x-text="activeModalDesc">
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                            <button @click="closeModal(); openQuoteModal(activeModalTitle)"
+                                    class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-[#f5a800] hover:text-[#080c16] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg cursor-pointer">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>Solicitar Cotação deste Produto</span>
+                            </button>
+                            <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá! Gostaria de solicitar cotação para o produto: ' + activeModalTitle + ' da linha Embalagens, Cartonagem, Sacolas &amp; Rótulos da RACHI Print.')"
+                               target="_blank"
+                               class="w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Pedir via WhatsApp</span>
+                            </a>
+                            <button @click="closeModal()" 
+                                     class="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+                                Fechar Visualização
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- MODAL FORMULÁRIO DE COTAÇÃO (SALVA NO BANCO & ADMIN)          -->
+        <!-- ============================================================ -->
+        <div x-show="showQuoteModal"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md overflow-y-auto"
+             id="rachi-quote-modal"
+             style="z-index: 99999;"
+             @click.self="closeQuoteModal()"
+             @keydown.escape.window="closeQuoteModal()"
+             x-cloak>
+
+            <div x-show="showQuoteModal"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+                 x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+                 class="relative w-full max-w-2xl bg-white dark:bg-[#0c1322] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8 z-20">
+
+                <!-- Botão Fechar -->
+                <button type="button"
+                        @click="closeQuoteModal()"
+                        onclick="window.rachiCloseQuoteModal(); return false;"
+                        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Estado 1: Formulário de Solicitação -->
+                <div x-show="!quoteSuccess" id="quote-modal-form-content" class="p-6 sm:p-8">
+                    <!-- Header do Modal -->
+                    <div class="mb-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#f5a800] text-xs font-bold uppercase tracking-wider mb-2">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            <span>RACHI Print • Cotação Oficial</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                            Solicitar Cotação Gráfica
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                            Preencha as informações do solicitante. A sua solicitação será registada no sistema e a equipa comercial responderá com a proforma oficial em até 2 horas úteis.
+                        </p>
+
+                        <!-- Item Selecionado -->
+                        <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-bold">
+                                <i data-lucide="package" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">Item Selecionado</div>
+                                <div class="text-xs font-bold text-slate-900 dark:text-white truncate" id="modal-quote-product-display" x-text="quoteProduct"></div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="modal-quote-product-input" name="produto">
+                    </div>
+
+                    <!-- Mensagem de Erro (se houver) -->
+                    <div x-show="quoteErrorMsg" 
+                         x-transition 
+                         class="mb-4 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5 text-rose-500"></i>
+                        <span x-text="quoteErrorMsg"></span>
+                    </div>
+
+                    <!-- Formulário -->
+                    <form @submit.prevent="submitQuote()" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Nome Completo -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Nome do Solicitante <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="text" 
+                                       x-model="quoteForm.name" 
+                                       required 
+                                       placeholder="Ex: Dr. António Silva"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            </div>
+
+                            <!-- Empresa / Instituição -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Empresa / Instituição
+                                </label>
+                                <input type="text" 
+                                       x-model="quoteForm.empresa" 
+                                       placeholder="Ex: Banco / Empresa LDA"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Telefone / WhatsApp -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Telefone / WhatsApp <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="tel" 
+                                       x-model="quoteForm.phone" 
+                                       required 
+                                       placeholder="Ex: +244 972 888 585"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            </div>
+
+                            <!-- E-mail -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    E-mail Corporativo <span class="text-rose-500">*</span>
+                                </label>
+                                <input type="email" 
+                                       x-model="quoteForm.email" 
+                                       required 
+                                       placeholder="comercial@empresa.co.ao"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Quantidade Estimada -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Quantidade / Tiragem Estimada
+                                </label>
+                                <input type="text" 
+                                       x-model="quoteForm.quantidade" 
+                                       placeholder="Ex: 50 un / 500 exemplares / 10 m²"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                            </div>
+
+                            <!-- Prazo Desejado -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    Prazo de Entrega Desejado
+                                </label>
+                                <select x-model="quoteForm.prazo"
+                                        class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
+                                    <option value="padrao">Prazo Normal (3 a 5 dias úteis)</option>
+                                    <option value="urgente">Urgência Expresso (24h a 48h úteis)</option>
+                                    <option value="programado">Entrega Programada (Evento futuro)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Especificações / Mensagem -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                Especificações &amp; Requisitos Adicionais
+                            </label>
+                            <textarea x-model="quoteForm.message" 
+                                      rows="3" 
+                                      placeholder="Descreva detalhes específicos, dimensões personalizadas, tipos de acabamento (bainha, ilhós, laminação mate/brilho, gramagem, etc.)..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"></textarea>
+                        </div>
+
+                        <!-- Ações do Formulário -->
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
+                                <span>Salvo de imediato no sistema RACHI</span>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                                <button type="button" 
+                                        @click="closeQuoteModal()" 
+                                        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+                                    Cancelar
+                                </button>
+                                
+                                <button type="submit" 
+                                        :disabled="quoteSubmitting"
+                                        class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition shadow-md shadow-amber-500/20 disabled:opacity-50 cursor-pointer">
+                                    <template x-if="quoteSubmitting">
+                                        <svg class="animate-spin h-3.5 w-3.5 text-slate-950" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                        </svg>
+                                    </template>
+                                    <template x-if="!quoteSubmitting">
+                                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                    </template>
+                                    <span x-text="quoteSubmitting ? 'A enviar solicitação...' : 'Confirmar e Enviar Pedido'"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Estado 2: Sucesso com Protocolo -->
+                <div x-show="quoteSuccess" id="quote-modal-success-content" class="p-8 text-center" x-cloak>
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 mx-auto flex items-center justify-center mb-4">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-2">
+                        Solicitação Registada no Sistema
+                    </span>
+
+                    <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                        Cotação Enviada com Sucesso!
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">
+                        O seu pedido de cotação para <strong class="text-slate-900 dark:text-white" id="quote-success-product-display" x-text="quoteProduct"></strong> foi enviado para o departamento de produção e já está disponível em <strong class="text-amber-500">Solicitações &amp; Ordens</strong> da administração.
+                    </p>
+
+                    <!-- Box de Protocolo -->
+                    <div class="my-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 max-w-sm mx-auto">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                            Número de Protocolo Oficial
+                        </div>
+                        <div class="text-xl sm:text-2xl font-black text-[#f5a800] tracking-wider font-mono select-all" id="quote-protocol-display" x-text="quoteProtocol"></div>
+                        <div class="text-[11px] text-slate-500 mt-1">Guarde este código para acompanhamento do seu pedido</div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto pt-2">
+                        <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá! Acabei de submeter uma solicitação de cotação para ' + quoteProduct + ' com o Protocolo ' + quoteProtocol + '. Poderiam confirmar a recepção?')"
+                           target="_blank"
+                           class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-600/20">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Acompanhar via WhatsApp</span>
+                        </a>
+
+                        <button type="button"
+                                @click="closeQuoteModal()"
+                                onclick="window.rachiCloseQuoteModal(); return false;"
+                                class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+                            Concluir &amp; Fechar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+        <!-- ============================================================ -->
+    <!-- FOOTER                                                       -->
+    <!-- ============================================================ -->
+    <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-8 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <!-- Footer Logo Oficial RACHI Print -->
+                    <a href="/print" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
+                        <picture class="flex items-center">
+                            <source srcset="/images/areas/rachi-print.webp" type="image/webp">
+                            <img src="/images/areas/rachi-print.png" 
+                                 onerror="this.onerror=null; this.src='/images/areas/rachi-print.png'" 
+                                 alt="RACHI Print" 
+                                 class="h-8 w-auto object-contain filter drop-shadow-[0_0_4px_rgba(245,168,0,0.35)] group-hover:scale-105 transition-all">
+                        </picture>
+                        <span class="font-display font-bold text-base text-slate-900 dark:text-white">RACHI <span class="text-[#f5a800]">Print</span></span>
+                    </a>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Gráfica digital, impressão offset, merchandising e produção corporativa premium com acabamento industrial nobre.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#d97706] dark:text-[#f5a800] mb-3">Soluções RACHI</h4>
+                    <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                        <li><a href="/capital" class="hover:text-emerald-400 transition">RACHI Human Capital</a></li>
+                        <li><a href="/academy" class="hover:text-indigo-400 transition">RACHI Academy</a></li>
+                        <li><a href="/tec" class="hover:text-sky-400 transition">RACHI Tec</a></li>
+                        <li><a href="/print" class="hover:text-amber-400 transition text-[#d97706] dark:text-[#f5a800] font-bold">RACHI Print</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#d97706] dark:text-[#f5a800] mb-3">Navegação</h4>
+                    <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                        <li><a href="/" class="hover:text-slate-900 dark:hover:text-white transition">Portal RACHI</a></li>
+                        <li><a href="/print#catalogo" class="hover:text-slate-900 dark:hover:text-white transition">Catálogo de Produtos</a></li>
+                        <li><a href="/#sobre" class="hover:text-slate-900 dark:hover:text-white transition">Sobre a RACHI</a></li>
+                        <li><a href="/contacto" class="hover:text-slate-900 dark:hover:text-white transition">Contacto &amp; Propostas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#d97706] dark:text-[#f5a800] mb-3">Contacto</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Luanda — Angola</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Horário: Seg-Sex 08h às 17h</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-800/80 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 dark:text-slate-400 gap-4">
+                <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI Print</strong>. Todos os direitos reservados.</div>
+                <div class="flex gap-3 items-center text-xs">
+                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Português">PT</button>
+                        <span class="text-slate-500 opacity-60">|</span>
+                        <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
+                        <span class="text-slate-500 opacity-60">|</span>
+                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="中文 (Mandarim)">中文</button>
+                    </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+    </script>
+    <script>
+    (function() {
+        // ==============================================================================
+        // 1. GESTÃO DE ESTADO DO IDIOMA (PT / EN / ZH - MANDARIM)
+        // ==============================================================================
+        function getStoredLanguage() {
+            try {
+                var local = localStorage.getItem('rachi_lang');
+                if (local === 'zh-CN' || local === 'zh') return 'zh-CN';
+                if (local === 'en') return 'en';
+                if (local === 'pt') return 'pt';
+
+                var cookieMatch = document.cookie.match(/(^|;)\s*googtrans=([^;]+)/);
+                if (cookieMatch) {
+                    var val = decodeURIComponent(cookieMatch[2]);
+                    if (val.indexOf('/zh-CN') !== -1 || val.indexOf('/zh') !== -1) return 'zh-CN';
+                    if (val.indexOf('/en') !== -1) return 'en';
+                }
+                return 'pt';
+            } catch (e) {
+                return 'pt';
+            }
+        }
+
+        // ==============================================================================
+        // 2. COOKIES DE TRADUÇÃO (GOOGLE TRANSLATE SEGURO E HIGIENIZADO)
+        // ==============================================================================
+        function setGoogleTranslateCookie(lang) {
+            try {
+                var host = window.location.hostname;
+                var isIp = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host === 'localhost' || host === '127.0.0.1';
+                var rootDomain = '';
+                if (!isIp && host.indexOf('.') !== -1) {
+                    var parts = host.split('.');
+                    if (parts.length >= 2) {
+                        rootDomain = '.' + parts.slice(-2).join('.');
+                    }
+                }
+
+                if (lang === 'pt') {
+                    var exp = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                    document.cookie = 'googtrans=; ' + exp;
+                    document.cookie = 'googtrans=; ' + exp + ' domain=' + host + ';';
+                    if (rootDomain) {
+                        document.cookie = 'googtrans=; ' + exp + ' domain=' + rootDomain + ';';
+                    }
+                    return;
+                }
+
+                var cookieVal = '/pt/' + lang;
+                var maxAge = 31536000;
+                document.cookie = 'googtrans=' + cookieVal + '; path=/; max-age=' + maxAge + '; SameSite=Lax';
+                document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=' + host + '; max-age=' + maxAge + '; SameSite=Lax';
+                if (!isIp && rootDomain) {
+                    document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=' + rootDomain + '; max-age=' + maxAge + '; SameSite=Lax';
+                }
+            } catch(e) {}
+        }
+
+        // ==============================================================================
+        // 3. DICIONÁRIO COMPLETO DE TRADUÇÃO INSTANTÂNEA (ZERO DELAY / OFFLINE-READY)
+        // ==============================================================================
+        var RACHI_I18N = {
+            en: {
+                "Home": "Home",
+                "Sobre Nós": "About Us",
+                "Soluções": "Solutions",
+                "Ética e Compliance": "Ethics & Compliance",
+                "Loja": "Store",
+                "Contacto": "Contact",
+                "Contactos": "Contacts",
+                "Aceder à Plataforma": "Access Platform",
+                "Aceder à plataforma": "Access Platform",
+                "ACEDER À PLATAFORMA": "ACCESS PLATFORM",
+                "Criar conta gratuita": "Create free account",
+                "Ainda não tem conta?": "Don't have an account yet?",
+                "Já tem conta?": "Already have an account?",
+                "Já tem uma conta registada?": "Already registered?",
+                "Fazer login": "Log In",
+                "Iniciar Sessão": "Sign In",
+                "INICIAR SESSÃO": "SIGN IN",
+                "Criar conta": "Create account",
+                "CRIAR CONTA": "CREATE ACCOUNT",
+                "Ecossistema de Soluções Inteligentes": "Ecosystem of Intelligent Solutions",
+                "Soluções Inteligentes": "Intelligent Solutions",
+                "Tecnologia, produção gráfica, formação profissional e capital humano integrados para potenciar empresas em Angola.": "Technology, graphic production, professional training and human capital integrated to empower businesses in Angola.",
+                "Explorar Soluções": "Explore Solutions",
+                "Fale Connosco": "Contact Us",
+                "Ver Soluções": "View Solutions",
+                "O nosso diferencial": "Our Difference",
+                "O Nosso Diferencial": "Our Difference",
+                "O NOSSO DIFERENCIAL": "OUR DIFFERENCE",
+                "Foco no que realmente importa": "Focus on What Really Matters",
+                "PESSOAS • PROCESSOS • TECNOLOGIA": "PEOPLE • PROCESSES • TECHNOLOGY",
+                "Pessoas • Processos • Tecnologia": "People • Processes • Technology",
+                "Pessoas, Processos e Tecnologia": "People, Processes and Technology",
+                "VER MISSÃO, VISÃO E VALORES": "VIEW MISSION, VISION AND VALUES",
+                "Ver Missão, Visão e Valores": "View Mission, Vision and Values",
+                "Missão, Visão e Valores": "Mission, Vision and Values",
+                "Missão": "Mission",
+                "Visão": "Vision",
+                "Valores": "Values",
+                "Sede & Contactos": "Headquarters & Contacts",
+                "SEDE & CONTACTOS": "HEADQUARTERS & CONTACTS",
+                "Sede Administrativa": "Administrative Headquarters",
+                "Rua Ndunduma": "Rua Ndunduma",
+                "Miramar – Luanda, Angola": "Miramar – Luanda, Angola",
+                "Por detrás do BFA": "Behind BFA",
+                "Links Úteis": "Quick Links",
+                "Unidades": "Business Units",
+                "Quem somos": "Who we are",
+                "O que fazemos": "What we do",
+                "Parceiros": "Partners",
+                "Testemunhos": "Testimonials",
+                "Política de Privacidade": "Privacy Policy",
+                "Política de Privacidade (Lei 22/11)": "Privacy Policy (Law 22/11)",
+                "Termos e Condições": "Terms & Conditions",
+                "Termos e Condições de Uso": "Terms & Conditions of Use",
+                "Política de Cookies": "Cookies Policy",
+                "Reclamações e Denúncia": "Complaints & Whistleblowing",
+                "Canal de Reclamações e Denúncia": "Complaints & Whistleblowing Channel",
+                "Apresentar Reclamação": "Submit Complaint",
+                "Canal de Denúncia": "Whistleblowing Channel",
+                "Todos os direitos reservados.": "All rights reserved.",
+                "Todos os direitos reservados. República de Angola.": "All rights reserved. Republic of Angola.",
+                "Modo Claro": "Light Mode",
+                "Modo Escuro": "Dark Mode",
+                "Segunda a Sexta: 08h00 às 17h00": "Monday to Friday: 08:00 to 17:00",
+                "Horário: Seg-Sex 08h às 17h": "Hours: Mon-Fri 08:00 to 17:00",
+                "Capacitação Profissional": "Professional Training",
+                "Recursos Humanos": "Human Resources",
+                "Produção Gráfica": "Graphic Production",
+                "Tecnologia & TI": "Technology & IT",
+                "Mais do que prestar serviços, construímos parcerias estratégicas que transformam potencial em resultados sólidos.": "More than providing services, we build strategic partnerships that transform potential into solid results.",
+                "O diferencial da RACHI está na capacidade de integrar, num só ecossistema, soluções essenciais para a estruturação, modernização e crescimento das empresas.": "RACHI's differential lies in the capacity to integrate, in a single ecosystem, essential solutions for company structuring, modernization and growth.",
+                "Não actuamos apenas sobre problemas isolados. Analisamos a realidade de cada negócio, identificamos os seus principais desafios e desenvolvemos soluções ajustadas às suas necessidades, combinando formalização empresarial, tecnologia, presença de marca e capacitação contínua.": "We do not merely act on isolated problems. We analyze each business's reality, identify key challenges, and build solutions tailored to their needs, combining corporate formalization, technology, branding, and ongoing training."
+            },
+            "zh-CN": {
+                "Home": "首页",
+                "Sobre Nós": "关于我们",
+                "Soluções": "解决方案",
+                "Ética e Compliance": "道德与合规",
+                "Loja": "在线商城",
+                "Contacto": "联系我们",
+                "Contactos": "联系我们",
+                "Aceder à Plataforma": "进入平台",
+                "Aceder à plataforma": "进入平台",
+                "ACEDER À PLATAFORMA": "进入平台",
+                "Criar conta gratuita": "免费注册账户",
+                "Ainda não tem conta?": "还没有账户？",
+                "Já tem conta?": "已有账户？",
+                "Já tem uma conta registada?": "已有注册账户？",
+                "Fazer login": "立即登录",
+                "Iniciar Sessão": "登录",
+                "INICIAR SESSÃO": "登录",
+                "Criar conta": "创建账户",
+                "CRIAR CONTA": "创建账户",
+                "Ecossistema de Soluções Inteligentes": "智能化解决方案生态系统",
+                "Soluções Inteligentes": "智能化解决方案",
+                "Tecnologia, produção gráfica, formação profissional e capital humano integrados para potenciar empresas em Angola.": "整合技术、图文印刷、专业培训和人力资本，助力安哥拉企业成长。",
+                "Explorar Soluções": "探索解决方案",
+                "Fale Connosco": "联系我们",
+                "Ver Soluções": "查看解决方案",
+                "O nosso diferencial": "我们的核心优势",
+                "O Nosso Diferencial": "我们的核心优势",
+                "O NOSSO DIFERENCIAL": "我们的核心优势",
+                "Foco no que realmente importa": "聚焦于真正核心价值",
+                "PESSOAS • PROCESSOS • TECNOLOGIA": "人员 • 流程 • 科技",
+                "Pessoas • Processos • Tecnologia": "人员 • 流程 • 科技",
+                "Pessoas, Processos e Tecnologia": "人员、流程与科技",
+                "VER MISSÃO, VISÃO E VALORES": "查看使命、愿景与价值观",
+                "Ver Missão, Visão e Valores": "查看使命、愿景与价值观",
+                "Missão, Visão e Valores": "使命、愿景与价值观",
+                "Missão": "使命",
+                "Visão": "愿景",
+                "Valores": "核心价值观",
+                "Sede & Contactos": "总部与联系方式",
+                "SEDE & CONTACTOS": "总部与联系方式",
+                "Sede Administrativa": "行政总部",
+                "Rua Ndunduma": "Ndunduma 街",
+                "Miramar – Luanda, Angola": "Miramar – 罗安达，安哥拉",
+                "Por detrás do BFA": "BFA 银行后侧",
+                "Links Úteis": "常用链接",
+                "Unidades": "业务板块",
+                "Quem somos": "关于我们",
+                "O que fazemos": "业务范围",
+                "Parceiros": "合作伙伴",
+                "Testemunhos": "客户评价",
+                "Política de Privacidade": "隐私政策",
+                "Política de Privacidade (Lei 22/11)": "隐私政策（第22/11号法）",
+                "Termos e Condições": "服务条款",
+                "Termos e Condições de Uso": "使用条款与条件",
+                "Política de Cookies": "Cookie政策",
+                "Reclamações e Denúncia": "投诉与举报",
+                "Canal de Reclamações e Denúncia": "官方投诉与道德举报渠道",
+                "Apresentar Reclamação": "提交投诉",
+                "Canal de Denúncia": "举报渠道",
+                "Todos os direitos reservados.": "保留所有权利。",
+                "Todos os direitos reservados. República de Angola.": "保留所有权利。安哥拉共和国。",
+                "Modo Claro": "明亮模式",
+                "Modo Escuro": "暗黑模式",
+                "Segunda a Sexta: 08h00 às 17h00": "周一至周五：08:00 至 17:00",
+                "Horário: Seg-Sex 08h às 17h": "营业时间：周一至周五 08:00-17:00",
+                "Capacitação Profissional": "专业人才培训",
+                "Recursos Humanos": "人力资源管理",
+                "Produção Gráfica": "图文印刷出版",
+                "Tecnologia & TI": "IT技术与系统",
+                "Mais do que prestar serviços, construímos parcerias estratégicas que transformam potencial em resultados sólidos.": "不仅是提供服务，我们更建立战略伙伴关系，将潜能转化为坚实成果。",
+                "O diferencial da RACHI está na capacidade de integrar, num só ecossistema, soluções essenciais para a estruturação, modernização e crescimento das empresas.": "RACHI的核心优势在于能够在统一的生态系统中，整合企业构建、现代化和发展所需的核心解决方案。",
+                "Não actuamos apenas sobre problemas isolados. Analisamos a realidade de cada negócio, identificamos os seus principais desafios e desenvolvemos soluções ajustadas às suas necessidades, combinando formalização empresarial, tecnologia, presença de marca e capacitação contínua.": "我们不只解决孤立问题。我们深入分析每个企业的实际情况，明确主要挑战，结合企业合规、科技创新、品牌形象和持续赋能，提供量身定制的解决方案。"
+            }
+        };
+
+        // ==============================================================================
+        // 4. MOTOR DE TRADUÇÃO INSTANTÂNEA NO DOM
+        // ==============================================================================
+        function applyDomTranslation(lang) {
+            var dict = RACHI_I18N[lang];
+            var isPt = (lang === 'pt' || !dict);
+
+            function walk(node) {
+                if (!node) return;
+                if (node.nodeType === 3) {
+                    var txt = node.nodeValue;
+                    if (!txt || !txt.trim()) return;
+
+                    if (node.__rachi_orig === undefined) {
+                        node.__rachi_orig = txt;
+                    }
+
+                    if (isPt) {
+                        if (node.__rachi_orig !== undefined && node.nodeValue !== node.__rachi_orig) {
+                            node.nodeValue = node.__rachi_orig;
+                        }
+                        return;
+                    }
+
+                    var trimmed = txt.trim();
+                    if (dict[trimmed]) {
+                        var leading = txt.match(/^\s*/)[0];
+                        var trailing = txt.match(/\s*$/)[0];
+                        node.nodeValue = leading + dict[trimmed] + trailing;
+                    } else if (node.__rachi_orig && dict[node.__rachi_orig.trim()]) {
+                        var origTrimmed = node.__rachi_orig.trim();
+                        var leading = node.__rachi_orig.match(/^\s*/)[0];
+                        var trailing = node.__rachi_orig.match(/\s*$/)[0];
+                        node.nodeValue = leading + dict[origTrimmed] + trailing;
+                    }
+                } else if (node.nodeType === 1) {
+                    var tag = node.tagName.toLowerCase();
+                    if (tag === 'script' || tag === 'style' || tag === 'noscript' || tag === 'svg' || tag === 'code' || tag === 'pre') return;
+                    if (node.classList && (node.classList.contains('rachi-fab-dock') || node.classList.contains('notranslate'))) return;
+
+                    for (var child = node.firstChild; child; child = child.nextSibling) {
+                        walk(child);
+                    }
+                }
+            }
+
+            walk(document.body || document.documentElement);
+        }
+
+        // ==============================================================================
+        // 5. ATUALIZAR INDICADORES VISUAIS NO DOM (BOTÕES DO RODAPÉ, MENU E FAB)
+        // ==============================================================================
+        function updateVisualLangIndicators(lang) {
+            try {
+                document.documentElement.lang = (lang === 'zh-CN') ? 'zh-CN' : lang;
+
+                // 1. Atualizar texto do Floating Action Button (FAB)
+                var fabLabels = { 'pt': 'PT', 'en': 'EN', 'zh-CN': '中文' };
+                document.querySelectorAll('.rachi-lang-fab-label').forEach(function(el) {
+                    el.textContent = fabLabels[lang] || 'PT';
+                });
+
+                // 2. Atualizar menu popover flutuante
+                document.querySelectorAll('[data-lang-option]').forEach(function(btn) {
+                    var isSelected = btn.getAttribute('data-lang-option') === lang;
+                    btn.classList.toggle('active', isSelected);
+                    var check = btn.querySelector('.rachi-lang-check');
+                    if (check) check.style.display = isSelected ? 'inline' : 'none';
+                });
+
+                // 3. Atualizar botões PT | EN | 中文 no rodapé de todas as páginas
+                document.querySelectorAll('[data-rachi-lang]').forEach(function(el) {
+                    var elLang = el.getAttribute('data-rachi-lang');
+                    if (elLang === lang) {
+                        el.classList.add('text-amber-500', 'dark:text-amber-400', 'font-black');
+                        el.classList.remove('opacity-60', 'opacity-70', 'font-normal');
+                    } else {
+                        el.classList.remove('text-amber-500', 'dark:text-amber-400', 'font-black', 'font-bold');
+                        el.classList.add('opacity-70', 'font-normal');
+                    }
+                });
+            } catch(e) {}
+        }
+
+        // ==============================================================================
+        // 6. APLICAR NO SELECT DO GOOGLE TRANSLATE (.goog-te-combo)
+        // ==============================================================================
+        function applyComboLanguage(lang) {
+            var combo = document.querySelector('.goog-te-combo');
+            if (combo && combo.options && combo.options.length > 0) {
+                var targetVal = '';
+                if (lang === 'pt') {
+                    targetVal = '';
+                } else if (lang === 'en') {
+                    targetVal = 'en';
+                } else if (lang === 'zh-CN' || lang === 'zh') {
+                    for (var i = 0; i < combo.options.length; i++) {
+                        var v = combo.options[i].value;
+                        if (v === 'zh-CN' || v === 'zh' || v.indexOf('zh') !== -1) {
+                            targetVal = v;
+                            break;
+                        }
+                    }
+                    if (!targetVal) targetVal = 'zh-CN';
+                }
+
+                if (combo.value !== targetVal) {
+                    combo.value = targetVal;
+                    combo.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
+                    if (typeof combo.onchange === 'function') {
+                        combo.onchange();
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+
+        // ==============================================================================
+        // 7. FUNÇÃO GLOBAL DE MUDANÇA DE IDIOMA (CHAMADA PELOS BOTÕES)
+        // ==============================================================================
+        window.setRachiLanguage = function(lang) {
+            if (!lang) lang = 'pt';
+            if (lang === 'zh') lang = 'zh-CN';
+
+            try { localStorage.setItem('rachi_lang', lang); } catch(e) {}
+            setGoogleTranslateCookie(lang);
+            updateVisualLangIndicators(lang);
+            applyDomTranslation(lang);
+
+            window.dispatchEvent(new CustomEvent('rachi-lang-changed', { detail: { lang: lang } }));
+
+            if (applyComboLanguage(lang)) {
+                return;
+            }
+
+            // Tenta sincronizar com o Google Translate assim que o script terminar de carregar
+            var attempts = 0;
+            var interval = setInterval(function() {
+                attempts++;
+                if (applyComboLanguage(lang) || attempts >= 30) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        };
+
+        // ==============================================================================
+        // 8. CALLBACK OFICIAL DO GOOGLE TRANSLATE ELEMENT
+        // ==============================================================================
+        window.googleTranslateElementInit = function() {
+            try {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'pt',
+                    includedLanguages: 'pt,en,zh-CN',
+                    autoDisplay: false
+                }, 'google_translate_element');
+
+                var saved = getStoredLanguage();
+                updateVisualLangIndicators(saved);
+
+                if (saved && saved !== 'pt') {
+                    applyDomTranslation(saved);
+                    var attempts = 0;
+                    var pollInterval = setInterval(function() {
+                        attempts++;
+                        if (applyComboLanguage(saved) || attempts >= 40) {
+                            clearInterval(pollInterval);
+                        }
+                    }, 150);
+                }
+            } catch(e) {}
+        };
+
+        // ==============================================================================
+        // 9. INSERIR SCRIPT DO GOOGLE TRANSLATE (SEGURO E ASSÍNCRONO)
+        // ==============================================================================
+        if (!document.getElementById('google-translate-script')) {
+            var s = document.createElement('script');
+            s.id = 'google-translate-script';
+            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            s.async = true;
+            s.defer = true;
+            document.head.appendChild(s);
+        }
+
+        // ==============================================================================
+        // 10. COMPONENTE ALPINE.JS + FALLBACK DIRETO NO DOM
+        // ==============================================================================
+        window.rachiFloatingDock = function() {
+            return {
+                langMenuOpen: false,
+                currentLang: getStoredLanguage(),
+                langLabels: {
+                    'pt': 'PT',
+                    'en': 'EN',
+                    'zh-CN': '中文'
+                },
+                init() {
+                    window.addEventListener('rachi-lang-changed', (e) => {
+                        this.currentLang = e.detail.lang;
+                    });
+                    updateVisualLangIndicators(this.currentLang);
+                },
+                changeLang(lang) {
+                    this.langMenuOpen = false;
+                    this.currentLang = lang;
+                    window.setRachiLanguage(lang);
+                }
+            };
+        };
+
+        // Listener global de clique nos botões data-rachi-lang (rodapé e navegação)
+        document.addEventListener('click', function(e) {
+            var btn = e.target.closest('[data-rachi-lang]');
+            if (btn) {
+                e.preventDefault();
+                var l = btn.getAttribute('data-rachi-lang');
+                if (l) window.setRachiLanguage(l);
+            }
+        });
+
+        // Inicialização ao carregar a página
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                var current = getStoredLanguage();
+                updateVisualLangIndicators(current);
+                if (current && current !== 'pt') {
+                    applyDomTranslation(current);
+                }
+            });
+        } else {
+            var current = getStoredLanguage();
+            updateVisualLangIndicators(current);
+            if (current && current !== 'pt') {
+                applyDomTranslation(current);
+            }
+        }
+    
+        // ==============================================================================
+        // 10. ELIMINAÇÃO DEFINITIVA DO DOCK FLUTUANTE DUPLICADO
+        // ==============================================================================
+        function mountRachiHeaderControls() {
+            var dock = document.getElementById('rachi-floating-dock');
+            if (dock) {
+                dock.remove();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', mountRachiHeaderControls);
+        } else {
+            mountRachiHeaderControls();
+        }
+        window.addEventListener('load', mountRachiHeaderControls);
+        document.addEventListener('alpine:initialized', mountRachiHeaderControls);
+
+    })();
+</script>
+
+<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+<div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
+
+<!-- ============================================================================== -->
+<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
+<!-- ============================================================================== -->
+<style>
+/* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
+.rachi-gt-host,
+#google_translate_element {
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: visible !important;
+}
+
+/* 2. DOCK FLUTUANTE PERMANENTEMENTE DESATIVADO (CONTROLES EXCLUSIVAMENTE NO HEADER) */
+#rachi-floating-dock,
+.rachi-fab-dock:not(.rachi-dock-header),
+.rachi-dock-floating,
+.rachi-dock-topbar {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+}
+
+/* Quando montado no cabeçalho (Recomendação Principal de UX) */
+.rachi-fab-dock.rachi-dock-header,
+.rachi-dock-header {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    margin-right: 0.35rem !important;
+    z-index: 50 !important;
+}
+
+/* Fallback caso a página não tenha cabeçalho padrão: fixado no topo direito */
+.rachi-fab-dock.rachi-dock-topbar,
+.rachi-dock-topbar {
+    position: fixed !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 9999 !important;
+    background: rgba(15, 23, 42, 0.4) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    padding: 0.35rem 0.5rem !important;
+    border-radius: 9999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 3. BOTÃO DO IDIOMA (COMPACTO E ELEGANTE PARA O HEADER) */
+.rachi-lang-fab {
+    height: 38px !important;
+    padding: 0 0.85rem !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.4rem !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    white-space: nowrap !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    font-size: 0.785rem !important;
+    font-weight: 700 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* LIGHT MODE DO IDIOMA */
+html:not(.dark) .rachi-lang-fab {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
+    color: #1e293b !important;
+}
+html:not(.dark) .rachi-lang-fab:hover {
+    background: #ffffff !important;
+    border-color: #0050f0 !important;
+    color: #0050f0 !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.18) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* DARK MODE DO IDIOMA */
+html.dark .rachi-lang-fab {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3) !important;
+    color: #f8fafc !important;
+}
+html.dark .rachi-lang-fab:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #00a3e0 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 12px rgba(0, 163, 224, 0.25) !important;
+}
+
+/* 4. MENU POPOVER DO IDIOMA (ABRE PARA BAIXO DO HEADER) */
+.rachi-lang-menu {
+    position: absolute !important;
+    top: calc(100% + 0.5rem) !important;
+    bottom: auto !important;
+    right: 0 !important;
+    width: 14.5rem !important;
+    border-radius: 1.15rem !important;
+    padding: 0.45rem !important;
+    z-index: 10000 !important;
+}
+html:not(.dark) .rachi-lang-menu {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    box-shadow: 0 16px 36px -6px rgba(15, 23, 42, 0.15) !important;
+}
+html.dark .rachi-lang-menu {
+    background: rgba(7, 19, 38, 0.98) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.7) !important;
+}
+.rachi-lang-menu-header {
+    padding: 0.4rem 0.65rem 0.3rem !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15) !important;
+    margin-bottom: 0.25rem !important;
+}
+.rachi-lang-item {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.65rem !important;
+    padding: 0.5rem 0.65rem !important;
+    border-radius: 0.75rem !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    transition: all 0.18s ease !important;
+    font-family: inherit !important;
+}
+html:not(.dark) .rachi-lang-item:hover {
+    background: rgba(0, 80, 240, 0.07) !important;
+    border-color: rgba(0, 80, 240, 0.18) !important;
+}
+html.dark .rachi-lang-item:hover {
+    background: rgba(0, 163, 224, 0.12) !important;
+    border-color: rgba(0, 163, 224, 0.25) !important;
+}
+.rachi-lang-item.active {
+    background: rgba(0, 80, 240, 0.1) !important;
+    border-color: rgba(0, 80, 240, 0.25) !important;
+}
+html.dark .rachi-lang-item.active {
+    background: rgba(0, 163, 224, 0.15) !important;
+    border-color: rgba(0, 163, 224, 0.35) !important;
+}
+.rachi-lang-flag {
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+}
+.rachi-lang-text {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+.rachi-lang-text strong {
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main, #0f172a) !important;
+}
+html.dark .rachi-lang-text strong {
+    color: #ffffff !important;
+}
+.rachi-lang-text span {
+    font-size: 0.65rem !important;
+    opacity: 0.7 !important;
+    color: var(--text-muted, #64748b) !important;
+}
+.rachi-lang-check {
+    font-size: 0.85rem !important;
+    color: #0050f0 !important;
+    font-weight: 900 !important;
+}
+html.dark .rachi-lang-check {
+    color: #38bdf8 !important;
+}
+
+/* 5. BOTÃO DO TEMA (CLARO/ESCURO) CIRCULAR COM EFEITO TOGGLE */
+.rachi-theme-fab {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    outline: none !important;
+    position: relative !important;
+}
+.rachi-theme-fab:active {
+    transform: translateY(0) scale(0.92) !important;
+}
+.rachi-theme-fab .fab-label {
+    display: none !important;
+}
+
+/* LIGHT MODE DO TEMA */
+html:not(.dark) .rachi-theme-fab {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(203, 213, 225, 0.9) !important;
+    box-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.08) !important;
+    color: #1e293b !important;
+}
+html:not(.dark) .rachi-theme-fab:hover {
+    background: #ffffff !important;
+    border-color: #0050f0 !important;
+    color: #0050f0 !important;
+    box-shadow: 0 4px 14px -2px rgba(0, 80, 240, 0.22) !important;
+    transform: translateY(-1px) rotate(-12deg) !important;
+}
+html:not(.dark) .rachi-theme-fab .fab-light-content {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+}
+html:not(.dark) .rachi-theme-fab .fab-dark-content {
+    display: none !important;
+}
+
+/* DARK MODE DO TEMA */
+html.dark .rachi-theme-fab {
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(245, 168, 0, 0.35) !important;
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.4), 0 0 8px rgba(245, 168, 0, 0.15) !important;
+    color: #f5a800 !important;
+}
+html.dark .rachi-theme-fab:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: #f5a800 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) rotate(45deg) !important;
+    box-shadow: 0 0 16px rgba(245, 168, 0, 0.35) !important;
+}
+html.dark .rachi-theme-fab .fab-light-content {
+    display: none !important;
+}
+html.dark .rachi-theme-fab .fab-dark-content {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 640px) {
+    .rachi-theme-fab {
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        height: 38px !important;
+        padding: 0 !important;
+    }
+    .rachi-theme-fab .fab-label {
+        display: none !important;
+    }
+    .rachi-lang-fab {
+        padding: 0 0.65rem !important;
+    }
+}
+
+
+/* 6. HIGIENIZAÇÃO COMPLETA DO GOOGLE TRANSLATE (SEM BANNERS NEM QUEBRAS DE LAYOUT) */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    border: none !important;
+}
+body {
+    top: 0px !important;
+    position: static !important;
+}
+.goog-te-gadget {
+    display: none !important;
+}
+#goog-gt-tt, 
+.goog-te-balloon-frame {
+    display: none !important;
+    visibility: hidden !important;
+}
+.goog-text-highlight {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+    /* UNIVERSAL SAFARI/WEBKIT GPU TILE DEFENSE ON MOBILE */
+    .site-header,
+    html:not(.dark) .site-header,
+    html.dark .site-header,
+    header#main-site-header,
+    html:not(.dark) header#main-site-header,
+    html.dark header#main-site-header {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    html:not(.dark) .site-header,
+    html:not(.dark) header#main-site-header {
+        background: #ffffff !important;
+    }
+    html.dark .site-header,
+    html.dark header#main-site-header {
+        background: #071326 !important;
+    }
+    .hero-ambient-orb,
+    .ambient-blur-orb,
+    .ambient-orb,
+    div.blur-3xl:not([class*="backdrop-blur"]),
+    div.blur-2xl:not([class*="backdrop-blur"]),
+    div.blur-xl:not([class*="backdrop-blur"]),
+    span.blur-3xl:not([class*="backdrop-blur"]),
+    span.blur-2xl:not([class*="backdrop-blur"]) {
+        display: none !important;
+        filter: none !important;
+        -webkit-filter: none !important;
+    }
+    .site-header .btn-entrar-nav[style*="display: none"],
+    .site-header .btn-entrar-nav[style*="display:none"],
+    .btn-entrar-nav[style*="display: none"],
+    .btn-entrar-nav[style*="display:none"] {
+        display: none !important;
+    }
+    #rachi-floating-dock,
+    .rachi-fab-dock:not(.rachi-dock-header),
+    .rachi-dock-floating,
+    .rachi-dock-topbar {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+    .rachi-lang-fab {
+        height: 2.35rem !important;
+        padding: 0 0.65rem !important;
+        gap: 0.25rem !important;
+        font-size: 0.72rem !important;
+        border-radius: 9999px !important;
+    }
+    html:not(.dark) .rachi-lang-fab {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(203, 213, 225, 0.9) !important;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+        color: #0f172a !important;
+    }
+    html.dark .rachi-lang-fab {
+        background: rgba(15, 23, 42, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5) !important;
+        color: #ffffff !important;
+    }
+    .rachi-lang-fab svg.w-3 {
+        display: none !important;
+    }
+    .rachi-theme-fab {
+        width: 2.35rem !important;
+        height: 2.35rem !important;
+        padding: 0 !important;
+        border-radius: 9999px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .rachi-theme-fab .fab-label {
+        display: none !important;
+    }
+    html:not(.dark) .rachi-theme-fab {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(203, 213, 225, 0.9) !important;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+        color: #1e293b !important;
+    }
+    html:not(.dark) .rachi-theme-fab span.fab-light-content {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    html:not(.dark) .rachi-theme-fab span.fab-dark-content {
+        display: none !important;
+    }
+    html.dark .rachi-theme-fab {
+        background: rgba(15, 23, 42, 0.95) !important;
+        border: 1px solid rgba(245, 158, 11, 0.35) !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(245, 158, 11, 0.2) !important;
+        color: #fef08a !important;
+    }
+    html.dark .rachi-theme-fab span.fab-light-content {
+        display: none !important;
+    }
+    html.dark .rachi-theme-fab span.fab-dark-content {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .rachi-lang-menu {
+        width: 13rem !important;
+        right: 0 !important;
+        bottom: calc(3.2rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+
+/* ==========================================================================
+   RACHI DUAL-THEME SAFETY UTILITIES (html.dark & Light Mode Integrity)
+   ========================================================================== */
+.dark\:inline:is(.dark *) { display: inline !important; }
+.dark\:bg-transparent:is(.dark *) { background-color: transparent !important; }
+.dark\:bg-\[\#030d1c\]:is(.dark *) { background-color: #030d1c !important; }
+.dark\:bg-\[\#060b17\]:is(.dark *) { background-color: #060b17 !important; }
+.dark\:bg-\[\#071326\]\/90:is(.dark *) { background-color: rgba(7, 19, 38, 0.90) !important; }
+.dark\:bg-\[\#071326\]\/98:is(.dark *) { background-color: rgba(7, 19, 38, 0.98) !important; }
+.dark\:bg-\[\#080c16\]\/98:is(.dark *) { background-color: rgba(8, 12, 22, 0.98) !important; }
+.dark\:bg-\[\#090f1d\]:is(.dark *) { background-color: #090f1d !important; }
+.dark\:bg-\[\#0a1a33\]:is(.dark *) { background-color: #0a1a33 !important; }
+.dark\:bg-\[\#0a1a33\]\/60:is(.dark *) { background-color: rgba(10, 26, 51, 0.60) !important; }
+.dark\:bg-\[\#0b1220\]:is(.dark *) { background-color: #0b1220 !important; }
+.dark\:bg-\[\#0c1322\]:is(.dark *) { background-color: #0c1322 !important; }
+.dark\:bg-\[\#0c1427\]:is(.dark *) { background-color: #0c1427 !important; }
+.dark\:bg-\[\#0c1829\]:is(.dark *) { background-color: #0c1829 !important; }
+.dark\:bg-\[\#0c1829\]\/95:is(.dark *) { background-color: rgba(12, 24, 41, 0.95) !important; }
+.dark\:bg-\[\#0c192c\]:is(.dark *) { background-color: #0c192c !important; }
+.dark\:bg-\[\#0c2230\]:is(.dark *) { background-color: #0c2230 !important; }
+.dark\:bg-\[\#0e1935\]:is(.dark *) { background-color: #0e1935 !important; }
+.dark\:bg-slate-900\/60:is(.dark *) { background-color: rgba(15, 23, 42, 0.60) !important; }
+.dark\:bg-slate-950\/85:is(.dark *) { background-color: rgba(2, 6, 23, 0.85) !important; }
+.dark\:bg-amber-950\/60:is(.dark *) { background-color: rgba(69, 26, 3, 0.60) !important; }
+.dark\:bg-rose-950\/40:is(.dark *) { background-color: rgba(76, 5, 25, 0.40) !important; }
+.dark\:bg-sky-950:is(.dark *) { background-color: #082f49 !important; }
+.dark\:bg-sky-950\/60:is(.dark *) { background-color: rgba(8, 47, 73, 0.60) !important; }
+.dark\:bg-indigo-950\/60:is(.dark *) { background-color: rgba(30, 27, 75, 0.60) !important; }
+.dark\:bg-black\/60:is(.dark *) { background-color: rgba(0, 0, 0, 0.60) !important; }
+.dark\:bg-white\/15:is(.dark *) { background-color: rgba(255, 255, 255, 0.15) !important; }
+.dark\:bg-white\/\[0\.06\]:is(.dark *) { background-color: rgba(255, 255, 255, 0.06) !important; }
+
+.dark\:border-amber-800:is(.dark *) { border-color: #92400e !important; }
+.dark\:border-rose-800:is(.dark *) { border-color: #9f1239 !important; }
+.dark\:border-sky-800:is(.dark *) { border-color: #075985 !important; }
+.dark\:border-indigo-800:is(.dark *) { border-color: #3730a3 !important; }
+.dark\:border-emerald-800\/60:is(.dark *) { border-color: rgba(6, 95, 70, 0.60) !important; }
+.dark\:border-sky-500\/25:is(.dark *) { border-color: rgba(14, 165, 233, 0.25) !important; }
+.dark\:border-amber-500\/20:is(.dark *) { border-color: rgba(245, 158, 11, 0.20) !important; }
+
+.dark\:text-\[\#10b981\]:is(.dark *) { color: #10b981 !important; }
+.dark\:text-sky-300:is(.dark *) { color: #7dd3fc !important; }
+.dark\:text-amber-400\/80:is(.dark *) { color: rgba(251, 191, 36, 0.80) !important; }
+.dark\:text-emerald-400\/80:is(.dark *) { color: rgba(52, 211, 153, 0.80) !important; }
+.dark\:text-slate-700\/60:is(.dark *) { color: rgba(51, 65, 85, 0.60) !important; }
+
+.dark\:via-\[\#0c182c\]:is(.dark *) {
+    --tw-gradient-to: rgb(12 24 44 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), #0c182c var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.dark\:via-\[\#092244\]:is(.dark *) {
+    --tw-gradient-to: rgb(9 34 68 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), #092244 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.dark\:from-slate-900\/60:is(.dark *) {
+    --tw-gradient-from: rgba(15, 23, 42, 0.60) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(15, 23, 42, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark\:to-slate-950\/80:is(.dark *) {
+    --tw-gradient-to: rgba(2, 6, 23, 0.80) var(--tw-gradient-to-position);
+}
+.dark\:from-emerald-950\/50:is(.dark *) {
+    --tw-gradient-from: rgba(2, 44, 34, 0.50) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(2, 44, 34, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark\:to-teal-950\/30:is(.dark *) {
+    --tw-gradient-to: rgba(4, 47, 46, 0.30) var(--tw-gradient-to-position);
+}
+.dark\:from-white\/10:is(.dark *) {
+    --tw-gradient-from: rgba(255, 255, 255, 0.10) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(255, 255, 255, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark\:to-white\/5:is(.dark *) {
+    --tw-gradient-to: rgba(255, 255, 255, 0.05) var(--tw-gradient-to-position);
+}
+.dark\:from-\[\#0050f0\]\/15:is(.dark *) {
+    --tw-gradient-from: rgba(0, 80, 240, 0.15) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(0, 80, 240, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark\:to-\[\#0050f0\]\/10:is(.dark *) {
+    --tw-gradient-to: rgba(0, 80, 240, 0.10) var(--tw-gradient-to-position);
+}
+
+.dark\:from-\[\#071326\]\/85:is(.dark *) {
+    --tw-gradient-from: rgba(7, 19, 38, 0.85) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(7, 19, 38, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.dark\:ring-\[\#090f1d\]:is(.dark *) { --tw-ring-color: #090f1d !important; }
+.dark\:ring-slate-800:is(.dark *) { --tw-ring-color: #1e293b !important; }
+.dark\:ring-white\/10:is(.dark *) { --tw-ring-color: rgba(255, 255, 255, 0.10) !important; }
+.dark\:shadow-\[0_0_50px_rgba\(0\,163\,224\,0\.2\)\]:is(.dark *) { box-shadow: 0 0 50px rgba(0, 163, 224, 0.2) !important; }
+.dark\:bg-\[radial-gradient\(ellipse_70\%_60\%_at_50\%_-10\%\,rgba\(16\,185\,129\,0\.22\)\,transparent_70\%\)\]:is(.dark *) {
+    background-image: radial-gradient(ellipse 70% 60% at 50% -10%, rgba(16, 185, 129, 0.22), transparent 70%) !important;
+}
+</style>
+
+<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+<script src="/ai-chat-widget.js?v=20261201-1" defer></script>
+</body>
+</html>
