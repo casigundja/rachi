@@ -109,6 +109,10 @@ html.dark .rachi-theme-fab .fab-dark-content {
     }
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
 /* ==========================================================================
    RACHI STANDARDIZED NAVBAR & ACTION SYSTEM (DARK & LIGHT MODE)
    ========================================================================== */
