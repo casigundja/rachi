@@ -4304,6 +4304,85 @@
                         console.error('Erro ao sincronizar stock:', e);
                     }
 
+                    // Sincronização em tempo real com catálogo D1/API (exibe novos produtos criados no Admin)
+                    (async () => {
+                        try {
+                            const res = await fetch('/api/catalog', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            const apiList = Array.isArray(data.products) ? data.products : [];
+                            if (apiList.length === 0) return;
+
+                            const mapCatId = (catName) => {
+                                const lower = String(catName || '').toLowerCase();
+                                if (lower.includes('smartwatch')) return 'smartwatches';
+                                if (lower.includes('cabo') || lower.includes('conectiv') || lower.includes('rede')) return 'conectividade';
+                                if (lower.includes('tv')) return 'tvbox';
+                                if (lower.includes('audio') || lower.includes('áudio') || lower.includes('fone') || lower.includes('auricular') || lower.includes('consum')) return 'audio';
+                                if (lower.includes('otaku') || lower.includes('geek')) return 'otaku';
+                                if (lower.includes('promocional')) return 'promocional';
+                                return 'informatica';
+                            };
+
+                            const additions = [];
+                            apiList.forEach(lp => {
+                                const found = this.products.find(p =>
+                                    (lp.slug && p.slug && lp.slug === p.slug) ||
+                                    (lp.id && p.id && Number(lp.id) === Number(p.id)) ||
+                                    (lp.sku && p.sku && lp.sku === p.sku) ||
+                                    (lp.name && p.title && lp.name.toLowerCase().trim() === p.title.toLowerCase().trim())
+                                );
+                                if (found) {
+                                    found.id = lp.id;
+                                    found.sku = lp.sku || found.sku;
+                                    found.stock_quantity = Number(lp.stock_quantity ?? found.stock_quantity ?? 0);
+                                    found.status = lp.status || 'active';
+                                    found.isUnavailable = found.status !== 'active' || found.stock_quantity <= 0;
+                                    found.stockText = found.status !== 'active'
+                                        ? 'Indisponível'
+                                        : (found.stock_quantity <= 0 ? 'Esgotado' : `Disponível (${found.stock_quantity} unidades)`);
+                                } else if (lp.status === 'active') {
+                                    const priceNum = Number(lp.price || 0);
+                                    const oldNum = lp.cost_price ? Number(lp.cost_price) : null;
+                                    const stockQty = Number(lp.stock_quantity ?? 0);
+                                    let disc = '';
+                                    if (oldNum && oldNum > priceNum) {
+                                        disc = '-' + Math.round((1 - (priceNum / oldNum)) * 100) + '% OFF';
+                                    }
+                                    additions.push({
+                                        id: lp.id,
+                                        sku: lp.sku || ('TEC-' + lp.id),
+                                        title: lp.name,
+                                        category: lp.category_name || 'Equipamentos TI',
+                                        catId: mapCatId(lp.category_name),
+                                        price: priceNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA',
+                                        priceNum: priceNum,
+                                        oldPrice: oldNum ? (oldNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA') : null,
+                                        discountPercent: disc,
+                                        badge: lp.featured ? 'Destaque' : 'Novo',
+                                        stock_quantity: stockQty,
+                                        status: lp.status,
+                                        isUnavailable: stockQty <= 0,
+                                        stockText: stockQty <= 0 ? 'Esgotado' : `Disponível (${stockQty} unidades)`,
+                                        rating: '5.0',
+                                        reviews: 0,
+                                        shortDesc: lp.short_description || lp.description || 'Produto oficial do catálogo RACHI Tec.',
+                                        fullDesc: lp.description || lp.short_description || '',
+                                        specs: [],
+                                        image: lp.image || '/images/hp-elitebook-studio.png',
+                                        slug: lp.slug
+                                    });
+                                }
+                            });
+                            if (additions.length > 0) {
+                                this.products = [...additions, ...this.products];
+                                this.filterProducts();
+                            }
+                        } catch (err) {
+                            console.error('Erro ao carregar catálogo dinâmico:', err);
+                        }
+                    })();
+
 
                     // Watchers do Alpine
                     const updateOverlayState = () => {
