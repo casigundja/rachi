@@ -1100,15 +1100,6 @@ html.dark .panze-hdr-pill {
         <div @click="setPage('loja-estoque')" :class="currentPage==='loja-estoque'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Controlo de Stock</span>
         </div>
-        <div @click="setPage('sites')" :class="currentPage==='sites'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Sites &amp; Portais</span>
-        </div>
-        <div @click="setPage('dominios')" :class="currentPage==='dominios'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Domínios &amp; DNS</span>
-        </div>
-        <div @click="setPage('trafego')" :class="currentPage==='trafego'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Tráfego Pago</span>
-        </div>
       </div>
     </div>
 
