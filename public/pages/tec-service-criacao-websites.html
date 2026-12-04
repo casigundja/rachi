@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-1">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     <!-- Alpine.js -->
     <script defer src="/libs/alpine.js"></script>
     <!-- Lucide Icons -->
@@ -370,8 +370,8 @@
     <!-- ============================================================ -->
     <!-- DUAL THEME HEADER (Dark top -> Light scrolled)               -->
     <!-- ============================================================ -->
-    <header id="navbar" class="site-header py-3.5 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+        <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
             <!-- Logo Oficial & Voltar para Unidade -->
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">

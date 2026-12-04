@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-1">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     <!-- Alpine.js -->
     <script defer src="/libs/alpine.js"></script>
     <!-- Lucide Icons -->
@@ -513,7 +513,7 @@
                         <img src="/images/areas/rachi-tec.png" 
                              onerror="this.onerror=null; this.src='/images/areas/rachi-tec.png'" 
                              alt="RACHI Tec" 
-                             class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,163,224,0.35)]">
+                             class="brand-logo-img transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,163,224,0.35)]">
                     </picture>
                 </a>
             </div>

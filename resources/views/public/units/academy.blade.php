@@ -140,7 +140,7 @@
     </style>
 
     <!-- Tailwind CSS CDN -->
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-1">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     <!-- Alpine.js -->
     <script defer src="/libs/alpine.js"></script>
     <!-- Lucide Icons -->
@@ -230,13 +230,8 @@
         /* HEADER DUAL-THEME STYLES (COR E COMPORTAMENTO DO PORTAL)       */
         /* ============================================================== */
         .site-header {
-            position: sticky !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
             z-index: 1030 !important;
             width: 100% !important;
-            transition: all 0.3s ease !important;
         }
         html.dark .site-header {
             background: rgba(7, 19, 38, 0.94) !important;
@@ -269,21 +264,6 @@
             html.dark header#main-site-header {
                 background: #071326 !important;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-            }
-        }
-
-        .brand-logo-img {
-            height: 38px;
-            width: auto;
-            max-width: 180px;
-            object-fit: contain;
-            transition: transform 0.25s ease, filter 0.25s ease;
-        }
-
-        @media (min-width: 992px) {
-            .brand-logo-img {
-                height: 40px;
-                max-width: 200px;
             }
         }
 
@@ -390,7 +370,7 @@
                         <img src="/images/areas/rachi-academy.png" 
                              onerror="this.onerror=null; this.src='/images/areas/rachi-academy.png'" 
                              alt="RACHI Academy" 
-                             class="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,80,240,0.35)]">
+                             class="brand-logo-img transition-transform duration-200 group-hover:scale-105 filter drop-shadow-[0_2px_8px_rgba(0,80,240,0.35)]">
                     </picture>
                 </a>
             </div>
@@ -657,7 +637,7 @@
 
 
     <!-- BREADCRUMBS (Padrão Corporativo Unificado RACHI) -->
-    <nav class="bg-slate-100/60 dark:bg-[#0c1527]/50 border-b border-slate-200/80 dark:border-white/5 py-3">
+    <nav class="bg-slate-100/60 dark:bg-[#0c1527]/50 border-b border-slate-200/80 dark:border-white/5 py-3" style="margin-top: 75px;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <ol class="flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
                 <li><a href="/" class="hover:text-[#0050f0] dark:hover:text-[#00a3e0] transition-colors">Início</a></li>

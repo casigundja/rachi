@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="/toast.css">
     <script src="/toast.js"></script>
     <script src="/auth-session.js"></script>
-    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-1">
+    <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -427,15 +427,10 @@
 }">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
-        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-5 lg:py-6 transition-all duration-300">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Logótipo RACHI & Voltar -->
-                <div class="flex-1 flex items-center justify-start min-w-0 gap-2 sm:gap-3">
-                    <a href="/" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#0050f0] dark:hover:text-[#00a3e0] transition-colors group" title="Voltar para a página inicial">
-                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
-                        <span class="sr-only">Voltar para Início</span>
-                    </a>
-                    <span class="h-5 w-px bg-slate-200 dark:bg-white/10 hidden sm:block"></span>
+        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+            <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
+                <div class="header-col-logo flex-1 flex items-center justify-start min-w-0 z-10">
                     <a href="/" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
                         <img src="/images/logo-rachi-light.png" 
@@ -451,8 +446,8 @@
                 </div>
 
                 <!-- Coluna 2 (Centro): Navegação em Cápsula (Perfeitamente Centralizada) -->
-                <div class="flex-shrink-0 flex items-center justify-center">
-                    <nav class="hidden lg:flex items-center main-nav-capsule">
+                <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
+                    <nav class="flex items-center main-nav-capsule flex-shrink-0">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
@@ -546,7 +541,7 @@
             </div>
 
             <!-- Coluna 3 (Direita): Autenticação e Ações Rápidas -->
-            <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
+            <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                 
                 @include('components.header-preferences')
 

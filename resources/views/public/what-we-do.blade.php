@@ -7,14 +7,14 @@
     <script src="/auth-session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Que Fazemos — RACHI</title>
-    <meta name="description" content="RACHI — soluções inteligentes em tecnologia, educação e serviços empresariais.">
+    <title>O Que Fazemos ï¿½ RACHI</title>
+    <meta name="description" content="RACHI ï¿½ soluï¿½ï¿½es inteligentes em tecnologia, educaï¿½ï¿½o e serviï¿½os empresariais.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="style" href="/build/assets/app-BmeisZIV.css" /><link rel="modulepreload" href="/build/assets/app-Dn06r9IG.js" /><link rel="stylesheet" href="/build/assets/app-BmeisZIV.css" />    <script defer src="/libs/alpine.js"></script>
     <script src="/libs/lucide.js"></script>
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    <!-- Script de Inicializaï¿½ï¿½o Imediata do Tema (Anti-Flash Dark Mode) -->
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -369,13 +369,13 @@
 
 </style>
     <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/worker-marketing.css?v=20261204-1"></head>
+<link rel="stylesheet" href="/worker-marketing.css?v=20261204-2"></head>
 <body x-data="{ currentTab: 'what-we-do', mobileMenuOpen: false, solutionsOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
-        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-5 lg:py-6 transition-all duration-300">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
+        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+            <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <!-- Coluna 1 (Esquerda): Logï¿½tipo RACHI -->
                 <div class="flex-1 flex items-center justify-start min-w-0">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
@@ -391,17 +391,17 @@
                     </a>
                 </div>
 
-                <!-- Coluna 2 (Centro): Navegação em Cápsula (Perfeitamente Centralizada) -->
+                <!-- Coluna 2 (Centro): Navegaï¿½ï¿½o em Cï¿½psula (Perfeitamente Centralizada) -->
                 <div class="flex-shrink-0 flex items-center justify-center">
                     <nav class="hidden lg:flex items-center main-nav-capsule">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
-                    <!-- Sobre Nós Dropdown -->
+                    <!-- Sobre Nï¿½s Dropdown -->
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click="open = !open; solutionsOpen = false" class="nav-link flex items-center gap-1.5 focus:outline-none" :class="open ? 'nav-link-open' : ''">
-                            <span>Sobre Nós</span>
+                            <span>Sobre Nï¿½s</span>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-70 transition-transform duration-200" :class="open ? 'rotate-180 text-[#00a3e0]' : ''">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
@@ -436,7 +436,7 @@
                                 <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="compass" class="w-4 h-4"></i>
                                 </span>
-                                <span class="font-medium text-xs dropdown-title">Missão, visão e valores</span>
+                                <span class="font-medium text-xs dropdown-title">Missï¿½o, visï¿½o e valores</span>
                             </a>
 <a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
@@ -453,15 +453,15 @@
                         </div>
                     </div>
 
-                    <!-- Soluções (Mega Menu Ecossistema RACHI) -->
+                    <!-- Soluï¿½ï¿½es (Mega Menu Ecossistema RACHI) -->
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
                         class="nav-link solutions-trigger-btn relative flex items-center gap-1.5 focus:outline-none cursor-pointer transition-all duration-200"
                         :class="solutionsOpen ? 'text-[#0077c2] dark:text-white font-semibold' : ''">
                         <span class="relative py-1">
-                            Soluções
-                            <!-- Linha ciano brilhante sob a palavra Soluções (idêntica à imagem) -->
+                            Soluï¿½ï¿½es
+                            <!-- Linha ciano brilhante sob a palavra Soluï¿½ï¿½es (idï¿½ntica ï¿½ imagem) -->
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -476,7 +476,7 @@
                     </button>
 
                     <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="nav-link" :class="currentTab === 'etica' ? 'active' : ''">
-                        <span>Ética e Compliance</span>
+                        <span>ï¿½tica e Compliance</span>
                     </a>
                     <a href="#loja" @click.prevent="openStore(); solutionsOpen = false" class="nav-link" :class="currentTab === 'loja' ? 'active' : ''">
                         <span>Loja</span>
@@ -487,7 +487,7 @@
                 </nav>
             </div>
 
-            <!-- Coluna 3 (Direita): Autenticação e Ações Rápidas -->
+            <!-- Coluna 3 (Direita): Autenticaï¿½ï¿½o e Aï¿½ï¿½es Rï¿½pidas -->
             <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
                 
 
@@ -520,7 +520,7 @@
                         <form method="POST" action="/logout">
                             @csrf
                             <button type="submit" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 font-medium cursor-pointer">
-                                <span>Terminar Sessão</span>
+                                <span>Terminar Sessï¿½o</span>
                             </button>
                         </form>
                     </div>
@@ -549,7 +549,7 @@
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-[#071326]/95 backdrop-blur-2xl border-t border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl">
                 <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre Nós</span>
+                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre Nï¿½s</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="#sobre" @click.prevent="scrollToSection('sobre')" class="block text-sm text-slate-400 hover:text-white">Quem somos</a>
                         <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos')" class="block text-sm text-slate-400 hover:text-white">O que fazemos</a>
@@ -558,7 +558,7 @@
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">Soluções</span>
+                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">Soluï¿½ï¿½es</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="/capital" @click.prevent="openUnitPage('capital')" class="block text-sm text-slate-400 hover:text-emerald-400">RACHI Human Capital</a>
                         <a href="/academy" @click.prevent="openUnitPage('academy')" class="block text-sm text-slate-400 hover:text-indigo-400">RACHI Academy</a>
@@ -567,14 +567,14 @@
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2 space-y-2">
-                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Ética e Compliance</a>
+                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">ï¿½tica e Compliance</a>
                     <a href="#loja" @click.prevent="openStore(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Loja</a>
                     <a href="/contacto" @click.prevent="openContacto(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]" :class="currentTab === 'contacto' ? 'text-[#00a3e0]' : ''">Contacto</a>
                 </div>
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
+        <!-- MEGA PAINEL DE SOLUï¿½ï¿½ES (ECOSSISTEMA RACHI) -->
         @include('components.solutions-mega-menu')
 
         <!-- Script de Rolagem Inteligente (Estilo Klasse.ao): Escuro em cima, Claro ao rolar -->
@@ -615,7 +615,7 @@
         </h1>
         <div class="w-20 h-1.5 bg-gradient-to-r from-[#00a3e0] to-[#eba72d] rounded-full my-6"></div>
         <p class="text-slate-300 text-lg md:text-xl max-w-3xl leading-relaxed">
-            Soluções inteligentes para transformar e impulsionar o seu negócio.
+            Soluï¿½ï¿½es inteligentes para transformar e impulsionar o seu negï¿½cio.
         </p>
     </div>
 </div>
@@ -626,14 +626,14 @@
             <div class="lg:col-span-6">
                 <div class="bg-white p-6 rounded-2xl border-l-4 border-amber-500 shadow-sm mb-6">
                     <p class="text-lg font-bold text-slate-900">
-                        "Mais do que serviços, entregamos soluções que geram resultados."
+                        "Mais do que serviï¿½os, entregamos soluï¿½ï¿½es que geram resultados."
                     </p>
                 </div>
                 <p class="text-slate-600 leading-relaxed mb-4">
-                    A RACHI desenvolve serviços pensados para criar, estruturar, modernizar e fortalecer empresas. A nossa lógica de actuação é simples: reduzir dificuldades, acelerar decisões e oferecer uma experiência empresarial integrada.
+                    A RACHI desenvolve serviï¿½os pensados para criar, estruturar, modernizar e fortalecer empresas. A nossa lï¿½gica de actuaï¿½ï¿½o ï¿½ simples: reduzir dificuldades, acelerar decisï¿½es e oferecer uma experiï¿½ncia empresarial integrada.
                 </p>
                 <p class="text-slate-600 leading-relaxed">
-                    Acompanhamos o cliente desde a legalização do negócio até à organização administrativa, capacitação das equipas, digitalização dos processos e comunicação visual da marca.
+                    Acompanhamos o cliente desde a legalizaï¿½ï¿½o do negï¿½cio atï¿½ ï¿½ organizaï¿½ï¿½o administrativa, capacitaï¿½ï¿½o das equipas, digitalizaï¿½ï¿½o dos processos e comunicaï¿½ï¿½o visual da marca.
                 </p>
             </div>
             <div class="lg:col-span-6">
@@ -649,7 +649,7 @@
         </div>
 
         <!-- Ecosystem diagram -->
-                    <!-- ECOSYSTEM INFOGRAPHIC DIAGRAM (100% VETORIAL, NÍTIDO EM RETINA/4K) -->
+                    <!-- ECOSYSTEM INFOGRAPHIC DIAGRAM (100% VETORIAL, Nï¿½TIDO EM RETINA/4K) -->
                     <div class="mt-16 bg-white p-6 sm:p-10 md:p-12 rounded-3xl border border-slate-200/80 shadow-2xl relative overflow-hidden">
                         <!-- Subtle background illumination -->
                         <div class="hidden md:block absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -657,13 +657,13 @@
 
                         <div class="text-center mb-10 relative z-10">
                             <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100">
-                                Visão Integrada
+                                Visï¿½o Integrada
                             </span>
                             <h3 class="text-2xl md:text-3xl font-[850] text-[#071326] mt-2 uppercase tracking-tight">
-                                O nosso ecossistema de soluções
+                                O nosso ecossistema de soluï¿½ï¿½es
                             </h3>
                             <p class="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto mt-2">
-                                Uma estrutura conectada e sinérgica pensada para atender todas as fases de crescimento do seu negócio.
+                                Uma estrutura conectada e sinï¿½rgica pensada para atender todas as fases de crescimento do seu negï¿½cio.
                             </p>
                         </div>
 
@@ -733,17 +733,17 @@
                                 
                                 <!-- LEFT COLUMN (3 Pillars) -->
                                 <div class="lg:col-span-4 space-y-4">
-                                    <!-- 01: Formalização Empresarial -->
+                                    <!-- 01: Formalizaï¿½ï¿½o Empresarial -->
                                     <div class="group bg-white hover:bg-blue-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25 group-hover:scale-110 transition-transform">
                                             <i data-lucide="file-check-2" class="w-6 h-6"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xs sm:text-sm font-extrabold text-blue-600 uppercase tracking-wide">
-                                                Formalização Empresarial
+                                                Formalizaï¿½ï¿½o Empresarial
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Legalização, constituição e regularização do negócio.
+                                                Legalizaï¿½ï¿½o, constituiï¿½ï¿½o e regularizaï¿½ï¿½o do negï¿½cio.
                                             </p>
                                         </div>
                                         <span class="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow"></span>
@@ -759,23 +759,23 @@
                                                 Recursos Humanos
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Gestão de pessoas, recrutamento e desenvolvimento.
+                                                Gestï¿½o de pessoas, recrutamento e desenvolvimento.
                                             </p>
                                         </div>
                                         <span class="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow"></span>
                                     </div>
 
-                                    <!-- 03: Formação Profissional -->
+                                    <!-- 03: Formaï¿½ï¿½o Profissional -->
                                     <div class="group bg-white hover:bg-emerald-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/25 group-hover:scale-110 transition-transform">
                                             <i data-lucide="graduation-cap" class="w-6 h-6"></i>
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xs sm:text-sm font-extrabold text-emerald-600 uppercase tracking-wide">
-                                                Formação Profissional
+                                                Formaï¿½ï¿½o Profissional
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Capacitação prática para equipas mais produtivas.
+                                                Capacitaï¿½ï¿½o prï¿½tica para equipas mais produtivas.
                                             </p>
                                         </div>
                                         <span class="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-emerald-600 border-2 border-white shadow"></span>
@@ -800,7 +800,7 @@
                                                 RACHI
                                             </span>
                                             <span class="text-[8px] sm:text-[9px] font-bold text-amber-400 tracking-[0.15em] uppercase mt-0.5 leading-none">
-                                                SOLUÇÕES INTELIGENTES
+                                                SOLUï¿½ï¿½ES INTELIGENTES
                                             </span>
 
                                             <!-- Connector Points around Circle -->
@@ -814,7 +814,7 @@
 
                                 <!-- RIGHT COLUMN (3 Pillars) -->
                                 <div class="lg:col-span-4 space-y-4">
-                                    <!-- 04: Tecnologia e Digitalização -->
+                                    <!-- 04: Tecnologia e Digitalizaï¿½ï¿½o -->
                                     <div class="group bg-white hover:bg-cyan-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-cyan-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span class="hidden lg:block absolute -left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-cyan-500 border-2 border-white shadow"></span>
                                         <div class="w-12 h-12 rounded-xl bg-cyan-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-cyan-600/25 group-hover:scale-110 transition-transform">
@@ -822,15 +822,15 @@
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xs sm:text-sm font-extrabold text-cyan-600 uppercase tracking-wide">
-                                                Tecnologia e Digitalização
+                                                Tecnologia e Digitalizaï¿½ï¿½o
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Soluções tecnológicas para automatizar e escalar.
+                                                Soluï¿½ï¿½es tecnolï¿½gicas para automatizar e escalar.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <!-- 05: Comunicação Institucional -->
+                                    <!-- 05: Comunicaï¿½ï¿½o Institucional -->
                                     <div class="group bg-white hover:bg-purple-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-purple-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span class="hidden lg:block absolute -left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-purple-600 border-2 border-white shadow"></span>
                                         <div class="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-purple-600/25 group-hover:scale-110 transition-transform">
@@ -838,15 +838,15 @@
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xs sm:text-sm font-extrabold text-purple-600 uppercase tracking-wide">
-                                                Comunicação Institucional
+                                                Comunicaï¿½ï¿½o Institucional
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Identidade visual, marketing e presença no mercado.
+                                                Identidade visual, marketing e presenï¿½a no mercado.
                                             </p>
                                         </div>
                                     </div>
 
-                                    <!-- 06: Produção Gráfica -->
+                                    <!-- 06: Produï¿½ï¿½o Grï¿½fica -->
                                     <div class="group bg-white hover:bg-orange-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-orange-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span class="hidden lg:block absolute -left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-orange-500 border-2 border-white shadow"></span>
                                         <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-orange-500/25 group-hover:scale-110 transition-transform">
@@ -854,10 +854,10 @@
                                         </div>
                                         <div class="flex-1 min-w-0">
                                             <h4 class="text-xs sm:text-sm font-extrabold text-orange-500 uppercase tracking-wide">
-                                                Produção Gráfica
+                                                Produï¿½ï¿½o Grï¿½fica
                                             </h4>
                                             <p class="text-xs text-slate-600 mt-1 leading-snug">
-                                                Materiais gráficos de qualidade que fortalecem a marca.
+                                                Materiais grï¿½ficos de qualidade que fortalecem a marca.
                                             </p>
                                         </div>
                                     </div>
@@ -870,15 +870,15 @@
                         <div class="mt-10 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold text-slate-500">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                                <span>Soluções 100% Integradas</span>
+                                <span>Soluï¿½ï¿½es 100% Integradas</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                <span>Parceiro Estratégico B2B</span>
+                                <span>Parceiro Estratï¿½gico B2B</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <span>Rigor, Inovação e Conformidade</span>
+                                <span>Rigor, Inovaï¿½ï¿½o e Conformidade</span>
                             </div>
                         </div>
                     </div>
@@ -895,39 +895,39 @@
                 <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'" alt="RACHI" class="h-10 mb-4 hidden dark:block">
                         <img src="/images/logo-rachi.png" onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI" class="h-10 mb-4 dark:hidden">
                 <p class="text-sm text-slate-400">
-                    Soluções inteligentes em tecnologia, comunicação visual, formação profissional e recursos humanos.
+                    Soluï¿½ï¿½es inteligentes em tecnologia, comunicaï¿½ï¿½o visual, formaï¿½ï¿½o profissional e recursos humanos.
                 </p>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Unidades</h4>
                 <ul class="space-y-2 text-sm text-slate-300">
-                    <li><a href="/solucoes/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec — Loja de TI</a></li>
-                    <li><a href="/solucoes/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print — Artes &amp; Logótipos</a></li>
-                    <li><a href="/solucoes/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy — Cursos</a></li>
-                    <li><a href="/solucoes/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital — Sites &amp; Suporte TI</a></li>
+                    <li><a href="/solucoes/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec ï¿½ Loja de TI</a></li>
+                    <li><a href="/solucoes/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print ï¿½ Artes &amp; Logï¿½tipos</a></li>
+                    <li><a href="/solucoes/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy ï¿½ Cursos</a></li>
+                    <li><a href="/solucoes/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital ï¿½ Sites &amp; Suporte TI</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Links Úteis</h4>
+                <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Links ï¿½teis</h4>
                 <ul class="space-y-2 text-sm text-slate-300">
                     <li><a href="/loja" class="hover:text-slate-900 dark:hover:text-white transition">Loja Online</a></li>
-                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
+                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">ï¿½tica e Compliance</a></li>
                     <li><a href="/contacto" class="hover:text-slate-900 dark:hover:text-white transition">Contactos</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Sede &amp; Contactos</h4>
                 <p class="text-sm text-slate-300 font-semibold">Rua Ndunduma</p>
-                <p class="text-xs text-slate-400 mt-0.5 font-medium">Miramar – Luanda, Angola</p>
-                <p class="text-xs text-slate-400 mt-0.5">Por detrás do BFA</p>
+                <p class="text-xs text-slate-400 mt-0.5 font-medium">Miramar ï¿½ Luanda, Angola</p>
+                <p class="text-xs text-slate-400 mt-0.5">Por detrï¿½s do BFA</p>
                 <p class="text-sm text-slate-400 mt-2">geral@rachi.ao</p>
                 <p class="text-sm text-slate-400 mt-1">+244 972 888 585</p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> — Soluções Inteligentes. Todos os direitos reservados.</div>
+            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> ï¿½ Soluï¿½ï¿½es Inteligentes. Todos os direitos reservados.</div>
             <div class="flex gap-3 items-center text-xs">
-                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Português">PT</button>
+                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Portuguï¿½s">PT</button>
                         <span class="text-slate-500 opacity-60">|</span>
                         <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
                         <span class="text-slate-500 opacity-60">|</span>

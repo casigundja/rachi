@@ -7,14 +7,14 @@
     <script src="/auth-session.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Depoimentos — RACHI</title>
-    <meta name="description" content="RACHI — soluções inteligentes em tecnologia, educação e serviços empresariais.">
+    <title>Depoimentos ï¿½ RACHI</title>
+    <meta name="description" content="RACHI ï¿½ soluï¿½ï¿½es inteligentes em tecnologia, educaï¿½ï¿½o e serviï¿½os empresariais.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="style" href="/build/assets/app-BmeisZIV.css" /><link rel="modulepreload" href="/build/assets/app-Dn06r9IG.js" /><link rel="stylesheet" href="/build/assets/app-BmeisZIV.css" />    <script defer src="/libs/alpine.js"></script>
     <script src="/libs/lucide.js"></script>
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    <!-- Script de Inicializaï¿½ï¿½o Imediata do Tema (Anti-Flash Dark Mode) -->
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -369,13 +369,13 @@
 
 </style>
     <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/worker-marketing.css?v=20261204-1"></head>
+<link rel="stylesheet" href="/worker-marketing.css?v=20261204-2"></head>
 <body x-data="{ currentTab: 'testimonials', mobileMenuOpen: false, solutionsOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
-        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-5 lg:py-6 transition-all duration-300">
-            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
+        <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
+            <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
+                <!-- Coluna 1 (Esquerda): Logï¿½tipo RACHI -->
                 <div class="flex-1 flex items-center justify-start min-w-0">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         <!-- Light Logo (for dark header at top) -->
@@ -391,17 +391,17 @@
                     </a>
                 </div>
 
-                <!-- Coluna 2 (Centro): Navegação em Cápsula (Perfeitamente Centralizada) -->
+                <!-- Coluna 2 (Centro): Navegaï¿½ï¿½o em Cï¿½psula (Perfeitamente Centralizada) -->
                 <div class="flex-shrink-0 flex items-center justify-center">
                     <nav class="hidden lg:flex items-center main-nav-capsule">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
-                    <!-- Sobre Nós Dropdown -->
+                    <!-- Sobre Nï¿½s Dropdown -->
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click="open = !open; solutionsOpen = false" class="nav-link flex items-center gap-1.5 focus:outline-none" :class="open ? 'nav-link-open' : ''">
-                            <span>Sobre Nós</span>
+                            <span>Sobre Nï¿½s</span>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="opacity-70 transition-transform duration-200" :class="open ? 'rotate-180 text-[#00a3e0]' : ''">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
@@ -436,7 +436,7 @@
                                 <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="compass" class="w-4 h-4"></i>
                                 </span>
-                                <span class="font-medium text-xs dropdown-title">Missão, visão e valores</span>
+                                <span class="font-medium text-xs dropdown-title">Missï¿½o, visï¿½o e valores</span>
                             </a>
 <a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
@@ -453,15 +453,15 @@
                         </div>
                     </div>
 
-                    <!-- Soluções (Mega Menu Ecossistema RACHI) -->
+                    <!-- Soluï¿½ï¿½es (Mega Menu Ecossistema RACHI) -->
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
                         class="nav-link solutions-trigger-btn relative flex items-center gap-1.5 focus:outline-none cursor-pointer transition-all duration-200"
                         :class="solutionsOpen ? 'text-[#0077c2] dark:text-white font-semibold' : ''">
                         <span class="relative py-1">
-                            Soluções
-                            <!-- Linha ciano brilhante sob a palavra Soluções (idêntica à imagem) -->
+                            Soluï¿½ï¿½es
+                            <!-- Linha ciano brilhante sob a palavra Soluï¿½ï¿½es (idï¿½ntica ï¿½ imagem) -->
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -476,7 +476,7 @@
                     </button>
 
                     <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="nav-link" :class="currentTab === 'etica' ? 'active' : ''">
-                        <span>Ética e Compliance</span>
+                        <span>ï¿½tica e Compliance</span>
                     </a>
                     <a href="#loja" @click.prevent="openStore(); solutionsOpen = false" class="nav-link" :class="currentTab === 'loja' ? 'active' : ''">
                         <span>Loja</span>
@@ -487,7 +487,7 @@
                 </nav>
             </div>
 
-            <!-- Coluna 3 (Direita): Autenticação e Ações Rápidas -->
+            <!-- Coluna 3 (Direita): Autenticaï¿½ï¿½o e Aï¿½ï¿½es Rï¿½pidas -->
             <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
                 
 
@@ -520,7 +520,7 @@
                         <form method="POST" action="/logout">
                             @csrf
                             <button type="submit" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 font-medium cursor-pointer">
-                                <span>Terminar Sessão</span>
+                                <span>Terminar Sessï¿½o</span>
                             </button>
                         </form>
                     </div>
@@ -549,7 +549,7 @@
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-[#071326]/95 backdrop-blur-2xl border-t border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl">
                 <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre Nós</span>
+                    <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre Nï¿½s</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="#sobre" @click.prevent="scrollToSection('sobre')" class="block text-sm text-slate-400 hover:text-white">Quem somos</a>
                         <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos')" class="block text-sm text-slate-400 hover:text-white">O que fazemos</a>
@@ -558,7 +558,7 @@
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2">
-                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">Soluções</span>
+                    <span class="text-xs uppercase font-bold text-[#00a3e0] tracking-wider">Soluï¿½ï¿½es</span>
                     <div class="pl-3 mt-1 space-y-1.5">
                         <a href="/capital" @click.prevent="openUnitPage('capital')" class="block text-sm text-slate-400 hover:text-emerald-400">RACHI Human Capital</a>
                         <a href="/academy" @click.prevent="openUnitPage('academy')" class="block text-sm text-slate-400 hover:text-indigo-400">RACHI Academy</a>
@@ -567,14 +567,14 @@
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2 space-y-2">
-                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Ética e Compliance</a>
+                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">ï¿½tica e Compliance</a>
                     <a href="#loja" @click.prevent="openStore(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Loja</a>
                     <a href="/contacto" @click.prevent="openContacto(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]" :class="currentTab === 'contacto' ? 'text-[#00a3e0]' : ''">Contacto</a>
                 </div>
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
+        <!-- MEGA PAINEL DE SOLUï¿½ï¿½ES (ECOSSISTEMA RACHI) -->
         @include('components.solutions-mega-menu')
 
         <!-- Script de Rolagem Inteligente (Estilo Klasse.ao): Escuro em cima, Claro ao rolar -->
@@ -611,11 +611,11 @@
             Reconhecimento
         </span>
         <h1 class="text-4xl md:text-5xl font-[850] text-white mt-4 uppercase tracking-tight">
-            O Que Dizem <span class="text-[#eba72d]">Sobre Nós</span>
+            O Que Dizem <span class="text-[#eba72d]">Sobre Nï¿½s</span>
         </h1>
         <div class="w-20 h-1.5 bg-gradient-to-r from-[#00a3e0] to-[#eba72d] rounded-full my-6"></div>
         <p class="text-slate-300 text-lg md:text-xl max-w-3xl leading-relaxed">
-            Resultados e confiança construídos com empresas, líderes e profissionais que escolheram a RACHI.
+            Resultados e confianï¿½a construï¿½dos com empresas, lï¿½deres e profissionais que escolheram a RACHI.
         </p>
     </div>
 </div>
@@ -633,7 +633,7 @@
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
                     <p class="text-sm text-slate-700 leading-relaxed italic">
-                        "A parceria com a RACHI permitiu modernizar os nossos processos e equipar a nossa infraestrutura tecnológica com elevado rigor. O suporte técnico é impecável."
+                        "A parceria com a RACHI permitiu modernizar os nossos processos e equipar a nossa infraestrutura tecnolï¿½gica com elevado rigor. O suporte tï¿½cnico ï¿½ impecï¿½vel."
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
@@ -642,7 +642,7 @@
                     </div>
                     <div>
                         <div class="font-bold text-slate-900 text-sm">Carlos Mendes</div>
-                        <div class="text-xs text-slate-500">Director de Operações &bull; Grupo Industrial</div>
+                        <div class="text-xs text-slate-500">Director de Operaï¿½ï¿½es &bull; Grupo Industrial</div>
                     </div>
                 </div>
             </div>
@@ -657,7 +657,7 @@
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
                     <p class="text-sm text-slate-700 leading-relaxed italic">
-                        "Os serviços gráficos da RACHI Print e as formações corporativas da Academy elevaram o padrão institucional e a produtividade da nossa equipa."
+                        "Os serviï¿½os grï¿½ficos da RACHI Print e as formaï¿½ï¿½es corporativas da Academy elevaram o padrï¿½o institucional e a produtividade da nossa equipa."
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
@@ -666,7 +666,7 @@
                     </div>
                     <div>
                         <div class="font-bold text-slate-900 text-sm">Ana Paula Ferreira</div>
-                        <div class="text-xs text-slate-500">Gestora de RH &bull; Serviços Corporativos</div>
+                        <div class="text-xs text-slate-500">Gestora de RH &bull; Serviï¿½os Corporativos</div>
                     </div>
                 </div>
             </div>
@@ -681,7 +681,7 @@
                         <i data-lucide="star" class="w-4 h-4 fill-current"></i>
                     </div>
                     <p class="text-sm text-slate-700 leading-relaxed italic">
-                        "Agilidade, pontualidade e soluções que realmente funcionam no contexto empresarial angolano. A entrega de consumíveis foi irrepreensível."
+                        "Agilidade, pontualidade e soluï¿½ï¿½es que realmente funcionam no contexto empresarial angolano. A entrega de consumï¿½veis foi irrepreensï¿½vel."
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
@@ -690,7 +690,7 @@
                     </div>
                     <div>
                         <div class="font-bold text-slate-900 text-sm">Mateus Silva</div>
-                        <div class="text-xs text-slate-500">CEO &bull; Inovação &amp; Distribuição</div>
+                        <div class="text-xs text-slate-500">CEO &bull; Inovaï¿½ï¿½o &amp; Distribuiï¿½ï¿½o</div>
                     </div>
                 </div>
             </div>
@@ -706,39 +706,39 @@
                 <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'" alt="RACHI" class="h-10 mb-4 hidden dark:block">
                         <img src="/images/logo-rachi.png" onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI" class="h-10 mb-4 dark:hidden">
                 <p class="text-sm text-slate-400">
-                    Soluções inteligentes em tecnologia, comunicação visual, formação profissional e recursos humanos.
+                    Soluï¿½ï¿½es inteligentes em tecnologia, comunicaï¿½ï¿½o visual, formaï¿½ï¿½o profissional e recursos humanos.
                 </p>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Unidades</h4>
                 <ul class="space-y-2 text-sm text-slate-300">
-                    <li><a href="/solucoes/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec — Loja de TI</a></li>
-                    <li><a href="/solucoes/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print — Artes &amp; Logótipos</a></li>
-                    <li><a href="/solucoes/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy — Cursos</a></li>
-                    <li><a href="/solucoes/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital — Sites &amp; Suporte TI</a></li>
+                    <li><a href="/solucoes/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec ï¿½ Loja de TI</a></li>
+                    <li><a href="/solucoes/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print ï¿½ Artes &amp; Logï¿½tipos</a></li>
+                    <li><a href="/solucoes/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy ï¿½ Cursos</a></li>
+                    <li><a href="/solucoes/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital ï¿½ Sites &amp; Suporte TI</a></li>
                 </ul>
             </div>
             <div>
-                <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Links Úteis</h4>
+                <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Links ï¿½teis</h4>
                 <ul class="space-y-2 text-sm text-slate-300">
                     <li><a href="/loja" class="hover:text-slate-900 dark:hover:text-white transition">Loja Online</a></li>
-                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
+                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">ï¿½tica e Compliance</a></li>
                     <li><a href="/contacto" class="hover:text-slate-900 dark:hover:text-white transition">Contactos</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Sede &amp; Contactos</h4>
                 <p class="text-sm text-slate-300 font-semibold">Rua Ndunduma</p>
-                <p class="text-xs text-slate-400 mt-0.5 font-medium">Miramar – Luanda, Angola</p>
-                <p class="text-xs text-slate-400 mt-0.5">Por detrás do BFA</p>
+                <p class="text-xs text-slate-400 mt-0.5 font-medium">Miramar ï¿½ Luanda, Angola</p>
+                <p class="text-xs text-slate-400 mt-0.5">Por detrï¿½s do BFA</p>
                 <p class="text-sm text-slate-400 mt-2">geral@rachi.ao</p>
                 <p class="text-sm text-slate-400 mt-1">+244 972 888 585</p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> — Soluções Inteligentes. Todos os direitos reservados.</div>
+            <div>&copy; 2026 <strong class="text-slate-900 dark:text-white">RACHI</strong> ï¿½ Soluï¿½ï¿½es Inteligentes. Todos os direitos reservados.</div>
             <div class="flex gap-3 items-center text-xs">
-                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Português">PT</button>
+                        <button type="button" onclick="setRachiLanguage('pt')" data-rachi-lang="pt" class="cursor-pointer font-bold text-amber-500 dark:text-amber-400 hover:opacity-100 transition" title="Portuguï¿½s">PT</button>
                         <span class="text-slate-500 opacity-60">|</span>
                         <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
                         <span class="text-slate-500 opacity-60">|</span>
