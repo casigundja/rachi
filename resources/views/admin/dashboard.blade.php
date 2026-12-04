@@ -2102,51 +2102,30 @@ html.dark .panze-hdr-pill {
               </button>
             </div>
 
-            <!-- LISTA DE LEADS QUALIFICADOS -->
+            <!-- LISTA DE LEADS QUALIFICADOS (DINÂMICA) -->
             <div class="space-y-3 mt-3.5">
-              <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] flex items-center justify-between gap-3 hover:border-blue-300 dark:hover:border-blue-900/60 transition">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Dr. António Silva</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#25D366]/15 text-[#25D366]">WhatsApp</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] font-mono">Score: 95/100</span>
+              <template x-for="lead in (aiAgent.pipelineLeads || [])" :key="lead.id">
+                <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] flex items-center justify-between gap-3 hover:border-blue-300 dark:hover:border-blue-900/60 transition">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white" x-text="lead.name"></span>
+                      <span class="px-2 py-0.2 rounded-full text-[10px] font-bold"
+                            :class="lead.channel === 'whatsapp' ? 'bg-[#25D366]/15 text-[#25D366]' : 'bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8]'"
+                            x-text="lead.channel === 'whatsapp' ? 'WhatsApp' : 'Site'"></span>
+                      <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] font-mono" x-text="'Score: ' + (lead.score || 0) + '/100'"></span>
+                    </div>
+                    <div class="text-xs text-slate-600 dark:text-slate-300 font-medium" x-text="lead.scope"></div>
+                    <div class="text-[11px] text-slate-400" x-text="(lead.company || 'Lead') + ' • Estimativa: ' + (lead.quoteEstimate || 'A definir')"></div>
                   </div>
-                  <div class="text-xs text-slate-600 dark:text-slate-300 font-medium">Implantação ERP Corporativo</div>
-                  <div class="text-[11px] text-slate-400">Banco de Fomento Angola • Estimativa: Kz 3.850.000</div>
+                  <button @click="setPage('messenger')" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
+                    Atender
+                  </button>
                 </div>
-                <button @click="setPage('messenger')" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
-                  Atender
-                </button>
-              </div>
+              </template>
 
-              <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] flex items-center justify-between gap-3 hover:border-blue-300 dark:hover:border-blue-900/60 transition">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Laurindo Augusto Cakoyi</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8]">Site</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] font-mono">Score: 88/100</span>
-                  </div>
-                  <div class="text-xs text-slate-600 dark:text-slate-300 font-medium">Formação Cibersegurança 15 vagas</div>
-                  <div class="text-[11px] text-slate-400">Instituto Técnico Saber • Estimativa: Kz 950.000</div>
-                </div>
-                <button @click="setPage('messenger')" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
-                  Atender
-                </button>
-              </div>
-
-              <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] flex items-center justify-between gap-3 hover:border-blue-300 dark:hover:border-blue-900/60 transition">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Visitante Comercial (Luanda)</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#25D366]/15 text-[#25D366]">WhatsApp</span>
-                    <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] font-mono">Score: 72/100</span>
-                  </div>
-                  <div class="text-xs text-slate-600 dark:text-slate-300 font-medium">Loja Virtual + Multicaixa Express</div>
-                  <div class="text-[11px] text-slate-400">Lead do Site • Estimativa: Kz 240.000</div>
-                </div>
-                <button @click="setPage('messenger')" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
-                  Atender
-                </button>
+              <div x-show="!aiAgent.pipelineLeads || aiAgent.pipelineLeads.length === 0" class="py-10 text-center rounded-xl border border-dashed border-slate-200 dark:border-white/10">
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Nenhum lead qualificado no pipeline.</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Novos leads captados pelo Chat do Site ou WhatsApp aparecerão aqui.</p>
               </div>
             </div>
           </div>
