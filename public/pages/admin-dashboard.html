@@ -5793,12 +5793,27 @@ html.dark .panze-hdr-pill {
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#0050f0]"></i>
               Carregar Modelo da Loja (1 Clique):
             </span>
-            <button type="button" @click="applyProductTemplate('clear')" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer flex items-center gap-1">
-              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-              <span>Limpar Campos</span>
-            </button>
+            <div class="flex items-center gap-3">
+              <button type="button" @click="showNewTemplateForm = !showNewTemplateForm" class="text-[11px] font-bold text-[#0050f0] hover:text-[#0040d0] transition cursor-pointer flex items-center gap-1">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Adicionar Novo Modelo</span>
+              </button>
+              <button type="button" @click="applyProductTemplate('clear')" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                <span>Limpar Campos</span>
+              </button>
+            </div>
+          </div>
+          <div x-show="showNewTemplateForm" x-cloak class="mb-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#0050f0]/30 flex flex-wrap items-center gap-2">
+            <input type="text" x-model="newTemplateName" placeholder="Nome do novo modelo (ex: Roteador 5G, Impressora...)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:border-[#0050f0] outline-hidden">
+            <button type="button" @click="saveAsCustomProductTemplate()" class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer transition">Guardar Modelo</button>
+            <button type="button" @click="showNewTemplateForm = false; newTemplateName = ''" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer">Cancelar</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" @click="applyProductTemplate('clear')" :class="activeProductTemplate === 'clear' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+              <span>✨</span>
+              <span>Novo Modelo (Do Zero)</span>
+            </button>
             <button type="button" @click="applyProductTemplate('laptop')" :class="activeProductTemplate === 'laptop' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>💻</span>
               <span>Laptop Corporativo</span>
@@ -5827,6 +5842,15 @@ html.dark .panze-hdr-pill {
               <span>🔌</span>
               <span>Cabo de Rede / TI</span>
             </button>
+            <template x-for="tpl in customProductTemplates" :key="tpl.id">
+              <div class="inline-flex items-center rounded-xl border transition shadow-2xs overflow-hidden" :class="activeProductTemplate === tpl.id ? 'bg-[#0050f0] text-white border-[#0050f0]' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'">
+                <button type="button" @click="applyCustomProductTemplate(tpl)" class="px-3 py-1.5 text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                  <span>📦</span>
+                  <span x-text="tpl.label"></span>
+                </button>
+                <button type="button" @click.stop="deleteCustomProductTemplate(tpl.id)" title="Remover modelo" class="pr-2 pl-1 py-1.5 text-[11px] opacity-70 hover:opacity-100 cursor-pointer">×</button>
+              </div>
+            </template>
           </div>
         </div>
 
@@ -7642,7 +7666,14 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showCreateJobModal: false,
     newJob: { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false },
     showCreateProductModal: false,
-    activeProductTemplate: 'laptop',
+    activeProductTemplate: 'clear',
+    showNewTemplateForm: false,
+    newTemplateName: '',
+    customProductTemplates: (function() {
+      try {
+        return JSON.parse(localStorage.getItem('rachi_custom_product_templates') || '[]');
+      } catch (e) { return []; }
+    })(),
     productModalTab: 'dados',
     productImagePresets: [
       { label: 'Laptop HP Elitebook', url: '/images/hp-elitebook-studio.png' },
@@ -9386,6 +9417,41 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         };
       }
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    saveAsCustomProductTemplate() {
+      const label = (this.newTemplateName || '').trim() || (this.newProduct.nome || '').trim();
+      if (!label) {
+        this.showAlert('warning', 'Nome obrigatório', 'Escreva o nome do novo modelo antes de guardar.');
+        return;
+      }
+      const id = 'custom_' + Date.now();
+      const tpl = {
+        id,
+        label,
+        data: JSON.parse(JSON.stringify(this.newProduct))
+      };
+      this.customProductTemplates.push(tpl);
+      try { localStorage.setItem('rachi_custom_product_templates', JSON.stringify(this.customProductTemplates)); } catch (e) {}
+      this.activeProductTemplate = id;
+      this.showNewTemplateForm = false;
+      this.newTemplateName = '';
+      this.showAlert('success', 'Modelo Guardado', `O modelo '${label}' foi adicionado à lista de modelos rápidos.`);
+    },
+
+    applyCustomProductTemplate(tpl) {
+      this.activeProductTemplate = tpl.id;
+      this.newProduct = Object.assign({
+        nome: '', marca: 'RACHI Tec', sku: '', cat: 'Laptops & Computadores', preco: '', oldPrice: '', discountPercent: '', badge: 'Novo', est: 10, min_est: 3, rating: '5.0', reviews: 0, image: '/images/hp-elitebook-studio.png', shortDesc: '', fullDesc: '', specsText: '', isSubmitting: false
+      }, JSON.parse(JSON.stringify(tpl.data || {})));
+      this.newProduct.isSubmitting = false;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    deleteCustomProductTemplate(id) {
+      this.customProductTemplates = (this.customProductTemplates || []).filter(t => t.id !== id);
+      try { localStorage.setItem('rachi_custom_product_templates', JSON.stringify(this.customProductTemplates)); } catch (e) {}
+      if (this.activeProductTemplate === id) this.activeProductTemplate = 'clear';
     },
 
     calculateProductDiscount() {
