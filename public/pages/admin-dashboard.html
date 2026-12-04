@@ -1349,13 +1349,13 @@ html.dark .panze-hdr-pill {
             </p>
           </div>
 
-          <!-- 5 STAT CARDS EM PÍLULAS FROSTED GLASS -->
+          <!-- 5 STAT CARDS EM PÍLULAS FROSTED GLASS (DADOS REAIS D1) -->
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             <!-- 1. Total de Clientes -->
             <div @click="setPage('clientes')" class="panze-stat-pill cursor-pointer group" title="Ver Clientes">
               <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-purple-600 transition-colors" style="font-family:Outfit">232</span>
-                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">(12 Novos)</span>
+                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-[#0050f0] transition-colors" style="font-family:Outfit" x-text="overviewStats.totalClients">0</span>
+                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.activeClients + ' Ativos)'">(0 Ativos)</span>
               </div>
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Total de Clientes</span>
             </div>
@@ -1363,8 +1363,8 @@ html.dark .panze-hdr-pill {
             <!-- 2. Serviços no Catálogo -->
             <div @click="setPage('servicos')" class="panze-stat-pill cursor-pointer group" title="Ver Catálogo de Serviços">
               <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-blue-600 transition-colors" style="font-family:Outfit">87</span>
-                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">(5 Novos)</span>
+                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-[#0050f0] transition-colors" style="font-family:Outfit" x-text="overviewStats.totalServices">0</span>
+                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.activeServices + ' Ativos)'">(0 Ativos)</span>
               </div>
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Serviços no Catálogo</span>
             </div>
@@ -1372,28 +1372,28 @@ html.dark .panze-hdr-pill {
             <!-- 3. Cotações & Propostas -->
             <div @click="setPage('grafica-orcamentos')" class="panze-stat-pill cursor-pointer group" title="Ver Cotações">
               <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-cyan-600 transition-colors" style="font-family:Outfit">22</span>
-                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">(2 Recentes)</span>
+                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-[#00a3e0] transition-colors" style="font-family:Outfit" x-text="overviewStats.totalQuotes">0</span>
+                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.recentQuotes + ' Novas)'">(0 Novas)</span>
               </div>
-              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Cotações & Propostas</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Cotações &amp; Propostas</span>
             </div>
 
             <!-- 4. Solicitações Recebidas -->
             <div @click="setPage('solicitacoes')" class="panze-stat-pill cursor-pointer group" title="Ver Solicitações">
               <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-emerald-600 transition-colors" style="font-family:Outfit">18</span>
-                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">(6 Recentes)</span>
+                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-[#0050f0] transition-colors" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
+                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.recentRequests + ' Novas)'">(0 Novas)</span>
               </div>
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Solicitações Recebidas</span>
             </div>
 
-            <!-- 5. Projetos em Andamento -->
-            <div @click="setPage('projetos')" class="panze-stat-pill cursor-pointer group col-span-2 sm:col-span-1" title="Ver Projetos">
+            <!-- 5. Pedidos da Loja -->
+            <div @click="setPage('loja-pedidos')" class="panze-stat-pill cursor-pointer group col-span-2 sm:col-span-1" title="Ver Pedidos da Loja">
               <div class="flex items-baseline gap-1.5 flex-wrap">
-                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors" style="font-family:Outfit">3.8k</span>
-                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">(1237 Novos)</span>
+                <span class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white group-hover:text-[#f5a800] transition-colors" style="font-family:Outfit" x-text="overviewStats.totalOrders">0</span>
+                <span class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.pendingOrders + ' Pendentes)'">(0 Pendentes)</span>
               </div>
-              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Projetos em Andamento</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-2 block">Pedidos na Loja</span>
             </div>
           </div>
         </div>
@@ -1407,58 +1407,41 @@ html.dark .panze-hdr-pill {
             <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">
               Solicitações por Cliente
             </h3>
-            <span class="text-xs font-semibold text-slate-400">Atividade Geral</span>
+            <span class="text-xs font-semibold text-slate-400">Banco D1 em tempo real</span>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-6 my-auto">
-            <!-- SVG Donut Chart Segmented -->
-            <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+          <div x-show="overviewStats.totalRequests === 0" class="my-auto py-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+              <i data-lucide="inbox" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Nenhuma solicitação registada</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Os clientes aparecerão aqui conforme novas solicitações entrarem.</p>
+          </div>
+
+          <div x-show="overviewStats.totalRequests > 0" x-cloak class="flex flex-col sm:flex-row items-center justify-between gap-6 my-auto">
+            <!-- SVG Donut Chart -->
+            <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
               <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90">
-                <!-- Segment 1: Cyan (GundjaTech) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#00e5ff" stroke-width="20" stroke-dasharray="75 364" stroke-dashoffset="0" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
-                <!-- Segment 2: Royal Blue (Cotech) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="65 364" stroke-dashoffset="-85" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
-                <!-- Segment 3: Purple (Rachi Tech) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#8b5cf6" stroke-width="20" stroke-dasharray="55 364" stroke-dashoffset="-160" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
-                <!-- Segment 4: Magenta/Pink (Laurinita) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#ec4899" stroke-width="20" stroke-dasharray="45 364" stroke-dashoffset="-225" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
-                <!-- Segment 5: Lime (Inst. Saber) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#10b981" stroke-width="20" stroke-dasharray="40 364" stroke-dashoffset="-280" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
-                <!-- Segment 6: Amber (BFA) -->
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#f59e0b" stroke-width="20" stroke-dasharray="35 364" stroke-dashoffset="-330" stroke-linecap="round" class="hover:opacity-85 transition-opacity cursor-pointer"></circle>
+                <circle cx="80" cy="80" r="58" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="20"></circle>
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#0050f0" stroke-width="20" stroke-dasharray="364 364" stroke-linecap="round"></circle>
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span class="text-xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">100%</span>
-                <span class="text-[9.5px] font-bold text-slate-400 uppercase tracking-wider">Atendidos</span>
+                <span class="text-xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
+                <span class="text-[9.5px] font-bold text-slate-400 uppercase tracking-wider">Registos</span>
               </div>
             </div>
 
-            <!-- Legend 2 columns -->
-            <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs w-full">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#00e5ff] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="GundjaTech">GundjaTech</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="Laurinita Ltda">Laurinita Ltda</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#3b82f6] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="Cotech Contabilidade">Cotech Contab.</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="Instituto Saber">Inst. Saber</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="Rachi Tech">Rachi Tech</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#ec4899] shrink-0"></span>
-                <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" title="BFA Angola">BFA Angola</span>
-              </div>
+            <!-- Legend Dinâmica -->
+            <div class="grid grid-cols-1 gap-y-2 text-xs w-full">
+              <template x-for="(item, idx) in overviewStats.topClients" :key="item.name">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" :class="idx % 2 === 0 ? 'bg-[#0050f0]' : 'bg-[#00a3e0]'"></span>
+                    <span class="font-semibold text-slate-700 dark:text-slate-300 truncate" x-text="item.name"></span>
+                  </div>
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 shrink-0" x-text="item.count"></span>
+                </div>
+              </template>
             </div>
           </div>
         </div>
@@ -1470,9 +1453,9 @@ html.dark .panze-hdr-pill {
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2">
-                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">265</span>
-                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                    4% ↑
+                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
+                  <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] bg-blue-50 dark:bg-[#0050f0]/15 border border-blue-200 dark:border-[#0050f0]/30 px-2 py-0.5 rounded-full">
+                    Real
                   </span>
                 </div>
               </div>
@@ -1482,7 +1465,7 @@ html.dark .panze-hdr-pill {
             </div>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
               <span class="text-[11px] font-medium text-slate-400">Atividade em tempo real</span>
-              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
+              <span class="w-6 h-6 rounded-full bg-[#0050f0] text-white flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
                 <i data-lucide="check" class="w-3.5 h-3.5"></i>
               </span>
             </div>
@@ -1493,9 +1476,9 @@ html.dark .panze-hdr-pill {
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2">
-                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">256</span>
-                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                    4% ↑
+                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.pendingRequests">0</span>
+                  <span class="text-[11px] font-bold text-[#d97706] dark:text-[#f5a800] bg-amber-50 dark:bg-[#f5a800]/15 border border-amber-200 dark:border-[#f5a800]/30 px-2 py-0.5 rounded-full">
+                    Triagem
                   </span>
                 </div>
               </div>
@@ -1505,7 +1488,7 @@ html.dark .panze-hdr-pill {
             </div>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
               <span class="text-[11px] font-medium text-slate-400">Aguardando triagem</span>
-              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
+              <span class="w-6 h-6 rounded-full bg-[#f5a800] text-slate-950 flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
               </span>
             </div>
@@ -1516,9 +1499,9 @@ html.dark .panze-hdr-pill {
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2">
-                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">43</span>
-                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                    0% ↑
+                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.inProgressRequests">0</span>
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 px-2 py-0.5 rounded-full">
+                    Ativas
                   </span>
                 </div>
               </div>
@@ -1528,7 +1511,7 @@ html.dark .panze-hdr-pill {
             </div>
             <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 dark:border-white/5">
               <span class="text-[11px] font-medium text-slate-400">Equipe técnica ativa</span>
-              <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
+              <span class="w-6 h-6 rounded-full bg-[#00a3e0] text-white flex items-center justify-center text-xs shadow-xs group-hover:scale-110 transition-transform">
                 <i data-lucide="play" class="w-3.5 h-3.5"></i>
               </span>
             </div>
@@ -1539,9 +1522,9 @@ html.dark .panze-hdr-pill {
             <div>
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2">
-                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">12</span>
-                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                    0% ↑
+                  <span class="text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.completedRequests">0</span>
+                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/40 px-2 py-0.5 rounded-full">
+                    Concluídas
                   </span>
                 </div>
               </div>
@@ -8034,32 +8017,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       email: "admin@rachi.ao",
       initials: 'SA'
     },
-    academyEnrollments: [{"id":9,"aluno_id":11,"user_id":20,"nome":"Aluno Teste","email":"aluno@rachi.ao","telefone":"1232342343","curso":"Forma\u00e7\u00e3o RACHI","curso_slug":"","curso_id":1,"status":"active","data":"25\/09\/2026 21:47","codigo":"RAC-00009"}],
-    coursesList: [{"id":15,"name":"Curso Especializado: Engenharia Social Institucional","slug":"engenharia-social-institucional"}],
-    users: [
-      { id: 21, name: "Casimiro Gundja", nome: "Casimiro Gundja", email: "casimirogundja@outlook.com", phone: "+244 923 000 000", telefone: "+244 923 000 000", empresa: "Diretoria Executiva", tipo: "Super Admin", role: "Super Admin", role_id: 1, role_slug: "super_admin", tc: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "24/11/2026 18:00", mod: ["Todos os Módulos"], av: "bg-gradient-to-br from-amber-500 to-amber-700", ini: "CG", created_at: "20/11/2026", data: "20/11/2026" },
-      { id: 1, name: "Super Administrador RACHI", nome: "Super Administrador RACHI", email: "admin@rachi.ao", phone: "+244 923 000 000", telefone: "+244 923 000 000", empresa: "Diretoria Geral", tipo: "Super Admin", role: "Super Admin", role_id: 1, role_slug: "super_admin", tc: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "24/11/2026 19:44", mod: ["Todos os Módulos"], av: "bg-gradient-to-br from-amber-500 to-amber-700", ini: "SA", created_at: "20/11/2026", data: "20/11/2026" },
-      { id: 22, name: "Dr. António Silva", nome: "Dr. António Silva", email: "antonio.silva@bancoteste.ao", phone: "+244 972 888 585", telefone: "+244 972 888 585", empresa: "Banco de Fomento Angola", tipo: "Administrador", role: "Administrador", role_id: 2, role_slug: "admin", tc: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "24/11/2026 14:20", mod: ["Todos os Módulos"], av: "bg-gradient-to-br from-blue-600 to-indigo-700", ini: "AS", created_at: "20/11/2026", data: "20/11/2026" },
-      { id: 26, name: "Gestão Operacional RACHI", nome: "Gestão Operacional RACHI", email: "gestao@rachi.ao", phone: "+244 912 000 111", telefone: "+244 912 000 111", empresa: "Operações Luanda", tipo: "Administrador", role: "Administrador", role_id: 2, role_slug: "admin", tc: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "24/11/2026 11:30", mod: ["Todos os Módulos"], av: "bg-gradient-to-br from-blue-600 to-indigo-700", ini: "GO", created_at: "20/11/2026", data: "20/11/2026" },
-      { id: 27, name: "Especialista Suporte & Design", nome: "Especialista Suporte & Design", email: "suporte@rachi.ao", phone: "+244 923 444 555", telefone: "+244 923 444 555", empresa: "Suporte Técnico RACHI", tipo: "Equipe Operacional", role: "Equipe Operacional", role_id: 4, role_slug: "employee", tc: "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 16:00", mod: ["Tec", "Print"], av: "bg-gradient-to-br from-purple-600 to-indigo-700", ini: "ES", created_at: "21/11/2026", data: "21/11/2026" },
-      { id: 28, name: "GundjaTech", nome: "GundjaTech", email: "admin@gundjatech.com", phone: "19953248420", telefone: "19953248420", empresa: "Diretoria GundjaTech", tipo: "Cliente", role: "Cliente", role_id: 6, role_slug: "customer", tc: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 10:15", mod: ["Portal Cliente"], av: "bg-gradient-to-br from-slate-700 to-slate-900", ini: "GU", created_at: "23/11/2026", data: "23/11/2026" },
-      { id: 29, name: "Cotech Contabilidade", nome: "Cotech Contabilidade", email: "comercial@cotechcontabilidade.com.br", phone: "+244 923 000 111", telefone: "+244 923 000 111", empresa: "Cotech Contabilidade", tipo: "Cliente", role: "Cliente", role_id: 6, role_slug: "customer", tc: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 11:40", mod: ["Portal Cliente"], av: "bg-gradient-to-br from-slate-700 to-slate-900", ini: "CO", created_at: "23/11/2026", data: "23/11/2026" },
-      { id: 30, name: "Rachi Tech", nome: "Rachi Tech", email: "rachitecnologia@gmail.com", phone: "+244 923 888 777", telefone: "+244 923 888 777", empresa: "Rodrigues Lussiate", tipo: "Cliente", role: "Cliente", role_id: 6, role_slug: "customer", tc: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 12:00", mod: ["Portal Cliente"], av: "bg-gradient-to-br from-slate-700 to-slate-900", ini: "RA", created_at: "23/11/2026", data: "23/11/2026" },
-      { id: 31, name: "Laurinita Distribuidora Ltda", nome: "Laurinita Distribuidora Ltda", email: "te@gmail.com", phone: "+244923333804", telefone: "+244923333804", empresa: "Laurindo Augusto Cakoyi", tipo: "Cliente", role: "Cliente", role_id: 6, role_slug: "customer", tc: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 14:10", mod: ["Portal Cliente"], av: "bg-gradient-to-br from-slate-700 to-slate-900", ini: "LA", created_at: "23/11/2026", data: "23/11/2026" },
-      { id: 32, name: "INSTITUTO TÉCNICO PRIVADO DE S...", nome: "INSTITUTO TÉCNICO PRIVADO DE S...", email: "eftsparaisodosaber@gmail.com", phone: "+244 930 133 850", telefone: "+244 930 133 850", empresa: "Laurindo Augusto Cakoyi", tipo: "Cliente", role: "Cliente", role_id: 6, role_slug: "customer", tc: "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300", status: "Ativo", statusLabel: "Ativo", raw_status: "active", sk: "ativo", is_deleted: false, deleted_at: null, ua: "23/11/2026 15:30", mod: ["Portal Cliente"], av: "bg-gradient-to-br from-slate-700 to-slate-900", ini: "IN", created_at: "23/11/2026", data: "23/11/2026" }
-    ],
+    academyEnrollments: [],
+    coursesList: [],
+    users: [],
     rolesList: [{"id":1,"name":"Super Administrador","slug":"super_admin","description":"Acesso irrestrito a todo o sistema e configura\u00e7\u00f5es"},{"id":2,"name":"Administrador","slug":"admin","description":"Gest\u00e3o geral da plataforma e relat\u00f3rios"},{"id":3,"name":"Gestor de Unidade","slug":"manager","description":"Gest\u00e3o operacional de uma unidade de neg\u00f3cio"},{"id":4,"name":"Funcion\u00e1rio \/ T\u00e9cnico","slug":"employee","description":"Atendimento, execu\u00e7\u00e3o de servi\u00e7os e pedidos"},{"id":5,"name":"Atendente","slug":"attendant","description":"Triagem e primeiro contacto com clientes"},{"id":6,"name":"Cliente","slug":"customer","description":"Acesso ao portal de autoatendimento e pedidos"},{"id":7,"name":"Aluno","slug":"student","description":"Acesso aos cursos da RACHI Academy"},{"id":8,"name":"Instrutor Academy","slug":"instructor","description":"Gest\u00e3o de cursos, m\u00f3dulos e turmas"},{"id":9,"name":"Especialista RH","slug":"rh_specialist","description":"Recrutamento, vagas e candidatos"}],
-    clients: [
-      {"id":16,"nome":"Empresa Teste Luanda Lda","email":"financeiro@empresa-teste.ao","tipo":"Empresa","contato":"Diretoria Financeira","tel":"923999888","tr":1,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Oct/2026","ini":"ET"},
-      {"id":15,"nome":"Silva & Filhos Lda","email":"antonio.teste@empresa.ao","tipo":"Empresa","contato":"António Silva","tel":"923000111","tr":1,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Oct/2026","ini":"SF"},
-      {"id":14,"nome":"gundja","email":"casimirogundja@outlook.com","tipo":"Empresa","contato":"Casimiro Gundja","tel":"1293797234927","tr":2,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Oct/2026","ini":"GU"},
-      {"id":13,"nome":"Banco de Fomento Angola","email":"antonio.silva@bfa.ao","tipo":"Empresa","contato":"Dr. António Silva","tel":"+244 923 111 222","tr":1,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Oct/2026","ini":"BF"},
-      {"id":12,"nome":"Banco de Fomento Angola Teste","email":"antonio.silva@bancoteste.ao","tipo":"Empresa","contato":"Dr. António Silva","tel":"+244 972 888 585","tr":1,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Oct/2026","ini":"BF"},
-      {"id":11,"nome":"Aluno Teste","email":"aluno@rachi.ao","tipo":"Particular","contato":"Aluno Particular","tel":"1232342343","tr":0,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Sep/2026","ini":"AT"},
-      {"id":10,"nome":"Gundja","email":"","tipo":"Empresa","contato":"Administração","tel":"12342342342","tr":1,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Sep/2026","ini":"GU"},
-      {"id":9,"nome":"Super Administrador RACHI","email":"admin@rachi.ao","tipo":"Empresa","contato":"Diretoria Geral","tel":"+244 923 000 000","tr":10,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Sep/2026","ini":"SR"},
-      {"id":1,"nome":"Inov Quimua Consultoria Lda","email":"cliente@empresa.ao","tipo":"Empresa","contato":"Dr. Quimua","tel":"+244 912 345 678","tr":0,"status":"Ativo","categoria":"ATIVO","portal":"Portal Ativo","sk":"ativo","desde":"Sep/2026","ini":"IQ"}
-    ],
+    clients: [],
+    servicesCount: null,
     clientSearch: '',
     clientFilterTab: 'todos',
     userSearch: '',
@@ -8255,6 +8218,40 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         );
       }
       return list;
+    },
+
+    get overviewStats() {
+      const clientsList = this.clients || [];
+      const reqs = this.allRequests || [];
+      const prints = this.printRequests || [];
+      const orders = this.tecOrders || [];
+      const servicesList = this.servicesCatalog || [];
+      const clientCounts = {};
+      reqs.forEach(r => {
+        const name = (r.cliente || r.empresa || 'Cliente').trim();
+        clientCounts[name] = (clientCounts[name] || 0) + 1;
+      });
+      const topClients = Object.entries(clientCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([name, count]) => ({ name, count }));
+
+      return {
+        totalClients: clientsList.length,
+        activeClients: clientsList.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO').length,
+        totalServices: this.servicesCount !== null ? this.servicesCount : servicesList.length,
+        activeServices: this.servicesCount !== null ? this.servicesCount : servicesList.filter(s => s.status === 'Ativo').length,
+        totalQuotes: prints.length,
+        recentQuotes: prints.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
+        totalRequests: reqs.length,
+        recentRequests: reqs.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
+        pendingRequests: reqs.filter(r => ['new', 'in_analysis', 'quoted', 'waiting_customer'].includes(r.status_key) || ['Nova', 'Em análise', 'Orçamentada', 'Aguardando Cliente'].includes(r.status)).length,
+        inProgressRequests: reqs.filter(r => r.status_key === 'in_progress' || r.status === 'Em execução').length,
+        completedRequests: reqs.filter(r => r.status_key === 'completed' || r.status === 'Concluída').length,
+        totalOrders: orders.length,
+        pendingOrders: orders.filter(o => o.status === 'pending' || o.status === 'Pendente').length,
+        topClients
+      };
     },
 
     get clientStats() {
@@ -9257,6 +9254,59 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       window.location.href = '/login';
     },
 
+    async refreshOverviewData() {
+      try {
+        const [usersRes, custRes, srvRes, enrRes] = await Promise.all([
+          fetch('/admin/users', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' }),
+          fetch('/admin/data/customers', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' }),
+          fetch('/admin/data/services', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' }),
+          fetch('/admin/academy/enrollments', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+        ]);
+        if (usersRes.ok) {
+          const ud = await usersRes.json();
+          if (Array.isArray(ud.users)) this.users = ud.users;
+          if (Array.isArray(ud.roles)) this.rolesList = ud.roles;
+        }
+        if (custRes.ok) {
+          const cd = await custRes.json();
+          if (Array.isArray(cd.items)) {
+            this.clients = cd.items.map(c => {
+              const displayName = c.company_name || c.name || 'Cliente';
+              const parts = displayName.trim().split(/\s+/).filter(Boolean);
+              const ini = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : displayName.slice(0, 2).toUpperCase();
+              const active = c.status === 'active';
+              return {
+                id: c.id,
+                nome: displayName,
+                email: c.email || '',
+                tipo: c.company_name ? 'Empresa' : 'Particular',
+                contato: c.name || displayName,
+                tel: c.phone || '',
+                tr: 0,
+                status: active ? 'Ativo' : 'Inativo',
+                categoria: 'ATIVO',
+                portal: active ? 'Portal Ativo' : 'Inativo',
+                sk: active ? 'ativo' : 'inativo',
+                desde: '2026',
+                ini
+              };
+            });
+          }
+        }
+        if (srvRes.ok) {
+          const sd = await srvRes.json();
+          if (Array.isArray(sd.items)) this.servicesCount = sd.items.length;
+        }
+        if (enrRes.ok) {
+          const ed = await enrRes.json();
+          if (Array.isArray(ed.enrollments)) this.academyEnrollments = ed.enrollments;
+          else if (Array.isArray(ed.items)) this.academyEnrollments = ed.items;
+        }
+      } catch (e) {
+        console.warn('Falha ao sincronizar resumo geral:', e);
+      }
+    },
+
     init() {
       this.applyTheme();
       this.$watch('sidebarCollapsed', () => {
@@ -9268,8 +9318,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$watch('clientSearch', () => {
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       });
-      this.allRequests = [{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-indigo-500"}],"messages":[]},{"id":13,"protocol":"SOL-2026-000013","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","cliente":"gundja","empresa":"gundja","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED: \ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","description":"\ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","data":"12\/10\/2026 02:06","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 02:06","date":"12\/10\/2026 02:06","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","dot":"bg-indigo-500"}],"messages":[]},{"id":12,"protocol":"SOL-2026-000012","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","cliente":"Banco de Fomento Angola","empresa":"Banco de Fomento Angola","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm): \ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","description":"\ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","data":"11\/10\/2026 23:23","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 23:23","date":"11\/10\/2026 23:23","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","dot":"bg-indigo-500"}],"messages":[]},{"id":11,"protocol":"SOL-2026-000011","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","cliente":"Banco de Fomento Angola Teste","empresa":"Banco de Fomento Angola Teste","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio: \ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","description":"\ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","data":"11\/10\/2026 20:47","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 20:47","date":"11\/10\/2026 20:47","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","dot":"bg-indigo-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-indigo-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":7,"protocol":"SOL-2026-000007","business_unit_id":2,"title":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","titulo":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC: Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","description":"Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","data":"21\/09\/2026 10:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 12:00","date":"21\/09\/2026 12:00","desc":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","title":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","dot":"bg-amber-500"}],"messages":[]},{"id":4,"protocol":"SOL-2026-000004","business_unit_id":3,"title":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","titulo":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Academy","unit":"RACHI Academy","unitBadge":"bg-indigo-500\/15 text-indigo-700 border-indigo-200","descricao":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados: Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","description":"Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","data":"21\/09\/2026 08:30","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"High","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 08:30","date":"21\/09\/2026 08:30","desc":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","title":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","dot":"bg-indigo-500"}],"messages":[{"id":7,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","text":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","data":"21\/09\/2026 08:35","is_staff":false,"fromUser":true}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":6,"protocol":"SOL-2026-000006","business_unit_id":4,"title":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","titulo":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software: Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","description":"Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","data":"17\/09\/2026 16:20","status":"Aguardando Cliente","statusLabel":"Aguardando Cliente","status_key":"waiting_customer","priority":"High","sc":"s-wait","dot":"bg-orange-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","title":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","title":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"21\/09\/2026 11:00","date":"21\/09\/2026 11:00","desc":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","title":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","dot":"bg-orange-500"}],"messages":[]},{"id":2,"protocol":"SOL-2026-000002","business_unit_id":2,"title":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","titulo":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos: Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","description":"Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","data":"16\/09\/2026 14:00","status":"Em execu\u00e7\u00e3o","statusLabel":"Em execu\u00e7\u00e3o","status_key":"in_progress","priority":"Normal","sc":"s-exec","dot":"bg-cyan-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 16:30","date":"20\/09\/2026 16:30","desc":"Em Fase de Acabamento \u0026 Corte","title":"Em Fase de Acabamento \u0026 Corte","dot":"bg-cyan-500"},{"data":"17\/09\/2026 11:20","date":"17\/09\/2026 11:20","desc":"Prova de Cor e Impress\u00e3o Aprovada","title":"Prova de Cor e Impress\u00e3o Aprovada","dot":"bg-cyan-500"},{"data":"16\/09\/2026 14:00","date":"16\/09\/2026 14:00","desc":"Ordem de Produ\u00e7\u00e3o Iniciada","title":"Ordem de Produ\u00e7\u00e3o Iniciada","dot":"bg-cyan-500"}],"messages":[{"id":3,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"A prova digital ficou excelente, autorizamos a tiragem completa.","text":"A prova digital ficou excelente, autorizamos a tiragem completa.","data":"16\/09\/2026 15:30","is_staff":false,"fromUser":true},{"id":4,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","text":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","data":"16\/09\/2026 16:00","is_staff":true,"fromUser":false}]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-rose-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-rose-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]},{"id":3,"protocol":"SOL-2026-000003","business_unit_id":4,"title":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","titulo":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios: Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","description":"Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","data":"05\/09\/2026 10:00","status":"Conclu\u00edda","statusLabel":"Conclu\u00edda","status_key":"completed","priority":"Normal","sc":"s-done","dot":"bg-emerald-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"18\/09\/2026 17:00","date":"18\/09\/2026 17:00","desc":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","title":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","dot":"bg-emerald-500"},{"data":"12\/09\/2026 15:00","date":"12\/09\/2026 15:00","desc":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","title":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","dot":"bg-emerald-500"},{"data":"05\/09\/2026 10:00","date":"05\/09\/2026 10:00","desc":"Contrato de Consultoria Ativado","title":"Contrato de Consultoria Ativado","dot":"bg-emerald-500"}],"messages":[{"id":5,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","text":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","data":"18\/09\/2026 17:30","is_staff":true,"fromUser":false}]}];
-      this.refreshAdminRequests();
+      this.allRequests = [];
+      this.refreshOverviewData();      this.refreshAdminRequests();
       this.refreshAdminProducts();
       this.refreshAdminCourses();
       this.refreshAdminPrintProducts();
