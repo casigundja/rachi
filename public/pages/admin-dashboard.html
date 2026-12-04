@@ -8084,8 +8084,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.showCreateUserModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
-      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
-    },
 
     generateUserPassword() {
       this.userForm.password = 'Rachi@' + Math.floor(1000 + Math.random() * 9000) + '!';
