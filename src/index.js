@@ -9842,6 +9842,96 @@ management.post("/admin/tec/products/create", async (c) => {
   await logActivity(db, currentUser.id, "product_created", "App\\Models\\Product", p.id, `Produto '${p.name}' (${p.sku}) adicionado ao cat\xE1logo.`, c.req);
   return done(c, { message: `Produto '${p.name}' adicionado ao cat\xE1logo com sucesso!`, product: formatted });
 });
+management.post("/admin/tec/products/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const productId = integer(c.req.param("id"));
+  const d = await body(c), db = c.get("db");
+  const existing = await db.one("SELECT * FROM products WHERE id=$1 AND deleted_at IS NULL", [productId]);
+  if (!existing) return fail(404, "Produto n\xE3o encontrado.");
+  const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
+  const preco = Number(d.preco ?? d.price ?? 0);
+  if (!Number.isFinite(preco) || preco <= 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o produto.");
+  const cat = String(d.cat ?? d.category ?? "Equipamentos TI").trim() || "Equipamentos TI";
+  const marca = String(d.marca ?? "RACHI Tec").trim() || "RACHI Tec";
+  const sku = String(d.sku ?? existing.sku).trim() || existing.sku;
+  const oldPrice = d.oldPrice ? Number(d.oldPrice) : null;
+  const est = Math.max(0, parseInt(d.est ?? d.stock_quantity ?? existing.stock_quantity, 10) || 0);
+  const minEst = Math.max(0, parseInt(d.min_est ?? d.minimum_stock ?? existing.minimum_stock, 10) || 0);
+  const badge = String(d.badge ?? "Novo").trim() || "Novo";
+  const image = String(d.image ?? "").trim() || "/images/hp-elitebook-studio.png";
+  const shortDesc = String(d.shortDesc ?? d.short_description ?? "").trim();
+  const fullDesc = String(d.fullDesc ?? d.description ?? "").trim();
+  const specs = Array.isArray(d.specs) ? d.specs : [];
+  const slugify = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "produto";
+  const catSlug = slugify(cat);
+  const featured = ["Mais Vendido", "Destaque", "Lan\xE7amento"].includes(badge) ? 1 : 0;
+
+  const updated = await db.transaction(async () => {
+    let catRow = await db.one("SELECT id, name FROM categories WHERE lower(name)=lower($1) OR (business_unit_id=1 AND slug=$2 AND type='product') LIMIT 1", [cat, catSlug]);
+    if (!catRow) {
+      catRow = await db.one(
+        `INSERT INTO categories(business_unit_id, name, slug, type, status, created_at, updated_at)
+         VALUES(1, $1, $2, 'product', 'active', now(), now()) RETURNING id, name`,
+        [cat, catSlug]
+      );
+    }
+    const conflictSku = await db.one("SELECT id FROM products WHERE sku=$1 AND id<>$2 AND deleted_at IS NULL", [sku, productId]);
+    const finalSku = conflictSku ? existing.sku : sku;
+    const prod = await db.one(
+      `UPDATE products SET category_id=$1, sku=$2, name=$3, description=$4, short_description=$5, price=$6, cost_price=$7, stock_quantity=$8, minimum_stock=$9, featured=$10, updated_at=now()
+       WHERE id=$11 RETURNING *`,
+      [catRow.id, finalSku, nome, fullDesc, shortDesc, preco, oldPrice, est, minEst, featured, productId]
+    );
+    const imgRow = await db.one("SELECT id FROM product_images WHERE product_id=$1 AND is_primary=1 LIMIT 1", [productId]);
+    if (imgRow) {
+      await db.query("UPDATE product_images SET path=$1, alt=$2, updated_at=now() WHERE id=$3", [image, nome, imgRow.id]);
+    } else if (image) {
+      await db.query(
+        `INSERT INTO product_images(product_id, path, alt, sort_order, is_primary, created_at, updated_at)
+         VALUES($1, $2, $3, 0, 1, now(), now())`,
+        [productId, image, nome]
+      );
+    }
+    return { prod, catName: catRow.name };
+  });
+
+  const p = updated.prod;
+  const formatted = {
+    id: p.id,
+    nome: p.name,
+    slug: p.slug,
+    marca,
+    sku: p.sku,
+    cat: updated.catName,
+    preco: "AOA " + Number(p.price).toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
+    preco_raw: Number(p.price),
+    oldPrice: oldPrice ? ("AOA " + Number(oldPrice).toLocaleString("pt-AO", { minimumFractionDigits: 2 })) : null,
+    discountPercent: String(d.discountPercent ?? ""),
+    badge,
+    est: Number(p.stock_quantity),
+    min_est: Number(p.minimum_stock),
+    vendas: 0,
+    status: p.status === "active" ? "Ativo" : "Inativo",
+    image,
+    shortDesc,
+    fullDesc,
+    specs,
+    rating: String(d.rating ?? "5.0"),
+    reviews: parseInt(d.reviews ?? 0, 10) || 0
+  };
+  await logActivity(db, currentUser.id, "product_updated", "App\\Models\\Product", p.id, `Produto '${p.name}' (${p.sku}) atualizado.`, c.req);
+  return done(c, { message: `Produto '${p.name}' atualizado com sucesso!`, product: formatted });
+});
+management.post("/admin/tec/products/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const productId = integer(c.req.param("id"));
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, name, sku FROM products WHERE id=$1 AND deleted_at IS NULL", [productId]);
+  if (!existing) return fail(404, "Produto n\xE3o encontrado.");
+  await db.query("UPDATE products SET deleted_at=now(), status='inactive', updated_at=now() WHERE id=$1", [productId]);
+  await logActivity(db, currentUser.id, "product_deleted", "App\\Models\\Product", existing.id, `Produto '${existing.name}' (${existing.sku}) exclu\xEDdo do cat\xE1logo.`, c.req);
+  return done(c, { message: `Produto '${existing.name}' exclu\xEDdo do cat\xE1logo com sucesso.` });
+});
 management.post("/admin/tec/stock/adjust", async (c) => {
   user(c, "admin");
   const d = await body(c), db = c.get("db");

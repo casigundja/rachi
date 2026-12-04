@@ -3542,12 +3542,25 @@ html.dark .panze-hdr-pill {
                   <td>
                     <span class="badge2" :class="p.status==='Ativo'?'s-ativo':'s-inativo'" x-text="p.status"></span>
                   </td>
-                  <td class="text-right">
-                    <button type="button" @click="toggleProductAvailability(p)" 
-                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer"
-                            :title="p.status==='Ativo'?'Pausar produto':'Ativar produto'">
-                      <span x-text="p.status==='Ativo'?'Pausar':'Ativar'"></span>
-                    </button>
+                  <td class="text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openEditProductModal(p)"
+                              class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-[#0050f0]/15 dark:hover:bg-[#0050f0]/25 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/70 dark:border-[#0050f0]/30 text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                              title="Editar produto">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
+                        <span>Editar</span>
+                      </button>
+                      <button type="button" @click="toggleProductAvailability(p)" 
+                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer"
+                              :title="p.status==='Ativo'?'Pausar produto':'Ativar produto'">
+                        <span x-text="p.status==='Ativo'?'Pausar':'Ativar'"></span>
+                      </button>
+                      <button type="button" @click="openDeleteConfirm('product', p)"
+                              class="p-1.5 rounded-lg border border-rose-200/80 dark:border-rose-900/40 bg-rose-50/70 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition cursor-pointer"
+                              title="Excluir produto">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -5775,7 +5788,7 @@ html.dark .panze-hdr-pill {
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit">Adicionar Produto ao Catálogo</h3>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="editingProductId ? 'Editar Produto do Catálogo' : 'Adicionar Produto ao Catálogo'">Adicionar Produto ao Catálogo</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40">Estúdio RACHI</span>
               </div>
               <p class="text-xs text-slate-500 mt-0.5">RACHI Tec — Hardware, Dispositivos, Consumíveis &amp; Coleções com Padrão Oficial.</p>
@@ -5848,7 +5861,8 @@ html.dark .panze-hdr-pill {
                   <span>📦</span>
                   <span x-text="tpl.label"></span>
                 </button>
-                <button type="button" @click.stop="deleteCustomProductTemplate(tpl.id)" title="Remover modelo" class="pr-2 pl-1 py-1.5 text-[11px] opacity-70 hover:opacity-100 cursor-pointer">×</button>
+                <button type="button" @click.stop="startEditCustomTemplate(tpl)" title="Editar modelo" class="px-1.5 py-1.5 text-[11px] opacity-75 hover:opacity-100 cursor-pointer">✏️</button>
+                <button type="button" @click.stop="openDeleteConfirm('template', tpl)" title="Excluir modelo" class="pr-2.5 pl-1 py-1.5 text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">×</button>
               </div>
             </template>
           </div>
@@ -6093,11 +6107,38 @@ html.dark .panze-hdr-pill {
               </button>
               <button type="submit" :disabled="newProduct.isSubmitting" class="bap px-5 py-2 cursor-pointer flex items-center gap-1.5 shadow-xs">
                 <i data-lucide="check" class="w-4 h-4" x-show="!newProduct.isSubmitting"></i>
-                <span x-text="newProduct.isSubmitting ? 'A guardar...' : 'Guardar Produto no Catálogo'"></span>
+                <span x-text="newProduct.isSubmitting ? 'A guardar...' : (editingProductId ? 'Guardar Alterações' : 'Guardar Produto no Catálogo')"></span>
               </button>
             </div>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (PRODUTO OU MODELO) -->
+    <div x-show="deleteConfirm.open" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div @click="if(!deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 via-[#f5a800] to-rose-500"></div>
+        <div class="flex items-start gap-3.5 mt-1">
+          <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="deleteConfirm.title">Confirmar Exclusão</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" x-text="deleteConfirm.message"></p>
+            <div x-show="deleteConfirm.subtitle" class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-slate-100 truncate" x-text="deleteConfirm.subtitle"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 mt-6 pt-4 border-t border-slate-100 dark:border-white/10">
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="deleteConfirm.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white text-xs font-bold cursor-pointer transition">
+            Cancelar
+          </button>
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5" x-show="!deleteConfirm.isDeleting"></i>
+            <span x-text="deleteConfirm.isDeleting ? 'A excluir...' : 'Sim, Excluir'"></span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -7666,9 +7707,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showCreateJobModal: false,
     newJob: { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false },
     showCreateProductModal: false,
+    editingProductId: null,
+    editingTemplateId: null,
     activeProductTemplate: 'clear',
     showNewTemplateForm: false,
     newTemplateName: '',
+    deleteConfirm: { open: false, type: '', item: null, title: '', message: '', subtitle: '', isDeleting: false },
     customProductTemplates: (function() {
       try {
         return JSON.parse(localStorage.getItem('rachi_custom_product_templates') || '[]');
@@ -8036,80 +8080,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
       } catch (err) {
         console.error(err);
-        this.showAlert('error', 'Erro no Servidor', 'Erro ao excluir matrícula.');
-      }
-    },
-
-    async saveNewStudent() {
-      if (this.selectedAcademyUserAlreadyEnrolled) {
-        this.showAlert('warning', 'Utilizador já matriculado', 'Este utilizador já está matriculado neste curso.');
-        return;
-      }
-      if (!this.newStudentForm.name || !this.newStudentForm.email || !this.newStudentForm.phone || !this.newStudentForm.course_id) {
-        this.showAlert('warning', 'Campos Obrigatórios', 'Por favor, preencha todos os campos obrigatórios da matrícula.');
-        return;
-      }
-      try {
-        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-        const res = await fetch('/admin/academy/enrollments/create', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': token || ''
-          },
-          body: JSON.stringify(this.newStudentForm)
-        });
-        const data = await res.json();
-        if (data.success && data.enrollment) {
-          this.academyEnrollments.unshift(data.enrollment);
-          this.showCreateStudentModal = false;
-          const studentName = data.enrollment.nome;
-          this.newStudentForm = { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' };
-          this.selectedAcademyUser = null;
-          this.academyUserSearch = '';
-          if (window.lucide) this.$nextTick(() => lucide.createIcons());
-          this.notifs.unshift({
-            icon: '🎓',
-            ib: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400',
-            titulo: 'Novo Aluno Matriculado',
-            msg: `${studentName} matriculado manualmente com sucesso.`,
-            data: 'Agora mesmo',
-            lida: false
-          });
-          this.showAlert('success', 'Matrícula Realizada', `O aluno ${studentName} foi matriculado com sucesso!`);
-        } else {
-          this.showAlert('error', 'Falha na Matrícula', data.message || 'Não foi possível cadastrar a matrícula.');
-        }
-      } catch (err) {
-        console.error(err);
-        this.showAlert('error', 'Erro no Servidor', 'Erro de comunicação ao matricular aluno.');
-      }
-    },
-
-    async refreshEnrollments() {
-      this.isRefreshing = true;
-      try {
-        const res = await fetch('/admin/academy/enrollments');
-        const data = await res.json();
-        if (data.enrollments) {
-          this.academyEnrollments = data.enrollments;
-          if (window.lucide) this.$nextTick(() => lucide.createIcons());
-        }
-      } catch (err) {
-        console.error(err);
-      } finally {
-        setTimeout(() => { this.isRefreshing = false; }, 400);
-      }
-    },
-
-    openCreateUserModal() {
-      this.userForm = {
-        id: null,
-        nome: '',
-        email: '',
-        telefone: '',
-        role_id: (this.rolesList && this.rolesList[0] ? this.rolesList[0].id : 1),
-        status: 'active',
         password: 'Rachi' + Math.floor(100000 + Math.random() * 900000)
       };
       this.showCreateUserModal = true;
@@ -9425,6 +9395,23 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         this.showAlert('warning', 'Nome obrigatório', 'Escreva o nome do novo modelo antes de guardar.');
         return;
       }
+      if (this.editingTemplateId) {
+        const idx = (this.customProductTemplates || []).findIndex(t => t.id === this.editingTemplateId);
+        if (idx !== -1) {
+          this.customProductTemplates[idx] = {
+            id: this.editingTemplateId,
+            label,
+            data: JSON.parse(JSON.stringify(this.newProduct))
+          };
+          try { localStorage.setItem('rachi_custom_product_templates', JSON.stringify(this.customProductTemplates)); } catch (e) {}
+          this.activeProductTemplate = this.editingTemplateId;
+          this.editingTemplateId = null;
+          this.showNewTemplateForm = false;
+          this.newTemplateName = '';
+          this.showAlert('success', 'Modelo Atualizado', `O modelo '${label}' foi atualizado.`);
+          return;
+        }
+      }
       const id = 'custom_' + Date.now();
       const tpl = {
         id,
@@ -9509,6 +9496,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     openCreateProductModal(templateKey = null) {
+      this.editingProductId = null;
+      this.editingTemplateId = null;
+      this.showNewTemplateForm = false;
       if (templateKey) {
         this.applyProductTemplate(templateKey);
       } else {
@@ -9516,6 +9506,118 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
       this.showCreateProductModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openEditProductModal(p) {
+      this.editingProductId = p.id;
+      this.editingTemplateId = null;
+      this.showNewTemplateForm = false;
+      this.activeProductTemplate = 'edit';
+      const stdCats = ['Laptops & Computadores', 'Smartwatches', 'Consumíveis & Escritório', 'Material Promocional', 'Universo Otaku & Geek', 'Acessórios & Cabos', 'Equipamentos de Rede', 'Equipamentos TI'];
+      const isStdCat = stdCats.includes(p.cat);
+      const parsePrice = (val) => {
+        if (typeof val === 'number') return val;
+        if (!val) return '';
+        const cleaned = String(val).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+        return Number(cleaned) || '';
+      };
+      this.newProduct = {
+        nome: p.nome || '',
+        marca: p.marca || 'RACHI Tec',
+        sku: p.sku || '',
+        cat: isStdCat ? p.cat : '__custom__',
+        customCat: isStdCat ? '' : (p.cat || ''),
+        preco: p.preco_raw || parsePrice(p.preco),
+        oldPrice: parsePrice(p.oldPrice),
+        discountPercent: p.discountPercent || '',
+        badge: p.badge || 'Novo',
+        est: Number(p.est ?? 10),
+        min_est: Number(p.min_est ?? 3),
+        rating: p.rating || '5.0',
+        reviews: Number(p.reviews ?? 0),
+        image: p.image || '/images/hp-elitebook-studio.png',
+        shortDesc: p.shortDesc || '',
+        fullDesc: p.fullDesc || '',
+        specsText: Array.isArray(p.specs) ? p.specs.join('\n') : '',
+        isSubmitting: false
+      };
+      this.showCreateProductModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    startEditCustomTemplate(tpl) {
+      this.applyCustomProductTemplate(tpl);
+      this.editingTemplateId = tpl.id;
+      this.newTemplateName = tpl.label || '';
+      this.showNewTemplateForm = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openDeleteConfirm(type, item) {
+      if (type === 'product') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'product',
+          item,
+          title: 'Excluir Produto do Catálogo',
+          message: 'Tem a certeza que deseja excluir este produto? Ele será removido do catálogo administrativo e da loja pública.',
+          subtitle: `${item.nome}${item.sku ? ' (' + item.sku + ')' : ''}`,
+          isDeleting: false
+        };
+      } else if (type === 'template') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'template',
+          item,
+          title: 'Excluir Modelo Personalizado',
+          message: 'Tem a certeza que deseja excluir este modelo rápido da sua lista?',
+          subtitle: item.label || '',
+          isDeleting: false
+        };
+      }
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async executeConfirmedDelete() {
+      if (this.deleteConfirm.isDeleting || !this.deleteConfirm.item) return;
+      const { type, item } = this.deleteConfirm;
+
+      if (type === 'template') {
+        this.deleteCustomProductTemplate(item.id);
+        this.deleteConfirm.open = false;
+        this.showAlert('success', 'Modelo Excluído', `O modelo '${item.label}' foi removido.`);
+        return;
+      }
+
+      if (type === 'product') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/tec/products/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({})
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok || !data || !data.success) {
+            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir o produto (HTTP ' + res.status + ').');
+            return;
+          }
+          this.sProducts = (this.sProducts || []).filter(p => p.id !== item.id);
+          this.deleteConfirm.open = false;
+          this.showAlert('success', 'Produto Excluído', data.message || `Produto '${item.nome}' excluído com sucesso.`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } catch (err) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o produto.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
     },
 
     async refreshAdminProducts() {
@@ -9602,7 +9704,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       };
 
       try {
-        const res = await fetch('/admin/tec/products/create', {
+        const isEditing = Boolean(this.editingProductId);
+        const endpoint = isEditing ? `/admin/tec/products/${this.editingProductId}/update` : '/admin/tec/products/create';
+        const res = await fetch(endpoint, {
           method: 'POST',
           credentials: 'same-origin',
           headers: {
@@ -9622,9 +9726,21 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
 
         const product = data.product;
-        this.sProducts = [product, ...(this.sProducts || []).filter(p => p.id !== product.id && p.sku !== product.sku)];
-        this.showCreateProductModal = false;
-        this.showAlert('success', 'Produto Adicionado', data.message || 'Produto adicionado com sucesso ao catálogo da RACHI Tec!');
+        if (isEditing) {
+          const idx = (this.sProducts || []).findIndex(p => p.id === product.id);
+          if (idx !== -1) {
+            this.sProducts[idx] = Object.assign({}, this.sProducts[idx], product);
+          } else {
+            this.sProducts = [product, ...(this.sProducts || [])];
+          }
+          this.editingProductId = null;
+          this.showCreateProductModal = false;
+          this.showAlert('success', 'Produto Atualizado', data.message || 'Produto atualizado com sucesso!');
+        } else {
+          this.sProducts = [product, ...(this.sProducts || []).filter(p => p.id !== product.id && p.sku !== product.sku)];
+          this.showCreateProductModal = false;
+          this.showAlert('success', 'Produto Adicionado', data.message || 'Produto adicionado com sucesso ao catálogo da RACHI Tec!');
+        }
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (err) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para salvar o produto.');
