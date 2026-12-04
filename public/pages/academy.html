@@ -938,10 +938,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </a>
                 </template>
                 
-                <a :href="isLoggedIn ? '/aluno/dashboard' : '/academy/login'" class="btn-cta-unit btn-cta-academy hidden sm:inline-flex shrink-0 whitespace-nowrap">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                    <span x-text="hasActiveCourse ? 'Aceder às Aulas' : 'Portal do Aluno'">Portal do Aluno</span>
-                </a>
+                <template x-if="!isLoggedIn">
+                    <a href="/academy/login" class="btn-cta-unit btn-cta-academy hidden sm:inline-flex shrink-0 whitespace-nowrap">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        <span>Portal do Aluno</span>
+                    </a>
+                </template>
 
                 <!-- Mobile Menu Button -->
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] dark:hover:text-[#00a3e0] focus:outline-none cursor-pointer" aria-label="Menu Principal">
