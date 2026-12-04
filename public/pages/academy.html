@@ -361,7 +361,7 @@
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
 
             <!-- Logo Oficial -->
-            <div class="header-col-logo flex-1 flex items-center gap-2 sm:gap-4 justify-start min-w-0 z-10">
+            <div class="header-col-logo flex items-center gap-2 sm:gap-4 justify-start shrink-0 z-10">
                 <a href="/"
                     class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer transition-transform duration-200 hover:scale-[1.02] select-none"
                     title="Ir para a página inicial (Portal RACHI)">
@@ -464,7 +464,7 @@
             </div>
 
             <!-- Header Actions: Preferências & Acesso -->
-            <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
+            <div class="header-col-auth flex items-center justify-end shrink-0 gap-2 z-10">
                 <!-- ============================================================================== -->
 <!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
 <!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
@@ -897,44 +897,48 @@ html:not(.dark) .btn-entrar-nav:hover {
 </div>
 
                                 <!-- Chip do Usuário Logado (Client-side Session para páginas estáticas Worker) -->
-                <div class="relative" x-show="isLoggedIn" x-cloak @click.outside="userMenuOpen = false">
-                    <button type="button" @click.stop="userMenuOpen = !userMenuOpen"
-                        class="flex items-center gap-2 py-1.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-white/10 transition cursor-pointer select-none">
-                        <span class="w-6 h-6 rounded-full bg-[#071326] text-white text-[10px] font-black flex items-center justify-center shrink-0" x-text="getUserInitials(currentUser?.name || currentUser?.nome)"></span>
-                        <span class="text-xs font-bold text-slate-800 dark:text-white max-w-[110px] truncate" x-text="currentUser?.name || currentUser?.nome || 'Minha Conta'"></span>
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div x-show="userMenuOpen" x-cloak class="absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-2xl shadow-2xl p-2 z-50 text-xs space-y-1">
-                        <div class="px-3 py-2 border-b border-slate-100 dark:border-white/10">
-                            <p class="font-bold text-slate-900 dark:text-white truncate" x-text="currentUser?.name || currentUser?.nome"></p>
-                            <p class="text-[10px] text-slate-500 truncate" x-text="currentUser?.email"></p>
-                        </div>
-                        <a href="/aluno/dashboard" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] font-bold">
-                            <span>Portal do Aluno</span>
-                            <span x-show="hasActiveCourse" class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">Ativo</span>
-                        </a>
-                        <a href="/cliente/dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium">
-                            <span>Minha Conta</span>
-                        </a>
-                        <a x-show="currentUser && ['admin','super_admin'].includes(currentUser.role_slug)" href="/admin-dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] font-bold">
-                            <span>Painel Administrativo</span>
-                        </a>
-                        <button type="button" @click="logout()" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 font-medium cursor-pointer">
-                            <span>Terminar Sessão</span>
+                <template x-if="isLoggedIn">
+                    <div class="relative shrink-0" @click.outside="userMenuOpen = false">
+                        <button type="button" @click.stop="userMenuOpen = !userMenuOpen"
+                            class="flex items-center gap-2 py-1.5 px-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-white/10 transition cursor-pointer select-none">
+                            <span class="w-6 h-6 rounded-full bg-[#071326] text-white text-[10px] font-black flex items-center justify-center shrink-0" x-text="getUserInitials(currentUser?.name || currentUser?.nome)"></span>
+                            <span class="text-xs font-bold text-slate-800 dark:text-white max-w-[90px] xl:max-w-[130px] truncate hidden sm:inline" x-text="(currentUser?.name || currentUser?.nome || 'Conta').split(' ')[0]"></span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
+                        <div x-show="userMenuOpen" x-cloak class="absolute right-0 top-full mt-2 w-60 bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-2xl shadow-2xl p-2 z-50 text-xs space-y-1">
+                            <div class="px-3 py-2 border-b border-slate-100 dark:border-white/10">
+                                <p class="font-bold text-slate-900 dark:text-white truncate" x-text="currentUser?.name || currentUser?.nome"></p>
+                                <p class="text-[10px] text-slate-500 truncate" x-text="currentUser?.email"></p>
+                            </div>
+                            <a href="/aluno/dashboard" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] font-bold">
+                                <span>Portal do Aluno</span>
+                                <span x-show="hasActiveCourse" class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">Ativo</span>
+                            </a>
+                            <a href="/cliente/dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium">
+                                <span>Minha Conta</span>
+                            </a>
+                            <a x-show="currentUser && ['admin','super_admin'].includes(currentUser.role_slug)" href="/admin-dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] font-bold">
+                                <span>Painel Administrativo</span>
+                            </a>
+                            <button type="button" @click="logout()" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-600 font-medium cursor-pointer">
+                                <span>Terminar Sessão</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
+                </template>
 
-                <a x-show="!isLoggedIn" href="/?login=1" class="btn-entrar-nav group">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
-                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                        <polyline points="10 17 15 12 10 7"/>
-                        <line x1="15" y1="12" x2="3" y2="12"/>
-                    </svg>
-                    <span>ENTRAR</span>
-                </a>
+                <template x-if="!isLoggedIn">
+                    <a href="/?login=1" class="btn-entrar-nav group shrink-0">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                            <polyline points="10 17 15 12 10 7"/>
+                            <line x1="15" y1="12" x2="3" y2="12"/>
+                        </svg>
+                        <span>ENTRAR</span>
+                    </a>
+                </template>
                 
-                <a :href="isLoggedIn ? '/aluno/dashboard' : '/academy/login'" class="btn-cta-unit btn-cta-academy hidden sm:inline-flex">
+                <a :href="isLoggedIn ? '/aluno/dashboard' : '/academy/login'" class="btn-cta-unit btn-cta-academy hidden sm:inline-flex shrink-0 whitespace-nowrap">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                     <span x-text="hasActiveCourse ? 'Aceder às Aulas' : 'Portal do Aluno'">Portal do Aluno</span>
                 </a>
