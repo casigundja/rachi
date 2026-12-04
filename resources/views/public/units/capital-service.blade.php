@@ -1010,6 +1010,7 @@
                     servico: @json($service['title']), service_slug: @json($service['slug']),
                     plano: @json($service['plans'][1]['name'] ?? $service['plans'][0]['name'] ?? ''),
                 }),
+                mobileMenuOpen: false,
                 showProposalModal: false,
                 openProposalModal(planName) {
                     if (planName) this.formData.plano = planName;
