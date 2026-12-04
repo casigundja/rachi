@@ -1819,7 +1819,6 @@
                     this.view = 'auth';
                     this.currentUser = null;
                     this.loginForm.password = '';
-                },
 
                     // Preserva credenciais e último acesso caso Lembrar-me esteja ativo
                     const savedRemember = localStorage.getItem('rachi_remember_me');
