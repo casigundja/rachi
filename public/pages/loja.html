@@ -2579,8 +2579,8 @@ html:not(.dark) .btn-entrar-nav:hover {
             <!-- Topo com Logo e Stepper de 4 Etapas (Idêntico aos Prints de Referência) -->
             <div class="pt-7 pb-4 px-6 sm:px-10 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60">
                 <div class="text-center mb-5">
-                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-8 mx-auto mb-1 dark:hidden">
-                    <img src="/images/logo-rachi-dark.png" alt="RACHI" class="h-8 mx-auto mb-1 hidden dark:block">
+                    <img src="/images/logo-rachi-dark.png" alt="RACHI" class="h-8 mx-auto mb-1 dark:hidden">
+                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-8 mx-auto mb-1 hidden dark:block">
                     <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Loja Oficial RACHI Tec · Luanda</p>
                 </div>
 
@@ -3110,71 +3110,71 @@ html:not(.dark) .btn-entrar-nav:hover {
     <!-- (TELAS 4 & 5 DE REFERÊNCIA - WIPAY / MULTICAIXA EXPRESS)       -->
     <!-- ============================================================== -->
     <div x-show="paymentModalOpen" x-cloak style="z-index: 99999;" class="fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-        <div @click.outside="paymentModalOpen = false" class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center border border-slate-200 dark:border-slate-800">
+        <div @click.outside="paymentModalOpen = false" class="bg-white dark:bg-[#0c1527] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center border border-slate-200 dark:border-white/10">
             
             <!-- Botão Voltar -->
-            <button @click="paymentModalOpen = false" class="absolute top-5 right-5 text-xs font-bold bg-black text-white hover:bg-slate-800 px-3 py-1.5 rounded-full flex items-center gap-1 transition">
+            <button @click="paymentModalOpen = false" class="absolute top-5 right-5 text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 px-3 py-1.5 rounded-full flex items-center gap-1 transition">
                 <span>Voltar</span>
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
 
             <!-- Cabeçalho do Modal WiPay / Multicaixa com Logótipo e Total -->
             <div class="mb-5">
-                <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-2 border border-slate-200 dark:border-slate-700">
-                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-6 dark:hidden">
-                    <img src="/images/logo-rachi-dark.png" alt="RACHI" class="h-6 hidden dark:block">
+                <div class="w-14 h-14 rounded-2xl bg-slate-50 dark:bg-[#071326] flex items-center justify-center mx-auto mb-2.5 border border-slate-200 dark:border-white/10 shadow-xs">
+                    <img src="/images/logo-rachi-dark.png" alt="RACHI" class="h-7 w-auto object-contain dark:hidden">
+                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-7 w-auto object-contain hidden dark:block">
                 </div>
-                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">RACHI — SOLUÇÕES INTELIGENTES</p>
+                <p class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">RACHI — SOLUÇÕES INTELIGENTES</p>
                 <h3 class="text-2xl font-black text-slate-900 dark:text-white mt-1" x-text="confirmedOrder ? confirmedOrder.total : formatKz(finalTotal)"></h3>
-                <p class="text-[11px] text-slate-400 font-mono mt-0.5" x-text="'REF: ' + (confirmedOrder ? confirmedOrder.numero : 'RCH-PED-2026')"></p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5" x-text="'REF: ' + (confirmedOrder ? confirmedOrder.numero : 'RCH-PED-2026')"></p>
             </div>
 
             <!-- Abas de Pagamento (Express vs Multicaixa vs Transferência) -->
             <div class="space-y-4">
-                <div class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold">
-                    <button type="button" @click="paymentTab = 'express'" :class="paymentTab === 'express' ? 'bg-white dark:bg-slate-900 text-amber-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                <div class="flex p-1 bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-white/10 rounded-xl text-xs font-bold">
+                    <button type="button" @click="paymentTab = 'express'" :class="paymentTab === 'express' ? 'bg-white dark:bg-[#0c1527] text-[#0050f0] dark:text-[#38bdf8] shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
                         <span>Express</span>
                     </button>
-                    <button type="button" @click="paymentTab = 'multicaixa'" :class="paymentTab === 'multicaixa' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                    <button type="button" @click="paymentTab = 'multicaixa'" :class="paymentTab === 'multicaixa' ? 'bg-white dark:bg-[#0c1527] text-[#0050f0] dark:text-[#38bdf8] shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
                         <span>Multicaixa</span>
                     </button>
-                    <button type="button" @click="paymentTab = 'transfer'" :class="paymentTab === 'transfer' ? 'bg-white dark:bg-slate-900 text-sky-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
+                    <button type="button" @click="paymentTab = 'transfer'" :class="paymentTab === 'transfer' ? 'bg-white dark:bg-[#0c1527] text-[#0050f0] dark:text-[#38bdf8] shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'" class="flex-1 py-2 rounded-lg transition flex items-center justify-center gap-1.5">
                         <span>IBAN / BAI / BFA</span>
                     </button>
                 </div>
 
                 <!-- Aba 1: Multicaixa Express (QR Code Dinâmico e Temporizador de 30 min) -->
                 <div x-show="paymentTab === 'express'" class="space-y-4">
-                    <div class="flex items-center justify-center gap-2 text-amber-600 font-black text-sm tracking-wider">
+                    <div class="flex items-center justify-center gap-2 text-[#0050f0] dark:text-[#38bdf8] font-black text-sm tracking-wider">
                         <i data-lucide="qr-code" class="w-5 h-5"></i>
                         <span>MULTICAIXA EXPRESS</span>
                     </div>
 
-                    <p class="text-xs text-slate-600 dark:text-slate-400">
+                    <p class="text-xs text-slate-600 dark:text-slate-300">
                         Leia o código QR com a app <strong>Multicaixa Express</strong> e confirme o pagamento.
                     </p>
 
                     <!-- QR Code Renderizado Dinamicamente -->
-                    <div class="bg-white p-4 rounded-2xl inline-block border-2 border-slate-200 shadow-inner">
+                    <div class="bg-white p-4 rounded-2xl inline-block border border-slate-200 shadow-sm">
                         <img :src="'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent('MCX|RACHI|' + (confirmedOrder ? confirmedOrder.numero : 'PED') + '|' + finalTotal)"
                              alt="QR Code Multicaixa Express" class="w-44 h-44 mx-auto">
                     </div>
 
                     <!-- Temporizador Regressivo -->
-                    <div class="text-xs text-slate-500">
+                    <div class="text-xs text-slate-600 dark:text-slate-300">
                         <span>Expira em </span>
-                        <strong class="text-amber-600 font-black" x-text="expressTimerFormatted">29:59</strong>
-                        <p class="text-[11px] text-slate-400 mt-1">Por favor, não atualize a página.</p>
+                        <strong class="text-[#d97706] dark:text-[#f5a800] font-black" x-text="expressTimerFormatted">29:59</strong>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Por favor, não atualize a página.</p>
                     </div>
 
                     <!-- Alternativa por Número de Telemóvel associado ao Express -->
-                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-left">
-                        <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Ou confirme pelo número de telemóvel Express:</label>
+                    <div class="pt-2 border-t border-slate-100 dark:border-white/10 text-left">
+                        <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1.5">Ou confirme pelo número de telemóvel Express:</label>
                         <div class="flex gap-2">
                             <input type="tel" x-model="checkoutData.phone" placeholder="9xx xxx xxx"
-                                class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+                                class="flex-1 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                             <button type="button" @click="showToast('Notificação enviada para o seu telemóvel via Multicaixa Express!', 'Push Enviado', 'success')"
-                                class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl">
+                                class="px-4 py-2 bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs rounded-xl shadow-xs transition">
                                 Enviar
                             </button>
                         </div>
@@ -3182,42 +3182,42 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
 
                 <!-- Aba 2: Referência Multicaixa -->
-                <div x-show="paymentTab === 'multicaixa'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Pague no Multicaixa (ATM) ou Internet Banking:</p>
+                <div x-show="paymentTab === 'multicaixa'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Pague no Multicaixa (ATM) ou Internet Banking:</p>
                     <div class="space-y-2 text-xs">
-                        <div class="flex justify-between p-2 bg-white dark:bg-slate-900 rounded-lg border">
-                            <span class="text-slate-400">Entidade:</span>
+                        <div class="flex justify-between p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400">Entidade:</span>
                             <strong class="font-mono text-slate-900 dark:text-white">00142</strong>
                         </div>
-                        <div class="flex justify-between p-2 bg-white dark:bg-slate-900 rounded-lg border">
-                            <span class="text-slate-400">Referência:</span>
+                        <div class="flex justify-between p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400">Referência:</span>
                             <strong class="font-mono text-slate-900 dark:text-white" x-text="(confirmedOrder && confirmedOrder.id ? (980000000 + confirmedOrder.id) : 981240182)"></strong>
                         </div>
-                        <div class="flex justify-between p-2 bg-white dark:bg-slate-900 rounded-lg border">
-                            <span class="text-slate-400">Montante:</span>
-                            <strong class="text-blue-600 font-bold" x-text="confirmedOrder ? confirmedOrder.total : formatKz(finalTotal)"></strong>
+                        <div class="flex justify-between p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10">
+                            <span class="text-slate-500 dark:text-slate-400">Montante:</span>
+                            <strong class="text-[#0050f0] dark:text-[#38bdf8] font-bold" x-text="confirmedOrder ? confirmedOrder.total : formatKz(finalTotal)"></strong>
                         </div>
                     </div>
                 </div>
 
                 <!-- Aba 3: Transferência Bancária (BAI / BFA) -->
-                <div x-show="paymentTab === 'transfer'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Contas Oficiais da RACHI em Angola:</p>
+                <div x-show="paymentTab === 'transfer'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Contas Oficiais da RACHI em Angola:</p>
                     <div class="space-y-2 text-xs">
-                        <div class="p-2.5 bg-white dark:bg-slate-900 rounded-lg border space-y-0.5">
-                            <span class="font-bold text-sky-700 dark:text-sky-400">Banco BAI</span>
-                            <p class="font-mono text-[11px] text-slate-700 dark:text-slate-200 select-all">AO06 0040 0000 1234 5678 9012 3</p>
+                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
+                            <span class="font-bold text-[#0050f0] dark:text-[#38bdf8]">Banco BAI</span>
+                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0040 0000 1234 5678 9012 3</p>
                         </div>
-                        <div class="p-2.5 bg-white dark:bg-slate-900 rounded-lg border space-y-0.5">
-                            <span class="font-bold text-orange-700 dark:text-orange-400">Banco BFA</span>
-                            <p class="font-mono text-[11px] text-slate-700 dark:text-slate-200 select-all">AO06 0006 0000 9876 5432 1012 4</p>
+                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
+                            <span class="font-bold text-[#d97706] dark:text-[#fbbf24]">Banco BFA</span>
+                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0006 0000 9876 5432 1012 4</p>
                         </div>
-                        <p class="text-[11px] text-slate-500">Beneficiário: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Beneficiário: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
                     </div>
                 </div>
 
                 <!-- Ações de Encerramento e Acompanhamento -->
-                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                <div class="pt-3 border-t border-slate-100 dark:border-white/10 space-y-2">
                     <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá RACHI! Acabei de realizar o pedido ' + (confirmedOrder ? confirmedOrder.numero : '') + ' no valor de ' + (confirmedOrder ? confirmedOrder.total : '') + '. Segue o meu comprovativo de pagamento.')"
                        target="_blank" rel="noopener noreferrer"
                        class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
@@ -3226,14 +3226,14 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </a>
 
                     <a href="/cliente/dashboard#pedidos"
-                       class="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                       class="w-full py-2.5 bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                         <span>Acompanhar Solicitação no Painel do Cliente</span>
                     </a>
                 </div>
 
                 <!-- Rodapé WiPay / RACHI Pay -->
-                <div class="pt-2 text-[10px] text-slate-400 flex items-center justify-center gap-1.5">
+                <div class="pt-2 text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
                     <span>powered by</span>
                     <strong class="text-slate-600 dark:text-slate-300 font-extrabold flex items-center gap-1">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
