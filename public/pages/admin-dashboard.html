@@ -5866,7 +5866,7 @@ html.dark .panze-hdr-pill {
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Categoria na Loja</label>
-                    <select x-model="newProduct.cat" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <select x-model="newProduct.cat" @change="if(newProduct.cat === '__custom__'){ newProduct.customCat = ''; }" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                       <option value="Laptops &amp; Computadores">Laptops &amp; Computadores</option>
                       <option value="Smartwatches">Smartwatches</option>
                       <option value="Consumíveis &amp; Escritório">Consumíveis &amp; Escritório</option>
@@ -5875,7 +5875,9 @@ html.dark .panze-hdr-pill {
                       <option value="Acessórios &amp; Cabos">Acessórios &amp; Cabos</option>
                       <option value="Equipamentos de Rede">Equipamentos de Rede</option>
                       <option value="Equipamentos TI">Equipamentos TI</option>
+                      <option value="__custom__">+ Nova Categoria (Digitar)...</option>
                     </select>
+                    <input x-show="newProduct.cat === '__custom__'" x-cloak type="text" x-model="newProduct.customCat" placeholder="Nome da nova categoria..." class="mt-2 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#0050f0]/40 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                 </div>
               </div>
@@ -9421,10 +9423,36 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     handleProductImageUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        this.showAlert('warning', 'Formato inválido', 'Selecione um ficheiro de imagem (PNG, JPG ou WebP).');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (e) => {
-        this.newProduct.image = e.target.result;
-        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/webp', 0.82);
+          this.newProduct.image = compressed.startsWith('data:image/webp') ? compressed : canvas.toDataURL('image/jpeg', 0.82);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        };
+        img.onerror = () => {
+          this.newProduct.image = e.target.result;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     },
@@ -9432,8 +9460,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     openCreateProductModal(templateKey = null) {
       if (templateKey) {
         this.applyProductTemplate(templateKey);
-      } else if (!this.newProduct.nome) {
-        this.applyProductTemplate('laptop');
+      } else {
+        this.applyProductTemplate('clear');
       }
       this.showCreateProductModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
@@ -9502,11 +9530,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         discount = '-' + pct + '% OFF';
       }
 
+      const resolvedCat = (this.newProduct.cat === '__custom__' ? (this.newProduct.customCat || '').trim() : this.newProduct.cat) || 'Equipamentos TI';
       const payload = {
         nome: this.newProduct.nome.trim(),
         marca: this.newProduct.marca || 'RACHI Tec',
         sku: this.newProduct.sku.trim() || ('TEC-' + Math.random().toString(36).substring(2, 8).toUpperCase()),
-        cat: this.newProduct.cat || 'Equipamentos TI',
+        cat: resolvedCat,
         preco: Number(this.newProduct.preco),
         oldPrice: this.newProduct.oldPrice ? Number(this.newProduct.oldPrice) : null,
         discountPercent: discount || '',
