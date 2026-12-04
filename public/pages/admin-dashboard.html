@@ -1327,24 +1327,23 @@ html.dark .panze-hdr-pill {
     </div>
   </header>
 
-  <main class="p-4 sm:p-6 lg:p-7 max-w-[1520px] mx-auto space-y-6">
+  <main class="p-4 sm:p-5 max-w-[1520px] mx-auto space-y-5">
 
     <!-- DASHBOARD GERAL / HOME (MODELO FIDEDIGNO REFERENCIA VISUAL) -->
-    <section x-show="currentPage==='dashboard'" x-cloak class="space-y-5">
+    <section x-show="currentPage==='dashboard'" x-cloak class="space-y-3.5">
 
       <!-- TOP SUB-HEADER BAR: RESUMO EXECUTIVO + FILTRO DE PERÍODO + EXPORTAR EXCEL -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">
           Você tem <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.recentRequests">0</strong> nova(s) solicitação(ões) e
           <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.openChatsCount">0</strong> atendimento(s) aberto(s)
           <span class="mx-1.5 text-slate-300 dark:text-slate-600">&bull;</span>
           <span class="text-slate-500 dark:text-slate-400">Visão Geral Executiva</span>
         </p>
 
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-2xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-2xs">
             <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-            <span class="text-slate-400 hidden md:inline" x-text="overviewPeriod === '30' ? 'Últimos 30 dias' : (overviewPeriod === '7' ? 'Últimos 7 dias' : 'Todo o período')">Últimos 30 dias</span>
             <select x-model="overviewPeriod" class="bg-transparent border-0 text-xs font-bold text-slate-800 dark:text-white focus:outline-none cursor-pointer pr-1">
               <option value="30" class="dark:bg-[#0c1527]">Últimos 30 dias</option>
               <option value="7" class="dark:bg-[#0c1527]">Últimos 7 dias</option>
@@ -1353,7 +1352,7 @@ html.dark .panze-hdr-pill {
           </div>
 
           <button type="button" @click="exportOverviewExcel()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] hover:bg-slate-50 dark:hover:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-2xs transition cursor-pointer">
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-[#0c1527] hover:bg-slate-50 dark:hover:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-2xs transition cursor-pointer">
             <span>Exportar Excel</span>
             <i data-lucide="download" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
           </button>
@@ -1361,38 +1360,38 @@ html.dark .panze-hdr-pill {
       </div>
 
       <!-- TOP ROW: 3 CARDS EXECUTIVOS (RECEITA, CLIENTES & LEADS, SOLICITAÇÕES & PROJETOS) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         <!-- Card 1: Receita Recebida -->
-        <div @click="setPage('financeiro')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
+        <div @click="setPage('financeiro')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
                 <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
               </span>
               <span x-text="overviewPeriod === '7' ? 'Receita Recebida (7d)' : (overviewPeriod === '30' ? 'Receita Recebida (30d)' : 'Receita Recebida (Total)')">Receita Recebida (30d)</span>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
           </div>
-          <div class="mt-4 flex items-baseline justify-between gap-2 flex-wrap">
-            <span class="text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="overviewStats.receivedRevenueFormatted">AOA 0,00</span>
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="overviewStats.receivedRevenueFormatted">AOA 0,00</span>
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" x-text="'A receber: ' + overviewStats.pendingRevenueFormatted">A receber: AOA 0,00</span>
           </div>
         </div>
 
         <!-- Card 2: Clientes & Leads -->
-        <div @click="setPage('clientes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
+        <div @click="setPage('clientes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
                 <i data-lucide="users" class="w-3.5 h-3.5"></i>
               </span>
               <span>Clientes &amp; Leads</span>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
           </div>
-          <div class="mt-4 flex items-baseline justify-between gap-2 flex-wrap">
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
             <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalClients">0</span>
+              <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalClients">0</span>
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" x-text="'(' + overviewStats.activeClients + ' ativos · ' + overviewStats.leadClients + ' leads)'">(0 ativos · 0 leads)</span>
             </div>
             <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="'+' + overviewStats.totalClients + ' no período'">+0 no período</span>
@@ -1400,19 +1399,19 @@ html.dark .panze-hdr-pill {
         </div>
 
         <!-- Card 3: Solicitações & Projetos -->
-        <div @click="setPage('solicitacoes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
+        <div @click="setPage('solicitacoes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
                 <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
               </span>
               <span>Solicitações &amp; Projetos</span>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
           </div>
-          <div class="mt-4 flex items-baseline justify-between gap-2 flex-wrap">
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
             <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
+              <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
               <span class="text-xs font-bold text-[#d97706] dark:text-[#f5a800]" x-text="'(' + overviewStats.inProgressRequests + ' exec. · ' + overviewStats.pendingRequests + ' pend.)'">(0 exec. · 0 pend.)</span>
             </div>
             <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" x-text="'+' + overviewStats.totalRequests + ' no período'">+0 no período</span>
@@ -1421,31 +1420,31 @@ html.dark .panze-hdr-pill {
       </div>
 
       <!-- MIDDLE ROW: VISÃO GERAL DE RECEITA (12 MESES) + ORÇAMENTOS & PROPOSTAS -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
 
         <!-- ESQUERDA (8 cols): Visão Geral de Receita (12 meses) -->
-        <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
-                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
               </span>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">
                 Visão Geral de Receita (12 meses)
               </h3>
               <span class="text-[11px] font-medium text-slate-400">Dados reais em <strong class="text-slate-600 dark:text-slate-300">tempo real</strong></span>
             </div>
 
-            <div class="flex items-center gap-3 self-end sm:self-center">
+            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
               <button type="button" @click="setPage('financeiro')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">
                 <span>Financeiro</span>
                 <i data-lucide="chevron-right" class="w-3 h-3"></i>
               </button>
-              <button type="button" @click="collapseRevenue = !collapseRevenue" class="text-[10px] font-extrabold tracking-wider uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer" x-text="collapseRevenue ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
+              <button type="button" @click="collapseRevenue = !collapseRevenue" class="text-[10px] font-extrabold tracking-wider uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer whitespace-nowrap" x-text="collapseRevenue ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
             </div>
           </div>
 
-          <div x-show="!collapseRevenue" x-transition class="space-y-4">
+          <div x-show="!collapseRevenue" x-transition class="space-y-2">
             <!-- Legenda -->
             <div class="flex items-center justify-end gap-4 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <span class="inline-flex items-center gap-1.5">
@@ -1459,25 +1458,25 @@ html.dark .panze-hdr-pill {
             </div>
 
             <!-- Gráfico de Barras 12 Meses -->
-            <div class="flex gap-3 items-end pt-2">
-              <div class="flex flex-col justify-between h-44 text-[10px] font-semibold text-slate-400 pb-6 shrink-0 select-none">
+            <div class="flex gap-3 items-end pt-1">
+              <div class="flex flex-col justify-between h-32 text-[10px] font-semibold text-slate-400 pb-5 shrink-0 select-none">
                 <span x-text="overviewStats.revenueScaleMaxLabel">AOA 100k</span>
                 <span>50%</span>
                 <span>AOA 0</span>
               </div>
 
-              <div class="flex-1 grid grid-cols-12 gap-1.5 sm:gap-2.5 items-end h-44 border-b border-slate-100 dark:border-white/10 pb-1">
+              <div class="flex-1 grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-32 border-b border-slate-100 dark:border-white/10 pb-1">
                 <template x-for="m in overviewStats.monthlyRevenue" :key="m.label">
                   <div class="flex flex-col items-center justify-end h-full group">
-                    <div class="flex items-end justify-center gap-1 w-full h-36">
+                    <div class="flex items-end justify-center gap-1 w-full h-24">
                       <div class="w-2 sm:w-2.5 rounded-t-full bg-gradient-to-t from-[#d97706] to-[#f5a800] transition-all duration-300"
-                           :style="'height: ' + Math.max(m.receivedPct, 4) + '%'"
+                           :style="'height: ' + Math.max(m.receivedPct, 5) + '%'"
                            :title="m.label + ' · Recebido: ' + m.receivedFormatted"></div>
                       <div class="w-2 sm:w-2.5 rounded-t-full bg-gradient-to-t from-[#0050f0] to-[#00a3e0] transition-all duration-300"
-                           :style="'height: ' + Math.max(m.pendingPct, 4) + '%'"
+                           :style="'height: ' + Math.max(m.pendingPct, 5) + '%'"
                            :title="m.label + ' · A Receber: ' + m.pendingFormatted"></div>
                     </div>
-                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-2" x-text="m.label"></span>
+                    <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-1.5" x-text="m.label"></span>
                   </div>
                 </template>
               </div>
@@ -1486,67 +1485,67 @@ html.dark .panze-hdr-pill {
         </div>
 
         <!-- DIREITA (4 cols): Orçamentos & Propostas -->
-        <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
-                <i data-lucide="pie-chart" class="w-4 h-4"></i>
+        <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i>
               </span>
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate" style="font-family:Outfit">
                 Orçamentos &amp; Propostas
               </h3>
             </div>
-            <div class="flex items-center gap-2.5 text-[10px]">
-              <span class="font-bold text-slate-600 dark:text-slate-300" x-text="overviewStats.completedRequests + ' concluídos'">0 concluídos</span>
+            <div class="flex items-center gap-2 text-[10px] shrink-0 whitespace-nowrap">
+              <span class="font-bold text-slate-600 dark:text-slate-300" x-text="overviewStats.completedRequests + ' concl.'">0 concl.</span>
               <button type="button" @click="collapseProposals = !collapseProposals" class="font-extrabold tracking-wider uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer" x-text="collapseProposals ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
             </div>
           </div>
 
           <div x-show="!collapseProposals" x-transition class="flex-1 flex flex-col justify-between">
-            <div class="flex items-center justify-center gap-4 my-auto py-2">
-              <div class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-left shrink-0">
+            <div class="flex items-center justify-center gap-4 my-auto py-1">
+              <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-left shrink-0">
                 <div class="text-xs font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.pendingRevenueFormatted">AOA 0,00</div>
                 <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400" x-text="overviewStats.totalQuotes + ' proposta(s)'">0 proposta(s)</div>
               </div>
 
               <!-- 3 Anéis Concêntricos RACHI -->
-              <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
-                  <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="7"></circle>
-                  <circle cx="70" cy="70" r="56" fill="none" stroke="#0050f0" stroke-width="7" stroke-dasharray="280 352" stroke-linecap="round"></circle>
-                  <circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="7"></circle>
-                  <circle cx="70" cy="70" r="44" fill="none" stroke="#00a3e0" stroke-width="7" stroke-dasharray="200 276" stroke-linecap="round"></circle>
-                  <circle cx="70" cy="70" r="32" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="7"></circle>
-                  <circle cx="70" cy="70" r="32" fill="none" stroke="#f5a800" stroke-width="7" stroke-dasharray="135 201" stroke-linecap="round"></circle>
+                  <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="8"></circle>
+                  <circle cx="70" cy="70" r="56" fill="none" stroke="#0050f0" stroke-width="8" stroke-dasharray="280 352" stroke-linecap="round"></circle>
+                  <circle cx="70" cy="70" r="44" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="8"></circle>
+                  <circle cx="70" cy="70" r="44" fill="none" stroke="#00a3e0" stroke-width="8" stroke-dasharray="200 276" stroke-linecap="round"></circle>
+                  <circle cx="70" cy="70" r="32" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="8"></circle>
+                  <circle cx="70" cy="70" r="32" fill="none" stroke="#f5a800" stroke-width="8" stroke-dasharray="135 201" stroke-linecap="round"></circle>
                 </svg>
                 <div class="absolute inset-0 flex items-center justify-center">
-                  <span class="text-xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
+                  <span class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="overviewStats.totalRequests">0</span>
                 </div>
               </div>
             </div>
 
             <!-- Legenda inferior 3 colunas -->
-            <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-white/10 text-center">
+            <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 dark:border-white/10 text-center">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
                   <span class="w-2 h-2 rounded-full bg-[#0050f0]"></span>
                   <span>Tec</span>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-0.5" x-text="overviewStats.tecCount + ' solic.'">0 solic.</div>
+                <div class="text-[10px] text-slate-400" x-text="overviewStats.tecCount + ' solic.'">0 solic.</div>
               </div>
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
                   <span class="w-2 h-2 rounded-full bg-[#00a3e0]"></span>
                   <span>Print</span>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-0.5" x-text="overviewStats.printCount + ' cotações'">0 cotações</div>
+                <div class="text-[10px] text-slate-400" x-text="overviewStats.printCount + ' cotações'">0 cotações</div>
               </div>
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
                   <span class="w-2 h-2 rounded-full bg-[#f5a800]"></span>
                   <span>Capital</span>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-0.5" x-text="overviewStats.capitalCount + ' solic.'">0 solic.</div>
+                <div class="text-[10px] text-slate-400" x-text="overviewStats.capitalCount + ' solic.'">0 solic.</div>
               </div>
             </div>
           </div>
@@ -1554,55 +1553,55 @@ html.dark .panze-hdr-pill {
       </div>
 
       <!-- BOTTOM ROW: ÚLTIMAS SOLICITAÇÕES DE CLIENTES + CLIENTES & LEADS RECENTES -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
 
         <!-- Lista Esquerda: Últimas Solicitações de Clientes -->
-        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col">
-          <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/10">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-white/10">
             <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               ÚLTIMAS SOLICITAÇÕES DE CLIENTES (<span x-text="overviewStats.totalRequests">0</span>)
             </h3>
-            <div class="flex items-center gap-3 text-[11px]">
+            <div class="flex items-center gap-3 text-[11px] shrink-0">
               <button type="button" @click="setPage('solicitacoes')" class="font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">Ver todas &rarr;</button>
-              <button type="button" @click="collapseLatestRequests = !collapseLatestRequests" class="text-[10px] font-extrabold uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer" x-text="collapseLatestRequests ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
+              <button type="button" @click="collapseLatestRequests = !collapseLatestRequests" class="text-[10px] font-extrabold uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer whitespace-nowrap" x-text="collapseLatestRequests ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
             </div>
           </div>
 
-          <div x-show="!collapseLatestRequests" x-transition class="mt-2 divide-y divide-slate-100 dark:divide-white/5">
+          <div x-show="!collapseLatestRequests" x-transition class="mt-1.5 divide-y divide-slate-100 dark:divide-white/5">
             <template x-for="r in (allRequests || []).slice(0, 5)" :key="r.id">
-              <div @click="selectedRequest = r; setPage('solicitacoes')" class="py-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
+              <div @click="selectedRequest = r; setPage('solicitacoes')" class="py-2 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="r.titulo || r.title"></div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                     <span x-text="r.cliente || r.empresa || 'Cliente'"></span> &bull; Prot: <span class="font-mono" x-text="r.protocol"></span>
                   </div>
                 </div>
-                <span class="text-[11px] font-bold shrink-0 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200" x-text="r.status || 'Nova'"></span>
+                <span class="text-[11px] font-bold shrink-0 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200" x-text="r.status || 'Nova'"></span>
               </div>
             </template>
 
-            <div x-show="!allRequests || allRequests.length === 0" class="py-10 text-center">
+            <div x-show="!allRequests || allRequests.length === 0" class="py-5 text-center">
               <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Nenhuma solicitação registada no banco.</p>
-              <p class="text-[11px] text-slate-400 mt-1">Novas solicitações de Tec, Print, Capital ou Academy aparecerão aqui.</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Novas solicitações de Tec, Print, Capital ou Academy aparecerão aqui.</p>
             </div>
           </div>
         </div>
 
         <!-- Lista Direita: Clientes & Leads Recentes -->
-        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 shadow-xs flex flex-col">
-          <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/10">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col">
+          <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-white/10">
             <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               CLIENTES &amp; LEADS RECENTES (<span x-text="overviewStats.totalClients">0</span>)
             </h3>
-            <div class="flex items-center gap-3 text-[11px]">
+            <div class="flex items-center gap-3 text-[11px] shrink-0">
               <button type="button" @click="setPage('clientes')" class="font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">Ver todos &rarr;</button>
-              <button type="button" @click="collapseLatestClients = !collapseLatestClients" class="text-[10px] font-extrabold uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer" x-text="collapseLatestClients ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
+              <button type="button" @click="collapseLatestClients = !collapseLatestClients" class="text-[10px] font-extrabold uppercase text-[#d97706] dark:text-[#f5a800] hover:underline cursor-pointer whitespace-nowrap" x-text="collapseLatestClients ? 'EXPANDIR ▾' : 'RECOLHER ▴'">RECOLHER ▴</button>
             </div>
           </div>
 
-          <div x-show="!collapseLatestClients" x-transition class="mt-2 divide-y divide-slate-100 dark:divide-white/5">
+          <div x-show="!collapseLatestClients" x-transition class="mt-1.5 divide-y divide-slate-100 dark:divide-white/5">
             <template x-for="c in (clients || []).slice(0, 6)" :key="c.id">
-              <div @click="setPage('clientes')" class="py-3 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
+              <div @click="setPage('clientes')" class="py-2 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 dark:text-white truncate">
                     <span x-text="c.contato || c.nome"></span>
@@ -1619,9 +1618,9 @@ html.dark .panze-hdr-pill {
               </div>
             </template>
 
-            <div x-show="!clients || clients.length === 0" class="py-10 text-center">
+            <div x-show="!clients || clients.length === 0" class="py-5 text-center">
               <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Nenhum cliente ou lead registado no banco.</p>
-              <p class="text-[11px] text-slate-400 mt-1">Os clientes aparecerão aqui conforme forem criados.</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Os clientes aparecerão aqui conforme forem criados.</p>
             </div>
           </div>
         </div>
