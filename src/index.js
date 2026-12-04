@@ -9990,6 +9990,16 @@ management.post("/admin/print/orders/:id/delete", async (c) => {
   await logActivity(db, currentUser.id, "print_product_deleted", "App\\Models\\Service", serviceId, `Item gr\xE1fico '${existing.name}' exclu\xEDdo.`, c.req);
   return done(c, { message: `Item '${existing.name}' exclu\xEDdo com sucesso!`, id: c.req.param("id") });
 });
+management.post("/admin/requests/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const reqId = integer(c.req.param("id"), "solicita\xE7\xE3o");
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, protocol FROM service_requests WHERE id=$1 AND deleted_at IS NULL", [reqId]);
+  if (!existing) return fail(404, "Solicita\xE7\xE3o n\xE3o encontrada.");
+  await db.query("UPDATE service_requests SET deleted_at=now(), updated_at=now() WHERE id=$1", [reqId]);
+  await logActivity(db, currentUser.id, "service_request_deleted", "App\\Models\\ServiceRequest", reqId, `Solicita\xE7\xE3o '${existing.protocol}' exclu\xEDda pelo administrador.`, c.req);
+  return done(c, { message: `Solicita\xE7\xE3o '${existing.protocol}' exclu\xEDda com sucesso!`, id: reqId });
+});
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
     employees: "SELECT e.id, u.name, u.email, e.position, e.department, e.status FROM employees e JOIN users u ON u.id=e.user_id WHERE e.deleted_at IS NULL",

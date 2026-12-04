@@ -2927,16 +2927,51 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <div class="sc2">
-                <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">Atualizar Etapa do Fluxo</h3>
+              <div class="sc2 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Atualizar Etapa do Fluxo</h3>
+                  <button type="button" @click="openRequestWhatsApp(selectedRequest)"
+                          class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Contactar via WhatsApp</span>
+                  </button>
+                </div>
                 <div class="flex flex-wrap gap-2.5">
                   <template x-for="s in wfStatuses" :key="s.key">
                     <button @click="updReqStatus(selectedRequest,s)" 
-                            class="px-4 py-2 rounded-xl text-xs font-bold border transition shadow-sm" 
-                            :class="selectedRequest.status===s.label?'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-500/25':'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 bg-white dark:bg-white/5 hover:border-blue-400'" 
+                            class="px-4 py-2 rounded-xl text-xs font-bold border transition shadow-sm cursor-pointer" 
+                            :class="selectedRequest.status===s.label?'border-[#0050f0] bg-[#0050f0] text-white shadow-md shadow-blue-500/25':'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 bg-white dark:bg-white/5 hover:border-[#0050f0]'" 
                             x-text="s.label"></button>
                   </template>
                 </div>
+
+                <!-- EMITIR ORÇAMENTO FORMAL (AOA) -->
+                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="pt-4 border-t border-slate-100 dark:border-white/10">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Emitir Orçamento / Proposta Comercial</div>
+                    <span class="text-[11px] font-semibold text-slate-400">Altera estado para Orçamentada</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                    <div class="sm:col-span-3">
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Valor Total (AOA) *</label>
+                      <input type="number" step="0.01" min="1" x-model="requestQuoteForm.amount" placeholder="Ex: 45000" class="ia w-full text-xs font-bold" required>
+                    </div>
+                    <div class="sm:col-span-3">
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Validade</label>
+                      <input type="date" x-model="requestQuoteForm.valid_until" class="ia w-full text-xs">
+                    </div>
+                    <div class="sm:col-span-4">
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo de Entrega &amp; Condições</label>
+                      <input type="text" x-model="requestQuoteForm.notes" placeholder="Ex: Entrega em 3 dias úteis após sinal" class="ia w-full text-xs">
+                    </div>
+                    <div class="sm:col-span-2">
+                      <button type="submit" :disabled="requestQuoteForm.isSubmitting"
+                              class="w-full py-2.5 px-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50">
+                        <span x-text="requestQuoteForm.isSubmitting ? 'A enviar...' : 'Enviar Orç.'"></span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
               </div>
 
               <div class="sc2">
@@ -4951,20 +4986,50 @@ html.dark .panze-hdr-pill {
           <button @click="printQuoteTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="printQuoteTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Todos (<span x-text="printRequests.length"></span>)
           </button>
-          <button @click="printQuoteTab = 'Novo'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+          <button @click="printQuoteTab = 'new'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
-                  :class="printQuoteTab === 'Novo' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  :class="printQuoteTab === 'new' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Novos
           </button>
-          <button @click="printQuoteTab = 'Em Produção'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+          <button @click="printQuoteTab = 'in_analysis'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
-                  :class="printQuoteTab === 'Em Produção' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            Em Produção
+                  :class="printQuoteTab === 'in_analysis' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Em Análise
+          </button>
+          <button @click="printQuoteTab = 'waiting_customer'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="printQuoteTab === 'waiting_customer' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Ag. Cliente
+          </button>
+          <button @click="printQuoteTab = 'quoted'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="printQuoteTab === 'quoted' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Orçamentados
+          </button>
+          <button @click="printQuoteTab = 'in_progress'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="printQuoteTab === 'in_progress' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Em Execução
+          </button>
+          <button @click="printQuoteTab = 'completed'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="printQuoteTab === 'completed' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Concluídos
+          </button>
+          <button @click="printQuoteTab = 'cancelled'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="printQuoteTab === 'cancelled' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Cancelados
           </button>
         </div>
 
@@ -5017,7 +5082,7 @@ html.dark .panze-hdr-pill {
                       </div>
                       <div>
                         <div class="font-bold text-slate-800 dark:text-slate-200 text-xs" x-text="r.title || r.produto || 'Brindes / Impressão Personalizada'"></div>
-                        <div class="text-[11px] text-slate-400 font-medium" x-text="r.detalhes || 'Orçamento e prazo sob análise'"></div>
+                        <div class="text-[11px] text-slate-400 font-medium" x-text="extractPrintSummary(r)"></div>
                       </div>
                     </div>
                   </td>
@@ -5029,17 +5094,24 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
-                          :class="r.status==='Aprovado' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40' : (r.status==='Novo' ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40')">
-                      <span class="w-1.5 h-1.5 rounded-full" :class="r.status==='Aprovado' ? 'bg-emerald-500' : (r.status==='Novo' ? 'bg-[#f5a800]' : 'bg-[#0050f0]')"></span>
-                      <span x-text="r.status || 'Pendente'"></span>
+                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : (r.status==='Cancelada' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/40' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40'))">
+                      <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-rose-500' : 'bg-[#0050f0]'))"></span>
+                      <span x-text="r.status || 'Novo'"></span>
                     </span>
                   </td>
                   <td class="text-right">
-                    <button type="button" @click="showAlert('info', 'Orçamento', 'Atendimento do protocolo ' + r.protocol)" 
-                            class="bap cursor-pointer text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
-                      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                      <span>Visualizar</span>
-                    </button>
+                    <div class="inline-flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openReq(r)"
+                              class="bap cursor-pointer text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Visualizar</span>
+                      </button>
+                      <button type="button" @click="openDeleteConfirm('request', r)"
+                              class="px-2.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                              title="Excluir solicitação">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -7743,6 +7815,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     editingProductId: null,
     editingCourseId: null,
     editingPrintId: null,
+    requestQuoteForm: { amount: '', valid_until: '', notes: '', isSubmitting: false },
     editingTemplateId: null,
     activeProductTemplate: 'clear',
     showNewTemplateForm: false,
@@ -7934,50 +8007,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const q = this.clientSearch.toLowerCase().trim();
         list = list.filter(c => 
           (c.nome && c.nome.toLowerCase().includes(q)) ||
-          (c.email && c.email.toLowerCase().includes(q)) ||
-          (c.tel && c.tel.toLowerCase().includes(q)) ||
-          (c.tipo && c.tipo.toLowerCase().includes(q)) ||
-          (c.contato && c.contato.toLowerCase().includes(q))
-        );
-      }
-      return list;
-    },
-
-    enrollmentFilter: 'all',
-    enrollmentSearch: '',
-    academyUserSearch: '',
-    selectedAcademyUser: null,
-    showCreateStudentModal: false,
-    selectedEnrollmentDetail: null,
-    isRefreshing: false,
-    newStudentForm: {
-      user_id: '',
-      name: '',
-      email: '',
-      phone: '',
-      course_id: '',
-      status: 'active'
-    },
-
-    get pendingEnrollmentsCount() {
-      return (this.academyEnrollments || []).filter(e => e.status === 'pending').length;
-    },
-
-    get activeEnrollmentsCount() {
-      return (this.academyEnrollments || []).filter(e => e.status === 'active').length;
-    },
-
-    get filteredEnrollments() {
-      let list = this.academyEnrollments || [];
-      if (this.enrollmentFilter !== 'all') {
-        list = list.filter(e => e.status === this.enrollmentFilter);
-      }
-      if (this.enrollmentSearch && this.enrollmentSearch.trim()) {
-        const q = this.enrollmentSearch.toLowerCase().trim();
-        list = list.filter(e => 
-          (e.nome && e.nome.toLowerCase().includes(q)) ||
-          (e.email && e.email.toLowerCase().includes(q)) ||
-          (e.telefone && e.telefone.toLowerCase().includes(q)) ||
           (e.curso && e.curso.toLowerCase().includes(q)) ||
           (e.codigo && e.codigo.toLowerCase().includes(q))
         );
@@ -8592,8 +8621,97 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     openReq(r) {
       this.selectedRequest = r;
       this.adminReplyDraft = '';
+      this.requestQuoteForm = {
+        amount: '',
+        valid_until: new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10),
+        notes: '',
+        isSubmitting: false
+      };
       this.currentPage = 'solicitacoes';
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    extractPrintSummary(r) {
+      if (r && r.detalhes) return r.detalhes;
+      const desc = String((r && (r.description || r.descricao)) || '');
+      const qtd = (desc.match(/Quantidade[^:\n]*:\s*([^\n]+)/i) || [])[1];
+      const prazo = (desc.match(/Prazo[^:\n]*:\s*([^\n]+)/i) || [])[1];
+      const parts = [];
+      if (qtd) parts.push('Qtd: ' + qtd.trim());
+      if (prazo) parts.push(prazo.trim());
+      if (r && r.responsavel) parts.push('Resp: ' + r.responsavel);
+      return parts.length > 0 ? parts.join(' • ') : 'Orçamento e prazo sob análise';
+    },
+
+    openRequestWhatsApp(r) {
+      if (!r) return;
+      const desc = String(r.description || r.descricao || '');
+      const phoneMatch = desc.match(/(?:Telefone|WhatsApp|Contacto)[^:\n]*:\s*([^\n]+)/i);
+      const rawPhone = (r.telefone || r.phone || (phoneMatch ? phoneMatch[1] : '') || '').replace(/[^0-9]/g, '');
+      const msg = encodeURIComponent(`Olá ${r.cliente || ''}! Sobre a sua solicitação ${r.protocol || ''} (${r.title || 'RACHI Print'}), gostaríamos de dar seguimento ao atendimento.`);
+      if (rawPhone.length >= 9) {
+        const waNum = rawPhone.startsWith('244') ? rawPhone : ('244' + rawPhone);
+        window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
+      } else {
+        this.showAlert('warning', 'Sem WhatsApp registado', 'Não foi encontrado um número de telefone válido nesta solicitação.');
+      }
+    },
+
+    async submitRequestQuote(req) {
+      if (!req || !req.id) return;
+      const amount = Number(this.requestQuoteForm.amount);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        this.showAlert('warning', 'Valor inválido', 'Informe o valor total do orçamento em AOA.');
+        return;
+      }
+      this.requestQuoteForm.isSubmitting = true;
+      try {
+        const res = await fetch('/funcionario/orcamentos', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({
+            service_request_id: req.id,
+            valid_until: this.requestQuoteForm.valid_until || undefined,
+            notes: this.requestQuoteForm.notes || '',
+            items: [{
+              description: req.title || 'Serviço Gráfico RACHI Print',
+              quantity: 1,
+              unit_price: amount
+            }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.quote) {
+          this.showAlert('error', 'Erro ao emitir orçamento', (data && data.message) || 'Não foi possível gerar o orçamento.');
+          return;
+        }
+        const quote = data.quote;
+        const formattedTotal = 'AOA ' + Number(quote.total || amount).toLocaleString('pt-AO', { minimumFractionDigits: 2 });
+        req.status = 'Orçamentada';
+        req.statusLabel = 'Orçamentada';
+        req.status_key = 'quoted';
+        req.sc = 's-analise';
+        req.detalhes = `Orçamento ${quote.number || ''} • ${formattedTotal}`;
+        req.timeline = req.timeline || [];
+        req.timeline.unshift({
+          data: new Date().toLocaleDateString('pt-AO') + ' ' + new Date().toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' }),
+          desc: `Orçamento ${quote.number || ''} emitido no valor de ${formattedTotal}.`,
+          dot: 'bg-[#0050f0]'
+        });
+        this.requestQuoteForm.amount = '';
+        this.requestQuoteForm.notes = '';
+        this.showAlert('success', 'Orçamento Emitido', `Proposta ${quote.number || ''} (${formattedTotal}) vinculada ao protocolo ${req.protocol}.`);
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível enviar o orçamento.');
+      } finally {
+        this.requestQuoteForm.isSubmitting = false;
+      }
     },
 
     async refreshAdminRequests(showToast = false) {
@@ -8706,10 +8824,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         const data = await res.json();
         if (data && data.success && data.request) {
-          const idx = this.allRequests.findIndex(r => r.id === req.id);
-          if (idx !== -1) {
-            this.allRequests[idx] = data.request;
-          }
+          const syncList = (arr) => {
+            if (!Array.isArray(arr)) return;
+            const i = arr.findIndex(r => r.id === req.id);
+            if (i !== -1) arr[i] = data.request;
+          };
+          syncList(this.allRequests);
+          syncList(this.printRequests);
+          syncList(this.capitalRequests);
+          syncList(this.tecRequests);
           if (this.selectedRequest && this.selectedRequest.id === req.id) {
             this.selectedRequest = data.request;
           }
@@ -9631,6 +9754,16 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           subtitle: `${item.nome}${item.mat ? ' (' + item.mat + ')' : ''}`,
           isDeleting: false
         };
+      } else if (type === 'request') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'request',
+          item,
+          title: 'Excluir Solicitação / Orçamento',
+          message: 'Tem a certeza que deseja excluir esta solicitação? Esta ação remove-a da fila de atendimento.',
+          subtitle: `${item.protocol || ''} — ${item.cliente || ''}`,
+          isDeleting: false
+        };
       }
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -9732,6 +9865,40 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
           this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o item gráfico.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'request') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/requests/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({})
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok || !data || !data.success) {
+            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir a solicitação (HTTP ' + res.status + ').');
+            return;
+          }
+          this.printRequests = (this.printRequests || []).filter(r => r.id !== item.id);
+          this.allRequests = (this.allRequests || []).filter(r => r.id !== item.id);
+          this.tecRequests = (this.tecRequests || []).filter(r => r.id !== item.id);
+          this.capitalRequests = (this.capitalRequests || []).filter(r => r.id !== item.id);
+          if (this.selectedRequest && this.selectedRequest.id === item.id) this.selectedRequest = null;
+          this.deleteConfirm.open = false;
+          this.showAlert('success', 'Solicitação Excluída', data.message || `Solicitação '${item.protocol}' excluída com sucesso.`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } catch (err) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir a solicitação.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -10205,7 +10372,22 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     get filteredPrintQuotes() {
       let list = this.printRequests || [];
       if (this.printQuoteTab && this.printQuoteTab !== 'all') {
-        list = list.filter(r => (r.status || 'Novo') === this.printQuoteTab);
+        const keyMap = {
+          'new': ['new', 'novo', 'nova'],
+          'in_analysis': ['in_analysis', 'em análise', 'em analise'],
+          'waiting_customer': ['waiting_customer', 'aguardando cliente', 'ag. cliente'],
+          'quoted': ['quoted', 'orçamentada', 'orcamentada', 'orçamentado'],
+          'approved': ['approved', 'aprovada', 'aprovado'],
+          'in_progress': ['in_progress', 'em execução', 'em execucao', 'em produção', 'em producao'],
+          'completed': ['completed', 'concluída', 'concluida', 'concluído'],
+          'cancelled': ['cancelled', 'cancelada', 'cancelado']
+        };
+        const allowed = keyMap[this.printQuoteTab] || [this.printQuoteTab.toLowerCase()];
+        list = list.filter(r => {
+          const k = String(r.status_key || '').toLowerCase();
+          const s = String(r.status || 'Novo').toLowerCase();
+          return allowed.includes(k) || allowed.includes(s);
+        });
       }
       if (this.printQuoteSearch && this.printQuoteSearch.trim()) {
         const q = this.printQuoteSearch.toLowerCase().trim();
