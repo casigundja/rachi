@@ -10342,13 +10342,17 @@ html.dark .user-menu-badge-inactive {
 
         #main-site-header > div,
         .site-header-inner {
-            max-width: 1360px !important;
+            max-width: 1140px !important;
             margin-left: auto !important;
             margin-right: auto !important;
             width: 100% !important;
         }
 
         @media (min-width: 1024px) {
+            #main-site-header .site-header-inner {
+                justify-content: space-between !important;
+                gap: 1rem !important;
+            }
             #main-site-header .header-col-logo {
                 flex: 0 0 auto !important;
                 display: flex !important;
@@ -10361,10 +10365,8 @@ html.dark .user-menu-badge-inactive {
                 display: flex !important;
                 align-items: center !important;
                 justify-content: center !important;
-                margin-left: auto !important;
-                margin-right: auto !important;
-                padding-left: 0.75rem !important;
-                padding-right: 0.75rem !important;
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
             }
             #main-site-header .header-col-auth {
                 flex: 0 0 auto !important;
