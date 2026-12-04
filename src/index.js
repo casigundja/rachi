@@ -10685,905 +10685,572 @@ function shell(title, content) {
 }
 __name(shell, "shell");
 function loginPage(register = false) {
-  const isRegister = register;
-  return `<!doctype html>
-<html lang="pt-AO" class="dark">
+  const isRegister = Boolean(register);
+  return `<!DOCTYPE html>
+<html lang="pt-AO" class="h-full">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Painel Administrativo \xB7 RACHI</title>
-  <meta name="description" content="Autentica\xE7\xE3o segura e gest\xE3o integrada das unidades TEC, PRINT, ACADEMY e HUMAN CAPITAL \u2014 RACHI.">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo-rachi-light.png">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="/toast.css">
-  <script src="/toast.js"><\/script>
-  <script src="/auth-session.js"><\/script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RACHI — Portal Administrativo &amp; Área do Cliente</title>
+    <meta name="description" content="Autenticação segura e gestão integrada das unidades TEC, PRINT, ACADEMY e HUMAN CAPITAL — RACHI.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Script Anti-Flash de Tema -->
-  <script>
-    (function() {
-      var t = localStorage.getItem('rachi_theme');
-      if (t === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    })();
+    <!-- Anti-Flash Dark Mode Script -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('rachi_theme');
+            if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
 
-    window.toggleRachiTheme = function() {
-      var isDark = document.documentElement.classList.toggle('dark');
-      var t = isDark ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('rachi_theme', t);
-      var label = document.getElementById('theme-toggle-label');
-      if (label) label.textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
-      window.dispatchEvent(new CustomEvent('rachi-theme-changed', { detail: { dark: isDark } }));
-      return isDark;
-    };
-  <\/script>
+        window.toggleRachiTheme = function() {
+            var isDark = document.documentElement.classList.toggle('dark');
+            var theme = isDark ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('rachi_theme', theme);
+            window.dispatchEvent(new CustomEvent('rachi-theme-changed', { detail: { dark: isDark } }));
+            return isDark;
+        };
+    <\/script>
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    :root {
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      
-      --brand-blue: #0050f0;
-      --brand-blue-hover: #0041c4;
-      --brand-cyan: #00a3e0;
-      --brand-gold: #f5a800;
-      
-      /* Modo Escuro (Padr\xE3o) */
-      --bg-page: #060b17;
-      --bg-sidebar: #091122;
-      --bg-card: rgba(14, 24, 46, 0.95);
-      --bg-input: rgba(6, 12, 24, 0.9);
-      
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-card: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(0, 163, 224, 0.4);
-      --border-input: rgba(255, 255, 255, 0.14);
-      
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      
-      --input-focus-border: #00a3e0;
-      --input-focus-ring: rgba(0, 163, 224, 0.25);
-      
-      --badge-admin-bg: rgba(0, 80, 240, 0.15);
-      --badge-admin-border: rgba(0, 163, 224, 0.35);
-      --badge-admin-text: #38bdf8;
-      
-      --badge-showcase-bg: rgba(245, 168, 0, 0.12);
-      --badge-showcase-border: rgba(245, 168, 0, 0.3);
-      --badge-showcase-text: #fbbf24;
-      
-      --shadow-sidebar: 15px 0 45px rgba(0, 0, 0, 0.35);
-      --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
-      
-      --toggle-bg: rgba(255, 255, 255, 0.06);
-      --toggle-border: rgba(255, 255, 255, 0.12);
-      --toggle-text: #cbd5e1;
-    }
+    <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/toast.css">
+    <script src="/toast.js"><\/script>
+    <script src="/auth-session.js"><\/script>
 
-    html:not(.dark) {
-      /* Modo Claro */
-      --bg-page: #f4f6fa;
-      --bg-sidebar: #ffffff;
-      --bg-card: #ffffff;
-      --bg-input: #ffffff;
-      
-      --border-subtle: #e2e8f0;
-      --border-card: #e5e9f2;
-      --border-hover: rgba(0, 80, 240, 0.35);
-      --border-input: #cbd5e1;
-      
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      
-      --input-focus-border: #0050f0;
-      --input-focus-ring: rgba(0, 80, 240, 0.18);
-      
-      --badge-admin-bg: rgba(0, 80, 240, 0.08);
-      --badge-admin-border: rgba(0, 80, 240, 0.22);
-      --badge-admin-text: #0050f0;
-      
-      --badge-showcase-bg: rgba(245, 168, 0, 0.1);
-      --badge-showcase-border: rgba(245, 168, 0, 0.25);
-      --badge-showcase-text: #b45309;
-      
-      --shadow-sidebar: 10px 0 35px rgba(15, 23, 42, 0.04);
-      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-      
-      --toggle-bg: #f1f5f9;
-      --toggle-border: #cbd5e1;
-      --toggle-text: #334155;
-    }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        rachiNavy: '#071326',
+                        rachiBlue: '#0050f0',
+                        rachiCyan: '#00a3e0',
+                        rachiGold: '#f5a800',
+                    }
+                }
+            }
+        };
+    <\/script>
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.5;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(0, 80, 240, 0.12) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(0, 163, 224, 0.09) 0px, transparent 50%);
-      background-attachment: fixed;
-    }
+    <style>
+        [x-cloak] { display: none !important; }
+        a { text-decoration: none !important; }
 
-    /* Container Principal */
-    .admin-login-layout {
-      display: grid;
-      grid-template-columns: minmax(380px, 470px) 1fr;
-      min-height: 100vh;
-      width: 100%;
-    }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
 
-    /* COLUNA ESQUERDA: AUTENTICA\xC7\xC3O ADMINISTRATIVA */
-    .auth-col {
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 2.75rem 2.75rem 2.25rem;
-      position: relative;
-      z-index: 10;
-      box-shadow: var(--shadow-sidebar);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
+        /* MODO CLARO */
+        html:not(.dark) body {
+            background-color: #f4f6fb !important;
+            color: #0f172a !important;
+        }
+        html:not(.dark) .login-sidebar {
+            background-color: #ffffff !important;
+            border-right: 1px solid #e2e8f0 !important;
+        }
+        html:not(.dark) .login-title { color: #0f172a !important; }
+        html:not(.dark) .login-subtitle { color: #475569 !important; }
+        html:not(.dark) .login-label { color: #334155 !important; }
+        html:not(.dark) .input-rachi {
+            background-color: #f8fafc !important;
+            border: 1.5px solid #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html:not(.dark) .input-rachi:focus {
+            background-color: #ffffff !important;
+            border-color: #0050f0 !important;
+            box-shadow: 0 0 0 3px rgba(0, 80, 240, 0.18) !important;
+            outline: none;
+        }
+        html:not(.dark) .input-rachi::placeholder { color: #94a3b8 !important; }
+        html:not(.dark) .login-sublink { color: #475569 !important; }
+        html:not(.dark) .login-sublink:hover { color: #0f172a !important; }
+        html:not(.dark) .login-action-link { color: #0050f0 !important; }
+        html:not(.dark) .login-action-link:hover { color: #0040d0 !important; }
+        html:not(.dark) .login-footer-text { color: #64748b !important; }
+        html:not(.dark) .logo-light-mode { display: block !important; }
+        html:not(.dark) .logo-dark-mode { display: none !important; }
 
-    .auth-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2rem;
-    }
+        /* MODO ESCURO */
+        html.dark body {
+            background-color: #071326 !important;
+            color: #ffffff !important;
+        }
+        html.dark .login-sidebar {
+            background-color: #0c1527 !important;
+            border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+        html.dark .login-title { color: #ffffff !important; }
+        html.dark .login-subtitle { color: #94a3b8 !important; }
+        html.dark .login-label { color: #cbd5e1 !important; }
+        html.dark .input-rachi {
+            background-color: #121d33 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+        }
+        html.dark .input-rachi:focus {
+            background-color: #16233d !important;
+            border-color: #00a3e0 !important;
+            box-shadow: 0 0 0 3px rgba(0, 163, 224, 0.22) !important;
+            outline: none;
+        }
+        html.dark .input-rachi::placeholder { color: #64748b !important; }
+        html.dark .login-sublink { color: #94a3b8 !important; }
+        html.dark .login-sublink:hover { color: #ffffff !important; }
+        html.dark .login-action-link { color: #38bdf8 !important; }
+        html.dark .login-action-link:hover { color: #7dd3fc !important; }
+        html.dark .login-footer-text { color: #64748b !important; }
+        html.dark .logo-light-mode { display: none !important; }
+        html.dark .logo-dark-mode { display: block !important; }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-    .back-link:hover {
-      color: var(--brand-cyan);
-      background: rgba(0, 163, 224, 0.08);
-    }
-    .back-link svg {
-      transition: transform 0.2s ease;
-    }
-    .back-link:hover svg {
-      transform: translateX(-3px);
-    }
+        @keyframes nebulaFlow {
+            0% { transform: scale(1.02) translate(0px, 0px) rotate(0deg); }
+            33% { transform: scale(1.06) translate(-10px, -6px) rotate(0.5deg); }
+            66% { transform: scale(1.04) translate(8px, 10px) rotate(-0.5deg); }
+            100% { transform: scale(1.02) translate(0px, 0px) rotate(0deg); }
+        }
+        .animate-nebula-flow {
+            animation: nebulaFlow 28s ease-in-out infinite alternate;
+            will-change: transform;
+        }
 
-    .theme-toggle-btn {
-      background: var(--toggle-bg);
-      border: 1px solid var(--toggle-border);
-      color: var(--toggle-text);
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-    .theme-toggle-btn:hover {
-      border-color: var(--brand-cyan);
-      color: var(--text-main);
-      background: rgba(0, 163, 224, 0.1);
-    }
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-    html:not(.dark) .icon-sun { display: none; }
-    html.dark .icon-moon { display: none; }
-
-    /* Logo & Marca */
-    .brand-wrap {
-      margin-bottom: 2rem;
-    }
-    .brand-logo-img {
-      height: 38px;
-      width: auto;
-      max-width: 190px;
-      display: block;
-      object-fit: contain;
-    }
-    /* Regra do Logotipo Conforme o Tema:
-       - No Modo Escuro (fundo escuro): exibe o logotipo claro/branco (.logo-for-dark)
-       - No Modo Claro (fundo claro): exibe o logotipo escuro (.logo-for-light) */
-    html.dark .logo-for-light { display: none !important; }
-    html.dark .logo-for-dark { display: block !important; }
-    html:not(.dark) .logo-for-light { display: block !important; }
-    html:not(.dark) .logo-for-dark { display: none !important; }
-
-    .auth-title {
-      font-family: var(--font-heading);
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-top: 0.85rem;
-      margin-bottom: 0.4rem;
-    }
-    .auth-desc {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 2rem;
-    }
-
-    /* Formul\xE1rio */
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-    .form-label {
-      display: block;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 0.45rem;
-    }
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .input-icon {
-      position: absolute;
-      left: 1rem;
-      width: 18px;
-      height: 18px;
-      color: var(--text-dim);
-      pointer-events: none;
-      transition: color 0.2s;
-    }
-    .form-control {
-      width: 100%;
-      padding: 0.825rem 1rem 0.825rem 2.75rem;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      color: var(--text-main);
-      background-color: var(--bg-input);
-      border: 1.5px solid var(--border-input);
-      border-radius: 11px;
-      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-    }
-    .form-control:focus {
-      outline: none;
-      border-color: var(--input-focus-border);
-      box-shadow: 0 0 0 3px var(--input-focus-ring);
-    }
-    .form-control::placeholder {
-      color: var(--text-dim);
-      font-size: 0.85rem;
-    }
-    .toggle-pass-btn {
-      position: absolute;
-      right: 0.75rem;
-      background: none;
-      border: none;
-      color: var(--text-dim);
-      cursor: pointer;
-      padding: 0.4rem;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      transition: color 0.2s;
-    }
-    .toggle-pass-btn:hover {
-      color: var(--text-main);
-    }
-
-    /* Op\xE7\xF5es Extras */
-    .form-extras {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.5rem;
-      font-size: 0.8125rem;
-    }
-    .remember-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: pointer;
-      color: var(--text-muted);
-      user-select: none;
-    }
-    .remember-wrap input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      border-radius: 4px;
-      accent-color: var(--brand-blue);
-      cursor: pointer;
-    }
-    .forgot-link {
-      color: var(--brand-cyan);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Bot\xE3o Prim\xE1rio */
-    .btn-submit {
-      width: 100%;
-      padding: 0.95rem 1.25rem;
-      font-family: var(--font-sans);
-      font-size: 0.925rem;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--brand-blue) 0%, #0077e6 100%);
-      border: none;
-      border-radius: 11px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 16px rgba(0, 80, 240, 0.35);
-    }
-    .btn-submit:hover:not(:disabled) {
-      background: linear-gradient(135deg, var(--brand-blue-hover) 0%, #0066cc 100%);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(0, 80, 240, 0.45);
-    }
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: #ffffff;
-      animation: spin 0.7s linear infinite;
-      display: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Mensagem de Feedback */
-    .feedback-msg {
-      margin-top: 1.25rem;
-      padding: 0.85rem 1.1rem;
-      border-radius: 10px;
-      font-size: 0.825rem;
-      display: none;
-      line-height: 1.4;
-    }
-    .feedback-msg.error {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #ef4444;
-    }
-    html.dark .feedback-msg.error {
-      color: #f87171;
-    }
-    .feedback-msg.success {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #10b981;
-    }
-    html.dark .feedback-msg.success {
-      color: #34d399;
-    }
-
-    .auth-footer {
-      margin-top: 2.5rem;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-            /* COLUNA DIREITA: APRESENTAÇÃO DO PROJETO RACHI */
-    .showcase-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 3.5rem 4.5rem;
-      position: relative;
-      overflow-y: auto;
-    }
-
-    .showcase-content {
-      max-width: 860px;
-      width: 100%;
-    }
-
-    .showcase-header {
-      margin-bottom: 2.25rem;
-    }
-
-    .showcase-heading {
-      font-family: var(--font-heading);
-      font-size: clamp(2rem, 2.7vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      margin-bottom: 1.15rem;
-    }
-    .showcase-heading span {
-      background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    html.dark .showcase-heading span {
-      background: linear-gradient(135deg, var(--brand-cyan) 0%, #60a5fa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .showcase-lead {
-      font-size: 0.985rem;
-      color: var(--text-muted);
-      line-height: 1.68;
-      max-width: 720px;
-    }
-
-    /* Grid das 4 Unidades RACHI */
-    .units-section-title {
-      font-size: 0.725rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 1.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .units-section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border-subtle);
-    }
-
-    .units-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.35rem;
-      max-width: 860px;
-    }
-
-    .unit-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 20px;
-      padding: 1.6rem 1.65rem;
-      box-shadow: var(--shadow-card);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .unit-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-      box-shadow: 0 14px 28px -4px rgba(0, 80, 240, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.03);
-    }
-    html.dark .unit-card:hover {
-      box-shadow: 0 16px 32px -4px rgba(0, 0, 0, 0.4), 0 0 20px -4px rgba(0, 163, 224, 0.15);
-    }
-
-    .unit-card-header {
-      display: flex;
-      align-items: center;
-      gap: 0.95rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .unit-icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-    .unit-card:hover .unit-icon-box {
-      transform: scale(1.05);
-    }
-    .unit-icon-box svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Cores das Unidades estritamente na identidade RACHI */
-    .unit-icon-box.tec {
-      background: rgba(0, 80, 240, 0.08);
-      color: #0050f0;
-      border: 1px solid rgba(0, 80, 240, 0.18);
-    }
-    html.dark .unit-icon-box.tec {
-      background: rgba(0, 163, 224, 0.12);
-      color: #38bdf8;
-      border: 1px solid rgba(0, 163, 224, 0.28);
-    }
-
-    .unit-icon-box.print {
-      background: rgba(245, 168, 0, 0.1);
-      color: #d97706;
-      border: 1px solid rgba(245, 168, 0, 0.22);
-    }
-    html.dark .unit-icon-box.print {
-      background: rgba(245, 168, 0, 0.14);
-      color: #f5a800;
-      border: 1px solid rgba(245, 168, 0, 0.3);
-    }
-
-    .unit-icon-box.academy {
-      background: rgba(0, 163, 224, 0.09);
-      color: #0284c7;
-      border: 1px solid rgba(0, 163, 224, 0.2);
-    }
-    html.dark .unit-icon-box.academy {
-      background: rgba(0, 163, 224, 0.14);
-      color: #38bdf8;
-      border: 1px solid rgba(0, 163, 224, 0.28);
-    }
-
-    .unit-icon-box.capital {
-      background: rgba(7, 19, 38, 0.06);
-      color: #0050f0;
-      border: 1px solid rgba(0, 80, 240, 0.16);
-    }
-    html.dark .unit-icon-box.capital {
-      background: rgba(56, 189, 248, 0.08);
-      color: #93c5fd;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-    }
-
-    .unit-name-wrap h3 {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-    .unit-tag {
-      font-size: 0.725rem;
-      font-weight: 600;
-      color: var(--text-dim);
-      display: block;
-      margin-top: 0.15rem;
-    }
-    .unit-card.tec:hover .unit-tag { color: var(--brand-blue); }
-    .unit-card.print:hover .unit-tag { color: var(--brand-gold); }
-    .unit-card.academy:hover .unit-tag { color: var(--brand-cyan); }
-    .unit-card.capital:hover .unit-tag { color: var(--brand-blue); }
-
-    .unit-card p {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.58;
-      margin: 0;
-    }
-
-    /* RESPONSIVIDADE */
-    @media (max-width: 1024px) {
-      .admin-login-layout {
-        grid-template-columns: 1fr;
-      }
-      .auth-col {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
-        padding: 2.5rem 1.75rem;
-      }
-      .showcase-col {
-        padding: 3rem 1.75rem;
-      }
-      .units-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        .feedback-msg {
+            margin-top: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.75rem;
+            display: none;
+            line-height: 1.4;
+        }
+        .feedback-msg.error {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #dc2626;
+        }
+        html.dark .feedback-msg.error { color: #f87171; }
+        .feedback-msg.success {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #059669;
+        }
+        html.dark .feedback-msg.success { color: #34d399; }
+    </style>
 </head>
-<body>
+<body class="min-h-screen selection:bg-[#00a3e0] selection:text-white">
 
-  <div class="admin-login-layout">
-    
-    <!-- ========================================== -->
-    <!-- COLUNA ESQUERDA: AUTENTICA\xC7\xC3O ADMINISTRATIVA -->
-    <!-- ========================================== -->
-    <aside class="auth-col">
-      <div>
-        <!-- Barra Superior: Voltar ao Site & Alternador de Tema -->
-        <div class="auth-header-bar">
-          <a href="/" class="back-link" title="Voltar \xE0 p\xE1gina inicial">
-            <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-            <span>Voltar ao site</span>
-          </a>
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[26rem_1fr] xl:grid-cols-[28rem_1fr]">
+        <!-- COLUNA ESQUERDA: FORMULÁRIO DE INÍCIO DE SESSÃO (ADMIN & CLIENTE) -->
+        <section class="login-sidebar flex flex-col justify-between px-6 sm:px-12 pt-6 pb-8 relative z-20 min-h-screen transition-colors duration-300">
 
-          <button type="button" class="theme-toggle-btn" onclick="toggleRachiTheme()" aria-label="Alternar Tema Claro/Escuro" title="Alternar tema">
-            <svg class="icon-sun" width="16" height="16" fill="none" stroke="#f5a800" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <svg class="icon-moon" width="16" height="16" fill="none" stroke="#0050f0" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-            <span id="theme-toggle-label">Modo Claro</span>
-          </button>
-        </div>
+            <div class="w-full max-w-sm mx-auto mt-2 sm:mt-4 mb-auto">
 
-        <!-- Marca -->
-        <div class="brand-wrap">
-          <img src="/images/logo-rachi-dark.png" onerror="this.onerror=null; this.src='https://hom.rachi.ao/assets/img/logo-rachi-dark.png'" alt="RACHI" class="brand-logo-img logo-for-light">
-          <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='https://hom.rachi.ao/assets/img/logo-rachi-light.png'" alt="RACHI" class="brand-logo-img logo-for-dark">
-        </div>
+                <!-- Barra Superior com Voltar e Alternador de Tema -->
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <a href="/" class="inline-flex items-center gap-2 text-xs font-semibold login-sublink transition-colors group">
+                        <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Voltar ao site</span>
+                    </a>
 
-        <h1 class="auth-title">Painel Administrativo</h1>
-        <p class="auth-desc">Introduza as suas credenciais para aceder ao sistema corporativo.</p>
+                    <button type="button" onclick="toggleRachiTheme()" aria-label="Alternar tema claro/escuro" title="Alternar tema"
+                        class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center transition cursor-pointer">
+                        <svg class="w-4 h-4 text-[#f5a800] hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="w-4 h-4 text-[#0050f0] block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
 
-        <!-- FORMUL\xC1RIO DE LOGIN -->
-        <form id="admin-login-form" method="POST" action="/login" onsubmit="handleAdminLogin(event)">
-          <div class="form-group">
-            <label for="login-email" class="form-label">E-mail</label>
-            <div class="input-wrap">
-              <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
-              <input type="email" id="login-email" name="email" class="form-control" required autocomplete="username" placeholder="admin@rachi.ao" autofocus>
+                <!-- Logotipo RACHI + Badge -->
+                <div class="flex items-center gap-2 mb-6">
+                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="logo-dark-mode h-7 w-auto">
+                    <img src="/images/logo-rachi-dark.png" alt="RACHI" class="logo-light-mode h-7 w-auto">
+                    <span class="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-md bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 uppercase">Portal</span>
+                </div>
+
+                <!-- Título e Subtítulo -->
+                <header class="mb-6">
+                    <h1 class="login-title font-heading text-3xl font-bold leading-[1.2] tracking-tight">
+                        ${isRegister ? 'Ainda não tem<br>conta RACHI?' : 'Aceda ao seu<br>Portal RACHI'}
+                    </h1>
+                    <p class="login-subtitle mt-2 text-xs leading-relaxed">
+                        ${isRegister ? 'Crie a sua conta para acompanhar solicitações, pedidos e orçamentos.' : 'Inicie sessão para aceder ao Painel Administrativo ou à Área do Cliente.'}
+                    </p>
+                </header>
+
+                <!-- Feedback de Erro / Sucesso -->
+                <div id="login-feedback" class="feedback-msg" role="alert"></div>
+
+                <!-- FORMULÁRIO DE LOGIN -->
+                <form id="admin-login-form" method="POST" action="/login" onsubmit="handleAdminLogin(event)" class="space-y-4" style="display:${isRegister ? 'none' : 'block'}">
+                    <div>
+                        <label for="login-email" class="login-label block text-xs font-semibold mb-1.5">
+                            E-mail ou Utilizador
+                        </label>
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            required
+                            autocomplete="username"
+                            placeholder="seu.email@rachi.ao"
+                            autofocus
+                            class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="login-password" class="login-label block text-xs font-semibold mb-1.5">
+                            Palavra-passe
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                required
+                                autocomplete="current-password"
+                                placeholder="••••••••••••"
+                                class="input-rachi w-full h-11 px-3.5 pr-10 rounded-xl text-xs transition"
+                            >
+                            <button
+                                type="button"
+                                onclick="togglePassVisibility('login-password', this)"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white p-1 cursor-pointer"
+                                aria-label="Mostrar palavra-passe">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botão ENTRAR NO PORTAL -->
+                    <div class="pt-2">
+                        <button
+                            type="submit"
+                            id="btn-login-submit"
+                            class="w-full h-12 rounded-xl bg-gradient-to-r from-[#0050f0] to-[#00a3e0] hover:from-[#0040d0] hover:to-[#008ec4] active:scale-[0.99] text-white font-bold text-xs tracking-widest uppercase transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-[#0050f0]/25 hover:shadow-xl hover:shadow-[#0050f0]/35 cursor-pointer">
+                            <span class="spinner" id="login-spinner"></span>
+                            <span class="btn-text">ENTRAR NO PORTAL</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <!-- Esqueci a Palavra-passe e Lembrar-me -->
+                    <div class="flex items-center justify-between pt-3 text-xs">
+                        <a href="#recuperar" onclick="handleForgotPassword(event)" class="login-sublink hover:underline underline-offset-2 transition">
+                            Esqueci-me da palavra-passe
+                        </a>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                            <input
+                                type="checkbox"
+                                name="remember"
+                                checked
+                                class="w-4 h-4 rounded border-slate-300 dark:border-slate-700 bg-white dark:bg-[#121d33] text-[#0050f0] focus:ring-[#0050f0] cursor-pointer accent-[#0050f0]">
+                            <span class="login-sublink text-xs font-medium">Lembrar-me</span>
+                        </label>
+                    </div>
+                </form>
+
+                <!-- FORMULÁRIO DE REGISTO (/registro) -->
+                <form id="client-register-form" method="POST" action="/registro" onsubmit="handleClientRegister(event)" class="space-y-3.5" style="display:${isRegister ? 'block' : 'none'}">
+                    <div>
+                        <label for="reg-name" class="login-label block text-xs font-semibold mb-1">Nome Completo</label>
+                        <input type="text" id="reg-name" name="name" required placeholder="Seu nome completo" class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition">
+                    </div>
+                    <div>
+                        <label for="reg-email" class="login-label block text-xs font-semibold mb-1">E-mail</label>
+                        <input type="email" id="reg-email" name="email" required placeholder="cliente@empresa.ao" class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition">
+                    </div>
+                    <div>
+                        <label for="reg-phone" class="login-label block text-xs font-semibold mb-1">Telemóvel / WhatsApp</label>
+                        <input type="tel" id="reg-phone" name="phone" placeholder="+244 9xx xxx xxx" class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition">
+                    </div>
+                    <div>
+                        <label for="reg-password" class="login-label block text-xs font-semibold mb-1">Palavra-passe (mín. 10 caracteres)</label>
+                        <input type="password" id="reg-password" name="password" required minlength="10" placeholder="••••••••••••" class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition">
+                    </div>
+                    <div>
+                        <label for="reg-password-confirm" class="login-label block text-xs font-semibold mb-1">Confirmar Palavra-passe</label>
+                        <input type="password" id="reg-password-confirm" name="password_confirmation" required minlength="10" placeholder="••••••••••••" class="input-rachi w-full h-11 px-3.5 rounded-xl text-xs transition">
+                    </div>
+                    <button type="submit" id="btn-reg-submit" class="w-full h-12 mt-2 rounded-xl bg-gradient-to-r from-[#0050f0] to-[#00a3e0] hover:from-[#0040d0] hover:to-[#008ec4] text-white font-bold text-xs tracking-wider uppercase transition flex items-center justify-center gap-2 shadow-lg shadow-[#0050f0]/25 cursor-pointer">
+                        <span class="spinner" id="reg-spinner"></span>
+                        <span class="btn-text">CRIAR CONTA &amp; ACEDER</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                    <div class="text-center pt-2">
+                        <a href="/login" class="login-sublink text-xs hover:underline">Já tem conta? Inicie sessão</a>
+                    </div>
+                </form>
+
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="login-password" class="form-label">Palavra-passe</label>
-            <div class="input-wrap">
-              <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              <input type="password" id="login-password" name="password" class="form-control" required autocomplete="current-password" placeholder="Palavra-passe">
-              <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility('login-password', this)" aria-label="Mostrar ou ocultar palavra-passe">
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-              </button>
+            <!-- Rodapé esquerdo -->
+            <div class="pt-6 flex items-center justify-between text-xs login-footer-text">
+                <span>&copy; 2026 RACHI — Soluções Inteligentes</span>
+                <a href="/" class="login-action-link hover:underline transition font-semibold">Voltar ao site</a>
             </div>
-          </div>
+        </section>
 
-          <div class="form-extras">
-            <label class="remember-wrap">
-              <input type="checkbox" name="remember" checked>
-              <span>Manter conectado</span>
-            </label>
-            <a href="#" class="forgot-link" onclick="handleForgotPassword(event)">Recuperar acesso</a>
-          </div>
-
-          <button type="submit" id="btn-login-submit" class="btn-submit">
-            <span class="spinner" id="login-spinner"></span>
-            <span class="btn-text">Entrar</span>
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
-
-          <div id="login-feedback" class="feedback-msg" role="alert"></div>
-        </form>
-      </div>
-
-      <!-- Rodap\xE9 da Barra Esquerda -->
-      <footer class="auth-footer">
-        <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        <span>Sess\xE3o Encriptada TLS 1.3 &bull; Cloudflare D1 Edge</span>
-      </footer>
-    </aside>
-
-    <!-- ======================================================== -->
-    <!-- COLUNA DIREITA: INFORMA\xC7\xD5ES DO PROJETO RACHI             -->
-    <!-- ======================================================== -->
-    <main class="showcase-col">
-      <div class="showcase-content">
-        <!-- Cabeçalho do Showcase -->
-        <header class="showcase-header">
-          <h2 class="showcase-heading">
-            Tecnologia, Indústria Gráfica, Formação e <span>Capital Humano</span>
-          </h2>
-          <p class="showcase-lead">
-            A <strong>RACHI &mdash; Soluções Inteligentes Lda.</strong> é uma estrutura empresarial angolana focada em inovação, eficiência operacional e capacitação de alto nível, integrando quatro unidades de excelência para transformar organizações.
-          </p>
-        </header>
-
-        <!-- As 4 Unidades de Negócio -->
-        <div class="units-section-title">
-          <span>Unidades de Negócio do Projeto RACHI</span>
-        </div>
-
-        <div class="units-grid">
-          <!-- UNIDADE 1: TEC -->
-          <article class="unit-card tec">
-            <div class="unit-card-header">
-              <div class="unit-icon-box tec">
-                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <div class="unit-name-wrap">
-                <h3>RACHI TEC</h3>
-                <span class="unit-tag">Tecnologia &amp; Infraestrutura</span>
-              </div>
+        <!-- COLUNA DIREITA: CÓSMICA / BRANDING (RÉPLICA OFICIAL DO MODELO ACADEMY) -->
+        <aside class="relative hidden lg:flex flex-col items-center justify-center min-h-screen overflow-hidden bg-slate-950 select-none">
+            <!-- Nebulosa Cósmica -->
+            <div class="absolute inset-[-6%] bg-cover bg-center bg-no-repeat animate-nebula-flow opacity-85 pointer-events-none"
+                 style="background-image: url('/images/bg-login-alura.png');">
             </div>
-            <p>Soluções completas de TI: desenvolvimento de software, infraestruturas cloud de alta disponibilidade, cibersegurança, redes estruturadas e suporte corporativo gerido.</p>
-          </article>
 
-          <!-- UNIDADE 2: PRINT -->
-          <article class="unit-card print">
-            <div class="unit-card-header">
-              <div class="unit-icon-box print">
-                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              </div>
-              <div class="unit-name-wrap">
-                <h3>RACHI PRINT</h3>
-                <span class="unit-tag">Indústria Gráfica &amp; Merchandising</span>
-              </div>
+            <!-- Estrelas em Movimento Canvas -->
+            <canvas id="cosmicParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+            <div class="relative z-20 flex flex-col items-center justify-center text-center my-auto px-6">
+                <div class="flex flex-col items-center justify-center gap-2">
+                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-16 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,163,224,0.65)]">
+                    <span class="text-xs font-heading font-black tracking-[0.3em] uppercase text-cyan-200 border border-[#00a3e0]/40 px-3.5 py-0.5 rounded-full bg-[#00a3e0]/15 shadow-sm shadow-[#00a3e0]/20">
+                        PORTAL CORPORATIVO
+                    </span>
+                </div>
             </div>
-            <p>Comunicação visual e produção gráfica profissional: impressão digital e offset de alta precisão, grandes formatos, sinalética, brindes personalizados e branding corporativo.</p>
-          </article>
+        </aside>
+    </div>
 
-          <!-- UNIDADE 3: ACADEMY -->
-          <article class="unit-card academy">
-            <div class="unit-card-header">
-              <div class="unit-icon-box academy">
-                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              </div>
-              <div class="unit-name-wrap">
-                <h3>RACHI ACADEMY</h3>
-                <span class="unit-tag">Formação Profissional &amp; LMS</span>
-              </div>
-            </div>
-            <p>Centro de excelência em capacitação executiva e tecnológica: cursos avançados, plataforma LMS interativa, emissão de certificados e programas in-company sob medida.</p>
-          </article>
+    <script>
+        function initCosmicParticles() {
+            const canvas = document.getElementById('cosmicParticlesCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
 
-          <!-- UNIDADE 4: HUMAN CAPITAL -->
-          <article class="unit-card capital">
-            <div class="unit-card-header">
-              <div class="unit-icon-box capital">
-                <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-              </div>
-              <div class="unit-name-wrap">
-                <h3>RACHI HUMAN CAPITAL</h3>
-                <span class="unit-tag">Gestão Estratégica de Talentos</span>
-              </div>
-            </div>
-            <p>Recrutamento executivo especializado, outsourcing de especialistas em tecnologia, avaliação de competências e consultoria de recursos humanos para empresas.</p>
-          </article>
-        </div>
-      </div>
-    </main>
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
 
-  </div>
+            for (let i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: (Math.random() - 0.5) * 0.4 - 0.1,
+                    alpha: Math.random() * 0.6 + 0.2
+                });
+            }
 
-  <!-- Scripts de Interatividade e Autentica\xE7\xE3o -->
-  <script>
-    (function updateThemeButtonLabel() {
-      var isDark = document.documentElement.classList.contains('dark');
-      var label = document.getElementById('theme-toggle-label');
-      if (label) label.textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
-    })();
-
-    function togglePassVisibility(inputId, btn) {
-      var input = document.getElementById(inputId);
-      if (!input) return;
-      var isPass = input.type === 'password';
-      input.type = isPass ? 'text' : 'password';
-      btn.setAttribute('aria-label', isPass ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe');
-      btn.innerHTML = isPass 
-        ? '<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>'
-        : '<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
-    }
-
-    function handleForgotPassword(e) {
-      e.preventDefault();
-      if (window.RachiToast) {
-        RachiToast.info('Para redefini\xE7\xE3o de palavra-passe corporativa, contacte a equipa de TI: it@rachi.co.ao');
-      } else {
-        alert('Para redefini\xE7\xE3o de palavra-passe corporativa, contacte a equipa de TI: it@rachi.co.ao');
-      }
-    }
-
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      var btn = document.getElementById('btn-login-submit');
-      var btnText = btn.querySelector('.btn-text');
-      var spinner = document.getElementById('login-spinner');
-      var feedback = document.getElementById('login-feedback');
-      
-      var email = document.getElementById('login-email').value.trim();
-      var password = document.getElementById('login-password').value;
-
-      if (!email || !password) {
-        if (window.RachiToast) RachiToast.error('Por favor, informe o e-mail e a palavra-passe.');
-        return;
-      }
-
-      btn.disabled = true;
-      btnText.textContent = 'A autenticar...';
-      spinner.style.display = 'inline-block';
-      feedback.style.display = 'none';
-      feedback.textContent = '';
-
-      try {
-        var response = await fetch('/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({ email: email, password: password }),
-          credentials: 'same-origin'
-        });
-
-        var data = await response.json().catch(function() {
-          return { success: false, message: 'Resposta inv\xE1lida do servidor.' };
-        });
-
-        if (!response.ok || !data.success) {
-          var msg = data.message || 'Credenciais incorretas ou utilizador inativo.';
-          if (window.RachiToast) RachiToast.error(msg);
-          feedback.className = 'feedback-msg error';
-          feedback.textContent = msg;
-          feedback.style.display = 'block';
-          return;
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let p of particles) {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+                    ctx.fillStyle = 'rgba(100, 180, 255, ' + p.alpha + ')';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
         }
 
-        if (window.RachiToast) RachiToast.success('Autentica\xE7\xE3o bem-sucedida! A redirecionar...');
-        
-        if (window.RachiSession) {
-          try { await window.RachiSession.session(); } catch(err) {}
+        document.addEventListener('DOMContentLoaded', initCosmicParticles);
+
+        function togglePassVisibility(inputId, btn) {
+            var input = document.getElementById(inputId);
+            if (!input) return;
+            var isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btn.setAttribute('aria-label', isPass ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe');
+            btn.innerHTML = isPass
+                ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
+                : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>';
         }
 
-        var role = data.user ? data.user.role_slug : null;
-        var isAdmin = ['admin', 'super_admin'].indexOf(role) !== -1;
-        var urlParams = new URLSearchParams(window.location.search);
-        var redirectParam = urlParams.get('redirect');
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            if (window.RachiToast) {
+                RachiToast.info('Para redefinição de palavra-passe, contacte o suporte: suporte@rachi.ao');
+            } else {
+                alert('Para redefinição de palavra-passe, contacte o suporte: suporte@rachi.ao');
+            }
+        }
 
-        setTimeout(function() {
-          if (redirectParam) {
-            window.location.href = redirectParam;
-          } else if (isAdmin) {
-            window.location.href = '/admin-dashboard';
-          } else if (data.redirect) {
-            window.location.href = data.redirect;
-          } else {
-            window.location.href = '/cliente/dashboard';
-          }
-        }, 350);
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            var btn = document.getElementById('btn-login-submit');
+            var btnText = btn.querySelector('.btn-text');
+            var spinner = document.getElementById('login-spinner');
+            var feedback = document.getElementById('login-feedback');
 
-      } catch (err) {
-        var msg = err.message || 'Falha na liga\xE7\xE3o com o servidor.';
-        if (window.RachiToast) RachiToast.error(msg);
-        feedback.className = 'feedback-msg error';
-        feedback.textContent = msg;
-        feedback.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btnText.textContent = 'Entrar';
-        spinner.style.display = 'none';
-      }
-    }
-  <\/script>
+            var email = document.getElementById('login-email').value.trim();
+            var password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                if (window.RachiToast) RachiToast.error('Por favor, informe o e-mail e a palavra-passe.');
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.textContent = 'AUTENTICANDO...';
+            spinner.style.display = 'inline-block';
+            feedback.style.display = 'none';
+            feedback.textContent = '';
+
+            try {
+                var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+                var headers = {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                };
+                if (csrfMeta && csrfMeta.content) {
+                    headers['X-CSRF-TOKEN'] = csrfMeta.content;
+                }
+
+                var response = await fetch('/login', {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify({ email: email, password: password }),
+                    credentials: 'same-origin'
+                });
+
+                var data = await response.json().catch(function() {
+                    return { success: false, message: 'Resposta inválida do servidor.' };
+                });
+
+                if (!response.ok || !data.success) {
+                    var msg = data.message || 'Credenciais incorretas ou utilizador inativo.';
+                    if (window.RachiToast) RachiToast.error(msg);
+                    feedback.className = 'feedback-msg error';
+                    feedback.textContent = msg;
+                    feedback.style.display = 'block';
+                    return;
+                }
+
+                if (window.RachiToast) RachiToast.success('Autenticação bem-sucedida! A redirecionar...');
+
+                if (window.RachiSession) {
+                    try { await window.RachiSession.session(); } catch(err) {}
+                }
+
+                var role = data.user ? data.user.role_slug : null;
+                var isAdmin = ['admin', 'super_admin'].indexOf(role) !== -1;
+                var urlParams = new URLSearchParams(window.location.search);
+                var redirectParam = urlParams.get('redirect');
+
+                setTimeout(function() {
+                    if (redirectParam) {
+                        window.location.href = redirectParam;
+                    } else if (isAdmin) {
+                        window.location.href = '/admin-dashboard';
+                    } else if (data.redirect) {
+                        window.location.href = data.redirect;
+                    } else {
+                        window.location.href = '/cliente/dashboard';
+                    }
+                }, 350);
+
+            } catch (err) {
+                var msg = err.message || 'Falha na ligação com o servidor.';
+                if (window.RachiToast) RachiToast.error(msg);
+                feedback.className = 'feedback-msg error';
+                feedback.textContent = msg;
+                feedback.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'ENTRAR NO PORTAL';
+                spinner.style.display = 'none';
+            }
+        }
+
+        async function handleClientRegister(e) {
+            e.preventDefault();
+            var btn = document.getElementById('btn-reg-submit');
+            var btnText = btn.querySelector('.btn-text');
+            var spinner = document.getElementById('reg-spinner');
+            var feedback = document.getElementById('login-feedback');
+            var payload = {
+                name: document.getElementById('reg-name').value.trim(),
+                email: document.getElementById('reg-email').value.trim(),
+                phone: document.getElementById('reg-phone').value.trim(),
+                password: document.getElementById('reg-password').value,
+                password_confirmation: document.getElementById('reg-password-confirm').value
+            };
+            btn.disabled = true;
+            btnText.textContent = 'CRIANDO CONTA...';
+            spinner.style.display = 'inline-block';
+            feedback.style.display = 'none';
+            try {
+                var response = await fetch('/registro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload),
+                    credentials: 'same-origin'
+                });
+                var data = await response.json().catch(function() { return { success: false, message: 'Resposta inválida do servidor.' }; });
+                if (!response.ok || !data.success) {
+                    var msg = data.message || 'Não foi possível criar a conta.';
+                    if (window.RachiToast) RachiToast.error(msg);
+                    feedback.className = 'feedback-msg error';
+                    feedback.textContent = msg;
+                    feedback.style.display = 'block';
+                    return;
+                }
+                if (window.RachiToast) RachiToast.success('Conta criada com sucesso!');
+                window.location.href = data.redirect || '/cliente/dashboard';
+            } catch (err) {
+                var msg = err.message || 'Falha na ligação com o servidor.';
+                feedback.className = 'feedback-msg error';
+                feedback.textContent = msg;
+                feedback.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'CRIAR CONTA & ACEDER';
+                spinner.style.display = 'none';
+            }
+        }
+    <\/script>
 </body>
-</html>`;
+</html>
+`;
 }
 __name(loginPage, "loginPage");
 function portalPage(initialTab = "requests", areaTitle = "\xC1REA DO CLIENTE") {
