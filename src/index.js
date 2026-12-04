@@ -8278,7 +8278,26 @@ __name(customer, "customer");
 
 // worker/auth.ts
 var auth = new Hono2();
-auth.get("/api/session", async (c) => c.json({ user: c.get("user") ? publicUser(c.get("user")) : null }));
+auth.get("/api/session", async (c) => {
+  const u = c.get("user");
+  if (!u) return c.json({ user: null });
+  let enrollments = [];
+  try {
+    enrollments = await c.get("db").query(
+      `SELECT e.course_id, c2.slug course_slug, c2.name course_name, e.status
+       FROM course_enrollments e
+       JOIN customers cu ON cu.id=e.customer_id
+       JOIN courses c2 ON c2.id=e.course_id
+       WHERE cu.user_id=$1 AND c2.deleted_at IS NULL`,
+      [u.id]
+    );
+  } catch (e) {}
+  return c.json({ user: { ...publicUser(u), enrollments } });
+});
+auth.get("/academy/login", async (c, next) => {
+  if (c.get("user")) return c.redirect("/aluno/dashboard");
+  await next();
+});
 auth.post("/login", async (c) => {
   await limit(c, "login");
   const d = await body(c), address = email(d), password = text(d, "password", 200);
