@@ -5832,10 +5832,10 @@ html.dark .panze-hdr-pill {
 
         <!-- FORMULÁRIO COM GRID SPLIT (COLUNA ESQUERDA FORMULÁRIO + COLUNA DIREITA LIVE STORE PREVIEW) -->
         <form @submit.prevent="submitCreateProduct()" class="flex-1 flex flex-col min-h-0 overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
             
             <!-- COLUNA ESQUERDA: CAMPOS DO PRODUTO (SCROLLÁVEL) -->
-            <div class="lg:col-span-7 flex flex-col min-h-0 overflow-y-auto pr-1 sm:pr-2 space-y-3.5 scrollbar-thin">
+            <div class="lg:col-span-7 flex flex-col min-h-0 lg:h-full lg:overflow-y-auto pr-1 sm:pr-2 pb-4 space-y-3.5 scrollbar-thin">
               
               <!-- GRUPO 1: IDENTIFICAÇÃO BÁSICA -->
               <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
@@ -5989,7 +5989,7 @@ html.dark .panze-hdr-pill {
             </div>
 
             <!-- COLUNA DIREITA: LIVE STORE PREVIEW (CARD DA LOJA AO VIVO) -->
-            <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 via-slate-50 to-blue-50/30 dark:from-[#0c1527] dark:via-[#0c1527] dark:to-[#071326] p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 flex flex-col justify-between shrink-0">
+            <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 via-slate-50 to-blue-50/30 dark:from-[#0c1527] dark:via-[#0c1527] dark:to-[#071326] p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 flex flex-col justify-between min-h-0 lg:h-full lg:overflow-y-auto scrollbar-thin">
               <div>
                 <!-- CABEÇALHO DO PREVIEW -->
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/80 dark:border-white/10">
@@ -6019,7 +6019,7 @@ html.dark .panze-hdr-pill {
 
                   <!-- CATEGORIA & TÍTULO -->
                   <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]" x-text="newProduct.cat || 'Equipamentos TI'"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]" x-text="newProduct.cat === '__custom__' ? (newProduct.customCat || 'Nova Categoria') : (newProduct.cat || 'Equipamentos TI')"></span>
                     <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 line-clamp-2" style="font-family:Outfit" x-text="newProduct.nome || 'Nome Oficial do Produto'"></h4>
                     <p class="text-[11px] text-slate-500 line-clamp-2 mt-1" x-text="newProduct.shortDesc || 'Descrição comercial e benefícios de alta conversão do produto.'"></p>
                   </div>
@@ -8084,19 +8084,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.showCreateUserModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
-
-    openCreateUserModalWithRole(slug) {
-      const role = (this.rolesList || []).find(r => r.slug === slug);
-      this.userForm = {
-        id: null,
-        nome: '',
-        email: '',
-        telefone: '',
-        role_id: role ? role.id : (this.rolesList && this.rolesList[0] ? this.rolesList[0].id : 1),
-        status: 'active',
-        password: 'Rachi' + Math.floor(100000 + Math.random() * 900000)
-      };
-      this.showCreateUserModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
