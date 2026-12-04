@@ -9849,8 +9849,12 @@ management.post("/admin/tec/stock/adjust", async (c) => {
   const p = await db.one("SELECT * FROM products WHERE id=$1 AND deleted_at IS NULL", [productId]);
   if (!p) return fail(404, "Produto n\xE3o encontrado.");
   const nextStock = action === "add" ? (Number(p.stock_quantity) + qty) : (action === "remove" ? Math.max(0, Number(p.stock_quantity) - qty) : qty);
-  await db.query("UPDATE products SET stock_quantity=$1, updated_at=now() WHERE id=$2", [nextStock, p.id]);
-  return done(c, { product: { id: p.id, nome: p.name, sku: p.sku, est: nextStock, min_est: Number(p.minimum_stock), status: p.status === "active" ? "Ativo" : "Inativo" } });
+  const nextStatus = (d.auto_disable && nextStock <= 0) ? "inactive" : p.status;
+  await db.query("UPDATE products SET stock_quantity=$1, status=$2, updated_at=now() WHERE id=$3", [nextStock, nextStatus, p.id]);
+  return done(c, {
+    message: `Stock de '${p.name}' atualizado para ${nextStock} unidade(s).`,
+    product: { id: p.id, nome: p.name, sku: p.sku, est: nextStock, min_est: Number(p.minimum_stock), preco: "AOA " + Number(p.price).toLocaleString("pt-AO", { minimumFractionDigits: 2 }), preco_raw: Number(p.price), status: nextStatus === "active" ? "Ativo" : "Inativo" }
+  });
 });
 management.post("/admin/tec/stock/toggle-status", async (c) => {
   user(c, "admin");
@@ -9860,7 +9864,10 @@ management.post("/admin/tec/stock/toggle-status", async (c) => {
   if (!p) return fail(404, "Produto n\xE3o encontrado.");
   const nextStatus = p.status === "active" ? "inactive" : "active";
   await db.query("UPDATE products SET status=$1, updated_at=now() WHERE id=$2", [nextStatus, p.id]);
-  return done(c, { product: { id: p.id, nome: p.name, sku: p.sku, est: Number(p.stock_quantity), min_est: Number(p.minimum_stock), status: nextStatus === "active" ? "Ativo" : "Inativo" } });
+  return done(c, {
+    message: `Produto '${p.name}' marcado como ${nextStatus === "active" ? "Dispon\xEDvel" : "Indispon\xEDvel"} na loja.`,
+    product: { id: p.id, nome: p.name, sku: p.sku, est: Number(p.stock_quantity), min_est: Number(p.minimum_stock), preco: "AOA " + Number(p.price).toLocaleString("pt-AO", { minimumFractionDigits: 2 }), preco_raw: Number(p.price), status: nextStatus === "active" ? "Ativo" : "Inativo" }
+  });
 });
 
 // worker/commerce.ts

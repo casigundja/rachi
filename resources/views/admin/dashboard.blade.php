@@ -6109,8 +6109,8 @@ html.dark .panze-hdr-pill {
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tipo de Movimento *</label>
               <select x-model="stockForm.action" class="ia w-full text-xs font-semibold">
-                <option value="add">âž• Entrada / Adicionar ao Stock</option>
-                <option value="remove">âž– Saída / Baixa de Stock</option>
+                <option value="add">➕ Entrada / Adicionar ao Stock</option>
+                <option value="remove">➖ Saída / Baixa de Stock</option>
                 <option value="set">🔄 Definir Saldo Absoluto</option>
               </select>
             </div>
@@ -9946,6 +9946,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/admin/tec/stock/adjust', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -9961,13 +9962,13 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           })
         });
         const data = await res.json();
-        if (data.success && data.product) {
+        if (res.ok && data.success && data.product) {
           const idx = this.sProducts.findIndex(p => p.id === data.product.id);
           if (idx !== -1) {
-            this.sProducts[idx] = data.product;
+            this.sProducts[idx] = Object.assign({}, this.sProducts[idx], data.product);
           }
           this.showStockModal = false;
-          this.showAlert('success', 'Stock Atualizado', data.message);
+          this.showAlert('success', 'Stock Atualizado', data.message || 'Stock atualizado com sucesso!');
         } else {
           this.showAlert('error', 'Erro', data.message || 'Falha ao atualizar stock.');
         }
@@ -9984,6 +9985,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/admin/tec/stock/toggle-status', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -9992,12 +9994,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           body: JSON.stringify({ product_id: product.id })
         });
         const data = await res.json();
-        if (data.success && data.product) {
+        if (res.ok && data.success && data.product) {
           const idx = this.sProducts.findIndex(p => p.id === data.product.id);
           if (idx !== -1) {
-            this.sProducts[idx] = data.product;
+            this.sProducts[idx] = Object.assign({}, this.sProducts[idx], data.product);
           }
-          this.showAlert('success', 'Disponibilidade Atualizada', data.message);
+          this.showAlert('success', 'Disponibilidade Atualizada', data.message || 'Disponibilidade atualizada!');
         } else {
           this.showAlert('error', 'Erro', data.message || 'Falha ao alterar disponibilidade.');
         }
