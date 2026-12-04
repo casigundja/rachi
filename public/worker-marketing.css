@@ -138,31 +138,43 @@ html.dark .rachi-theme-fab .fab-dark-content {
     transition: transform 0.25s ease, filter 0.25s ease;
 }
 
+#main-site-header .brand-logo-img[src*="/areas/"] {
+    height: 46px !important;
+    max-width: 180px !important;
+}
+
 @media (min-width: 992px) {
     .brand-logo-img {
         height: 42px !important;
         max-width: 210px !important;
     }
+    #main-site-header .brand-logo-img[src*="/areas/"] {
+        height: 52px !important;
+    }
 }
 
 #main-site-header > div,
 .site-header-inner {
-    max-width: 1360px !important;
+    max-width: 1140px !important;
     margin-left: auto !important;
     margin-right: auto !important;
     width: 100% !important;
 }
 
 @media (min-width: 1024px) {
+    #main-site-header .site-header-inner {
+        justify-content: space-between !important;
+        gap: 1rem !important;
+    }
     #main-site-header .header-col-logo {
-        flex: 1 1 0% !important;
+        flex: 0 0 auto !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
-        min-width: 140px !important;
+        min-width: 0 !important;
     }
     #main-site-header .header-col-nav {
-        flex: 0 0 auto !important;
+        flex: 0 1 auto !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -170,11 +182,11 @@ html.dark .rachi-theme-fab .fab-dark-content {
         padding-right: 0.5rem !important;
     }
     #main-site-header .header-col-auth {
-        flex: 1 1 0% !important;
+        flex: 0 0 auto !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-end !important;
-        min-width: 240px !important;
+        min-width: 0 !important;
         gap: 0.6rem !important;
     }
 }

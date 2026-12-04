@@ -10404,6 +10404,16 @@ html.dark .user-menu-badge-inactive {
             }
         }
 
+        #main-site-header .brand-logo-img[src*="/areas/"] {
+            height: 46px !important;
+            max-width: 180px !important;
+        }
+        @media (min-width: 992px) {
+            #main-site-header .brand-logo-img[src*="/areas/"] {
+                height: 52px !important;
+            }
+        }
+
 
         /* Showcase Product Card */
         .showcase-product-card {
