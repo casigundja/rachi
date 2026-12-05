@@ -3038,7 +3038,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-blue-50/70 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="c.cat"></span>
+                    <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="c.cat"></span>
                   </td>
                   <td>
                     <span class="text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="c.prof"></span>
@@ -3050,7 +3050,7 @@ html.dark .panze-hdr-pill {
                     </span>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-bold text-slate-500 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md" x-text="c.dur"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="c.dur"></span>
                   </td>
                   <td>
                     <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="c.preco"></span>
@@ -3493,7 +3493,7 @@ html.dark .panze-hdr-pill {
               <template x-for="r in filteredCapitalRequests" :key="r.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
-                    <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] bg-blue-50/80 dark:bg-blue-950/40 px-2.5 py-1 rounded-lg border border-blue-200/60 dark:border-blue-900/30" x-text="r.protocol"></span>
+                    <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol"></span>
                   </td>
                   <td>
                     <div class="flex items-center gap-2.5">
@@ -4444,7 +4444,7 @@ html.dark .panze-hdr-pill {
                 <template x-for="o in filteredTecOrders" :key="o.id">
                   <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                     <td>
-                      <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] bg-blue-50/80 dark:bg-blue-950/40 px-2 py-0.5 rounded-md border border-blue-200/60 dark:border-blue-900/30" x-text="o.numero"></span>
+                      <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="o.numero"></span>
                     </td>
                     <td>
                       <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm" x-text="o.cliente"></div>
@@ -4548,7 +4548,7 @@ html.dark .panze-hdr-pill {
                 <template x-for="r in filteredTecRequests" :key="r.id">
                   <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                     <td>
-                      <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] bg-blue-50/80 dark:bg-blue-950/40 px-2 py-0.5 rounded-md border border-blue-200/60 dark:border-blue-900/30" x-text="r.protocol || ('#' + r.id)"></span>
+                      <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol || ('#' + r.id)"></span>
                     </td>
                     <td>
                       <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm" x-text="r.cliente"></div>
@@ -4910,7 +4910,7 @@ html.dark .panze-hdr-pill {
               <template x-for="r in filteredPrintQuotes" :key="r.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
-                    <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] bg-blue-50/80 dark:bg-blue-950/40 px-2.5 py-1 rounded-lg border border-blue-200/60 dark:border-blue-900/30" x-text="r.protocol"></span>
+                    <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol"></span>
                   </td>
                   <td>
                     <div class="flex items-center gap-2.5">
@@ -6615,7 +6615,7 @@ html.dark .panze-hdr-pill {
                     <span class="font-bold text-xs text-slate-800 dark:text-slate-200" x-text="s.cliente"></span>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/5" x-text="s.tech"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="s.tech"></span>
                   </td>
                   <td class="text-center">
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/40">
@@ -6848,7 +6848,7 @@ html.dark .panze-hdr-pill {
                     <span class="font-bold text-xs text-slate-800 dark:text-slate-200" x-text="c.cliente"></span>
                   </td>
                   <td>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-blue-50/70 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="c.plataforma"></span>
+                    <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="c.plataforma"></span>
                   </td>
                   <td>
                     <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="c.orcamento"></span>
