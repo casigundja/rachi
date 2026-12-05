@@ -3761,8 +3761,9 @@ html.dark .panze-hdr-pill {
                     <span class="badge2" :class="v.status==='Aberta'?'s-ativo':'s-inativo'" x-text="v.status"></span>
                   </td>
                   <td class="text-right">
-                    <button type="button" @click="showAlert('info', 'Vaga', 'Processo seletivo para ' + v.cargo)" 
-                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
+                    <button type="button" @click="openJobCandidatesModal(v)" 
+                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 hover:border-[#0050f0]/40 text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5">
+                      <i data-lucide="users" class="w-3.5 h-3.5"></i>
                       <span>Candidatos</span>
                     </button>
                   </td>
@@ -5814,6 +5815,120 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
+    <!-- MODAL: CANDIDATOS & TRIAGEM DA VAGA (RACHI HUMAN CAPITAL) -->
+    <div x-show="showJobCandidatesModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
+      <div @click="showJobCandidatesModal = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-3xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden z-10 text-left max-h-[90vh] flex flex-col">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
+
+        <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-slate-100 dark:border-white/10 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center border border-blue-100 dark:border-blue-900/30 shrink-0">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base font-black text-slate-900 dark:text-white truncate" style="font-family:Outfit" x-text="selectedJobForCandidates ? selectedJobForCandidates.cargo : 'Candidatos da Vaga'"></h3>
+              <p class="text-xs text-slate-500 mt-0.5 truncate" x-show="selectedJobForCandidates"
+                 x-text="(selectedJobForCandidates?.empresa || 'RACHI Human Capital') + ' • ' + (selectedJobForCandidates?.local || 'Luanda') + ' • ' + (selectedJobForCandidates?.sal || '')"></p>
+            </div>
+          </div>
+          <button type="button" @click="showJobCandidatesModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Barra de filtros + Adicionar Candidato -->
+        <div class="py-3 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 dark:border-white/10 shrink-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <template x-for="st in ['Todos', 'Inscrito', 'Triagem', 'Entrevista', 'Selecionado', 'Arquivado']" :key="st">
+              <button type="button" @click="jobCandidateStageFilter = st"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer"
+                      :class="jobCandidateStageFilter === st ? 'bg-[#0050f0] text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'"
+                      x-text="st"></button>
+            </template>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" x-model="jobCandidateSearch" placeholder="Buscar candidato..."
+                   class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            <button type="button" @click="showAddJobCandidateForm = !showAddJobCandidateForm"
+                    class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1 shrink-0">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>Adicionar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulário rápido para adicionar candidato -->
+        <form x-show="showAddJobCandidateForm" @submit.prevent="addJobCandidate()" class="mt-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 space-y-2.5 shrink-0">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" x-model="newJobCandidate.nome" placeholder="Nome completo *" class="ia text-xs" required>
+            <input type="text" x-model="newJobCandidate.telefone" placeholder="WhatsApp / Tel" class="ia text-xs">
+            <input type="email" x-model="newJobCandidate.email" placeholder="E-mail" class="ia text-xs">
+            <input type="text" x-model="newJobCandidate.especialidade" placeholder="Especialidade / Perfil" class="ia text-xs">
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" @click="showAddJobCandidateForm = false" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-700 cursor-pointer">Cancelar</button>
+            <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer">Registar na Vaga</button>
+          </div>
+        </form>
+
+        <!-- Lista de candidatos da vaga -->
+        <div class="flex-1 overflow-y-auto py-3 space-y-2">
+          <template x-for="cand in filteredJobCandidates" :key="cand.id">
+            <div class="p-3 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#0050f0]/40 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate" x-text="cand.nome"></span>
+                  <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8] truncate" x-show="cand.especialidade" x-text="cand.especialidade"></span>
+                </div>
+                <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
+                  <span x-show="cand.telefone" x-text="cand.telefone"></span>
+                  <span x-show="cand.email" x-text="cand.email"></span>
+                  <span x-show="cand.data" x-text="'Inscrito em ' + cand.data"></span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <select x-model="cand.stage" @change="showAlert('success', 'Etapa Atualizada', cand.nome + ' movido para ' + cand.stage)"
+                        class="px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0050f0]">
+                  <option value="Inscrito">Inscrito</option>
+                  <option value="Triagem">Triagem</option>
+                  <option value="Entrevista">Entrevista</option>
+                  <option value="Selecionado">Selecionado</option>
+                  <option value="Arquivado">Arquivado</option>
+                </select>
+                <button type="button" @click="openJobCandidateWhatsApp(cand, selectedJobForCandidates)"
+                        class="px-2.5 py-1 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] dark:text-[#25D366] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                        title="Contactar via WhatsApp">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  <span>WhatsApp</span>
+                </button>
+              </div>
+            </div>
+          </template>
+
+          <div x-show="filteredJobCandidates.length === 0" class="text-center py-10">
+            <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto mb-2.5 border border-blue-100 dark:border-blue-900/30">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Nenhum candidato listado nesta etapa</p>
+            <p class="text-[11px] text-slate-500 mt-1">Clique em <strong>+ Adicionar</strong> acima para registar ou vincular candidatos a esta vaga.</p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+          <button type="button" @click="showJobCandidatesModal = false; setPage('rh-candidatos')"
+                  class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer inline-flex items-center gap-1">
+            <span>Abrir Banco de Talentos Completo</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" @click="showJobCandidatesModal = false"
+                  class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- MODAL 11: ADICIONAR PRODUTO TEC (ESTÚDIO COM LIVE STORE PREVIEW & PRESETS 1-CLIQUE) -->
     <div x-show="showCreateProductModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 lg:p-6" role="dialog" aria-modal="true">
       <div @click="showCreateProductModal = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
@@ -7814,6 +7929,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     newOrder: { business_unit_id: 1, title: '', customer_name: '', customer_email: '', customer_phone: '', priority: 'normal', description: '', isSubmitting: false },
     showCreateJobModal: false,
     newJob: { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false },
+    showJobCandidatesModal: false,
+    selectedJobForCandidates: null,
+    jobCandidateStageFilter: 'Todos',
+    jobCandidateSearch: '',
+    showAddJobCandidateForm: false,
+    newJobCandidate: { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' },
     showCreateProductModal: false,
     editingProductId: null,
     editingCourseId: null,
@@ -9643,6 +9764,65 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.newJob = { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false };
       this.showCreateJobModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openJobCandidatesModal(job) {
+      if (!job) return;
+      if (!Array.isArray(job._candidates)) {
+        job._candidates = [];
+      }
+      this.selectedJobForCandidates = job;
+      this.jobCandidateStageFilter = 'Todos';
+      this.jobCandidateSearch = '';
+      this.showAddJobCandidateForm = false;
+      this.newJobCandidate = { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' };
+      this.showJobCandidatesModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    get filteredJobCandidates() {
+      const list = (this.selectedJobForCandidates && Array.isArray(this.selectedJobForCandidates._candidates))
+        ? this.selectedJobForCandidates._candidates
+        : [];
+      const q = (this.jobCandidateSearch || '').trim().toLowerCase();
+      return list.filter(c => {
+        if (this.jobCandidateStageFilter !== 'Todos' && c.stage !== this.jobCandidateStageFilter) return false;
+        if (q && !`${c.nome || ''} ${c.email || ''} ${c.telefone || ''} ${c.especialidade || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    },
+
+    addJobCandidate() {
+      const job = this.selectedJobForCandidates;
+      const nome = (this.newJobCandidate.nome || '').trim();
+      if (!job || !nome) return;
+      if (!Array.isArray(job._candidates)) job._candidates = [];
+      const now = new Date();
+      job._candidates.unshift({
+        id: Date.now(),
+        nome,
+        email: (this.newJobCandidate.email || '').trim(),
+        telefone: (this.newJobCandidate.telefone || '').trim(),
+        especialidade: (this.newJobCandidate.especialidade || '').trim(),
+        stage: this.newJobCandidate.stage || 'Inscrito',
+        data: now.toLocaleDateString('pt-AO')
+      });
+      job.cands = Math.max(Number(job.cands || 0), job._candidates.length);
+      this.newJobCandidate = { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' };
+      this.showAddJobCandidateForm = false;
+      this.showAlert('success', 'Candidato Registado', nome + ' foi adicionado à vaga ' + job.cargo + '.');
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openJobCandidateWhatsApp(cand, job) {
+      const digits = String((cand && cand.telefone) || '').replace(/\D/g, '');
+      if (digits.length < 9) {
+        this.showAlert('warning', 'Sem Telefone', 'Este candidato não possui número de WhatsApp válido registado.');
+        return;
+      }
+      const full = digits.startsWith('244') ? digits : '244' + digits;
+      const msg = 'Olá ' + (cand.nome || '') + '! Entramos em contacto pela RACHI Human Capital sobre a oportunidade: ' + ((job && job.cargo) || 'Processo Seletivo') + '.';
+      window.open('https://wa.me/' + full + '?text=' + encodeURIComponent(msg), '_blank');
     },
 
     async submitCreateJob() {
