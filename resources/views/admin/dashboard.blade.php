@@ -471,29 +471,28 @@ html.dark .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.08); }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
+  padding: 0;
+  font-size: 12px;
   font-weight: 700;
 }
-.s-novo { background: rgba(99, 102, 241, 0.12); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.25); }
-html.dark .s-novo { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border-color: rgba(99, 102, 241, 0.35); }
-.s-analise { background: rgba(245, 168, 0, 0.14); color: #b45309; border: 1px solid rgba(245, 168, 0, 0.28); }
-html.dark .s-analise { background: rgba(245, 168, 0, 0.18); color: #fcd34d; border-color: rgba(245, 168, 0, 0.35); }
-.s-exec { background: rgba(0, 80, 240, 0.12); color: #0050f0; border: 1px solid rgba(0, 80, 240, 0.25); }
-html.dark .s-exec { background: rgba(0, 80, 240, 0.24); color: #38bdf8; border-color: rgba(0, 163, 224, 0.4); }
-.s-done { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.25); }
-html.dark .s-done { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
-.s-cancel { background: rgba(239, 68, 68, 0.12); color: #b91c1c; border: 1px solid rgba(239, 68, 68, 0.25); }
-html.dark .s-cancel { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
-.s-wait { background: rgba(249, 115, 22, 0.14); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.28); }
-html.dark .s-wait { background: rgba(249, 115, 22, 0.18); color: #fdba74; border-color: rgba(249, 115, 22, 0.35); }
-.s-ativo { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.25); }
-html.dark .s-ativo { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
-.s-inativo { background: rgba(100, 116, 139, 0.12); color: #64748b; border: 1px solid rgba(100, 116, 139, 0.25); }
-html.dark .s-inativo { background: rgba(100, 116, 139, 0.2); color: #94a3b8; border-color: rgba(100, 116, 139, 0.35); }
-.s-block { background: rgba(239, 68, 68, 0.12); color: #b91c1c; border: 1px solid rgba(239, 68, 68, 0.25); }
-html.dark .s-block { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+.s-novo { color: #6366f1; }
+html.dark .s-novo { color: #a5b4fc; }
+.s-analise { color: #b45309; }
+html.dark .s-analise { color: #fcd34d; }
+.s-exec { color: #0050f0; }
+html.dark .s-exec { color: #38bdf8; }
+.s-done { color: #047857; }
+html.dark .s-done { color: #34d399; }
+.s-cancel { color: #b91c1c; }
+html.dark .s-cancel { color: #fca5a5; }
+.s-wait { color: #c2410c; }
+html.dark .s-wait { color: #fdba74; }
+.s-ativo { color: #047857; }
+html.dark .s-ativo { color: #34d399; }
+.s-inativo { color: #64748b; }
+html.dark .s-inativo { color: #94a3b8; }
+.s-block { color: #b91c1c; }
+html.dark .s-block { color: #fca5a5; }
 
 .pb { background: rgba(100, 116, 139, 0.16); border-radius: 999px; height: 8px; overflow: hidden; }
 .pbf { height: 100%; border-radius: 999px; }
@@ -3044,7 +3043,7 @@ html.dark .panze-hdr-pill {
                     <span class="text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="c.prof"></span>
                   </td>
                   <td>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
                       <i data-lucide="users" class="w-3 h-3 text-[#0050f0]"></i>
                       <span x-text="c.alunos + ' alunos'"></span>
                     </span>
@@ -3193,15 +3192,15 @@ html.dark .panze-hdr-pill {
 
                   <!-- Status -->
                   <td>
-                    <span x-show="item.status === 'pending'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                    <span x-show="item.status === 'pending'" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                       <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
                       Pendente
                     </span>
-                    <span x-show="item.status === 'active'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                    <span x-show="item.status === 'active'" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <i data-lucide="check" class="w-3 h-3"></i>
                       Aluno Ativo
                     </span>
-                    <span x-show="item.status === 'cancelled'" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+                    <span x-show="item.status === 'cancelled'" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-400">
                       Cancelado
                     </span>
                   </td>
@@ -3643,7 +3642,7 @@ html.dark .panze-hdr-pill {
                     <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="v.sal"></span>
                   </td>
                   <td>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
                       <i data-lucide="users" class="w-3 h-3 text-[#0050f0]"></i>
                       <span x-text="v.cands + ' inscritos'"></span>
                     </span>
@@ -3753,7 +3752,7 @@ html.dark .panze-hdr-pill {
                     <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md" x-text="g.tam"></span>
                   </td>
                   <td>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
                       <span x-text="g.qtm + ' un.'"></span>
                     </span>
                   </td>
