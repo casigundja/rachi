@@ -4915,8 +4915,7 @@ html.dark .panze-hdr-pill {
     </section>
 
     <!-- RH CANDIDATOS / BANCO DE TALENTOS -->
-    <!-- RH CANDIDATOS -->
-    <section x-show="currentPage==='rh-candidatos'" x-cloak class="space-y-5">
+    <section x-show="currentPage==='rh-candidatos'" x-cloak class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
@@ -4927,32 +4926,162 @@ html.dark .panze-hdr-pill {
             <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Perfis qualificados, banco curricular e candidatos a oportunidades corporativas.</p>
           </div>
         </div>
-        <button type="button" @click="openCreateUserModalWithRole('customer')" class="bap cursor-pointer text-xs sm:text-sm">
+        <button type="button" @click="showAddTalentForm = !showAddTalentForm" class="bap cursor-pointer text-xs sm:text-sm shrink-0">
           <i data-lucide="user-plus" class="w-4 h-4"></i>
           <span>Adicionar Candidato</span>
         </button>
       </div>
 
+      <!-- KPIs do Banco de Talentos -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Total no Banco</div>
+            <div class="text-xl font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="talentBank.length + ' perfis'"></div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Em Processo Ativo</div>
+            <div class="text-xl font-black text-[#0050f0] dark:text-[#38bdf8] mt-0.5" style="font-family:Outfit"
+                 x-text="talentBank.filter(t => ['Inscrito','Triagem','Entrevista'].includes(t.stage)).length + ' em avaliação'"></div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-[#00a3e0]/15 text-[#00a3e0] flex items-center justify-center">
+            <i data-lucide="user-check" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Selecionados</div>
+            <div class="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5" style="font-family:Outfit"
+                 x-text="talentBank.filter(t => t.stage === 'Selecionado').length + ' aprovados'"></div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário para Adicionar Candidato ao Banco -->
+      <form x-show="showAddTalentForm" x-cloak @submit.prevent="addTalentToBank()"
+            class="rounded-2xl bg-white dark:bg-[#0c1527] border border-[#0050f0]/30 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Registar Novo Talento</h3>
+          <button type="button" @click="showAddTalentForm = false" class="text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer">Fechar</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" x-model="newTalent.nome" placeholder="Nome completo *" class="ia text-xs" required>
+          <input type="text" x-model="newTalent.especialidade" placeholder="Área de Especialidade (ex: Contabilidade, TI)" class="ia text-xs">
+          <select x-model="newTalent.nivel" class="ia text-xs">
+            <option value="Júnior">Nível: Júnior</option>
+            <option value="Pleno">Nível: Pleno</option>
+            <option value="Sénior">Nível: Sénior</option>
+            <option value="Executivo">Nível: Executivo</option>
+          </select>
+          <input type="text" x-model="newTalent.telefone" placeholder="WhatsApp / Telefone" class="ia text-xs">
+          <input type="email" x-model="newTalent.email" placeholder="E-mail" class="ia text-xs">
+          <select x-model="newTalent.job_id" class="ia text-xs">
+            <option value="">Sem vaga vinculada (Banco Geral)</option>
+            <template x-for="j in rhJobs" :key="j.id">
+              <option :value="j.id" x-text="j.cargo"></option>
+            </template>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" @click="showAddTalentForm = false" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer">Guardar no Banco</button>
+        </div>
+      </form>
+
+      <!-- Filtros & Tabela -->
       <div class="sc2 p-0 overflow-hidden">
-        <div class="overflow-x-auto min-h-[280px]">
+        <div class="p-3.5 sm:p-4 border-b border-slate-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <template x-for="st in ['Todos', 'Disponível', 'Inscrito', 'Triagem', 'Entrevista', 'Selecionado', 'Arquivado']" :key="st">
+              <button type="button" @click="talentStageFilter = st"
+                      class="px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer"
+                      :class="talentStageFilter === st ? 'bg-[#0050f0] text-white shadow-2xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'"
+                      x-text="st"></button>
+            </template>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="talentSearch" placeholder="Buscar por nome, área ou contacto..."
+                   class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto min-h-[260px]">
           <table class="at">
             <thead>
               <tr>
                 <th>Candidato / Perfil</th>
-                <th>Área de Especialidade</th>
+                <th>Área &amp; Vaga Associada</th>
                 <th>Nível de Carreira</th>
                 <th>Contacto</th>
-                <th class="text-center">Estado</th>
+                <th>Estado</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td colspan="5" class="text-center py-12">
+              <template x-for="t in filteredTalentBank" :key="t.id">
+                <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-xl bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[11px] font-black shrink-0"
+                           x-text="(t.nome || 'C').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase()"></div>
+                      <div class="min-w-0">
+                        <div class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate" x-text="t.nome"></div>
+                        <div class="text-[11px] text-slate-400 truncate" x-text="t.email || 'Sem e-mail'"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="text-xs font-semibold text-slate-800 dark:text-slate-200" x-text="t.especialidade || 'Geral'"></div>
+                    <div class="text-[11px] text-[#0050f0] dark:text-[#38bdf8] truncate max-w-[220px]" x-text="getJobTitleById(t.job_id) || 'Banco Geral'"></div>
+                  </td>
+                  <td>
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="t.nivel || 'Pleno'"></span>
+                  </td>
+                  <td class="whitespace-nowrap">
+                    <span class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="t.telefone || '—'"></span>
+                  </td>
+                  <td>
+                    <select x-model="t.stage" @change="saveTalentBank(); showAlert('success', 'Estado Atualizado', t.nome + ' agora está como ' + t.stage)"
+                            class="px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0050f0]">
+                      <option value="Disponível">Disponível</option>
+                      <option value="Inscrito">Inscrito</option>
+                      <option value="Triagem">Triagem</option>
+                      <option value="Entrevista">Entrevista</option>
+                      <option value="Selecionado">Selecionado</option>
+                      <option value="Arquivado">Arquivado</option>
+                    </select>
+                  </td>
+                  <td class="text-right whitespace-nowrap">
+                    <div class="inline-flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openJobCandidateWhatsApp(t, { cargo: getJobTitleById(t.job_id) || 'Banco de Talentos RACHI' })"
+                              class="px-2.5 py-1 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] dark:text-[#25D366] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>WhatsApp</span>
+                      </button>
+                      <button type="button" @click="removeTalentFromBank(t.id)"
+                              class="p-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer" title="Remover do Banco">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="filteredTalentBank.length === 0">
+                <td colspan="6" class="text-center py-12">
                   <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto mb-3 border border-blue-100 dark:border-blue-900/30">
                     <i data-lucide="users" class="w-6 h-6"></i>
                   </div>
                   <h4 class="text-sm font-bold text-slate-900 dark:text-white">Nenhum candidato registado no Banco de Talentos</h4>
-                  <p class="text-xs text-slate-500 mt-1">Os profissionais inscritos nos processos seletivos da RACHI serão exibidos aqui.</p>
+                  <p class="text-xs text-slate-500 mt-1">Clique em <strong>+ Adicionar Candidato</strong> para registar talentos ou vincule-os através das vagas.</p>
                 </td>
               </tr>
             </tbody>
@@ -5889,9 +6018,17 @@ html.dark .panze-hdr-pill {
                       x-text="st"></button>
             </template>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <input type="text" x-model="jobCandidateSearch" placeholder="Buscar candidato..."
                    class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            <select @change="if($event.target.value){ linkExistingTalentToJob($event.target.value); $event.target.value=''; }"
+                    x-show="unlinkedTalentBankForJob.length > 0"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0050f0]">
+              <option value="">+ Vincular do Banco...</option>
+              <template x-for="ut in unlinkedTalentBankForJob" :key="ut.id">
+                <option :value="ut.id" x-text="ut.nome + (ut.especialidade ? ' (' + ut.especialidade + ')' : '')"></option>
+              </template>
+            </select>
             <button type="button" @click="showAddJobCandidateForm = !showAddJobCandidateForm"
                     class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1 shrink-0">
               <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
@@ -5918,19 +6055,23 @@ html.dark .panze-hdr-pill {
         <div class="flex-1 overflow-y-auto py-3 space-y-2">
           <template x-for="cand in filteredJobCandidates" :key="cand.id">
             <div class="p-3 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#0050f0]/40 transition">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate" x-text="cand.nome"></span>
-                  <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8] truncate" x-show="cand.especialidade" x-text="cand.especialidade"></span>
-                </div>
-                <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
-                  <span x-show="cand.telefone" x-text="cand.telefone"></span>
-                  <span x-show="cand.email" x-text="cand.email"></span>
-                  <span x-show="cand.data" x-text="'Inscrito em ' + cand.data"></span>
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[11px] font-black shrink-0"
+                     x-text="(cand.nome || 'C').split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase()"></div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white truncate" x-text="cand.nome"></span>
+                    <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8] truncate" x-show="cand.especialidade" x-text="cand.especialidade"></span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
+                    <span x-show="cand.telefone" x-text="cand.telefone"></span>
+                    <span x-show="cand.email" x-text="cand.email"></span>
+                    <span x-show="cand.data" x-text="'Inscrito em ' + cand.data"></span>
+                  </div>
                 </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <select x-model="cand.stage" @change="showAlert('success', 'Etapa Atualizada', cand.nome + ' movido para ' + cand.stage)"
+                <select x-model="cand.stage" @change="saveTalentBank(); showAlert('success', 'Etapa Atualizada', cand.nome + ' movido para ' + cand.stage)"
                         class="px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-[#0050f0]">
                   <option value="Inscrito">Inscrito</option>
                   <option value="Triagem">Triagem</option>
@@ -5943,6 +6084,11 @@ html.dark .panze-hdr-pill {
                         title="Contactar via WhatsApp">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                   <span>WhatsApp</span>
+                </button>
+                <button type="button" @click="unlinkTalentFromJob(cand.id)"
+                        class="p-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-400 hover:text-rose-600 hover:border-rose-200 transition cursor-pointer"
+                        title="Desvincular da vaga">
+                  <i data-lucide="unlink" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
             </div>
@@ -7868,61 +8014,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.messengerStats.today++;
       if (this.messengerStats[channel] !== undefined) this.messengerStats[channel]++;
       this.playAdminAudioChime('incoming');
-      this.showAlert('info', 'Nova Conversa Ao Vivo', `Nova conversa iniciada por ${name} via ${channel.toUpperCase()}.`);
-
-      // A IA responde automaticamente após 1.5s
-      setTimeout(() => {
-        const replyTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        conv.messages.push({
-          sender: 'bot',
-          text: `Olá ${name.split(' ')[0]}! Prazer em atendê-lo(a). A RACHI possui soluções completas e modulares para a sua empresa. Como se trata de um projeto que envolve personalização e prazos executivos, gostaria de falar diretamente com um consultor humano para receber a proposta formal?`,
-          time: replyTime
-        });
-        conv.lastTime = replyTime;
-        this.playAdminAudioChime('incoming');
-        this.$nextTick(() => {
-          const chatBox = document.getElementById('chatMessagesScroll');
-          if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-          if (window.lucide) lucide.createIcons();
-        });
-
-        // Cliente pede humano após mais 2.5s -> dispara transbordo
-        setTimeout(() => {
-          const handoffTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          conv.messages.push({
-            sender: 'customer',
-            text: 'Sim, por favor! Gostaria de falar com o consultor humano agora para fecharmos a proposta.',
-            time: handoffTime
-          });
-          conv.messages.push({
-            sender: 'system',
-            text: '🚨 [Sistema]: Transbordo para Humano acionado! O cliente solicitou atendimento humano. Clique em "Assumir Atendimento" acima para responder ao vivo.',
-            time: handoffTime
-          });
-          conv.aiMode = 'waiting_human';
-          conv.handoffReason = 'Cliente solicitou falar com consultor humano';
-          conv.lastTime = handoffTime;
-          this.playAdminAudioChime('alert');
-          this.showAlert('warning', '🚨 Transbordo Acionado!', `${name} está aguardando você assumir o atendimento!`);
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }, 2800);
-      }, 1600);
-    },
-    simulateIncomingMessage() {
-      const conv = this.activeConversation;
-      if (!conv) return;
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'customer',
-        text: 'Entendido! Obrigado pela rápida resposta da equipe RACHI.',
-        time: time
-      });
-      conv.lastTime = time;
       this.$nextTick(() => {
         const chatBox = document.getElementById('chatMessagesScroll');
         if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
@@ -7932,7 +8023,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     sidebarCollapsed: false,
     mobileMenuOpen: false,
     selectedRequest: null,
-    // Tema padrão é 'light' (Branco/Claro elegante)
     theme: localStorage.getItem('rachi_admin_theme') || 'light',
     openMenus: { academy: false, loja: false, rh: false, grafica: false },
     adminUser: {
@@ -7977,6 +8067,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     jobCandidateSearch: '',
     showAddJobCandidateForm: false,
     newJobCandidate: { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' },
+    talentBank: (() => { try { return JSON.parse(localStorage.getItem('rachi_talent_bank_v1') || '[]') || []; } catch (_) { return []; } })(),
+    showAddTalentForm: false,
+    talentSearch: '',
+    talentStageFilter: 'Todos',
+    newTalent: { nome: '', email: '', telefone: '', especialidade: '', nivel: 'Pleno', job_id: '', stage: 'Disponível' },
     showCreateProductModal: false,
     editingProductId: null,
     editingCourseId: null,
@@ -9808,11 +9903,60 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    saveTalentBank() {
+      try { localStorage.setItem('rachi_talent_bank_v1', JSON.stringify(this.talentBank || [])); } catch (_) {}
+    },
+
+    getJobTitleById(jobId) {
+      if (!jobId) return '';
+      const found = (this.rhJobs || []).find(j => String(j.id) === String(jobId));
+      return found ? found.cargo : '';
+    },
+
+    get filteredTalentBank() {
+      const q = (this.talentSearch || '').trim().toLowerCase();
+      return (this.talentBank || []).filter(t => {
+        if (this.talentStageFilter !== 'Todos' && t.stage !== this.talentStageFilter) return false;
+        if (q && !`${t.nome || ''} ${t.email || ''} ${t.telefone || ''} ${t.especialidade || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    },
+
+    addTalentToBank() {
+      const nome = (this.newTalent.nome || '').trim();
+      if (!nome) return;
+      const now = new Date();
+      const item = {
+        id: Date.now(),
+        nome,
+        email: (this.newTalent.email || '').trim(),
+        telefone: (this.newTalent.telefone || '').trim(),
+        especialidade: (this.newTalent.especialidade || '').trim(),
+        nivel: this.newTalent.nivel || 'Pleno',
+        job_id: this.newTalent.job_id ? Number(this.newTalent.job_id) : null,
+        stage: this.newTalent.job_id ? 'Inscrito' : (this.newTalent.stage || 'Disponível'),
+        data: now.toLocaleDateString('pt-AO')
+      };
+      this.talentBank.unshift(item);
+      if (item.job_id) {
+        const job = (this.rhJobs || []).find(j => String(j.id) === String(item.job_id));
+        if (job) job.cands = Math.max(Number(job.cands || 0), this.talentBank.filter(t => String(t.job_id) === String(job.id)).length);
+      }
+      this.saveTalentBank();
+      this.newTalent = { nome: '', email: '', telefone: '', especialidade: '', nivel: 'Pleno', job_id: '', stage: 'Disponível' };
+      this.showAddTalentForm = false;
+      this.showAlert('success', 'Talento Registado', nome + ' foi adicionado ao Banco de Talentos.');
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    removeTalentFromBank(id) {
+      this.talentBank = (this.talentBank || []).filter(t => t.id !== id);
+      this.saveTalentBank();
+      this.showAlert('info', 'Talento Removido', 'O registo foi removido do Banco de Talentos.');
+    },
+
     openJobCandidatesModal(job) {
       if (!job) return;
-      if (!Array.isArray(job._candidates)) {
-        job._candidates = [];
-      }
       this.selectedJobForCandidates = job;
       this.jobCandidateStageFilter = 'Todos';
       this.jobCandidateSearch = '';
@@ -9822,10 +9966,36 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    get unlinkedTalentBankForJob() {
+      const job = this.selectedJobForCandidates;
+      if (!job) return [];
+      return (this.talentBank || []).filter(t => String(t.job_id || '') !== String(job.id));
+    },
+
+    linkExistingTalentToJob(talentId) {
+      const job = this.selectedJobForCandidates;
+      const t = (this.talentBank || []).find(x => String(x.id) === String(talentId));
+      if (!job || !t) return;
+      t.job_id = job.id;
+      if (!t.stage || t.stage === 'Disponível') t.stage = 'Inscrito';
+      job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
+      this.saveTalentBank();
+      this.showAlert('success', 'Talento Vinculado', t.nome + ' foi associado à vaga ' + job.cargo + '.');
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    unlinkTalentFromJob(talentId) {
+      const t = (this.talentBank || []).find(x => String(x.id) === String(talentId));
+      if (!t) return;
+      t.job_id = null;
+      this.saveTalentBank();
+      this.showAlert('info', 'Desvinculado', t.nome + ' permanece no Banco de Talentos Geral.');
+    },
+
     get filteredJobCandidates() {
-      const list = (this.selectedJobForCandidates && Array.isArray(this.selectedJobForCandidates._candidates))
-        ? this.selectedJobForCandidates._candidates
-        : [];
+      const job = this.selectedJobForCandidates;
+      if (!job) return [];
+      const list = (this.talentBank || []).filter(t => String(t.job_id || '') === String(job.id));
       const q = (this.jobCandidateSearch || '').trim().toLowerCase();
       return list.filter(c => {
         if (this.jobCandidateStageFilter !== 'Todos' && c.stage !== this.jobCandidateStageFilter) return false;
@@ -9838,21 +10008,23 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       const job = this.selectedJobForCandidates;
       const nome = (this.newJobCandidate.nome || '').trim();
       if (!job || !nome) return;
-      if (!Array.isArray(job._candidates)) job._candidates = [];
       const now = new Date();
-      job._candidates.unshift({
+      this.talentBank.unshift({
         id: Date.now(),
         nome,
         email: (this.newJobCandidate.email || '').trim(),
         telefone: (this.newJobCandidate.telefone || '').trim(),
         especialidade: (this.newJobCandidate.especialidade || '').trim(),
+        nivel: 'Pleno',
+        job_id: job.id,
         stage: this.newJobCandidate.stage || 'Inscrito',
         data: now.toLocaleDateString('pt-AO')
       });
-      job.cands = Math.max(Number(job.cands || 0), job._candidates.length);
+      job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
+      this.saveTalentBank();
       this.newJobCandidate = { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' };
       this.showAddJobCandidateForm = false;
-      this.showAlert('success', 'Candidato Registado', nome + ' foi adicionado à vaga ' + job.cargo + '.');
+      this.showAlert('success', 'Candidato Registado', nome + ' foi adicionado à vaga ' + job.cargo + ' e ao Banco de Talentos.');
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
