@@ -1290,10 +1290,65 @@ html.dark .panze-hdr-pill {
         <button type="button" @click="setPage('solicitacoes')" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer" title="Solicitações">
           <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
         </button>
-        <button type="button" @click="setPage('notificacoes')" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition relative cursor-pointer" title="Notificações">
-          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
-          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#f5a800] rounded-full"></span>
-        </button>
+        <div class="relative" @click.outside="notifDropdownOpen = false">
+          <button type="button" @click="notifDropdownOpen = !notifDropdownOpen; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
+                  class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition relative cursor-pointer"
+                  :class="notifDropdownOpen ? 'bg-white dark:bg-white/10 text-[#0050f0] dark:text-[#38bdf8]' : ''"
+                  title="Notificações">
+            <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+            <span x-show="(notifs || []).some(n => !n.lida)" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#f5a800] rounded-full"></span>
+          </button>
+
+          <!-- POPOVER DE NOTIFICAÇÕES (SEM SAIR DA PÁGINA) -->
+          <div x-show="notifDropdownOpen" x-cloak x-transition.origin.top.right
+               class="absolute right-0 mt-2.5 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 shadow-2xl overflow-hidden z-50 text-left">
+            <div class="px-4 py-3 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black text-slate-900 dark:text-white" style="font-family:Outfit">Notificações</span>
+                <span class="text-[10px] font-bold text-[#0050f0] dark:text-[#38bdf8]"
+                      x-show="(notifs || []).filter(n => !n.lida).length > 0"
+                      x-text="(notifs || []).filter(n => !n.lida).length + ' nova(s)'"></span>
+              </div>
+              <button type="button" @click="(notifs || []).forEach(n => n.lida = true)"
+                      x-show="(notifs || []).some(n => !n.lida)"
+                      class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+                Marcar todas lidas
+              </button>
+            </div>
+
+            <div class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="(n, idx) in (notifs || [])" :key="idx">
+                <div @click="n.lida = true"
+                     class="px-4 py-3 flex items-start gap-3 transition cursor-pointer hover:bg-slate-50/80 dark:hover:bg-white/[0.03]"
+                     :class="n.lida ? 'opacity-60' : 'bg-blue-50/30 dark:bg-[#0050f0]/5'">
+                  <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-sm shrink-0 mt-0.5" x-text="n.icon"></div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="n.titulo"></span>
+                      <span x-show="!n.lida" class="w-1.5 h-1.5 rounded-full bg-[#0050f0] shrink-0"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug" x-text="n.msg"></p>
+                    <div class="text-[10px] text-slate-400 font-medium mt-1" x-text="n.data"></div>
+                  </div>
+                </div>
+              </template>
+              <div x-show="!notifs || notifs.length === 0" class="px-4 py-8 text-center text-xs text-slate-400">
+                Sem notificações no momento.
+              </div>
+            </div>
+
+            <div class="px-4 py-2.5 bg-slate-50/70 dark:bg-white/[0.02] border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+              <button type="button" @click="notifs = (notifs || []).filter(n => !n.lida)"
+                      class="text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 cursor-pointer">
+                Limpar lidas
+              </button>
+              <button type="button" @click="notifDropdownOpen = false"
+                      class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
         <button type="button" @click="toggleTheme()" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 transition cursor-pointer" title="Alternar Tema">
           <i data-lucide="sun" class="w-3.5 h-3.5 text-[#f5a800]" x-show="theme==='dark'"></i>
           <i data-lucide="moon" class="w-3.5 h-3.5 text-[#0050f0]" x-show="theme==='light'"></i>
@@ -7728,7 +7783,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           });
         }
       } else if (data.type === 'bot_transbordo') {
-... [truncated for diff preview]
         const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
         if (conv) {
           if (data.replyText) {
@@ -8015,6 +8069,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       });
     },
     sidebarCollapsed: false,
+    notifDropdownOpen: false,
     mobileMenuOpen: false,
     selectedRequest: null,
     theme: localStorage.getItem('rachi_admin_theme') || 'light',
