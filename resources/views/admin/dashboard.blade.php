@@ -1239,88 +1239,87 @@ html.dark .panze-hdr-pill {
 
 <!-- MAIN CONTENT -->
 <div id="admin-main" :class="{'sc': sidebarCollapsed}">
-  <header id="admin-header" class="px-5 py-3.5 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-4 flex-wrap">
-    <div class="flex items-center gap-3">
-      <button @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-400 cursor-pointer">
+  <header id="admin-header" class="px-5 py-3 border-b border-slate-100 dark:border-white/5 flex items-center justify-between gap-3 flex-wrap">
+    <div class="flex items-center gap-3 min-w-0">
+      <button type="button" @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-400 cursor-pointer shrink-0">
         <i data-lucide="menu" class="w-5 h-5"></i>
       </button>
 
-      <div>
-        <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight" style="font-family:Outfit">
-          Bom dia, <span x-text="adminUser.nome.split(' ')[0] || 'John'">John</span>
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight truncate" style="font-family:Outfit">
+          <span x-text="(new Date().getHours() < 12 ? 'Bom dia' : (new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite')) + ', ' + (adminUser.nome && adminUser.nome.startsWith('Super Administrador') ? 'Administrador' : ((adminUser.nome || 'Administrador').split(' ')[0]))">Bom dia, Administrador</span>
         </h1>
-        <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-          Aqui estão as atualizações mais recentes do sistema
+        <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">
+          Aqui estão as atualizações mais recentes do ecossistema RACHI
         </p>
       </div>
     </div>
 
-    <!-- HORIZONTAL COMPACT CARDS & PILLS (MODELO REFERENCIA) -->
-    <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-      <!-- Botão Voltar ao Site (Pílula Elegante no Header) -->
+    <!-- BARRA DE AÇÕES EXECUTIVAS DO HEADER -->
+    <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+      <!-- Botão Voltar ao Site -->
       <a href="/" 
-         class="panze-hdr-pill !no-underline hover:border-blue-300 dark:hover:border-blue-500/40 hover:bg-blue-50/60 dark:hover:bg-blue-500/10 text-blue-700 dark:text-blue-300 transition group shadow-2xs" 
+         class="panze-hdr-pill !no-underline hover:border-[#0050f0]/40 hover:bg-blue-50/60 dark:hover:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] transition group shadow-2xs" 
          title="Voltar ao Site Principal da RACHI">
-        <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 group-hover:-translate-x-0.5 transition-transform"></i>
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"></i>
         <span class="text-[11px] font-bold">Voltar ao Site</span>
-        <i data-lucide="external-link" class="w-3 h-3 opacity-60 text-blue-600 dark:text-blue-400"></i>
+        <i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>
       </a>
 
-      <!-- 1. Cron run / Sincronização -->
-      <div class="panze-hdr-pill cursor-pointer hover:border-slate-300 dark:hover:border-white/20" @click="refreshSync()" title="Executar sincronização">
-        <button class="w-6 h-6 rounded-full bg-slate-50 dark:bg-white/5 flex items-center justify-center text-slate-500 hover:text-purple-600 transition" :class="isSyncing ? 'animate-spin text-purple-600' : ''">
+      <!-- 1. Sincronização -->
+      <div class="panze-hdr-pill cursor-pointer hover:border-[#0050f0]/30 transition" @click="refreshSync()" title="Executar sincronização">
+        <button type="button" class="w-6 h-6 rounded-full bg-slate-50 dark:bg-white/5 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition" :class="isSyncing ? 'animate-spin text-[#0050f0]' : ''">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
         </button>
         <div class="leading-none text-left">
-          <div class="text-[11px] font-bold text-slate-900 dark:text-white">Cron run</div>
-          <div class="text-[9.5px] text-slate-400 mt-0.5" x-text="syncTimeText">Just now •</div>
+          <div class="text-[11px] font-bold text-slate-900 dark:text-white">Sincronizado</div>
+          <div class="text-[9.5px] text-slate-400 mt-0.5" x-text="syncTimeText === 'Just now •' ? 'Agora mesmo' : syncTimeText">Agora mesmo</div>
         </div>
       </div>
 
-      <!-- 2. Sort By / Período -->
+      <!-- 2. Período -->
       <div class="panze-hdr-pill cursor-pointer">
         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-400"></i>
         <div class="text-[11px] leading-none">
-          <span class="text-slate-400 text-[10px]">Sort By</span>
-          <select aria-label="Filtrar período" class="bg-transparent border-0 text-[11px] font-bold text-slate-800 dark:text-white focus:outline-none cursor-pointer block p-0">
-            <option value="all">All-Time</option>
-            <option value="30">Últimos 30 dias</option>
-            <option value="7">Últimos 7 dias</option>
+          <span class="text-slate-400 text-[10px]">Período</span>
+          <select aria-label="Filtrar período" x-model="overviewPeriod" class="bg-transparent border-0 text-[11px] font-bold text-slate-800 dark:text-white focus:outline-none cursor-pointer block p-0">
+            <option value="all">Todo o período</option>
+            <option value="30d">Últimos 30 dias</option>
+            <option value="7d">Últimos 7 dias</option>
           </select>
         </div>
       </div>
 
-      <!-- 3. Quick Action Icons -->
-      <div class="panze-hdr-pill !py-1.5 !px-2.5 gap-2">
-        <button @click="setPage('relatorios')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-slate-800 transition" title="Histórico">
+      <!-- 3. Atalhos Rápidos -->
+      <div class="panze-hdr-pill !py-1.5 !px-2 gap-1.5">
+        <button type="button" @click="setPage('relatorios')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer" title="Relatórios">
           <i data-lucide="clock" class="w-3.5 h-3.5"></i>
         </button>
-        <button @click="setPage('solicitacoes')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-slate-800 transition" title="Tarefas e Pedidos">
+        <button type="button" @click="setPage('solicitacoes')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer" title="Solicitações">
           <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
         </button>
-        <button @click="setPage('servicos')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-slate-800 transition" title="Serviços & Catálogo">
+        <button type="button" @click="setPage('servicos')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer" title="Serviços & Catálogo">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
         </button>
-        <button @click="setPage('notificacoes')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-purple-600 transition relative" title="Notificações">
+        <button type="button" @click="setPage('notificacoes')" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition relative cursor-pointer" title="Notificações">
           <i data-lucide="bell" class="w-3.5 h-3.5"></i>
-          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-rose-500 rounded-full animate-ping"></span>
-          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-rose-500 rounded-full"></span>
+          <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#f5a800] rounded-full"></span>
         </button>
         <!-- Toggle Light/Dark Mode -->
-        <button @click="toggleTheme()" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 transition" title="Alternar Modo Claro / Escuro">
-          <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500" x-show="theme==='dark'"></i>
-          <i data-lucide="moon" class="w-3.5 h-3.5 text-blue-600" x-show="theme==='light'"></i>
+        <button type="button" @click="toggleTheme()" class="w-7 h-7 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-slate-500 transition cursor-pointer" title="Alternar Modo Claro / Escuro">
+          <i data-lucide="sun" class="w-3.5 h-3.5 text-[#f5a800]" x-show="theme==='dark'"></i>
+          <i data-lucide="moon" class="w-3.5 h-3.5 text-[#0050f0]" x-show="theme==='light'"></i>
         </button>
       </div>
 
-      <!-- 4. User Profile Card -->
-      <div class="panze-hdr-pill !py-1 !pl-1.5 !pr-3.5 gap-2.5 cursor-pointer" @click="setPage('usuarios')" title="Perfil do Administrador">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-black text-xs flex items-center justify-center shadow-xs">
+      <!-- 4. Perfil do Administrador -->
+      <div class="panze-hdr-pill !py-1 !pl-1.5 !pr-3 gap-2.5 cursor-pointer hover:border-[#0050f0]/30 transition" @click="setPage('usuarios')" title="Perfil e Equipa">
+        <div class="w-8 h-8 rounded-full bg-[#071326] dark:bg-[#0050f0] text-white font-black text-xs flex items-center justify-center shadow-xs" x-text="adminUser.initials || 'SA'">
           SA
         </div>
         <div class="text-left leading-tight hidden sm:block">
-          <div class="text-xs font-bold text-slate-900 dark:text-white" x-text="adminUser.nome || 'Super Administrador'">John Smith</div>
-          <div class="text-[10px] text-purple-600 dark:text-purple-400 font-semibold">@admin</div>
+          <div class="text-xs font-bold text-slate-900 dark:text-white" x-text="adminUser.nome || 'Super Administrador'">Super Administrador</div>
+          <div class="text-[10px] text-[#0050f0] dark:text-[#38bdf8] font-semibold" x-text="adminUser.email || 'admin@rachi.ao'">admin@rachi.ao</div>
         </div>
       </div>
     </div>
