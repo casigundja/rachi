@@ -1037,7 +1037,7 @@ html.dark .panze-hdr-pill {
 <!-- SIDEBAR -->
 <aside id="admin-sidebar" :class="{'collapsed': sidebarCollapsed, 'mob': mobileMenuOpen}">
   <!-- Brand -->
-  <div class="sidebar-brand-box shrink-0 px-3.5 py-4 border-b border-slate-200/80 dark:border-white/5 flex items-center" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
+  <div class="sidebar-brand-box shrink-0 h-[72px] px-3.5 py-0 border-b border-slate-200/80 dark:border-white/10 flex items-center" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
     <div class="flex items-center min-h-[40px] w-full" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
       <a href="/admin-dashboard" class="flex items-center transition group overflow-hidden" title="RACHI - Gestão Inteligente">
         <!-- Logo Oficial RACHI (Expandido: Dark & Light) -->
@@ -1239,7 +1239,7 @@ html.dark .panze-hdr-pill {
 
 <!-- MAIN CONTENT -->
 <div id="admin-main" :class="{'sc': sidebarCollapsed}">
-  <header id="admin-header" class="px-4 sm:px-6 py-3 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap sticky top-0 z-30">
+  <header id="admin-header" class="min-h-[72px] sm:h-[72px] px-4 sm:px-6 py-2 sm:py-0 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap sticky top-0 z-30">
     <!-- ESQUERDA: MENU MOBILE + SAUDAÇÃO -->
     <div class="flex items-center gap-3 min-w-0">
       <button type="button" @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/70 text-slate-700 dark:text-slate-300 cursor-pointer shrink-0">
