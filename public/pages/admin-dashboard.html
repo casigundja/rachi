@@ -2622,109 +2622,147 @@ html.dark .panze-hdr-pill {
     <!-- CENTRAL DE SOLICITAÇÕES DETALHADA -->
     <section x-show="currentPage==='solicitacoes'" x-cloak>
       <template x-if="selectedRequest">
-        <div class="space-y-6">
-          <!-- HEADER EXECUTIVO DA SOLICITAÇÃO -->
-          <div class="sc2 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
-            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-              <button type="button" @click="selectedRequest=null" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 transition cursor-pointer shrink-0" title="Voltar">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-              </button>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-xs font-black px-2.5 py-0.5 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="selectedRequest.protocol || ('SOL-' + selectedRequest.id)"></span>
-                  <span class="badge2" :class="selectedRequest.sc" x-text="selectedRequest.status"></span>
-                  <span class="text-[11px] text-slate-500 font-semibold" x-text="[(selectedRequest.servico || selectedRequest.unit), (selectedRequest.data || selectedRequest.created_at)].filter(Boolean).join(' • ')"></span>
-                </div>
-                <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1 truncate" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" @click="openRequestWhatsApp(selectedRequest)"
-                      class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Contactar via WhatsApp</span>
+        <div class="space-y-4">
+          <!-- BARRA SUPERIOR: VOLTAR + AÇÕES -->
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" @click="selectedRequest=null" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span>Voltar para Solicitações</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" @click="refreshAdminRequests(true)" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 shadow-2xs transition cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Atualizar</span>
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-            <div class="space-y-5 lg:col-span-2">
-              <!-- INFORMAÇÕES DO PEDIDO -->
-              <div class="sc2">
-                <div class="flex items-center gap-2 mb-4">
-                  <i data-lucide="clipboard-list" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
-                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Informações do Pedido</h3>
+          <!-- GRID 2 COLUNAS (8 COLS ESQUERDA + 4 COLS DIREITA) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- COLUNA ESQUERDA (8 COLS) -->
+            <div class="lg:col-span-8 space-y-4">
+
+              <!-- CARD 1: CABEÇALHO, 4 METADADOS E PROGRESSO NO PIPELINE -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="font-mono font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="selectedRequest.protocol || ('SOL-' + selectedRequest.id)"></span>
+                    <span class="badge2" :class="selectedRequest.sc" x-text="selectedRequest.status"></span>
+                    <span class="text-slate-500 dark:text-slate-400 font-semibold" x-text="selectedRequest.servico || selectedRequest.unit || 'RACHI'"></span>
+                  </div>
+                  <span class="text-slate-400 font-medium" x-text="'Aberta em ' + (selectedRequest.data || selectedRequest.created_at || '—')"></span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
-                      <i data-lucide="user" class="w-4 h-4"></i>
+
+                <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
+
+                <!-- 4 INFO CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="user" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[11px] text-slate-500 font-semibold">Cliente Solicitante</div>
-                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.cliente || 'Cliente Direto'"></div>
+                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Cliente</div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.cliente || 'Cliente Direto'"></div>
                     </div>
                   </div>
-                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
-                      <i data-lucide="building-2" class="w-4 h-4"></i>
+                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[11px] text-slate-500 font-semibold">Empresa / Razão Social</div>
-                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.empresa || selectedRequest.cliente || '—'"></div>
+                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Empresa / E-mail</div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.email || selectedRequest.empresa || '—'"></div>
                     </div>
                   </div>
-                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#00a3e0]/10 text-[#00a3e0] flex items-center justify-center shrink-0">
-                      <i data-lucide="layers" class="w-4 h-4"></i>
+                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#00a3e0] flex items-center justify-center shrink-0">
+                      <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[11px] text-slate-500 font-semibold">Unidade de Negócio</div>
-                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.servico || selectedRequest.unit || 'RACHI'"></div>
+                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">WhatsApp / Tel</div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.phone || selectedRequest.telefone || '—'"></div>
                     </div>
                   </div>
-                  <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
-                      <i data-lucide="user-check" class="w-4 h-4"></i>
+                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+                      <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[11px] text-slate-500 font-semibold">Técnico / Responsável</div>
-                      <div class="font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.responsavel || 'Por atribuir'"></div>
+                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Responsável</div>
+                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.responsavel || 'Por atribuir'"></div>
                     </div>
                   </div>
                 </div>
-                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-white/10">
-                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-extrabold mb-2">Escopo da Demanda</div>
-                  <div class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 whitespace-pre-line break-words" x-text="selectedRequest.description || selectedRequest.descricao || 'Sem descrição adicional.'"></div>
+
+                <!-- PROGRESSO NO PIPELINE (6 ETAPAS) -->
+                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                    <span>Progresso no Pipeline</span>
+                    <span class="text-slate-600 dark:text-slate-300" x-text="'Etapa ' + getPipelineStep(selectedRequest) + ' de 6'">Etapa 1 de 6</span>
+                  </div>
+                  <div class="relative flex items-center justify-between px-2">
+                    <div class="absolute left-6 right-6 top-3.5 h-0.5 bg-slate-200 dark:bg-white/10"></div>
+                    <template x-for="step in [
+                      { n: 1, label: 'Recebido', key: 'novo' },
+                      { n: 2, label: 'Análise', key: 'analise' },
+                      { n: 3, label: 'Orçamento', key: 'orcamento' },
+                      { n: 4, label: 'Aprovado', key: 'aguardando' },
+                      { n: 5, label: 'Execução', key: 'execucao' },
+                      { n: 6, label: 'Concluído', key: 'concluido' }
+                    ]" :key="step.n">
+                      <button type="button" @click="setPipelineStep(selectedRequest, step.key)" class="relative z-10 flex flex-col items-center gap-1.5 group cursor-pointer">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition shadow-2xs"
+                              :class="getPipelineStep(selectedRequest) > step.n
+                                ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
+                                : (getPipelineStep(selectedRequest) === step.n
+                                    ? 'bg-[#f5a800] text-slate-950 ring-4 ring-[#f5a800]/20'
+                                    : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
+                              x-text="getPipelineStep(selectedRequest) > step.n ? '✓' : step.n"></span>
+                        <span class="text-[10px] font-bold"
+                              :class="getPipelineStep(selectedRequest) >= step.n ? 'text-slate-900 dark:text-white' : 'text-slate-400'"
+                              x-text="step.label"></span>
+                      </button>
+                    </template>
+                  </div>
                 </div>
               </div>
 
-              <!-- FLUXO DE ATENDIMENTO & ORÇAMENTO -->
-              <div class="sc2 space-y-5">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex items-center gap-2">
-                    <i data-lucide="git-branch" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atualizar Etapa do Fluxo</h3>
-                  </div>
-                  <span class="text-[11px] font-semibold text-slate-400">Clique para avançar estado</span>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <template x-for="s in wfStatuses" :key="s.key">
-                    <button @click="updReqStatus(selectedRequest,s)" 
-                            class="px-3.5 py-2 rounded-xl text-xs font-bold border transition shadow-xs cursor-pointer" 
-                            :class="selectedRequest.status===s.label?'border-[#0050f0] bg-[#0050f0] text-white shadow-md shadow-blue-500/20':'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 bg-slate-50/70 dark:bg-white/5 hover:border-[#0050f0] hover:text-[#0050f0]'" 
-                            x-text="s.label"></button>
-                  </template>
-                </div>
+              <!-- CARD 2: DESCRIÇÃO DA DEMANDA -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Descrição da Demanda</div>
+                <div class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed whitespace-pre-line break-words" x-text="selectedRequest.description || selectedRequest.descricao || 'Sem descrição adicional.'"></div>
+              </div>
 
-                <!-- EMITIR ORÇAMENTO FORMAL (AOA) -->
-                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="p-4 rounded-2xl bg-slate-50/90 dark:bg-[#071326]/50 border border-slate-200/80 dark:border-white/10">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                      <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
-                      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Emitir Orçamento / Proposta Comercial</span>
+              <!-- CARD 3: HISTÓRICO DE ATIVIDADES -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Histórico de Atividades</span>
+                  <span class="text-[11px] font-semibold text-slate-400" x-text="(selectedRequest.timeline || []).length + ' evento(s)'"></span>
+                </div>
+                <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                  <template x-for="(ev, idx) in (selectedRequest.timeline || [])" :key="idx">
+                    <div class="flex items-start gap-3">
+                      <span class="w-7 h-7 rounded-full bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">&rarr;</span>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="ev.title || ev.desc"></span>
+                          <span class="text-[10.5px] text-slate-400 shrink-0" x-text="ev.data || ev.date"></span>
+                        </div>
+                        <div class="mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/10 text-xs text-slate-600 dark:text-slate-300" x-text="ev.desc || ev.title"></div>
+                      </div>
                     </div>
+                  </template>
+                  <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
+                </div>
+              </div>
+
+              <!-- CARD 4: EMITIR ORÇAMENTO, ANEXOS & CONVERSA -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-5">
+                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="p-4 rounded-xl bg-slate-50/90 dark:bg-[#071326]/50 border border-slate-200/80 dark:border-white/10">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Emitir Orçamento / Proposta Comercial (AOA)</span>
                     <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8]">Altera estado para Orçamentada</span>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
@@ -2737,112 +2775,155 @@ html.dark .panze-hdr-pill {
                       <input type="date" x-model="requestQuoteForm.valid_until" class="ia w-full text-xs">
                     </div>
                     <div class="sm:col-span-4">
-                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo de Entrega &amp; Condições</label>
-                      <input type="text" x-model="requestQuoteForm.notes" placeholder="Ex: Entrega em 3 dias úteis após sinal" class="ia w-full text-xs">
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo &amp; Condições</label>
+                      <input type="text" x-model="requestQuoteForm.notes" placeholder="Ex: Entrega em 3 dias úteis" class="ia w-full text-xs">
                     </div>
                     <div class="sm:col-span-2">
-                      <button type="submit" :disabled="requestQuoteForm.isSubmitting"
-                              class="w-full py-2.5 px-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50">
+                      <button type="submit" :disabled="requestQuoteForm.isSubmitting" class="w-full py-2.5 px-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50">
                         <span x-text="requestQuoteForm.isSubmitting ? 'A enviar...' : 'Enviar Orç.'"></span>
                       </button>
                     </div>
                   </div>
                 </form>
-              </div>
 
-              <div class="sc2">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div>
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Anexos &amp; Arte Final</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Arquivos, artes gráficas e comprovativos vinculados ao protocolo.</p>
+                <!-- Anexos -->
+                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
+                  <div class="flex items-center justify-between gap-3 mb-2.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Anexos &amp; Arte Final</span>
+                    <label class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-[11px] font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                      <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                      <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Arquivo'"></span>
+                      <input type="file" class="hidden" :disabled="uploadingRequestFile" @change="uploadRequestFile(selectedRequest, $event)">
+                    </label>
                   </div>
-                  <label class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
-                    <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
-                    <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Arquivo'"></span>
-                    <input type="file" class="hidden" :disabled="uploadingRequestFile" @change="uploadRequestFile(selectedRequest, $event)">
-                  </label>
-                </div>
-                <div class="space-y-2" x-show="selectedRequest.files && selectedRequest.files.length > 0">
-                  <template x-for="f in (selectedRequest.files || [])" :key="f.id">
-                    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <i data-lucide="file-text" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8] shrink-0"></i>
+                  <div class="space-y-1.5" x-show="selectedRequest.files && selectedRequest.files.length > 0">
+                    <template x-for="f in (selectedRequest.files || [])" :key="f.id">
+                      <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
                         <span class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate" x-text="f.name"></span>
+                        <a :href="'/api/files/' + f.id" target="_blank" class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline shrink-0">Descarregar</a>
                       </div>
-                      <a :href="'/api/files/' + f.id" target="_blank"
-                         class="px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:bg-blue-50 transition shrink-0">
-                        Descarregar
-                      </a>
-                    </div>
-                  </template>
+                    </template>
+                  </div>
+                  <p x-show="!selectedRequest.files || selectedRequest.files.length === 0" class="text-xs text-slate-400">Nenhum anexo enviado ainda.</p>
                 </div>
-                <p x-show="!selectedRequest.files || selectedRequest.files.length === 0" class="text-xs text-slate-400">Nenhum anexo enviado para esta solicitação ainda.</p>
+
+                <!-- Conversa com o Cliente -->
+                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Conversa com o Cliente</div>
+                  <div class="space-y-2.5 max-h-64 overflow-y-auto mb-3 pr-1">
+                    <template x-for="message in (selectedRequest.messages || [])" :key="message.id">
+                      <div class="flex" :class="message.is_staff ? 'justify-end' : 'justify-start'">
+                        <div class="max-w-[90%] rounded-2xl px-3.5 py-2.5 border" :class="message.is_staff ? 'bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20' : 'bg-slate-50 border-slate-200 dark:bg-white/5 dark:border-white/10'">
+                          <div class="flex items-center justify-between gap-4 text-[10.5px] text-slate-500 mb-1">
+                            <span class="font-bold" x-text="message.nome"></span>
+                            <span x-text="message.data"></span>
+                          </div>
+                          <p class="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words" x-text="message.message"></p>
+                        </div>
+                      </div>
+                    </template>
+                    <p x-show="!selectedRequest.messages || selectedRequest.messages.length === 0" class="text-xs text-slate-400 italic">Ainda não há mensagens nesta conversa.</p>
+                  </div>
+                  <form @submit.prevent="sendAdminReply()" class="space-y-2">
+                    <textarea x-model="adminReplyDraft" required maxlength="2000" rows="2" placeholder="Escreva a resposta para o cliente..." class="ia resize-y text-xs"></textarea>
+                    <div class="flex justify-end">
+                      <button type="submit" :disabled="isSendingAdminReply || !adminReplyDraft.trim()" class="bap px-4 py-2 text-xs font-bold flex items-center gap-2 disabled:opacity-50 cursor-pointer">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span x-text="isSendingAdminReply ? 'A enviar...' : 'Enviar resposta'"></span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
               </div>
 
-              <div class="sc2">
-                <div class="flex items-center justify-between gap-3 mb-4">
-                  <div>
-                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Conversa com o cliente</h3>
-                    <p class="text-xs text-slate-500 mt-1">As respostas ficam registadas no histórico desta solicitação.</p>
-                  </div>
-                  <button type="button" @click="refreshAdminRequests(true)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10">
-                    Atualizar
+            </div>
+
+            <!-- COLUNA DIREITA (4 COLS): ATUALIZAR STATUS + AÇÕES RÁPIDAS -->
+            <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-6">
+              <button type="button" @click="openRequestWhatsApp(selectedRequest)"
+                      class="w-full py-2.5 px-4 rounded-xl bg-[#071326] hover:bg-[#0d1f3d] dark:bg-[#0050f0] dark:hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] dark:text-white"></i>
+                <span>Contactar via WhatsApp</span>
+              </button>
+
+              <!-- Card: Atualizar Status Operacional -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-3.5">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atualizar Status Operacional</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Registe o avanço no pipeline comercial.</p>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Novo Status</label>
+                  <select x-model="opStatusSelect" class="ia w-full text-xs font-semibold">
+                    <template x-for="s in wfStatuses" :key="s.key">
+                      <option :value="s.label" x-text="s.label"></option>
+                    </template>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Comentário de Atualização</label>
+                  <textarea x-model="internalNoteDraft" rows="3" placeholder="Descreva o motivo ou avanço desta etapa..." class="ia resize-none text-xs"></textarea>
+                </div>
+
+                <button type="button" @click="applyOperationalStatusUpdate(selectedRequest)"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#f5a800] hover:bg-[#e09900] text-slate-950 font-black text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs">
+                  <span>✓</span>
+                  <span>Salvar Alteração</span>
+                </button>
+              </div>
+
+              <!-- Card: Ações Rápidas & Gestão -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Ações Rápidas &amp; Gestão</h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Comunicação direta, rastreio e controle administrativo.</p>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                  <button type="button" @click="copyRequestTrackingLink(selectedRequest)"
+                          class="w-full px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between transition cursor-pointer">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2">
+                      <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
+                      <span>Copiar Link de Rastreio</span>
+                    </span>
+                    <span class="text-[10px] font-extrabold text-[#d97706] dark:text-[#f5a800]">COPIAR</span>
+                  </button>
+
+                  <a href="/cliente/solicitacoes" target="_blank"
+                     class="w-full px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between transition">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400"></i>
+                      <span>Ver Página do Cliente</span>
+                    </span>
+                    <span class="text-xs text-slate-400">↗</span>
+                  </a>
+
+                  <button type="button" @click="openRequestWhatsApp(selectedRequest)"
+                          class="w-full px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between transition cursor-pointer">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2">
+                      <i data-lucide="message-square" class="w-3.5 h-3.5 text-slate-400"></i>
+                      <span>Chamar no WhatsApp</span>
+                    </span>
+                    <span class="text-[10px] font-extrabold text-slate-700 dark:text-slate-200">ABRIR</span>
                   </button>
                 </div>
-                <div class="space-y-3 max-h-96 overflow-y-auto mb-4 pr-1">
-                  <template x-for="message in (selectedRequest.messages || [])" :key="message.id">
-                    <div class="flex" :class="message.is_staff ? 'justify-end' : 'justify-start'">
-                      <div class="max-w-[90%] rounded-2xl px-4 py-3 border" :class="message.is_staff ? 'bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20' : 'bg-slate-50 border-slate-200 dark:bg-white/5 dark:border-white/10'">
-                        <div class="flex items-center justify-between gap-4 text-[11px] text-slate-500 mb-1">
-                          <span class="font-bold" x-text="message.nome"></span>
-                          <span x-text="message.data"></span>
-                        </div>
-                        <p class="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words" x-text="message.message"></p>
-                      </div>
-                    </div>
-                  </template>
-                  <p x-show="!selectedRequest.messages || selectedRequest.messages.length === 0" class="text-sm text-slate-400 italic">Ainda não há mensagens nesta conversa.</p>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                  <button type="button" @click="updReqStatus(selectedRequest, wfStatuses.find(w => w.key === 'cancelado') || { key: 'cancelado', label: 'Cancelada', sc: 's-cancel', dot: 'bg-rose-500' })"
+                          class="py-2 px-3 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                    Cancelar
+                  </button>
+                  <button type="button" @click="deleteAdminRequest(selectedRequest)"
+                          class="py-2 px-3 rounded-xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 text-xs font-bold text-rose-600 dark:text-rose-400 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Excluir</span>
+                  </button>
                 </div>
-                <form @submit.prevent="sendAdminReply()" class="space-y-2">
-                  <textarea x-model="adminReplyDraft" required maxlength="2000" rows="3" placeholder="Escreva a resposta para o cliente..." class="ia resize-y min-h-20 text-sm"></textarea>
-                  <div class="flex justify-end">
-                    <button type="submit" :disabled="isSendingAdminReply || !adminReplyDraft.trim()" class="bap px-4 py-2 text-xs font-bold flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                      <i data-lucide="send" class="w-4 h-4"></i>
-                      <span x-text="isSendingAdminReply ? 'A enviar...' : 'Enviar resposta'"></span>
-                    </button>
-                  </div>
-                </form>
               </div>
             </div>
 
-            <div class="sc2 lg:sticky lg:top-6">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                  <i data-lucide="history" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
-                  <h3 class="text-base font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Histórico &amp; Prazos</h3>
-                </div>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500" x-text="(selectedRequest.timeline || []).length + ' reg.'"></span>
-              </div>
-              <div class="space-y-4 max-h-96 overflow-y-auto pr-1">
-                <template x-for="(ev,idx) in (selectedRequest.timeline || [])" :key="idx">
-                  <div class="tl">
-                    <div class="tldot" :class="ev.dot || 'bg-[#0050f0]'"></div>
-                    <div>
-                      <div class="text-[11px] text-slate-400 font-bold" x-text="ev.data || ev.date"></div>
-                      <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 mt-0.5" x-text="ev.desc || ev.title"></div>
-                    </div>
-                  </div>
-                </template>
-                <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
-              </div>
-              <form @submit.prevent="saveInternalRequestNote(selectedRequest)" class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2.5">
-                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Nota Técnica Interna</label>
-                <textarea x-model="internalNoteDraft" rows="3" placeholder="Registar observação interna da equipa..." class="ia resize-none text-xs"></textarea>
-                <button type="submit" :disabled="!internalNoteDraft || !internalNoteDraft.trim()" class="bap w-full justify-center text-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-                  Guardar Nota Interna
-                </button>
-              </form>
-            </div>
           </div>
         </div>
       </template>
@@ -8618,6 +8699,62 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    opStatusSelect: 'Nova',
+    getPipelineStep(req) {
+      if (!req) return 1;
+      const k = String(req.status_key || '').toLowerCase();
+      const s = String(req.status || '').toLowerCase();
+      if (k === 'completed' || s.includes('conclu')) return 6;
+      if (k === 'in_progress' || s.includes('execu')) return 5;
+      if (k === 'waiting_customer' || s.includes('aguard') || s.includes('aprov')) return 4;
+      if (k === 'quoted' || s.includes('orçam')) return 3;
+      if (k === 'in_analysis' || s.includes('anál')) return 2;
+      return 1;
+    },
+    setPipelineStep(req, wfKey) {
+      const target = (this.wfStatuses || []).find(w => w.key === wfKey);
+      if (req && target) {
+        this.opStatusSelect = target.label;
+        this.updReqStatus(req, target);
+      }
+    },
+    async applyOperationalStatusUpdate(req) {
+      if (!req) return;
+      const target = (this.wfStatuses || []).find(w => w.label === this.opStatusSelect);
+      if (target && req.status !== target.label) {
+        await this.updReqStatus(req, target);
+      }
+      if (this.internalNoteDraft && this.internalNoteDraft.trim()) {
+        this.saveInternalRequestNote(req);
+      }
+    },
+    copyRequestTrackingLink(req) {
+      const url = window.location.origin + '/cliente/solicitacoes' + (req && req.protocol ? '?protocolo=' + encodeURIComponent(req.protocol) : '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      this.showAlert('success', 'Link Copiado', 'Link de rastreio copiado para a área de transferência.');
+    },
+    async deleteAdminRequest(req) {
+      if (!req || !confirm('Deseja realmente excluir esta solicitação (' + (req.protocol || req.id) + ')?')) return;
+      try {
+        const res = await fetch(`/admin/requests/${req.id}/delete`, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          credentials: 'same-origin'
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || 'Falha ao excluir.');
+        this.allRequests = (this.allRequests || []).filter(r => r.id !== req.id);
+        this.tecRequests = (this.tecRequests || []).filter(r => r.id !== req.id);
+        this.printRequests = (this.printRequests || []).filter(r => r.id !== req.id);
+        this.capitalRequests = (this.capitalRequests || []).filter(r => r.id !== req.id);
+        this.selectedRequest = null;
+        this.showAlert('success', 'Solicitação Excluída', 'A solicitação foi removida do banco de dados.');
+      } catch (err) {
+        this.showAlert('error', 'Erro ao Excluir', err.message || 'Não foi possível excluir a solicitação.');
+      }
+    },
     saveInternalRequestNote(req) {
       const note = String(this.internalNoteDraft || '').trim();
       if (!req || !note) return;
@@ -8635,6 +8772,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
 
     async openReq(r) {
       this.selectedRequest = r;
+      this.opStatusSelect = r.status || 'Nova';
       this.adminReplyDraft = '';
       this.internalNoteDraft = '';
       this.requestQuoteForm = {
