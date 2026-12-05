@@ -1566,7 +1566,8 @@ function clienteApp() {
       try {
         const res = await fetch('/cliente/orcamentos/' + id + '/aprovar', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' }
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin'
         });
         const d = await res.json();
         if (res.ok && d.success) {
@@ -1683,5 +1684,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+
+<!-- Assistente Virtual Conversacional Inteligente RACHI (Contexto Portal do Cliente) -->
+<script>
+window.__RachiChatContext = {
+  channel: 'portal',
+  userName: 'Cliente do Portal RACHI',
+  userPhone: '+244 923 000 000',
+  company: 'Portal do Cliente'
+};
+</script>
+<script src="/ai-chat-widget.js" defer></script>
 </body>
 </html>

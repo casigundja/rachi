@@ -195,7 +195,7 @@ html.dark .rachi-dock-header .rachi-theme-fab .fab-dark-content {
 }
 
 /* No mobile reduzido, os botões do header dão lugar ao drawer */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
     .site-header .rachi-dock-header,
     header .rachi-dock-header,
     #main-site-header .rachi-dock-header {
@@ -370,7 +370,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
             <div class="rachi-lang-menu-list">
                 <!-- Português -->
-                <button type="button" @click="changeLang('pt')" onclick="setRachiLanguage('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
+                <button type="button" @click="changeLang('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
                     <span class="rachi-lang-flag">🇦🇴</span>
                     <div class="rachi-lang-text">
                         <strong class="text-xs">Português</strong>
@@ -380,7 +380,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </button>
 
                 <!-- English -->
-                <button type="button" @click="changeLang('en')" onclick="setRachiLanguage('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
+                <button type="button" @click="changeLang('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
                     <span class="rachi-lang-flag">🇬🇧</span>
                     <div class="rachi-lang-text">
                         <strong class="text-xs">English</strong>
@@ -390,7 +390,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </button>
 
                 <!-- Mandarim (中文) -->
-                <button type="button" @click="changeLang('zh-CN')" onclick="setRachiLanguage('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
+                <button type="button" @click="changeLang('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
                     <span class="rachi-lang-flag">🇨🇳</span>
                     <div class="rachi-lang-text">
                         <strong class="text-xs">中文 (Mandarim)</strong>

@@ -1566,7 +1566,8 @@ function clienteApp() {
       try {
         const res = await fetch('/cliente/orcamentos/' + id + '/aprovar', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' }
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin'
         });
         const d = await res.json();
         if (res.ok && d.success) {

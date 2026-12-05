@@ -34,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'solicitacoes/*',
             'cliente/solicitacoes',
             'cliente/solicitacoes/*',
+            'cliente/orcamentos/*',
             'funcionario/solicitacoes',
             'funcionario/solicitacoes/*',
             'admin/solicitacoes',

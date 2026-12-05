@@ -8149,7 +8149,7 @@ var fail = /* @__PURE__ */ __name((status, message) => {
 }, "fail");
 var admin = /* @__PURE__ */ __name((u) => !!u && ["admin", "super_admin"].includes(u.role_slug), "admin");
 var student = /* @__PURE__ */ __name((u) => !!u && Boolean(u.has_active_enrollment), "student");
-var staff = /* @__PURE__ */ __name((u) => admin(u), "staff");
+var staff = /* @__PURE__ */ __name((u) => !!u && ["admin", "super_admin", "manager", "employee", "attendant"].includes(u.role_slug), "staff");
 function user(c, role = "user") {
   const u = c.get("user");
   if (!u) return fail(401, "Entre na sua conta para continuar.");
@@ -8215,7 +8215,7 @@ async function authenticate(c) {
   if (!/^[a-f0-9]{64}$/.test(token)) return;
   const u = await c.get("db").one(`SELECT u.id,u.name,u.email,u.phone,u.status,u.role_id,r.slug role_slug,r.name role_name,
     cu.id customer_id,cu.company_name,e.id employee_id,e.business_unit_id employee_unit,
-    COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status='active'), false) AS has_active_enrollment
+    COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status IN ('active','completed')), false) AS has_active_enrollment
     FROM worker_sessions s JOIN users u ON u.id=s.user_id LEFT JOIN roles r ON r.id=u.role_id
     LEFT JOIN customers cu ON cu.user_id=u.id AND cu.deleted_at IS NULL LEFT JOIN employees e ON e.user_id=u.id AND e.deleted_at IS NULL
     WHERE s.token_hash=$1 AND s.expires_at>now() AND u.deleted_at IS NULL AND u.status='active'`, [await digest(token)]);
@@ -8315,7 +8315,7 @@ auth.post("/login", async (c) => {
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [u.id]);
   const record = await db.one(`SELECT u.id,u.name,u.email,u.phone,r.slug role_slug,r.name role_name,
     cu.company_name,
-    COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status='active'), false) AS has_active_enrollment
+    COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status IN ('active','completed')), false) AS has_active_enrollment
     FROM users u LEFT JOIN roles r ON r.id=u.role_id
     LEFT JOIN customers cu ON cu.user_id=u.id AND cu.deleted_at IS NULL
     WHERE u.id=$1`, [u.id]);
@@ -9094,7 +9094,8 @@ catalog.post("/academy/cursos/:slug/matricula", async (c) => {
     cid = await db.transaction(async () => {
       let existingUser = await db.one("SELECT id,name FROM users WHERE email=$1", [studentEmail]);
       if (!existingUser) {
-        existingUser = await db.one("INSERT INTO users(name,email,password,role_id,status,created_at,updated_at) VALUES($1,$2,'$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',2,'active',now(),now()) RETURNING id,name", [studentName, studentEmail]);
+        const randomSecret = await digest(crypto.randomUUID() + ":" + crypto.randomUUID());
+        existingUser = await db.one("INSERT INTO users(name,email,password,role_id,status,created_at,updated_at) VALUES($1,$2,$3,COALESCE((SELECT id FROM roles WHERE slug='student'),7),'active',now(),now()) RETURNING id,name", [studentName, studentEmail, randomSecret]);
       }
       const uid = existingUser?.id;
       let existingCustomer = await db.one("SELECT id FROM customers WHERE user_id=$1", [uid]);
@@ -9301,12 +9302,13 @@ Instruções:
 - Faça perguntas de acompanhamento naturais e convide o usuário a partilhar o nome ou contacto de WhatsApp quando oportuno.
 - Se o usuário pedir para falar com humano ou WhatsApp, responda prontamente indicando o WhatsApp oficial (+244 972 888 585).`;
 
-  const systemPrompt = (d.testMode && typeof d.systemPrompt === "string" && d.systemPrompt.trim())
+  const allowTestOverride = Boolean(d.testMode && admin(c.get("user")));
+  const systemPrompt = (allowTestOverride && typeof d.systemPrompt === "string" && d.systemPrompt.trim())
     ? d.systemPrompt.trim()
     : (typeof savedSettings.systemPrompt === "string" && savedSettings.systemPrompt.trim() ? savedSettings.systemPrompt.trim() : defaultPrompt);
 
-  const activeModel = (d.testMode && d.model) ? String(d.model) : String(savedSettings.model || "gemini-2.5-flash");
-  const geminiKey = (d.testMode && d.apiKey) ? String(d.apiKey).trim() : String(savedSettings.apiKey || c.env?.GEMINI_API_KEY || "").trim();
+  const activeModel = (allowTestOverride && d.model) ? String(d.model) : String(savedSettings.model || "gemini-2.5-flash");
+  const geminiKey = (allowTestOverride && d.apiKey) ? String(d.apiKey).trim() : String(savedSettings.apiKey || c.env?.GEMINI_API_KEY || "").trim();
 
   let aiReply = null;
   let usedEngine = "fallback";
@@ -9416,20 +9418,20 @@ catalog.post('/api/academy/inscrever', (c) => receiveAcademyEnrollment(c, { body
 var requests = new Hono2();
 var labels = { new: "Novo", in_analysis: "Em An\xE1lise", waiting_customer: "Ag. Cliente", quoted: "Or\xE7amento", approved: "Aprovado", in_progress: "Em Execu\xE7\xE3o", in_review: "Em Revis\xE3o", completed: "Conclu\xEDdo", cancelled: "Cancelado" };
 async function accessible(c, id, lock = false) {
-  const u = c.get("user"), db = c.get("db");
+  const u = user(c), db = c.get("db");
   const r = await db.one(`SELECT s.*,cu.user_id owner FROM service_requests s JOIN customers cu ON cu.id=s.customer_id WHERE (s.id::text=$1 OR s.protocol=$1) AND s.deleted_at IS NULL ${lock ? "FOR UPDATE OF s" : ""}`, [id]);
   if (!r) return fail(404, "Solicita\xE7\xE3o n\xE3o encontrada.");
-  if (u && !admin(u) && !(staff(u) && (r.assigned_to === u.employee_id || r.business_unit_id === u.employee_unit)) && r.owner !== u.id) return fail(403, "Acesso n\xE3o autorizado.");
+  if (!admin(u) && !(staff(u) && (r.assigned_to === u.employee_id || r.business_unit_id === u.employee_unit)) && r.owner !== u.id) return fail(403, "Acesso n\xE3o autorizado.");
   return r;
 }
 __name(accessible, "accessible");
 async function list(c, unitSlug = null) {
-  const u = c.get("user"), db = c.get("db");
-  const isAdmin = !u || admin(u);
-  const isStaff = !u || staff(u);
-  const uid = u ? u.id : 0;
-  const eid = u ? u.employee_id : null;
-  const eunit = u ? u.employee_unit : null;
+  const u = user(c), db = c.get("db");
+  const isAdmin = admin(u);
+  const isStaff = staff(u);
+  const uid = u.id;
+  const eid = u.employee_id;
+  const eunit = u.employee_unit;
 
   let querySql = `SELECT s.*, cu.company_name, cu.trade_name, cuu.name as customer_name, b.name as unit, eu.name as responsible
     FROM service_requests s
@@ -9511,10 +9513,10 @@ requests.post("/solicitacoes/nova", async (c) => {
   return done(c, { request: r, message: "Solicita\xE7\xE3o registada." });
 });
 requests.post("/solicitacoes/:id/mensagem", async (c) => {
-  const u = c.get("user"), d = await body(c), r = await accessible(c, c.req.param("id"));
-  const senderName = u ? u.name : "Super Administrador RACHI";
-  const uid = u ? u.id : 1;
-  const isStaffSender = !u || staff(u);
+  const u = user(c), d = await body(c), r = await accessible(c, c.req.param("id"));
+  const senderName = u.name;
+  const uid = u.id;
+  const isStaffSender = staff(u);
   const m = await c.get("db").one("INSERT INTO messages(service_request_id,user_id,message,created_at,updated_at) VALUES($1,$2,$3,now(),now()) RETURNING id,message,created_at", [r.id, uid, text(d, "message", 3e3)]);
   return done(c, { message: { ...m, text: m.message, nome: senderName, sender: senderName, is_staff: isStaffSender, fromUser: !isStaffSender } });
 });
@@ -10099,7 +10101,12 @@ management.get("/admin/ai/settings", async (c) => {
   const row = await db.one("SELECT value, updated_at FROM worker_settings WHERE key='ai_agent_settings'");
   let settings = null;
   if (row && row.value) {
-    try { settings = JSON.parse(row.value); } catch (e) {}
+    try {
+      settings = JSON.parse(row.value);
+      if (settings && typeof settings === "object") {
+        settings = { ...settings, hasApiKey: Boolean(settings.apiKey), apiKey: "" };
+      }
+    } catch (e) {}
   }
   return c.json({ success: true, settings, updated_at: row?.updated_at || null });
 });
@@ -10107,11 +10114,17 @@ management.post("/admin/ai/settings", async (c) => {
   const d = await body(c);
   const db = c.get("db");
   await db.query("CREATE TABLE IF NOT EXISTS worker_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)");
+  const existingRow = await db.one("SELECT value FROM worker_settings WHERE key='ai_agent_settings'");
+  let existingApiKey = "";
+  if (existingRow && existingRow.value) {
+    try { existingApiKey = JSON.parse(existingRow.value)?.apiKey || ""; } catch (e) {}
+  }
+  const incomingKey = text(d, "apiKey", 255, false) || "";
   const payload = {
     globalPilot: d.globalPilot !== false,
     autoDraft: Boolean(d.autoDraft),
     model: text(d, "model", 80, false) || "gemini-2.5-flash",
-    apiKey: text(d, "apiKey", 255, false) || "",
+    apiKey: incomingKey || existingApiKey,
     systemPrompt: text(d, "systemPrompt", 8000, false) || "",
     channels: typeof d.channels === "object" && d.channels !== null ? d.channels : {}
   };
@@ -10119,7 +10132,7 @@ management.post("/admin/ai/settings", async (c) => {
     "INSERT INTO worker_settings(key,value,updated_at) VALUES('ai_agent_settings',$1,now()) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=now()",
     [JSON.stringify(payload)]
   );
-  return done(c, { settings: payload, message: "Diretrizes do Agente IA guardadas no banco D1." });
+  return done(c, { settings: { ...payload, hasApiKey: Boolean(payload.apiKey), apiKey: "" }, message: "Diretrizes do Agente IA guardadas no banco D1." });
 });
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
@@ -10572,6 +10585,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
 
 // Endpoint para listar Pedidos da RACHI Tec no Painel Executivo (/admin/tec/orders)
 commerce.get("/admin/tec/orders", async (c) => {
+  user(c, "admin");
   const db = c.get("db");
   try {
     const orders = await db.query(
@@ -11263,9 +11277,10 @@ function loginPage(register = false) {
                 var urlParams = new URLSearchParams(window.location.search);
                 var redirectParam = urlParams.get('redirect');
 
+                var safeRedirect = (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') && redirectParam.indexOf('\\') === -1) ? redirectParam : null;
                 setTimeout(function() {
-                    if (redirectParam) {
-                        window.location.href = redirectParam;
+                    if (safeRedirect) {
+                        window.location.href = safeRedirect;
                     } else if (isAdmin) {
                         window.location.href = '/admin-dashboard';
                     } else if (data.redirect) {

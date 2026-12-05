@@ -805,6 +805,20 @@
                     
                     <!-- Formulário de Solicitação Direta (7 cols) -->
                     <div class="lg:col-span-7">
+                        @if(session('success'))
+                            <div class="mb-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
+                                {{ session('success') }}
+                            </div>
+                        @endif
+                        @if(isset($errors) && $errors->any())
+                            <div class="mb-4 p-4 rounded-2xl bg-[#f5a800]/10 border border-[#f5a800]/40 text-amber-900 dark:text-amber-200 text-xs font-semibold">
+                                <ul class="list-disc pl-4 space-y-1">
+                                    @foreach($errors->all() as $err)
+                                        <li>{{ $err }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                         <form action="/tec/solicitar-proposta" method="POST" class="space-y-4">
                             @csrf
                             <input type="hidden" name="unidade" value="tec">

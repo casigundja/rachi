@@ -499,7 +499,7 @@
                                 <span class="font-medium text-xs dropdown-title">Parceiros</span>
                             </a>
                             <a href="#depoimentos" @click.prevent="scrollToSection('depoimentos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
-                                <span class="w-7 h-7 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0">
+                                <span class="w-7 h-7 rounded-lg bg-[#00a3e0]/15 text-[#00a3e0] flex items-center justify-center shrink-0">
                                     <i data-lucide="message-square" class="w-4 h-4"></i>
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">Testemunhos</span>
@@ -714,7 +714,7 @@
                     <li><a href="{{ route('unit.show', 'tec') }}" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec — Loja de TI</a></li>
                     <li><a href="{{ route('unit.show', 'print') }}" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print — Artes &amp; Logótipos</a></li>
                     <li><a href="{{ route('unit.show', 'academy') }}" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy — Cursos</a></li>
-                    <li><a href="{{ route('unit.show', 'capital') }}" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital — Sites &amp; Suporte TI</a></li>
+                    <li><a href="{{ route('unit.show', 'capital') }}" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital — RH &amp; Legalização</a></li>
                 </ul>
             </div>
             <div>
@@ -741,7 +741,7 @@
                         <span class="text-slate-500 opacity-60">|</span>
                         <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
                         <span class="text-slate-500 opacity-60">|</span>
-                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="ä¸­æ–‡ (Mandarim)">ä¸­æ–‡</button>
+                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="中文 (Mandarim)">中文</button>
                     </div>
         </div>
     </footer>

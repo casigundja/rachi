@@ -120,7 +120,7 @@ Route::post('/login', function (Request $request) {
             : ($user->isEmployee() ? route('employee.dashboard') : '/cliente/dashboard');
 
         $userPayload = formatPublicUser($user);
-        $cookie = cookie('rachi_session', $token, 43200 / 60, '/', null, false, false, false, 'Lax');
+        $cookie = cookie('rachi_session', $token, 43200 / 60, '/', null, $request->isSecure(), true, false, 'Lax');
 
         if ($request->expectsJson() || $request->is('api/*')) {
             return response()->json([
@@ -168,7 +168,7 @@ Route::post('/registro', function (Request $request, CustomerService $customerSe
     $customer = $customerService->register($validated);
     Auth::login($customer->user);
     $token = issueRachiSession($customer->user, $request->cookie('rachi_session'));
-    $cookie = cookie('rachi_session', $token, 43200 / 60, '/', null, false, false, false, 'Lax');
+    $cookie = cookie('rachi_session', $token, 43200 / 60, '/', null, $request->isSecure(), true, false, 'Lax');
 
     if ($request->expectsJson() || $request->is('api/*')) {
         return response()->json([

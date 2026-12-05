@@ -7750,18 +7750,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
             time: time
           });
           conv.aiMode = 'waiting_human';
-          conv.handoffReason = data.reason || 'Visitante solicitou atendimento humano';
-          conv.lastTime = time;
-          this.playAdminAudioChime('alert');
-          this.showAlert('warning', '🚨 Transbordo Humano Acionado', 'A IA direcionou a conversa com ' + conv.name + ' para um atendente humano.');
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }
-      }
-    },
     sidebarCollapsed: false,
     mobileMenuOpen: false,
     selectedRequest: null,
