@@ -3387,8 +3387,8 @@ html.dark .panze-hdr-pill {
                     <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="p.preco"></span>
                   </td>
                   <td>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold"
-                          :class="p.est < 10 ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40'">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold"
+                          :class="p.est < 10 ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-emerald-700 dark:text-emerald-400'">
                       <span class="w-1.5 h-1.5 rounded-full" :class="p.est < 10 ? 'bg-[#f5a800]' : 'bg-emerald-500'"></span>
                       <span x-text="p.est + ' unidades'"></span>
                     </span>
@@ -3397,7 +3397,7 @@ html.dark .panze-hdr-pill {
                     <span class="text-xs font-semibold text-slate-600 dark:text-slate-400" x-text="p.vendas + ' un.'"></span>
                   </td>
                   <td>
-                    <span class="badge2" :class="p.status==='Ativo'?'s-ativo':'s-inativo'" x-text="p.status"></span>
+                    <span class="text-xs font-bold" :class="p.status==='Ativo' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'" x-text="p.status"></span>
                   </td>
                   <td class="text-right whitespace-nowrap">
                     <div class="inline-flex items-center justify-end gap-1.5">
