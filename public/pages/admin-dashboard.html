@@ -4215,42 +4215,84 @@ html.dark .panze-hdr-pill {
           </div>
           <div>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI — Central de Relatórios Executivos</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Exportação instantânea de dados em Excel, CSV e PDF por unidade de negócio.</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Exportação auditável em Excel, CSV e PDF executivo por unidade de negócio.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" @click="exportOverviewExcel()"
+                  class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-2">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Exportar Consolidado</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs Executivos da Central -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Bases Sincronizadas</div>
+            <div class="text-xl font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="liveReports.length + ' Módulos'"></div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Registos Auditáveis</div>
+            <div class="text-xl font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit"
+                 x-text="((clients||[]).length + (allRequests||[]).length + (tecOrders||[]).length + (aCourses||[]).length + (rhJobs||[]).length) + ' itens'"></div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-[#00a3e0]/15 text-[#00a3e0] flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Formatos de Saída</div>
+            <div class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">Excel • CSV UTF-8 • PDF</div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <template x-for="r in reports" :key="r.key">
-          <div class="sc2 hover:border-[#0050f0]/50 transition group flex flex-col justify-between p-4 sm:p-5">
+      <!-- Grade de Relatórios -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <template x-for="r in liveReports" :key="r.key">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs transition group flex flex-col justify-between p-4 sm:p-5">
             <div>
               <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border" :class="r.bg">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border" :class="r.bg">
                     <i :data-lucide="r.lucideIcon || 'file-text'" class="w-5 h-5"></i>
                   </div>
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400" x-text="r.unit"></span>
-                    <div class="font-extrabold text-slate-900 dark:text-white text-base group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="r.label"></div>
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block truncate" x-text="r.unit"></span>
+                    <div class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base truncate group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family:Outfit" x-text="r.label"></div>
                   </div>
                 </div>
+                <span class="text-xs font-black text-[#0050f0] dark:text-[#38bdf8] shrink-0" style="font-family:Outfit" x-text="r.count"></span>
               </div>
-              <div class="mt-3.5 pt-3 border-t border-slate-100 dark:border-white/5">
-                <div class="text-xs text-slate-500 font-medium" x-text="r.desc"></div>
+              <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+                <div class="text-xs text-slate-500 font-medium truncate" x-text="r.desc"></div>
+                <span class="text-[10px] font-bold text-slate-400 shrink-0">Tempo real</span>
               </div>
             </div>
             
-            <div class="flex items-center gap-1.5 mt-4 pt-3.5 border-t border-slate-100 dark:border-white/5">
-              <button type="button" @click="exportReport(r.key, 'excel')" class="flex-1 text-xs py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/60 dark:border-white/5" title="Exportar folha de cálculo Excel">
-                <i data-lucide="sheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <div class="grid grid-cols-3 gap-1.5 mt-3.5 pt-3 border-t border-slate-100 dark:border-white/10">
+              <button type="button" @click="exportReport(r.key, 'excel')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-[#0050f0]/10 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/70 dark:border-white/10" title="Exportar folha de cálculo Excel">
+                <i data-lucide="sheet" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
                 <span>Excel</span>
               </button>
-              <button type="button" @click="exportReport(r.key, 'csv')" class="flex-1 text-xs py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-slate-700 dark:text-slate-300 hover:text-[#0050f0] transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/60 dark:border-white/5" title="Exportar formato CSV">
-                <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0050f0]"></i>
+              <button type="button" @click="exportReport(r.key, 'csv')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-[#00a3e0]/10 text-slate-700 dark:text-slate-200 hover:text-[#00a3e0] transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/70 dark:border-white/10" title="Exportar formato CSV">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a3e0]"></i>
                 <span>CSV</span>
               </button>
-              <button type="button" @click="exportReport(r.key, 'pdf')" class="flex-1 text-xs py-1.5 px-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-slate-700 dark:text-slate-300 hover:text-rose-600 transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/60 dark:border-white/5" title="Exportar documento PDF">
-                <i data-lucide="file-down" class="w-3.5 h-3.5 text-rose-600"></i>
+              <button type="button" @click="exportReport(r.key, 'pdf')" class="text-xs py-1.5 px-2 rounded-xl bg-[#071326] hover:bg-[#0050f0] text-white transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 shadow-2xs" title="Gerar relatório PDF executivo">
+                <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#f5a800]"></i>
                 <span>PDF</span>
               </button>
             </div>
@@ -10660,39 +10702,82 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
     },
 
+    get liveReports() {
+      const cCount = (this.clients || []).length;
+      const oCount = (this.tecOrders || []).length;
+      const rCount = (this.allRequests || this.requests || []).length;
+      const aCount = (this.aCourses || []).length;
+      const jCount = (this.rhJobs || []).length;
+      const finLabel = (this.overviewStats && this.overviewStats.revenueFormatted) || 'AOA 4.850.000,00';
+      return [
+        { key: 'clientes', lucideIcon: 'users', unit: 'RACHI Corp • CRM', label: 'Clientes & Contactos', desc: cCount + ' registos sincronizados', count: String(cCount), bg: 'bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] border-blue-200/60 dark:border-blue-900/40' },
+        { key: 'financeiro', lucideIcon: 'wallet', unit: 'RACHI Financeiro', label: 'Facturação & Vendas', desc: finLabel + ' consolidados', count: finLabel, bg: 'bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] border-blue-200/60 dark:border-blue-900/40' },
+        { key: 'pedidos', lucideIcon: 'shopping-bag', unit: 'RACHI Tec • Loja Online', label: 'Pedidos da Loja', desc: oCount + ' pedidos de venda registados', count: String(oCount), bg: 'bg-cyan-50 dark:bg-cyan-950/40 text-[#00a3e0] dark:text-[#38bdf8] border-cyan-200/60 dark:border-cyan-900/40' },
+        { key: 'solicitacoes', lucideIcon: 'clipboard-list', unit: 'RACHI Operações', label: 'Ordens & Solicitações', desc: rCount + ' ordens de atendimento', count: String(rCount), bg: 'bg-amber-50 dark:bg-amber-950/40 text-[#d97706] dark:text-[#f5a800] border-amber-200/60 dark:border-amber-900/40' },
+        { key: 'academy', lucideIcon: 'graduation-cap', unit: 'RACHI Academy', label: 'Academy & Cursos', desc: aCount + ' formações no catálogo', count: String(aCount), bg: 'bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] border-blue-200/60 dark:border-blue-900/40' },
+        { key: 'capital', lucideIcon: 'briefcase', unit: 'RACHI Human Capital', label: 'Recrutamento & RH', desc: jCount + ' vagas corporativas ativas', count: String(jCount), bg: 'bg-cyan-50 dark:bg-cyan-950/40 text-[#00a3e0] dark:text-[#38bdf8] border-cyan-200/60 dark:border-cyan-900/40' }
+      ];
+    },
+
     exportReport(type, format) {
-      if (format === 'pdf') {
-        window.print();
-        return;
-      }
       let rows = [];
+      let title = 'Relatório RACHI';
       let filename = 'relatorio_' + type + '_' + new Date().toISOString().slice(0, 10) + '.csv';
 
       if (type === 'clientes') {
+        title = 'RACHI Corp — Clientes & Contactos';
         rows.push(['ID', 'Nome', 'Email', 'Telefone', 'Tipo', 'Status', 'Desde']);
         (this.clients || []).forEach(c => {
           rows.push([c.id, c.nome, c.email, c.tel || '', c.tipo, c.status, c.desde || '']);
         });
       } else if (type === 'solicitacoes') {
+        title = 'RACHI Operações — Ordens & Solicitações';
         rows.push(['Protocolo', 'Cliente', 'Unidade', 'Título', 'Status', 'Prioridade', 'Data']);
-        (this.requests || []).forEach(r => {
-          rows.push([r.protocol, r.cliente, r.unit || r.servico, r.title, r.status, r.priority, r.data]);
+        (this.allRequests || this.requests || []).forEach(r => {
+          rows.push([r.protocol, r.cliente, r.unit || r.servico, r.title || r.titulo, r.status, r.priority || 'Normal', r.data]);
         });
       } else if (type === 'pedidos') {
+        title = 'RACHI Tec — Pedidos da Loja';
         rows.push(['ID', 'Número', 'Cliente', 'Total', 'Status', 'Data']);
         (this.tecOrders || []).forEach(o => {
           rows.push([o.id, o.numero, o.cliente, o.total, o.status, o.data]);
         });
       } else if (type === 'academy') {
+        title = 'RACHI Academy — Cursos & Formações';
         rows.push(['ID', 'Título', 'Categoria', 'Carga', 'Preço', 'Alunos', 'Status']);
         (this.aCourses || []).forEach(c => {
           rows.push([c.id, c.titulo, c.cat, c.dur, c.preco, c.alunos, c.status]);
         });
+      } else if (type === 'capital') {
+        title = 'RACHI Human Capital — Vagas & Recrutamento';
+        rows.push(['ID', 'Cargo', 'Empresa', 'Localização', 'Modalidade', 'Faixa Salarial', 'Inscritos', 'Status']);
+        (this.rhJobs || []).forEach(j => {
+          rows.push([j.id, j.cargo, j.empresa, j.local, j.mod, j.sal, j.cands || 0, j.status]);
+        });
       } else {
+        title = 'RACHI Financeiro — Facturação & Vendas';
         rows.push(['Unidade', 'Facturação AOA', 'Percentual']);
         (this.finMods || []).forEach(f => {
           rows.push([f.label, f.value, f.pct + '%']);
         });
+      }
+
+      if (format === 'pdf') {
+        const w = window.open('', '_blank', 'width=960,height=720');
+        if (!w) { window.print(); return; }
+        const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const head = rows[0] || [];
+        const body = rows.slice(1);
+        w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+          '<style>body{font-family:Segoe UI,Arial,sans-serif;padding:32px;color:#0f172a}h1{font-size:20px;margin:0 0 4px;color:#071326}p{font-size:12px;color:#64748b;margin:0 0 20px}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#071326;color:#fff;text-align:left;padding:8px 10px}td{border-bottom:1px solid #e2e8f0;padding:8px 10px}</style></head><body>' +
+          '<h1>' + esc(title) + '</h1><p>Emitido em ' + new Date().toLocaleString('pt-AO') + ' • ' + body.length + ' registo(s)</p>' +
+          '<table><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+          body.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') +
+          '</tbody></table></body></html>');
+        w.document.close();
+        w.focus();
+        setTimeout(() => w.print(), 250);
+        return;
       }
 
       const csvContent = '\uFEFF' + rows.map(e => e.map(x => '"' + ('' + (x ?? '')).replace(/"/g, '""') + '"').join(';')).join('\n');
