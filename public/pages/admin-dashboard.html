@@ -3715,8 +3715,8 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td>
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-blue-50/70 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="v.local"></span>
-                      <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400" x-text="v.modelo"></span>
+                      <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="v.local"></span>
+                      <span class="text-xs font-semibold text-slate-600 dark:text-slate-400" x-text="v.modelo"></span>
                     </div>
                   </td>
                   <td>
@@ -3827,10 +3827,10 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-lg bg-blue-50/70 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="g.mat"></span>
+                    <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="g.mat"></span>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md" x-text="g.tam"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="g.tam"></span>
                   </td>
                   <td>
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300">
@@ -4783,7 +4783,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-semibold text-slate-500 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md" x-text="(p.min_est || 5) + ' un.'"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400" x-text="(p.min_est || 5) + ' un.'"></span>
                   </td>
                   <td class="w-36">
                     <div class="flex items-center gap-2">
@@ -4794,26 +4794,26 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5" :class="p.est <= (p.min_est || 5) ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40'">
+                    <span class="text-xs font-bold inline-flex items-center gap-1.5" :class="p.est <= (p.min_est || 5) ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-emerald-700 dark:text-emerald-400'">
                       <span class="w-1.5 h-1.5 rounded-full" :class="p.est <= (p.min_est || 5) ? 'bg-[#f5a800]' : 'bg-emerald-500'"></span>
                       <span x-text="p.est <= (p.min_est || 5) ? 'Stock Baixo' : 'Normal'"></span>
                     </span>
                   </td>
                   <td>
                     <template x-if="p.status === 'Ativo' && p.est > 0">
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40 inline-flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Disponível</span>
                       </span>
                     </template>
                     <template x-if="p.status === 'Ativo' && p.est === 0">
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30 inline-flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-[#d97706] dark:text-[#fbbf24] inline-flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#f5a800]"></span>
                         <span>Esgotado (0 un.)</span>
                       </span>
                     </template>
                     <template x-if="p.status !== 'Ativo'">
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-400 border border-slate-200 dark:border-white/10 inline-flex items-center gap-1.5">
+                      <span class="text-xs font-bold text-slate-600 dark:text-slate-400 inline-flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                         <span>Pausado</span>
                       </span>
@@ -7982,104 +7982,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    },
-
-    get overviewStats() {
-      const clientsList = this.clients || [];
-      const reqs = this.allRequests || [];
-      const prints = this.printRequests || [];
-      const tecs = this.tecRequests || [];
-      const capitals = this.capitalRequests || [];
-      const orders = this.tecOrders || [];
-      const servicesList = this.servicesCatalog || [];
-      const convs = this.conversations || [];
-
-      const formatKz = (val) => 'AOA ' + Number(val || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-      const paidOrders = orders.filter(o => o.payment_status === 'paid' || o.status === 'completed' || o.status === 'Concluído');
-      const pendingOrdersList = orders.filter(o => o.payment_status !== 'paid' && o.status !== 'cancelled' && o.status !== 'Cancelado');
-      const receivedRevenue = paidOrders.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
-      const pendingRevenue = pendingOrdersList.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
-
-      const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-      const now = new Date();
-      const months = [];
-      for (let i = 11; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: monthNames[d.getMonth()], received: 0, pending: 0 });
-      }
-      orders.forEach(o => {
-        const rawDate = String(o.created_at || o.data || '');
-        const amt = Number(o.total_raw ?? o.total ?? 0);
-        const target = months.find(m => rawDate.startsWith(m.key));
-        if (target) {
-          if (o.payment_status === 'paid' || o.status === 'completed') target.received += amt;
-          else if (o.status !== 'cancelled') target.pending += amt;
-        }
-      });
-      const maxVal = Math.max(100000, ...months.map(m => Math.max(m.received, m.pending)));
-      const monthlyRevenue = months.map(m => ({
-        ...m,
-        receivedPct: Math.round((m.received / maxVal) * 100),
-        pendingPct: Math.round((m.pending / maxVal) * 100),
-        receivedFormatted: formatKz(m.received),
-        pendingFormatted: formatKz(m.pending)
-      }));
-
-      return {
-        totalClients: clientsList.length,
-        activeClients: clientsList.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO').length,
-        leadClients: clientsList.filter(c => c.status === 'Lead' || c.categoria === 'LEAD').length,
-        totalServices: this.servicesCount !== null ? this.servicesCount : servicesList.length,
-        activeServices: this.servicesCount !== null ? this.servicesCount : servicesList.filter(s => s.status === 'Ativo').length,
-        totalQuotes: prints.length,
-        recentQuotes: prints.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
-        totalRequests: reqs.length,
-        recentRequests: reqs.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
-        pendingRequests: reqs.filter(r => ['new', 'in_analysis', 'quoted', 'waiting_customer'].includes(r.status_key) || ['Nova', 'Em análise', 'Orçamentada', 'Aguardando Cliente'].includes(r.status)).length,
-        inProgressRequests: reqs.filter(r => r.status_key === 'in_progress' || r.status === 'Em execução').length,
-        completedRequests: reqs.filter(r => r.status_key === 'completed' || r.status === 'Concluída').length,
-        totalOrders: orders.length,
-        pendingOrders: pendingOrdersList.length,
-        receivedRevenueFormatted: formatKz(receivedRevenue),
-        pendingRevenueFormatted: formatKz(pendingRevenue),
-        revenueScaleMaxLabel: formatKz(maxVal).replace(',00', ''),
-        monthlyRevenue,
-        tecCount: tecs.length,
-        printCount: prints.length,
-        capitalCount: capitals.length,
-        openChatsCount: convs.filter(c => c.status !== 'closed').length
-      };
-    },
-
-    get clientStats() {
-      const list = this.clients || [];
-      return {
-        total: list.length,
-        ativos: list.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO').length,
-        empresas: list.filter(c => c.tipo === 'Empresa').length,
-        leads: list.filter(c => c.status === 'Lead' || c.categoria === 'LEAD' || c.tipo === 'Particular').length
-      };
-    },
-
-    get filteredClients() {
-      let list = this.clients || [];
-      if (this.clientFilterTab === 'ativos') {
-        list = list.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO');
-      } else if (this.clientFilterTab === 'empresas') {
-        list = list.filter(c => c.tipo === 'Empresa');
-      } else if (this.clientFilterTab === 'leads') {
-        list = list.filter(c => c.status === 'Lead' || c.categoria === 'LEAD' || c.tipo === 'Particular');
-      }
-      if (this.clientSearch && this.clientSearch.trim()) {
-        const q = this.clientSearch.toLowerCase().trim();
-        list = list.filter(c => 
-          (c.nome && c.nome.toLowerCase().includes(q)) ||
-          (e.curso && e.curso.toLowerCase().includes(q)) ||
-          (e.codigo && e.codigo.toLowerCase().includes(q))
-        );
-      }
-      return list;
     },
 
     get matchingAcademyUsers() {
