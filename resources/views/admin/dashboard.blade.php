@@ -1037,7 +1037,6 @@ html.dark .panze-hdr-pill {
 <!-- SIDEBAR -->
 <aside id="admin-sidebar" :class="{'collapsed': sidebarCollapsed, 'mob': mobileMenuOpen}">
   <!-- Brand -->
-  <div class="sidebar-brand-box shrink-0 px-3.5 py-4 border-b border-slate-200/80 dark:border-white/5 flex items-center" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
   <div class="sidebar-brand-box shrink-0 h-[72px] px-3.5 py-0 border-b border-slate-200/80 dark:border-white/10 flex items-center" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
     <div class="flex items-center min-h-[40px] w-full" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
       <a href="/admin-dashboard" class="flex items-center transition group overflow-hidden" title="RACHI - Gestão Inteligente">
