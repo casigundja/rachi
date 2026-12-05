@@ -1657,8 +1657,8 @@ html.dark .panze-hdr-pill {
                     <span x-show="c.tel" x-text="' • ' + c.tel"></span>
                   </div>
                 </div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider shrink-0 px-2 py-0.5 rounded-md"
-                      :class="(c.categoria === 'LEAD' || c.status === 'Lead') ? 'bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800]' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8]'"
+                <span class="text-[10.5px] font-extrabold uppercase tracking-wider shrink-0"
+                      :class="(c.categoria === 'LEAD' || c.status === 'Lead') ? 'text-[#d97706] dark:text-[#f5a800]' : 'text-[#0050f0] dark:text-[#38bdf8]'"
                       x-text="(c.categoria === 'LEAD' || c.status === 'Lead') ? 'LEAD' : 'ATIVO'"></span>
               </div>
             </template>
@@ -2589,8 +2589,8 @@ html.dark .panze-hdr-pill {
 
                   <!-- CATEGORIA -->
                   <td class="py-3 px-4">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider" 
-                          :class="c.categoria === 'LEAD' ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400 border border-amber-200/60 dark:border-amber-500/20' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-500/20'" 
+                    <span class="text-[11px] font-black uppercase tracking-wider" 
+                          :class="c.categoria === 'LEAD' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-emerald-700 dark:text-emerald-400'" 
                           x-text="c.categoria || 'ATIVO'"></span>
                   </td>
 
@@ -4651,12 +4651,13 @@ html.dark .panze-hdr-pill {
                       <span class="text-slate-500 text-xs font-medium" x-text="o.data"></span>
                     </td>
                     <td>
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
-                              :class="(o.status_key==='delivered' || o.status_key==='confirmed') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40' : (o.status_key==='cancelled' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/40' : (o.status_key==='pending' ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40'))"
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold inline-flex items-center gap-1"
+                              :class="(o.status_key==='delivered' || o.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (o.status_key==='cancelled' ? 'text-rose-600 dark:text-rose-400' : (o.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))"
                               x-text="o.status"></span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                              :class="o.payment_status_key==='paid' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-slate-100 dark:bg-white/5 text-slate-500'"
+                        <span class="text-slate-300 dark:text-slate-600">&bull;</span>
+                        <span class="text-[11px] font-semibold"
+                              :class="o.payment_status_key==='paid' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'"
                               x-text="o.payment_status || 'Pendente'"></span>
                       </div>
                     </td>
