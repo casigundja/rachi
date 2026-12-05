@@ -9148,13 +9148,13 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     get totalRequestsCount() {
-      return (this.allRequests && this.allRequests.length > 0) ? this.allRequests.length : 14;
+      return (this.allRequests || []).length;
     },
     get totalOrdersCount() {
-      return (this.tecOrders && this.tecOrders.length > 0) ? this.tecOrders.length : 3;
+      return (this.tecOrders || []).length;
     },
     get totalClientsCount() {
-      return (this.clients && this.clients.length > 0) ? this.clients.length : 9;
+      return (this.clients || []).length;
     },
 
     kpis: [
