@@ -1240,7 +1240,6 @@ html.dark .panze-hdr-pill {
 
 <!-- MAIN CONTENT -->
 <div id="admin-main" :class="{'sc': sidebarCollapsed}">
-  <header id="admin-header" class="px-4 sm:px-6 py-3 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap sticky top-0 z-30">
   <header id="admin-header" class="min-h-[72px] sm:h-[72px] px-4 sm:px-6 py-2 sm:py-0 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap sticky top-0 z-30">
     <!-- ESQUERDA: MENU MOBILE + SAUDAÇÃO -->
     <div class="flex items-center gap-3 min-w-0">
@@ -8290,6 +8289,106 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+    },
+
+    get overviewStats() {
+      const clientsList = this.clients || [];
+      const reqs = this.allRequests || [];
+      const prints = this.printRequests || [];
+      const tecs = this.tecRequests || [];
+      const capitals = this.capitalRequests || [];
+      const orders = this.tecOrders || [];
+      const servicesList = this.servicesCatalog || [];
+      const convs = this.conversations || [];
+
+      const formatKz = (val) => 'AOA ' + Number(val || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const paidOrders = orders.filter(o => o.payment_status === 'paid' || o.status === 'completed' || o.status === 'Concluído');
+      const pendingOrdersList = orders.filter(o => o.payment_status !== 'paid' && o.status !== 'cancelled' && o.status !== 'Cancelado');
+      const receivedRevenue = paidOrders.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
+      const pendingRevenue = pendingOrdersList.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
+
+      const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      const now = new Date();
+      const months = [];
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: monthNames[d.getMonth()], received: 0, pending: 0 });
+      }
+      orders.forEach(o => {
+        const rawDate = String(o.created_at || o.data || '');
+        const amt = Number(o.total_raw ?? o.total ?? 0);
+        const target = months.find(m => rawDate.startsWith(m.key));
+        if (target) {
+          if (o.payment_status === 'paid' || o.status === 'completed') target.received += amt;
+          else if (o.status !== 'cancelled') target.pending += amt;
+        }
+      });
+      const maxVal = Math.max(100000, ...months.map(m => Math.max(m.received, m.pending)));
+      const monthlyRevenue = months.map(m => ({
+        ...m,
+        receivedPct: Math.round((m.received / maxVal) * 100),
+        pendingPct: Math.round((m.pending / maxVal) * 100),
+        receivedFormatted: formatKz(m.received),
+        pendingFormatted: formatKz(m.pending)
+      }));
+
+      return {
+        totalClients: clientsList.length,
+        activeClients: clientsList.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO').length,
+        leadClients: clientsList.filter(c => c.status === 'Lead' || c.categoria === 'LEAD').length,
+        totalServices: this.servicesCount !== null ? this.servicesCount : servicesList.length,
+        activeServices: this.servicesCount !== null ? this.servicesCount : servicesList.filter(s => s.status === 'Ativo').length,
+        totalQuotes: prints.length,
+        recentQuotes: prints.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
+        totalRequests: reqs.length,
+        recentRequests: reqs.filter(r => r.status_key === 'new' || r.status === 'Nova').length,
+        pendingRequests: reqs.filter(r => ['new', 'in_analysis', 'quoted', 'waiting_customer'].includes(r.status_key) || ['Nova', 'Em análise', 'Orçamentada', 'Aguardando Cliente'].includes(r.status)).length,
+        inProgressRequests: reqs.filter(r => r.status_key === 'in_progress' || r.status === 'Em execução').length,
+        completedRequests: reqs.filter(r => r.status_key === 'completed' || r.status === 'Concluída').length,
+        totalOrders: orders.length,
+        pendingOrders: pendingOrdersList.length,
+        receivedRevenueFormatted: formatKz(receivedRevenue),
+        pendingRevenueFormatted: formatKz(pendingRevenue),
+        revenueFormatted: formatKz(receivedRevenue + pendingRevenue),
+        revenueScaleMaxLabel: formatKz(maxVal).replace(',00', ''),
+        monthlyRevenue,
+        tecCount: tecs.length,
+        printCount: prints.length,
+        capitalCount: capitals.length,
+        openChatsCount: convs.filter(c => c.status !== 'closed').length
+      };
+    },
+
+    get clientStats() {
+      const list = this.clients || [];
+      return {
+        total: list.length,
+        ativos: list.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO').length,
+        empresas: list.filter(c => c.tipo === 'Empresa').length,
+        leads: list.filter(c => c.status === 'Lead' || c.categoria === 'LEAD' || c.tipo === 'Particular').length
+      };
+    },
+
+    get filteredClients() {
+      let list = this.clients || [];
+      if (this.clientFilterTab === 'ativos') {
+        list = list.filter(c => c.status === 'Ativo' || c.categoria === 'ATIVO');
+      } else if (this.clientFilterTab === 'empresas') {
+        list = list.filter(c => c.tipo === 'Empresa');
+      } else if (this.clientFilterTab === 'leads') {
+        list = list.filter(c => c.status === 'Lead' || c.categoria === 'LEAD' || c.tipo === 'Particular');
+      }
+      if (this.clientSearch && this.clientSearch.trim()) {
+        const q = this.clientSearch.toLowerCase().trim();
+        list = list.filter(c =>
+          (c.nome && c.nome.toLowerCase().includes(q)) ||
+          (c.email && c.email.toLowerCase().includes(q)) ||
+          (c.empresa && c.empresa.toLowerCase().includes(q)) ||
+          (c.tel && c.tel.toLowerCase().includes(q))
+        );
+      }
+      return list;
     },
 
     get matchingAcademyUsers() {
