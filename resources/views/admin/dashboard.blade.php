@@ -2671,7 +2671,7 @@ html.dark .panze-hdr-pill {
         <div class="space-y-3">
           <!-- BARRA SUPERIOR: VOLTAR + AÇÕES -->
           <div class="flex items-center justify-between gap-3">
-            <button type="button" @click="selectedRequest=null" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+            <button type="button" @click="closeReq()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
               <span>Voltar para Solicitações</span>
             </button>
@@ -6778,25 +6778,25 @@ html.dark .panze-hdr-pill {
         <div class="h-1.5 w-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] shrink-0"></div>
 
         <!-- HEADER EXECUTIVO -->
-        <div class="px-6 py-5 bg-slate-50/80 dark:bg-[#071326]/60 border-b border-slate-200/80 dark:border-white/10 flex items-start justify-between gap-4 shrink-0">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-12 h-12 rounded-2xl bg-[#071326] text-white font-black text-base flex items-center justify-center shrink-0 shadow-sm border border-white/10" style="font-family:Outfit">
+        <div class="px-5 py-4 bg-slate-50/80 dark:bg-[#071326]/60 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-4 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs" style="font-family:Outfit">
               <span x-text="(selectedOrderModal?.cliente || 'C').charAt(0).toUpperCase()"></span>
             </div>
             <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs font-black px-2.5 py-0.5 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="selectedOrderModal?.numero"></span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
-                      :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : (selectedOrderModal?.status_key==='cancelled' ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300' : (selectedOrderModal?.status_key==='pending' ? 'bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24]' : 'bg-blue-50 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8]'))">
+              <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
+                <span class="font-mono font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="selectedOrderModal?.numero"></span>
+                <span class="font-bold inline-flex items-center gap-1"
+                      :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (selectedOrderModal?.status_key==='cancelled' ? 'text-rose-600 dark:text-rose-400' : (selectedOrderModal?.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
                   <span class="w-1.5 h-1.5 rounded-full" :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'bg-emerald-500' : (selectedOrderModal?.status_key==='cancelled' ? 'bg-rose-500' : (selectedOrderModal?.status_key==='pending' ? 'bg-[#f5a800]' : 'bg-[#0050f0]'))"></span>
                   <span x-text="selectedOrderModal?.status"></span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-medium inline-flex items-center gap-1">
+                <span class="text-slate-400 font-medium inline-flex items-center gap-1 whitespace-nowrap">
                   <i data-lucide="calendar" class="w-3 h-3"></i>
                   <span x-text="selectedOrderModal?.data"></span>
                 </span>
               </div>
-              <h3 class="text-lg font-black text-slate-900 dark:text-white mt-1 truncate" style="font-family:Outfit" x-text="selectedOrderModal?.cliente"></h3>
+              <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-0.5 truncate" style="font-family:Outfit" x-text="selectedOrderModal?.cliente"></h3>
             </div>
           </div>
           <button type="button" @click="selectedOrderModal = null" class="p-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-slate-400 hover:text-slate-700 dark:hover:text-white transition cursor-pointer shrink-0">
@@ -6805,29 +6805,29 @@ html.dark .panze-hdr-pill {
         </div>
 
         <!-- CORPO EM 2 COLUNAS -->
-        <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <!-- COLUNA ESQUERDA: ITENS + FLUXO DE ENTREGA -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-7 space-y-4">
             <!-- ITENS DO PEDIDO -->
             <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-white/[0.02] overflow-hidden">
-              <div class="px-4 py-3 bg-slate-50/80 dark:bg-white/[0.03] border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+              <div class="px-4 py-2.5 bg-slate-50/80 dark:bg-white/[0.03] border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <i data-lucide="shopping-bag" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
                   <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Itens do Pedido</span>
                 </div>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-600 dark:text-slate-300" x-text="(selectedOrderModal?.items?.length || 0) + ' item(ns)'"></span>
+                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400" x-text="(selectedOrderModal?.items?.length || 0) + ' item(ns)'"></span>
               </div>
               <div class="divide-y divide-slate-100 dark:divide-white/5">
                 <template x-for="it in (selectedOrderModal?.items || [])" :key="it.id">
-                  <div class="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 font-black text-xs" style="font-family:Outfit" x-text="it.quantity + 'x'"></div>
-                      <div class="min-w-0">
-                        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate" x-text="it.name"></div>
-                        <div class="text-[11px] text-slate-400 font-mono mt-0.5" x-text="(it.sku ? it.sku + ' • ' : '') + 'Unit: AOA ' + Number(it.unit_price || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
+                  <div class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                      <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 font-black text-xs" style="font-family:Outfit" x-text="it.quantity + 'x'"></div>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug" x-text="it.name"></div>
+                        <div class="text-[11px] text-slate-400 font-mono mt-0.5 whitespace-nowrap" x-text="(it.sku ? it.sku + ' • ' : '') + 'Unit: AOA ' + Number(it.unit_price || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
                       </div>
                     </div>
-                    <div class="font-black text-xs sm:text-sm text-slate-900 dark:text-white whitespace-nowrap" style="font-family:Outfit" x-text="'AOA ' + Number(it.total || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
+                    <div class="font-black text-xs sm:text-sm text-slate-900 dark:text-white whitespace-nowrap shrink-0" style="font-family:Outfit" x-text="'AOA ' + Number(it.total || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
                   </div>
                 </template>
                 <div x-show="!selectedOrderModal?.items || selectedOrderModal.items.length === 0" class="px-4 py-6 text-xs text-slate-400 text-center">
@@ -6836,22 +6836,35 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- ETAPAS DE ENTREGA -->
-            <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-white/[0.02] p-4">
-              <div class="flex items-center justify-between mb-3">
+            <!-- ETAPAS DE ENTREGA (STEPPER EXECUTIVO) -->
+            <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-white/[0.02] p-4 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <i data-lucide="truck" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
                   <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Progresso &amp; Entrega</span>
                 </div>
-                <span class="text-[11px] font-semibold text-slate-400">Clique para atualizar</span>
+                <button type="button" :disabled="updatingOrderStatus || selectedOrderModal?.status_key==='cancelled'"
+                        @click="updateOrderStatus(selectedOrderModal, { status: 'cancelled' })"
+                        class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline disabled:opacity-40 cursor-pointer">
+                  Cancelar Pedido
+                </button>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <template x-for="st in [{k:'pending',l:'Pendente',ic:'clock'},{k:'confirmed',l:'Confirmado',ic:'check-circle-2'},{k:'processing',l:'Em Separação',ic:'package'},{k:'shipped',l:'Enviado',ic:'truck'},{k:'delivered',l:'Entregue',ic:'check-check'},{k:'cancelled',l:'Cancelado',ic:'x-circle'}]" :key="st.k">
+
+              <div class="relative flex items-center justify-between px-1">
+                <div class="absolute left-5 right-5 top-3.5 h-0.5 bg-slate-200 dark:bg-white/10"></div>
+                <template x-for="(st, idx) in [{k:'pending',l:'Pendente'},{k:'confirmed',l:'Confirmado'},{k:'processing',l:'Separação'},{k:'shipped',l:'Enviado'},{k:'delivered',l:'Entregue'}]" :key="st.k">
                   <button type="button" :disabled="updatingOrderStatus" @click="updateOrderStatus(selectedOrderModal, { status: st.k })"
-                          class="px-3 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5"
-                          :class="selectedOrderModal?.status_key === st.k ? (st.k === 'cancelled' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-[#0050f0] text-white border-[#0050f0] shadow-sm shadow-blue-500/20') : 'bg-slate-50/80 dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'">
-                    <i :data-lucide="st.ic" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span x-text="st.l"></span>
+                          class="relative z-10 flex flex-col items-center gap-1.5 group cursor-pointer">
+                    <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition"
+                          :class="selectedOrderModal?.status_key === st.k
+                            ? 'bg-[#0050f0] text-white ring-4 ring-[#0050f0]/20'
+                            : (['pending','confirmed','processing','shipped','delivered'].indexOf(selectedOrderModal?.status_key) > idx
+                                ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
+                                : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
+                          x-text="['pending','confirmed','processing','shipped','delivered'].indexOf(selectedOrderModal?.status_key) > idx ? '✓' : (idx + 1)"></span>
+                    <span class="text-[10.5px] font-bold whitespace-nowrap"
+                          :class="selectedOrderModal?.status_key === st.k ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-600 dark:text-slate-300'"
+                          x-text="st.l"></span>
                   </button>
                 </template>
               </div>
@@ -6861,28 +6874,28 @@ html.dark .panze-hdr-pill {
           <!-- COLUNA DIREITA: FINANCEIRO + CLIENTE -->
           <div class="lg:col-span-5 space-y-4">
             <!-- RESUMO FINANCEIRO -->
-            <div class="rounded-2xl bg-[#071326] text-white p-5 relative overflow-hidden shadow-lg">
+            <div class="rounded-2xl bg-[#071326] text-white p-4 sm:p-5 relative overflow-hidden shadow-lg">
               <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-[#0050f0]/25 blur-xl pointer-events-none"></div>
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total do Pedido</span>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-300">Total do Pedido</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold"
                       :class="selectedOrderModal?.payment_status_key==='paid' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-[#f5a800]/20 text-[#fbbf24] border border-[#f5a800]/30'"
                       x-text="selectedOrderModal?.payment_status || 'Pendente'"></span>
               </div>
-              <div class="text-2xl font-black tracking-tight text-white mb-4" style="font-family:Outfit" x-text="selectedOrderModal?.total"></div>
+              <div class="text-xl sm:text-2xl font-black tracking-tight text-white mb-3.5 whitespace-nowrap" style="font-family:Outfit" x-text="selectedOrderModal?.total"></div>
               <button type="button" :disabled="updatingOrderStatus" @click="updateOrderStatus(selectedOrderModal, { payment_status: selectedOrderModal?.payment_status_key === 'paid' ? 'pending' : 'paid' })"
-                      class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2"
+                      class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
                       :class="selectedOrderModal?.payment_status_key === 'paid' ? 'bg-white/10 hover:bg-white/15 text-emerald-300 border border-emerald-400/30' : 'bg-[#f5a800] hover:bg-[#e09900] text-slate-950 shadow-sm'">
-                <i :data-lucide="selectedOrderModal?.payment_status_key === 'paid' ? 'check-circle-2' : 'credit-card'" class="w-4 h-4"></i>
+                <i :data-lucide="selectedOrderModal?.payment_status_key === 'paid' ? 'check-circle-2' : 'credit-card'" class="w-4 h-4 shrink-0"></i>
                 <span x-text="selectedOrderModal?.payment_status_key === 'paid' ? 'Pagamento Confirmado (Reverter)' : 'Confirmar Pagamento'"></span>
               </button>
             </div>
 
             <!-- DADOS DO CLIENTE & CONTACTO -->
-            <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] p-4 space-y-3">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Cliente &amp; Contacto</div>
-              <div class="space-y-2 text-xs">
-                <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+            <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] p-4 space-y-2.5">
+              <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">Cliente &amp; Contacto</div>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-center gap-2 text-slate-800 dark:text-slate-200">
                   <i data-lucide="user" class="w-3.5 h-3.5 text-[#0050f0] shrink-0"></i>
                   <span class="font-bold truncate" x-text="selectedOrderModal?.cliente"></span>
                 </div>
@@ -6900,8 +6913,8 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
               <button type="button" @click="openOrderWhatsApp(selectedOrderModal)"
-                      class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-xs">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                      class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe57] text-white text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 shadow-xs whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
                 <span>Contactar via WhatsApp</span>
               </button>
             </div>
@@ -6909,9 +6922,9 @@ html.dark .panze-hdr-pill {
         </div>
 
         <!-- RODAPÉ -->
-        <div class="px-6 py-3.5 bg-slate-50/80 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between shrink-0">
+        <div class="px-5 py-3 bg-slate-50/80 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between shrink-0">
           <span class="text-[11px] text-slate-400 font-medium">Cancelamentos repõem automaticamente o stock na loja.</span>
-          <button type="button" @click="selectedOrderModal = null" class="px-4 py-2 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
+          <button type="button" @click="selectedOrderModal = null" class="px-4 py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
             Fechar
           </button>
         </div>
@@ -8982,7 +8995,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
     },
 
-    setPage(p) {
+    prevPageBeforeReq: 'solicitacoes',
+    setPage(p, pushHistory = true) {
+      if (pushHistory && (this.currentPage !== p || this.selectedRequest !== null)) {
+        try { window.history.pushState({ page: p, requestId: null }, '', '#' + p); } catch (_) {}
+      }
       this.currentPage = p;
       this.selectedRequest = null;
       this.mobileMenuOpen = false;
@@ -8990,6 +9007,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         if (p === 'dashboard') renderCharts(this.theme);
         if (window.lucide) lucide.createIcons();
       });
+    },
+    closeReq() {
+      if (window.history.state && window.history.state.requestId) {
+        window.history.back();
+        return;
+      }
+      const backTo = this.prevPageBeforeReq || 'solicitacoes';
+      this.selectedRequest = null;
+      this.setPage(backTo, false);
     },
 
     toggleMenu(m) {
@@ -9119,7 +9145,14 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
-    async openReq(r) {
+    async openReq(r, pushHistory = true) {
+      if (!r) return;
+      if (!this.selectedRequest) {
+        this.prevPageBeforeReq = this.currentPage || 'solicitacoes';
+      }
+      if (pushHistory && r.id) {
+        try { window.history.pushState({ page: 'solicitacoes', requestId: r.id, fromPage: this.prevPageBeforeReq }, '', '#solicitacoes/' + r.id); } catch (_) {}
+      }
       this.selectedRequest = r;
       this.opStatusSelect = r.status || 'Nova';
       this.reqDetailTab = 'orcamento';
@@ -9523,6 +9556,31 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
 
     init() {
       this.applyTheme();
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      if (rawHash && !rawHash.startsWith('solicitacoes/')) {
+        this.currentPage = rawHash;
+        try { window.history.replaceState({ page: rawHash, requestId: null }, '', '#' + rawHash); } catch (_) {}
+      } else {
+        try { window.history.replaceState({ page: this.currentPage || 'dashboard', requestId: null }, '', '#' + (this.currentPage || 'dashboard')); } catch (_) {}
+      }
+      window.addEventListener('popstate', (ev) => {
+        this.selectedOrderModal = null;
+        this.showJobCandidatesModal = false;
+        this.notifDropdownOpen = false;
+        const hashPart = (window.location.hash || '').replace(/^#/, '');
+        const hashReqMatch = hashPart.match(/^solicitacoes\/(\d+)$/);
+        const reqId = (ev.state && ev.state.requestId) || (hashReqMatch ? Number(hashReqMatch[1]) : null);
+        const targetPage = (ev.state && ev.state.page) || (hashPart ? hashPart.split('/')[0] : '') || 'dashboard';
+        if (reqId) {
+          const allPools = [...(this.allRequests || []), ...(this.tecRequests || []), ...(this.printRequests || []), ...(this.capitalRequests || [])];
+          const found = allPools.find(item => Number(item.id) === Number(reqId));
+          if (found) {
+            this.openReq(found, false);
+            return;
+          }
+        }
+        this.setPage(targetPage, false);
+      });
       this.$watch('sidebarCollapsed', () => {
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       });
