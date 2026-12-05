@@ -3378,10 +3378,10 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md border border-slate-200/60 dark:border-white/5" x-text="p.sku"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="p.sku"></span>
                   </td>
                   <td>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-blue-50/70 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="p.cat"></span>
+                    <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="p.cat"></span>
                   </td>
                   <td>
                     <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="p.preco"></span>
@@ -4693,7 +4693,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="font-mono text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md border border-slate-200/60 dark:border-white/5" x-text="p.sku"></span>
+                    <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="p.sku"></span>
                   </td>
                   <td>
                     <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 p-1 rounded-xl border border-slate-200/60 dark:border-white/5">
