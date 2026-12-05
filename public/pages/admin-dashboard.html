@@ -2622,7 +2622,7 @@ html.dark .panze-hdr-pill {
     <!-- CENTRAL DE SOLICITAÇÕES DETALHADA -->
     <section x-show="currentPage==='solicitacoes'" x-cloak>
       <template x-if="selectedRequest">
-        <div class="space-y-4">
+        <div class="space-y-3">
           <!-- BARRA SUPERIOR: VOLTAR + AÇÕES -->
           <div class="flex items-center justify-between gap-3">
             <button type="button" @click="selectedRequest=null" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
@@ -2638,15 +2638,15 @@ html.dark .panze-hdr-pill {
           </div>
 
           <!-- GRID 2 COLUNAS (8 COLS ESQUERDA + 4 COLS DIREITA) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
             <!-- COLUNA ESQUERDA (8 COLS) -->
-            <div class="lg:col-span-8 space-y-4">
+            <div class="lg:col-span-8 space-y-3.5">
 
               <!-- CARD 1: CABEÇALHO, 4 METADADOS E PROGRESSO NO PIPELINE -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-4">
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <div class="flex flex-wrap items-center gap-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="font-mono font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="selectedRequest.protocol || ('SOL-' + selectedRequest.id)"></span>
                     <span class="badge2" :class="selectedRequest.sc" x-text="selectedRequest.status"></span>
                     <span class="text-slate-500 dark:text-slate-400 font-semibold" x-text="selectedRequest.servico || selectedRequest.unit || 'RACHI'"></span>
@@ -2654,56 +2654,56 @@ html.dark .panze-hdr-pill {
                   <span class="text-slate-400 font-medium" x-text="'Aberta em ' + (selectedRequest.data || selectedRequest.created_at || '—')"></span>
                 </div>
 
-                <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
+                <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight leading-snug" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
 
                 <!-- 4 INFO CARDS -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                  <div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
                       <i data-lucide="user" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Cliente</div>
-                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.cliente || 'Cliente Direto'"></div>
+                      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Cliente</div>
+                      <div class="text-[11.5px] font-bold text-slate-900 dark:text-white truncate" :title="selectedRequest.cliente" x-text="selectedRequest.cliente || 'Cliente Direto'"></div>
                     </div>
                   </div>
-                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
-                      <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                  <div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Empresa / E-mail</div>
-                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.email || selectedRequest.empresa || '—'"></div>
+                      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">E-mail / Empresa</div>
+                      <div class="text-[11.5px] font-bold text-slate-900 dark:text-white truncate" :title="parseRequestMeta(selectedRequest).emailOrCompany" x-text="parseRequestMeta(selectedRequest).emailOrCompany"></div>
                     </div>
                   </div>
-                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#00a3e0] flex items-center justify-center shrink-0">
+                  <div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#00a3e0] flex items-center justify-center shrink-0">
                       <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">WhatsApp / Tel</div>
-                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.phone || selectedRequest.telefone || '—'"></div>
+                      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">WhatsApp / Tel</div>
+                      <div class="text-[11.5px] font-bold text-slate-900 dark:text-white truncate" x-text="parseRequestMeta(selectedRequest).phone"></div>
                     </div>
                   </div>
-                  <div class="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+                  <div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
                       <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
                     </div>
                     <div class="min-w-0">
-                      <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Responsável</div>
-                      <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="selectedRequest.responsavel || 'Por atribuir'"></div>
+                      <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Responsável</div>
+                      <div class="text-[11.5px] font-bold text-slate-900 dark:text-white truncate" :title="selectedRequest.responsavel" x-text="selectedRequest.responsavel || 'Por atribuir'"></div>
                     </div>
                   </div>
                 </div>
 
                 <!-- PROGRESSO NO PIPELINE (6 ETAPAS) -->
-                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                <div class="pt-2.5 border-t border-slate-100 dark:border-white/10">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
                     <span>Progresso no Pipeline</span>
-                    <span class="text-slate-600 dark:text-slate-300" x-text="'Etapa ' + getPipelineStep(selectedRequest) + ' de 6'">Etapa 1 de 6</span>
+                    <span class="text-[#0050f0] dark:text-[#38bdf8]" x-text="'Etapa ' + getPipelineStep(selectedRequest) + ' de 6'">Etapa 1 de 6</span>
                   </div>
                   <div class="relative flex items-center justify-between px-2">
-                    <div class="absolute left-6 right-6 top-3.5 h-0.5 bg-slate-200 dark:bg-white/10"></div>
+                    <div class="absolute left-6 right-6 top-3 h-0.5 bg-slate-200 dark:bg-white/10"></div>
                     <template x-for="step in [
                       { n: 1, label: 'Recebido', key: 'novo' },
                       { n: 2, label: 'Análise', key: 'analise' },
@@ -2712,12 +2712,12 @@ html.dark .panze-hdr-pill {
                       { n: 5, label: 'Execução', key: 'execucao' },
                       { n: 6, label: 'Concluído', key: 'concluido' }
                     ]" :key="step.n">
-                      <button type="button" @click="setPipelineStep(selectedRequest, step.key)" class="relative z-10 flex flex-col items-center gap-1.5 group cursor-pointer">
-                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition shadow-2xs"
+                      <button type="button" @click="setPipelineStep(selectedRequest, step.key)" class="relative z-10 flex flex-col items-center gap-1 group cursor-pointer">
+                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black transition shadow-2xs"
                               :class="getPipelineStep(selectedRequest) > step.n
                                 ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
                                 : (getPipelineStep(selectedRequest) === step.n
-                                    ? 'bg-[#f5a800] text-slate-950 ring-4 ring-[#f5a800]/20'
+                                    ? 'bg-[#f5a800] text-slate-950 ring-3 ring-[#f5a800]/20'
                                     : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
                               x-text="getPipelineStep(selectedRequest) > step.n ? '✓' : step.n"></span>
                         <span class="text-[10px] font-bold"
@@ -2729,69 +2729,98 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- CARD 2: DESCRIÇÃO DA DEMANDA -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Descrição da Demanda</div>
-                <div class="text-slate-700 dark:text-slate-300 text-xs sm:text-sm leading-relaxed whitespace-pre-line break-words" x-text="selectedRequest.description || selectedRequest.descricao || 'Sem descrição adicional.'"></div>
-              </div>
-
-              <!-- CARD 3: HISTÓRICO DE ATIVIDADES -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Histórico de Atividades</span>
-                  <span class="text-[11px] font-semibold text-slate-400" x-text="(selectedRequest.timeline || []).length + ' evento(s)'"></span>
-                </div>
-                <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
-                  <template x-for="(ev, idx) in (selectedRequest.timeline || [])" :key="idx">
-                    <div class="flex items-start gap-3">
-                      <span class="w-7 h-7 rounded-full bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">&rarr;</span>
-                      <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="ev.title || ev.desc"></span>
-                          <span class="text-[10.5px] text-slate-400 shrink-0" x-text="ev.data || ev.date"></span>
-                        </div>
-                        <div class="mt-1 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/10 text-xs text-slate-600 dark:text-slate-300" x-text="ev.desc || ev.title"></div>
+              <!-- CARD 2 & 3: DESCRIÇÃO DA DEMANDA + HISTÓRICO LADO A LADO -->
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+                <!-- DESCRIÇÃO ESTRUTURADA -->
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Descrição da Demanda</div>
+                  <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 mb-2.5 pb-2.5 border-b border-slate-100 dark:border-white/10" x-show="parseRequestMeta(selectedRequest).fields.length > 0">
+                    <template x-for="(fld, fidx) in parseRequestMeta(selectedRequest).fields" :key="fidx">
+                      <div class="min-w-0">
+                        <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 truncate" x-text="fld.label"></div>
+                        <div class="text-[11.5px] font-semibold text-slate-800 dark:text-slate-200 truncate" :title="fld.value" x-text="fld.value"></div>
                       </div>
-                    </div>
-                  </template>
-                  <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
+                    </template>
+                  </div>
+                  <div class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed whitespace-pre-line break-words max-h-36 overflow-y-auto pr-1" x-text="parseRequestMeta(selectedRequest).details"></div>
+                </div>
+
+                <!-- HISTÓRICO DE ATIVIDADES -->
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Histórico de Atividades</span>
+                    <span class="text-[10.5px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="(selectedRequest.timeline || []).length + ' evento(s)'"></span>
+                  </div>
+                  <div class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
+                    <template x-for="(ev, idx) in (selectedRequest.timeline || [])" :key="idx">
+                      <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&rarr;</span>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="ev.title || ev.desc"></span>
+                            <span class="text-[10px] text-slate-400 shrink-0" x-text="ev.data || ev.date"></span>
+                          </div>
+                          <p class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug" x-text="ev.desc || ev.title"></p>
+                        </div>
+                      </div>
+                    </template>
+                    <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
+                  </div>
                 </div>
               </div>
 
-              <!-- CARD 4: EMITIR ORÇAMENTO, ANEXOS & CONVERSA -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-5">
-                <form @submit.prevent="submitRequestQuote(selectedRequest)" class="p-4 rounded-xl bg-slate-50/90 dark:bg-[#071326]/50 border border-slate-200/80 dark:border-white/10">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Emitir Orçamento / Proposta Comercial (AOA)</span>
-                    <span class="text-[11px] font-semibold text-[#0050f0] dark:text-[#38bdf8]">Altera estado para Orçamentada</span>
+              <!-- CARD 4: PAINEL OPERACIONAL EM ABAS (ORÇAMENTO / ANEXOS / CONVERSA) -->
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
+                <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-100 dark:border-white/10 pb-2.5">
+                  <button type="button" @click="reqDetailTab='orcamento'"
+                          class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
+                          :class="reqDetailTab==='orcamento' ? 'bg-[#0050f0] text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                    <span>Orçamento (AOA)</span>
+                  </button>
+                  <button type="button" @click="reqDetailTab='anexos'"
+                          class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
+                          :class="reqDetailTab==='anexos' ? 'bg-[#0050f0] text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'">
+                    <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                    <span>Anexos</span>
+                    <span class="text-[10px] opacity-80" x-text="'(' + ((selectedRequest.files || []).length) + ')'"></span>
+                  </button>
+                  <button type="button" @click="reqDetailTab='conversa'"
+                          class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
+                          :class="reqDetailTab==='conversa' ? 'bg-[#0050f0] text-white shadow-2xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'">
+                    <i data-lucide="messages-square" class="w-3.5 h-3.5"></i>
+                    <span>Conversa</span>
+                    <span class="text-[10px] opacity-80" x-text="'(' + ((selectedRequest.messages || []).length) + ')'"></span>
+                  </button>
+                </div>
+
+                <!-- ABA: ORÇAMENTO -->
+                <form x-show="reqDetailTab==='orcamento'" @submit.prevent="submitRequestQuote(selectedRequest)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10.5px] font-bold text-slate-600 dark:text-slate-300 mb-1">Valor Total (AOA) *</label>
+                    <input type="number" step="0.01" min="1" x-model="requestQuoteForm.amount" placeholder="Ex: 45000" class="ia w-full text-xs font-bold" required>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                    <div class="sm:col-span-3">
-                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Valor Total (AOA) *</label>
-                      <input type="number" step="0.01" min="1" x-model="requestQuoteForm.amount" placeholder="Ex: 45000" class="ia w-full text-xs font-bold" required>
-                    </div>
-                    <div class="sm:col-span-3">
-                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Validade</label>
-                      <input type="date" x-model="requestQuoteForm.valid_until" class="ia w-full text-xs">
-                    </div>
-                    <div class="sm:col-span-4">
-                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo &amp; Condições</label>
-                      <input type="text" x-model="requestQuoteForm.notes" placeholder="Ex: Entrega em 3 dias úteis" class="ia w-full text-xs">
-                    </div>
-                    <div class="sm:col-span-2">
-                      <button type="submit" :disabled="requestQuoteForm.isSubmitting" class="w-full py-2.5 px-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50">
-                        <span x-text="requestQuoteForm.isSubmitting ? 'A enviar...' : 'Enviar Orç.'"></span>
-                      </button>
-                    </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10.5px] font-bold text-slate-600 dark:text-slate-300 mb-1">Validade</label>
+                    <input type="date" x-model="requestQuoteForm.valid_until" class="ia w-full text-xs">
+                  </div>
+                  <div class="sm:col-span-4">
+                    <label class="block text-[10.5px] font-bold text-slate-600 dark:text-slate-300 mb-1">Prazo &amp; Condições</label>
+                    <input type="text" x-model="requestQuoteForm.notes" placeholder="Ex: Entrega em 3 dias úteis" class="ia w-full text-xs">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <button type="submit" :disabled="requestQuoteForm.isSubmitting" class="w-full py-2.5 px-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer disabled:opacity-50">
+                      <span x-text="requestQuoteForm.isSubmitting ? 'A enviar...' : 'Enviar Orç.'"></span>
+                    </button>
                   </div>
                 </form>
 
-                <!-- Anexos -->
-                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
-                  <div class="flex items-center justify-between gap-3 mb-2.5">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Anexos &amp; Arte Final</span>
+                <!-- ABA: ANEXOS -->
+                <div x-show="reqDetailTab==='anexos'" class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-xs font-semibold text-slate-500">Arquivos &amp; Arte Final do Pedido</span>
                     <label class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-[11px] font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
-                      <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                       <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Arquivo'"></span>
                       <input type="file" class="hidden" :disabled="uploadingRequestFile" @change="uploadRequestFile(selectedRequest, $event)">
                     </label>
@@ -2807,14 +2836,13 @@ html.dark .panze-hdr-pill {
                   <p x-show="!selectedRequest.files || selectedRequest.files.length === 0" class="text-xs text-slate-400">Nenhum anexo enviado ainda.</p>
                 </div>
 
-                <!-- Conversa com o Cliente -->
-                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
-                  <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Conversa com o Cliente</div>
-                  <div class="space-y-2.5 max-h-64 overflow-y-auto mb-3 pr-1">
+                <!-- ABA: CONVERSA -->
+                <div x-show="reqDetailTab==='conversa'" class="space-y-2.5">
+                  <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
                     <template x-for="message in (selectedRequest.messages || [])" :key="message.id">
                       <div class="flex" :class="message.is_staff ? 'justify-end' : 'justify-start'">
-                        <div class="max-w-[90%] rounded-2xl px-3.5 py-2.5 border" :class="message.is_staff ? 'bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20' : 'bg-slate-50 border-slate-200 dark:bg-white/5 dark:border-white/10'">
-                          <div class="flex items-center justify-between gap-4 text-[10.5px] text-slate-500 mb-1">
+                        <div class="max-w-[90%] rounded-2xl px-3 py-2 border" :class="message.is_staff ? 'bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20' : 'bg-slate-50 border-slate-200 dark:bg-white/5 dark:border-white/10'">
+                          <div class="flex items-center justify-between gap-4 text-[10px] text-slate-500 mb-0.5">
                             <span class="font-bold" x-text="message.nome"></span>
                             <span x-text="message.data"></span>
                           </div>
@@ -2824,14 +2852,12 @@ html.dark .panze-hdr-pill {
                     </template>
                     <p x-show="!selectedRequest.messages || selectedRequest.messages.length === 0" class="text-xs text-slate-400 italic">Ainda não há mensagens nesta conversa.</p>
                   </div>
-                  <form @submit.prevent="sendAdminReply()" class="space-y-2">
-                    <textarea x-model="adminReplyDraft" required maxlength="2000" rows="2" placeholder="Escreva a resposta para o cliente..." class="ia resize-y text-xs"></textarea>
-                    <div class="flex justify-end">
-                      <button type="submit" :disabled="isSendingAdminReply || !adminReplyDraft.trim()" class="bap px-4 py-2 text-xs font-bold flex items-center gap-2 disabled:opacity-50 cursor-pointer">
-                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                        <span x-text="isSendingAdminReply ? 'A enviar...' : 'Enviar resposta'"></span>
-                      </button>
-                    </div>
+                  <form @submit.prevent="sendAdminReply()" class="flex items-end gap-2">
+                    <textarea x-model="adminReplyDraft" required maxlength="2000" rows="2" placeholder="Escreva a resposta para o cliente..." class="ia flex-1 resize-none text-xs"></textarea>
+                    <button type="submit" :disabled="isSendingAdminReply || !adminReplyDraft.trim()" class="bap px-4 py-2.5 text-xs font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0">
+                      <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                      <span x-text="isSendingAdminReply ? 'A enviar...' : 'Enviar'"></span>
+                    </button>
                   </form>
                 </div>
               </div>
@@ -2839,7 +2865,7 @@ html.dark .panze-hdr-pill {
             </div>
 
             <!-- COLUNA DIREITA (4 COLS): ATUALIZAR STATUS + AÇÕES RÁPIDAS -->
-            <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-6">
+            <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-4">
               <button type="button" @click="openRequestWhatsApp(selectedRequest)"
                       class="w-full py-2.5 px-4 rounded-xl bg-[#071326] hover:bg-[#0d1f3d] dark:bg-[#0050f0] dark:hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] dark:text-white"></i>
@@ -2847,14 +2873,14 @@ html.dark .panze-hdr-pill {
               </button>
 
               <!-- Card: Atualizar Status Operacional -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-3.5">
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-2.5">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atualizar Status Operacional</h3>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Registe o avanço no pipeline comercial.</p>
+                  <p class="text-[11px] text-slate-400">Registe o avanço no pipeline comercial.</p>
                 </div>
 
                 <div>
-                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Novo Status</label>
+                  <label class="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Novo Status</label>
                   <select x-model="opStatusSelect" class="ia w-full text-xs font-semibold">
                     <template x-for="s in wfStatuses" :key="s.key">
                       <option :value="s.label" x-text="s.label"></option>
@@ -2863,32 +2889,32 @@ html.dark .panze-hdr-pill {
                 </div>
 
                 <div>
-                  <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Comentário de Atualização</label>
-                  <textarea x-model="internalNoteDraft" rows="3" placeholder="Descreva o motivo ou avanço desta etapa..." class="ia resize-none text-xs"></textarea>
+                  <label class="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Comentário de Atualização</label>
+                  <textarea x-model="internalNoteDraft" rows="2" placeholder="Descreva o motivo ou avanço desta etapa..." class="ia resize-none text-xs"></textarea>
                 </div>
 
                 <button type="button" @click="applyOperationalStatusUpdate(selectedRequest)"
-                        class="w-full py-2.5 px-4 rounded-xl bg-[#f5a800] hover:bg-[#e09900] text-slate-950 font-black text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs">
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs">
                   <span>✓</span>
                   <span>Salvar Alteração</span>
                 </button>
               </div>
 
               <!-- Card: Ações Rápidas & Gestão -->
-              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-3">
+              <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-2.5">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Ações Rápidas &amp; Gestão</h3>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Comunicação direta, rastreio e controle administrativo.</p>
+                  <p class="text-[11px] text-slate-400">Comunicação direta, rastreio e controle.</p>
                 </div>
 
-                <div class="space-y-2 text-xs">
+                <div class="space-y-1.5 text-xs">
                   <button type="button" @click="copyRequestTrackingLink(selectedRequest)"
                           class="w-full px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between transition cursor-pointer">
                     <span class="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-2">
                       <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-400"></i>
                       <span>Copiar Link de Rastreio</span>
                     </span>
-                    <span class="text-[10px] font-extrabold text-[#d97706] dark:text-[#f5a800]">COPIAR</span>
+                    <span class="text-[10px] font-extrabold text-[#0050f0] dark:text-[#38bdf8]">COPIAR</span>
                   </button>
 
                   <a href="/cliente/solicitacoes" target="_blank"
@@ -2910,7 +2936,7 @@ html.dark .panze-hdr-pill {
                   </button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                <div class="grid grid-cols-2 gap-2 pt-1">
                   <button type="button" @click="updReqStatus(selectedRequest, wfStatuses.find(w => w.key === 'cancelado') || { key: 'cancelado', label: 'Cancelada', sc: 's-cancel', dot: 'bg-rose-500' })"
                           class="py-2 px-3 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">
                     Cancelar
@@ -8601,6 +8627,47 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    reqDetailTab: 'orcamento',
+    parseRequestMeta(req) {
+      const raw = String((req && (req.description || req.descricao)) || '');
+      const stripEmoji = (s) => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim();
+      const lines = raw.split(/\r?\n/).map(l => stripEmoji(l)).filter(Boolean);
+      const fields = [];
+      let email = (req && req.email) || '';
+      let phone = (req && (req.phone || req.telefone)) || '';
+      const detailLines = [];
+      let inDetails = false;
+      for (const line of lines) {
+        if (/^(Detalhes da Demanda|Especifica[çc][õo]es\s*&\s*Detalhes)\s*:?/i.test(line)) {
+          inDetails = true;
+          const rest = line.replace(/^(Detalhes da Demanda|Especifica[çc][õo]es\s*&\s*Detalhes)\s*:?\s*/i, '').trim();
+          if (rest) detailLines.push(rest);
+          continue;
+        }
+        if (inDetails) {
+          detailLines.push(line);
+          continue;
+        }
+        const m = line.match(/^([^:]{2,32}):\s*(.+)$/);
+        if (m) {
+          const k = m[1].trim();
+          const v = m[2].trim();
+          if (!email && /email/i.test(k)) email = v;
+          if (!phone && /(contacto|telefone|whatsapp)/i.test(k)) phone = v;
+          if (!/^(unidade|servi[çc]o\s*\/\s*assunto|empresa|email|contacto|telefone\s*\/\s*whatsapp)$/i.test(k)) {
+            fields.push({ label: k, value: v });
+          }
+        } else {
+          detailLines.push(line);
+        }
+      }
+      return {
+        emailOrCompany: email || (req && req.empresa) || '—',
+        phone: phone || '—',
+        fields: fields.slice(0, 4),
+        details: detailLines.join('\n') || raw || 'Sem descrição adicional.'
+      };
+    },
     opStatusSelect: 'Nova',
     getPipelineStep(req) {
       if (!req) return 1;
@@ -8675,6 +8742,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     async openReq(r) {
       this.selectedRequest = r;
       this.opStatusSelect = r.status || 'Nova';
+      this.reqDetailTab = 'orcamento';
       this.adminReplyDraft = '';
       this.internalNoteDraft = '';
       this.requestQuoteForm = {
