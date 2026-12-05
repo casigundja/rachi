@@ -4653,25 +4653,26 @@ html.dark .panze-hdr-pill {
               <tbody>
                 <template x-for="r in filteredTecRequests" :key="r.id">
                   <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
-                    <td>
+                    <td class="whitespace-nowrap">
                       <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol || ('#' + r.id)"></span>
                     </td>
-                    <td>
-                      <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm" x-text="r.cliente"></div>
-                      <div class="text-[11px] text-slate-400" x-text="r.empresa || 'Cliente Particular'"></div>
+                    <td class="max-w-[180px]">
+                      <div class="font-bold text-slate-900 dark:text-white text-xs truncate" :title="r.cliente" x-text="r.cliente"></div>
+                      <div class="text-[11px] text-slate-400 truncate" x-show="r.empresa && r.empresa !== r.cliente" :title="r.empresa" x-text="r.empresa"></div>
+                      <div class="text-[11px] text-slate-400 truncate" x-show="!r.empresa">Cliente Particular</div>
                     </td>
-                    <td>
-                      <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs" x-text="r.titulo || r.servico"></div>
-                      <div class="text-[11px] text-slate-400 line-clamp-1" x-text="r.descricao"></div>
+                    <td class="max-w-[280px]">
+                      <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs truncate" :title="r.titulo || r.servico" x-text="r.titulo || r.servico"></div>
+                      <div class="text-[11px] text-slate-400 truncate" :title="parseRequestMeta(r).details" x-text="parseRequestMeta(r).details"></div>
                     </td>
-                    <td>
-                      <div class="text-xs font-mono font-bold text-slate-700 dark:text-slate-300" x-text="r.telefone || 'Não informado'"></div>
-                      <div class="text-[11px] text-slate-400" x-text="r.email"></div>
+                    <td class="whitespace-nowrap max-w-[180px]">
+                      <div class="text-xs font-mono font-bold text-slate-700 dark:text-slate-300" x-text="parseRequestMeta(r).phone !== '—' ? parseRequestMeta(r).phone : 'Não informado'"></div>
+                      <div class="text-[11px] text-slate-400 truncate" x-show="parseRequestMeta(r).emailOrCompany.includes('@')" :title="parseRequestMeta(r).emailOrCompany" x-text="parseRequestMeta(r).emailOrCompany"></div>
                     </td>
-                    <td>
-                      <span class="text-slate-500 text-xs whitespace-nowrap" x-text="r.data || r.created_at"></span>
+                    <td class="whitespace-nowrap">
+                      <span class="text-slate-500 text-xs" x-text="r.data || r.created_at"></span>
                     </td>
-                    <td>
+                    <td class="whitespace-nowrap">
                       <span class="badge2" :class="r.sc" x-text="r.status"></span>
                     </td>
                     <td class="whitespace-nowrap text-right">
@@ -4680,8 +4681,8 @@ html.dark .panze-hdr-pill {
                           <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
                           <span>Ver Proposta</span>
                         </button>
-                        <template x-if="r.telefone && r.telefone.replace(/\D/g, '').length >= 9">
-                          <a :href="'https://wa.me/' + (r.telefone.replace(/\D/g, '').startsWith('244') ? r.telefone.replace(/\D/g, '') : '244' + r.telefone.replace(/\D/g, '')) + '?text=Olá%20' + encodeURIComponent(r.cliente) + '!%20Entramos%20em%20contacto%20sobre%20a%20sua%20solicitação%20no%20RACHI%20Tec%20(' + encodeURIComponent(r.protocol || '') + ').'"
+                        <template x-if="parseRequestMeta(r).phone.replace(/\D/g, '').length >= 9">
+                          <a :href="'https://wa.me/' + (parseRequestMeta(r).phone.replace(/\D/g, '').startsWith('244') ? parseRequestMeta(r).phone.replace(/\D/g, '') : '244' + parseRequestMeta(r).phone.replace(/\D/g, '')) + '?text=Olá%20' + encodeURIComponent(r.cliente) + '!%20Entramos%20em%20contacto%20sobre%20a%20sua%20solicitação%20no%20RACHI%20Tec%20(' + encodeURIComponent(r.protocol || '') + ').'"
                             target="_blank" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition cursor-pointer" title="WhatsApp Direto">
                             <i data-lucide="phone" class="w-3.5 h-3.5"></i>
                           </a>
@@ -7960,34 +7961,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         admins: active.filter(u => ['super_admin', 'admin', 'manager'].includes(u.role_slug) || (u.tipo && u.tipo.includes('Admin'))).length,
         staff: active.filter(u => ['employee', 'instructor', 'rh_specialist', 'attendant'].includes(u.role_slug) || (u.tipo && (u.tipo.includes('Funcionário') || u.tipo.includes('Instrutor') || u.tipo.includes('Especialista')))).length,
         clients: active.filter(u => ['customer', 'student'].includes(u.role_slug) || (u.tipo && (u.tipo.includes('Aluno') || u.tipo.includes('Cliente')))).length,
-        blocked: active.filter(u => u.raw_status === 'blocked' || u.status === 'Bloqueado').length,
-        deleted: all.filter(u => u.is_deleted).length
+        blocked: all.filter(u => !u.is_deleted && (u.status === 'Bloqueado' || u.raw_status === 'blocked')).length
       };
-    },
-
-    get filteredUsers() {
-      let list = this.users || [];
-      if (this.userFilterRole !== 'all') {
-        list = list.filter(u => u.role_slug === this.userFilterRole || u.role_id == this.userFilterRole);
-      }
-      if (this.userFilterStatus !== 'all') {
-        list = list.filter(u => {
-          if (this.userFilterStatus === 'active') return !u.is_deleted && (u.status === 'Ativo' || u.raw_status === 'active');
-          if (this.userFilterStatus === 'blocked') return !u.is_deleted && (u.status === 'Bloqueado' || u.raw_status === 'blocked');
-          if (this.userFilterStatus === 'deleted') return u.is_deleted === true;
-          return true;
-        });
-      }
-      if (this.userSearch && this.userSearch.trim()) {
-        const q = this.userSearch.toLowerCase().trim();
-        list = list.filter(u =>
-          (u.nome && u.nome.toLowerCase().includes(q)) ||
-          (u.email && u.email.toLowerCase().includes(q)) ||
-          (u.telefone && u.telefone.toLowerCase().includes(q)) ||
-          (u.tipo && u.tipo.toLowerCase().includes(q))
-        );
-      }
-      return list;
     },
 
     exportOverviewExcel() {
