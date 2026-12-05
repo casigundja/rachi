@@ -5266,8 +5266,8 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5"
-                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : (r.status==='Cancelada' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/40' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40'))">
+                    <span class="text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'text-emerald-700 dark:text-emerald-400' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'text-[#d97706] dark:text-[#fbbf24]' : (r.status==='Cancelada' ? 'text-rose-600 dark:text-rose-400' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
                       <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-rose-500' : 'bg-[#0050f0]'))"></span>
                       <span x-text="r.status || 'Novo'"></span>
                     </span>
