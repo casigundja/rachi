@@ -4234,7 +4234,7 @@ html.dark .panze-hdr-pill {
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Bases Sincronizadas</div>
             <div class="text-xl font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="liveReports.length + ' Módulos'"></div>
           </div>
-          <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
             <i data-lucide="database" class="w-5 h-5"></i>
           </div>
         </div>
@@ -4244,7 +4244,7 @@ html.dark .panze-hdr-pill {
             <div class="text-xl font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit"
                  x-text="((clients||[]).length + (allRequests||[]).length + (tecOrders||[]).length + (aCourses||[]).length + (rhJobs||[]).length) + ' itens'"></div>
           </div>
-          <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-[#00a3e0]/15 text-[#00a3e0] flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
             <i data-lucide="layers" class="w-5 h-5"></i>
           </div>
         </div>
@@ -4253,7 +4253,7 @@ html.dark .panze-hdr-pill {
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Formatos de Saída</div>
             <div class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">Excel • CSV UTF-8 • PDF</div>
           </div>
-          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
             <i data-lucide="file-check-2" class="w-5 h-5"></i>
           </div>
         </div>
@@ -4262,11 +4262,11 @@ html.dark .panze-hdr-pill {
       <!-- Grade de Relatórios -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <template x-for="r in liveReports" :key="r.key">
-          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs transition group flex flex-col justify-between p-4 sm:p-5">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs transition group flex flex-col justify-between p-4 sm:p-5">
             <div>
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border" :class="r.bg">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-slate-600 dark:text-slate-300 group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors">
                     <i :data-lucide="r.lucideIcon || 'file-text'" class="w-5 h-5"></i>
                   </div>
                   <div class="min-w-0">
@@ -4274,25 +4274,25 @@ html.dark .panze-hdr-pill {
                     <div class="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base truncate group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family:Outfit" x-text="r.label"></div>
                   </div>
                 </div>
-                <span class="text-xs font-black text-[#0050f0] dark:text-[#38bdf8] shrink-0" style="font-family:Outfit" x-text="r.count"></span>
+                <span class="text-xs font-black text-slate-900 dark:text-white shrink-0" style="font-family:Outfit" x-text="r.count"></span>
               </div>
               <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
                 <div class="text-xs text-slate-500 font-medium truncate" x-text="r.desc"></div>
-                <span class="text-[10px] font-bold text-slate-400 shrink-0">Tempo real</span>
+                <span class="text-[10px] font-semibold text-slate-400 shrink-0">Tempo real</span>
               </div>
             </div>
             
             <div class="grid grid-cols-3 gap-1.5 mt-3.5 pt-3 border-t border-slate-100 dark:border-white/10">
-              <button type="button" @click="exportReport(r.key, 'excel')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-[#0050f0]/10 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/70 dark:border-white/10" title="Exportar folha de cálculo Excel">
-                <i data-lucide="sheet" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+              <button type="button" @click="exportReport(r.key, 'excel')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/15 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] hover:border-[#0050f0]/30 transition font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 border border-slate-200/80 dark:border-white/10" title="Exportar folha de cálculo Excel">
+                <i data-lucide="sheet" class="w-3.5 h-3.5 opacity-75"></i>
                 <span>Excel</span>
               </button>
-              <button type="button" @click="exportReport(r.key, 'csv')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-[#00a3e0]/10 text-slate-700 dark:text-slate-200 hover:text-[#00a3e0] transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 border border-slate-200/70 dark:border-white/10" title="Exportar formato CSV">
-                <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a3e0]"></i>
+              <button type="button" @click="exportReport(r.key, 'csv')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/15 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] hover:border-[#0050f0]/30 transition font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 border border-slate-200/80 dark:border-white/10" title="Exportar formato CSV">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 opacity-75"></i>
                 <span>CSV</span>
               </button>
-              <button type="button" @click="exportReport(r.key, 'pdf')" class="text-xs py-1.5 px-2 rounded-xl bg-[#071326] hover:bg-[#0050f0] text-white transition font-bold cursor-pointer inline-flex items-center justify-center gap-1 shadow-2xs" title="Gerar relatório PDF executivo">
-                <i data-lucide="file-down" class="w-3.5 h-3.5 text-[#f5a800]"></i>
+              <button type="button" @click="exportReport(r.key, 'pdf')" class="text-xs py-1.5 px-2 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-50/70 dark:hover:bg-[#0050f0]/15 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] hover:border-[#0050f0]/30 transition font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 border border-slate-200/80 dark:border-white/10" title="Gerar relatório PDF executivo">
+                <i data-lucide="file-down" class="w-3.5 h-3.5 opacity-75"></i>
                 <span>PDF</span>
               </button>
             </div>
@@ -7761,264 +7761,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           });
         }
       }
-    },
-    async toggleChannel(channelKey) {
-      if (this.aiAgent.channels[channelKey]) {
-        this.aiAgent.channels[channelKey].active = !this.aiAgent.channels[channelKey].active;
-        const msg = this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.');
-        this.showAlert('info', 'Canal Atualizado', msg);
-        if (window.RachiToast) window.RachiToast.info(msg);
-        await this.saveAiAgentSettings(true);
-      }
-    },
-    async saveAiAgentSettings(silent = false) {
-      this.aiAgent.saving = true;
-      const payload = {
-        globalPilot: Boolean(this.aiAgent.globalPilot),
-        autoDraft: Boolean(this.aiAgent.autoDraft),
-        model: this.aiAgent.model || 'gemini-2.5-flash',
-        apiKey: this.aiAgent.apiKey || '',
-        systemPrompt: this.aiAgent.systemPrompt || '',
-        channels: this.aiAgent.channels || {}
-      };
-      try {
-        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(payload));
-      } catch(e) {}
-
-      try {
-        const res = await fetch('/admin/ai/settings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Erro ao guardar diretrizes no servidor.');
-        }
-        if (!silent) {
-          this.showAlert('success', 'Diretrizes Salvas', 'As diretrizes e configurações do Agente IA foram guardadas no banco D1.');
-          if (window.RachiToast) window.RachiToast.success('Diretrizes do Agente IA salvas com sucesso!');
-        }
-      } catch (err) {
-        if (!silent) {
-          this.showAlert('error', 'Erro ao Salvar', err.message || 'Não foi possível guardar no servidor.');
-          if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
-        }
-      } finally {
-        this.aiAgent.saving = false;
-      }
-    },
-    async runAiAgentTest() {
-      if (!this.aiAgent.testQuestion.trim() || this.aiAgent.testLoading) return;
-      this.aiAgent.testLoading = true;
-      this.aiAgent.testAnswer = '';
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({
-            message: this.aiAgent.testQuestion.trim(),
-            testMode: true,
-            model: this.aiAgent.model || 'gemini-2.5-flash',
-            apiKey: this.aiAgent.apiKey || '',
-            systemPrompt: this.aiAgent.systemPrompt || ''
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Falha ao consultar o motor de IA.');
-        }
-        this.aiAgent.testAnswer = data.reply || 'Sem resposta gerada.';
-      } catch (err) {
-        this.aiAgent.testAnswer = 'Erro ao testar IA: ' + (err.message || 'Verifique a ligação com o servidor.');
-      } finally {
-        this.aiAgent.testLoading = false;
-      }
-    },
-    assumeChat(conv) {
-      if (!conv) return;
-      conv.aiMode = 'human_handling';
-      conv.handoffReason = 'Atendimento assumido pelo consultor';
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '👤 [Sistema]: Você assumiu este atendimento. A IA foi pausada para esta conversa.',
-        time: time
-      });
-      const payload = {
-        type: 'agent_takeover',
-        sessionId: conv.sessionId || conv.id,
-        agentName: 'Casimiro Gundja'
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('success', 'Atendimento Assumido', 'Você assumiu a conversa com ' + conv.name + '. A IA está pausada.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    releaseChatToAi(conv) {
-      if (!conv) return;
-      conv.aiMode = 'ai_handling';
-      conv.handoffReason = null;
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '🤖 [Sistema]: Atendimento devolvido ao assistente virtual de IA da RACHI.',
-        time: time
-      });
-      const payload = {
-        type: 'release_to_ai',
-        sessionId: conv.sessionId || conv.id
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('info', 'IA Reativada', 'O assistente virtual de IA voltou a responder automaticamente para ' + conv.name + '.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    get activeConversation() {
-      return this.conversations.find(c => c.id === this.activeChatId) || this.conversations[0];
-    },
-    get filteredConversations() {
-      let list = this.conversations || [];
-      // Filtro por estado superior (Print 1: Todas, Abertas, Aguardando Humano, Encerradas)
-      if (this.messengerFilter === 'open') {
-        list = list.filter(c => c.status !== 'closed');
-      } else if (this.messengerFilter === 'waiting_human') {
-        list = list.filter(c => c.aiMode === 'waiting_human');
-      } else if (this.messengerFilter === 'closed') {
-        list = list.filter(c => c.status === 'closed');
-      }
-
-      // Filtro por canal (WhatsApp, Site, Portal)
-      if (this.messengerChannelFilter && this.messengerChannelFilter !== 'all') {
-        list = list.filter(c => c.channel === this.messengerChannelFilter);
-      }
-      if (this.messengerSearch) {
-        const q = this.messengerSearch.toLowerCase();
-        list = list.filter(c => c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q) || (c.phone || '').includes(q));
-      }
-      return list;
-    },
-    get unreadMessengerCount() {
-      return (this.conversations || []).reduce((acc, c) => acc + (c.unread || 0), 0);
-    },
-    selectConversation(c) {
-      this.activeChatId = c.id;
-      c.unread = 0;
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    sendChatMessage(openWa = false) {
-      if (!this.chatReplyText || !this.chatReplyText.trim()) return;
-      const conv = this.activeConversation;
-      if (!conv) return;
-      const msgText = this.chatReplyText.trim();
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'agent',
-        text: msgText,
-        time: time
-      });
-      conv.lastTime = time;
-      this.chatReplyText = '';
-
-      const payload = {
-        type: 'agent_message',
-        sessionId: conv.sessionId || conv.id,
-        text: msgText,
-        agentName: 'Casimiro Gundja',
-        time: time
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-
-      if (openWa && conv.phone) {
-        const cleanPhone = conv.phone.replace(/[^0-9]/g, '');
-        const waUrl = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(msgText);
-        window.open(waUrl, '_blank');
-        this.showAlert('success', 'WhatsApp Aberto', 'Mensagem registrada e transferida para o WhatsApp de ' + conv.name + '.');
-      } else {
-        this.showAlert('success', 'Mensagem Enviada', 'Resposta enviada com sucesso para ' + conv.name + ' via ' + (conv.channel === 'whatsapp' ? 'WhatsApp' : 'Live Chat') + '.');
-      }
-    },
-    sendQuickReply(text) {
-      this.chatReplyText = text;
-      this.sendChatMessage();
-    },
-    convertChatToTicket() {
-      const conv = this.activeConversation;
-      if (!conv) return;
-      this.showAlert('success', 'Ticket Criado', 'Conversa com ' + conv.name + ' convertida com sucesso em solicitação técnica.');
-      this.setPage('solicitacoes');
-    },
-    simulateLiveVisitor(channel = 'livechat') {
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      const simId = 'sim_' + Date.now();
-      const name = channel === 'whatsapp' ? 'Dr. Paulo Kassoma (WhatsApp)' : (channel === 'portal' ? 'Eng. Manuel Costa (Portal)' : 'Dra. Maria Fernandes (Website)');
-      const company = channel === 'whatsapp' ? 'Kassoma Investimentos' : (channel === 'portal' ? 'Costa Construções' : 'Empresa Luanda Oil');
-      const initialText = channel === 'whatsapp' 
-        ? 'Olá! Vi os serviços da RACHI no WhatsApp e gostaria de uma proposta para 50 crachás e sistema de ponto.' 
-        : (channel === 'portal' 
-            ? 'Boa tarde! Gostaria de consultar o prazo da nossa fatura proforma nº 442.' 
-            : 'Olá! A IA pode me informar como funciona a consultoria de transformação digital da RACHI?');
-
-      const conv = {
-        id: simId,
-        sessionId: simId,
-        name: name,
-        company: company,
-        channel: channel,
-        aiMode: 'ai_handling',
-        handoffReason: null,
-        phone: '+244 923 888 ' + Math.floor(100 + Math.random() * 900),
-        avatar: name.split(' ').map(n=>n[0]).slice(0,2).join(''),
-        avatarBg: channel === 'whatsapp' ? 'bg-emerald-600' : (channel === 'portal' ? 'bg-amber-600' : 'bg-blue-600'),
-        status: 'online',
-        unread: 1,
-        lastTime: time,
-        subject: 'Demanda Comercial ' + (channel === 'whatsapp' ? 'WhatsApp' : (channel === 'portal' ? 'Portal' : 'Website')),
-        messages: [
-          { sender: 'customer', text: initialText, time: time }
-        ]
-      };
-      this.conversations.unshift(conv);
-      this.activeChatId = conv.id;
-      this.messengerStats.today++;
-      if (this.messengerStats[channel] !== undefined) this.messengerStats[channel]++;
-      this.playAdminAudioChime('incoming');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
     },
     sidebarCollapsed: false,
     mobileMenuOpen: false,
