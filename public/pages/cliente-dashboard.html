@@ -855,6 +855,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                 <tr>
                   <th>Nº Pedido</th>
                   <th>Valor Total</th>
+                  <th>Entrega</th>
                   <th>Pagamento</th>
                   <th class="text-right">Ação</th>
                 </tr>
@@ -865,17 +866,22 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                     <td class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200" x-text="ord.number"></td>
                     <td class="font-bold text-xs" x-text="formatMoney(ord.total)"></td>
                     <td>
-                      <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full" 
-                            :class="ord.payment_status === 'paid' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'"
+                      <span class="text-xs font-bold"
+                            :class="ord.status === 'delivered' ? 'text-emerald-700 dark:text-emerald-400' : (ord.status === 'cancelled' ? 'text-rose-600 dark:text-rose-400' : 'text-[#0050f0] dark:text-[#38bdf8]')"
+                            x-text="orderStatusLabel(ord.status)"></span>
+                    </td>
+                    <td>
+                      <span class="text-xs font-bold"
+                            :class="ord.payment_status === 'paid' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#d97706] dark:text-[#fbbf24]'"
                             x-text="ord.payment_status === 'paid' ? 'Pago' : 'Pendente'"></span>
                     </td>
                     <td class="text-right">
-                      <button @click="setPage('pedidos')" class="px-2.5 py-1 text-xs font-bold text-blue-600 hover:bg-blue-50 dark:hover:bg-white/5 rounded-lg transition">Detalhes</button>
+                      <button @click="setPage('pedidos')" class="px-2.5 py-1 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:bg-blue-50 dark:hover:bg-white/5 rounded-lg transition cursor-pointer">Detalhes</button>
                     </td>
                   </tr>
                 </template>
                 <tr x-show="orders.length === 0">
-                  <td colspan="4" class="text-center py-8 text-slate-400 text-xs">Nenhum pedido efetuado ainda. <a href="/loja" class="text-amber-500 underline font-bold">Visitar Loja</a></td>
+                  <td colspan="5" class="text-center py-8 text-slate-400 text-xs">Nenhum pedido efetuado ainda. <a href="/loja" class="text-amber-500 underline font-bold">Visitar Loja</a></td>
                 </tr>
               </tbody>
             </table>
@@ -1040,14 +1046,43 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <template x-for="ord in orders" :key="ord.id">
             <div class="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-start justify-between gap-2">
                 <div>
-                  <span class="font-mono text-xs font-bold text-slate-900 dark:text-white" x-text="ord.number"></span>
-                  <p class="text-[11px] text-slate-400" x-text="formatDate(ord.created_at)"></p>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="ord.number"></span>
+                    <span class="text-[11px] font-bold"
+                          :class="ord.status === 'delivered' ? 'text-emerald-700 dark:text-emerald-400' : (ord.status === 'cancelled' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-200')"
+                          x-text="'• ' + orderStatusLabel(ord.status)"></span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-0.5" x-text="'Atualizado em ' + formatDate(ord.updated_at || ord.created_at)"></p>
                 </div>
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full"
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0"
                       :class="ord.payment_status === 'paid' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400'"
                       x-text="ord.payment_status === 'paid' ? 'Pagamento Confirmado' : 'Aguardando Pagamento'"></span>
+              </div>
+
+              <!-- Stepper de Progresso & Entrega -->
+              <div x-show="ord.status !== 'cancelled'" class="pt-2 pb-1">
+                <div class="relative flex items-center justify-between px-1">
+                  <div class="absolute left-4 right-4 top-3 h-0.5 bg-slate-200 dark:bg-white/10"></div>
+                  <template x-for="(st, idx) in [{k:'pending',l:'Pendente'},{k:'confirmed',l:'Confirmado'},{k:'processing',l:'Separação'},{k:'shipped',l:'Enviado'},{k:'delivered',l:'Entregue'}]" :key="st.k">
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black transition"
+                            :class="(ord.status || 'pending') === st.k
+                              ? 'bg-[#0050f0] text-white ring-3 ring-[#0050f0]/20'
+                              : (['pending','confirmed','processing','shipped','delivered'].indexOf(ord.status || 'pending') > idx
+                                  ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
+                                  : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400')"
+                            x-text="['pending','confirmed','processing','shipped','delivered'].indexOf(ord.status || 'pending') > idx ? '✓' : (idx + 1)"></span>
+                      <span class="text-[10px] font-bold whitespace-nowrap"
+                            :class="(ord.status || 'pending') === st.k ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-500 dark:text-slate-400'"
+                            x-text="st.l"></span>
+                    </div>
+                  </template>
+                </div>
+              </div>
+              <div x-show="ord.status === 'cancelled'" class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 text-[11px] font-bold text-rose-700 dark:text-rose-300">
+                Pedido Cancelado
               </div>
 
               <div class="border-t border-b border-slate-200/60 dark:border-white/5 py-2 space-y-1.5 text-xs">
@@ -1386,6 +1421,9 @@ function clienteApp() {
 
       await this.loadSession();
       await this.loadData();
+      window.setInterval(() => {
+        if (!document.hidden) this.loadData(true);
+      }, 15000);
 
       this.$nextTick(() => {
         if (window.lucide) lucide.createIcons();
@@ -1453,7 +1491,12 @@ function clienteApp() {
       }
     },
 
-    async loadData() {
+    orderStatusLabel(st) {
+      const map = { pending: 'Pendente', confirmed: 'Confirmado', processing: 'Em Separação', shipped: 'Enviado', delivered: 'Entregue', cancelled: 'Cancelado' };
+      return map[String(st || 'pending').toLowerCase()] || 'Pendente';
+    },
+
+    async loadData(silent = false) {
       try {
         // 1. Carregar solicitações
         const reqRes = await fetch('/solicitacoes/conversas');
@@ -1467,7 +1510,21 @@ function clienteApp() {
         const ordRes = await fetch('/api/orders');
         if (ordRes.ok) {
           const d = await ordRes.json();
-          this.orders = d.orders || [];
+          const nextOrders = d.orders || [];
+          try {
+            const prevMap = JSON.parse(localStorage.getItem('rachi_client_order_snapshots') || '{}') || {};
+            const nextMap = {};
+            for (const o of nextOrders) {
+              const sig = `${o.status || 'pending'}|${o.payment_status || 'pending'}`;
+              nextMap[o.id] = sig;
+              if (silent && prevMap[o.id] && prevMap[o.id] !== sig && window.RachiToast) {
+                const payTxt = o.payment_status === 'paid' ? 'Pago' : 'Pendente';
+                window.RachiToast.info(`Pedido ${o.number}: ${this.orderStatusLabel(o.status)} (Pagamento: ${payTxt})`);
+              }
+            }
+            localStorage.setItem('rachi_client_order_snapshots', JSON.stringify(nextMap));
+          } catch (_) {}
+          this.orders = nextOrders;
         }
 
         // 3. Carregar orçamentos
