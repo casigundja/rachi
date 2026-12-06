@@ -21,6 +21,15 @@ if (!function_exists('issueRachiSession')) {
                     ->where('token_hash', hash('sha256', $previousToken))
                     ->delete();
             }
+            DB::table('worker_sessions')
+                ->where('user_id', $user->id)
+                ->delete();
+            if (config('session.driver') === 'database') {
+                DB::table(config('session.table', 'sessions'))
+                    ->where('user_id', $user->id)
+                    ->where('id', '!=', session()->getId())
+                    ->delete();
+            }
             $token = bin2hex(random_bytes(32));
             $hash = hash('sha256', $token);
             DB::table('worker_sessions')->insert([

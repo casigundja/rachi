@@ -8225,6 +8225,7 @@ __name(authenticate, "authenticate");
 async function loginSession(c, id) {
   const db = c.get("db"), previous = c.get("token");
   if (previous) await db.query("DELETE FROM worker_sessions WHERE token_hash=$1", [await digest(previous)]);
+  await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [id]);
   const token = randomToken();
   await db.query("INSERT INTO worker_sessions(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '12 hours')", [await digest(token), id]);
   setCookie(c, "rachi_session", token, { httpOnly: true, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 43200 });
