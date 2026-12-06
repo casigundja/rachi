@@ -102,6 +102,10 @@
       });
       const data = await response.json();
       if (!response.ok || !data.success) throw Error(data.message || 'Credenciais incorretas.');
+      if (data.requires_2fa) {
+        location.href = data.redirect || '/login/2fa';
+        return null;
+      }
       const meta = document.querySelector('meta[name="csrf-token"]');
       if (meta && data.csrf_token) meta.content = data.csrf_token;
       invalidate();

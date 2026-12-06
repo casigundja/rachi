@@ -5589,15 +5589,6 @@
                         </div>
                     </template>
                 </button>
-
-                <!-- Footer Link -->
-                <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
-                    Ainda não tem conta?
-                    <button type="button" @click="authTab = 'register'; authError = ''"
-                            class="font-bold text-[#0050f0] dark:text-amber-400 hover:underline cursor-pointer ml-1">
-                        Criar conta gratuita
-                    </button>
-                </p>
             </form>
 
             <!-- ABA 2: FORMULÁRIO DE CRIAR CONTA -->
