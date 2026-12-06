@@ -35,6 +35,7 @@
     <script defer src="/libs/alpine.js"></script>
     <!-- Lucide Icons -->
     <script src="/libs/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
 
     
     <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
@@ -2696,10 +2697,9 @@
                         Leia o código QR com a app <strong>Multicaixa Express</strong> e confirme o pagamento.
                     </p>
 
-                    <!-- QR Code Renderizado Dinamicamente -->
+                    <!-- QR Code Renderizado Localmente -->
                     <div class="bg-white p-4 rounded-2xl inline-block border border-slate-200 shadow-sm">
-                        <img :src="'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent('MCX|RACHI|' + (confirmedOrder ? confirmedOrder.numero : 'PED') + '|' + finalTotal)"
-                             alt="QR Code Multicaixa Express" class="w-44 h-44 mx-auto">
+                        <div class="w-44 h-44 mx-auto flex items-center justify-center" x-html="(() => { const payload = 'MCX|RACHI|' + (confirmedOrder ? confirmedOrder.numero : 'PED') + '|' + finalTotal; if (window.qrcode) { const q = window.qrcode(0, 'M'); q.addData(payload); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2 }); } return '<span class=\'text-xs font-mono text-slate-600 break-all\'>' + payload + '</span>'; })()"></div>
                     </div>
 
                     <!-- Temporizador Regressivo -->

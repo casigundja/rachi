@@ -9596,6 +9596,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.refreshAdminProducts();
       this.refreshAdminCourses();
       this.refreshAdminPrintProducts();
+      this.refreshAdminServices();
       window.setInterval(() => this.refreshAdminRequests(), 5000);
       this.initLiveChatSync();
 
@@ -9977,43 +9978,102 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
       return list;
     },
-    toggleServiceStatus(srv) {
-      srv.status = srv.status === 'Ativo' ? 'Inativo' : 'Ativo';
-      this.showAlert('info', 'Status Atualizado', `Serviço "${srv.nome}" agora está ${srv.status}.`);
+    async refreshAdminServices() {
+      try {
+        const res = await fetch('/admin/services', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.services) && data.services.length > 0) {
+          this.servicesCatalog = data.services;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (e) {}
     },
-    editService(srv) {
-      const novoNome = prompt('Editar nome do serviço:', srv.nome);
-      if (novoNome) srv.nome = novoNome;
-      const novoPreco = prompt('Editar preço base (ex: AOA 300.000,00):', srv.precoBase);
-      if (novoPreco) srv.precoBase = novoPreco;
-      this.showAlert('success', 'Serviço Atualizado', 'As alterações foram salvas.');
-    },
-    deleteService(srv) {
-      if (!confirm(`Deseja remover o serviço "${srv.nome}"?`)) return;
-      const idx = this.servicesCatalog.findIndex(s => s.id === srv.id);
-      if (idx !== -1) {
-        this.servicesCatalog.splice(idx, 1);
-        this.showAlert('success', 'Serviço Removido', 'Serviço excluído do catálogo.');
+    async toggleServiceStatus(srv) {
+      try {
+        const res = await fetch(`/admin/services/${srv.id}/toggle-status`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao atualizar', (data && data.message) || 'Não foi possível alterar o estado do serviço.');
+          return;
+        }
+        srv.status = data.status;
+        this.showAlert('info', 'Status Atualizado', `Serviço "${srv.nome}" agora está ${srv.status}.`);
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
     },
-    openNewServiceModal() {
+    async editService(srv) {
+      const novoNome = prompt('Editar nome do serviço:', srv.nome);
+      if (!novoNome) return;
+      const novoPreco = prompt('Editar preço base (ex: AOA 300.000,00):', srv.precoBase);
+      if (novoPreco === null) return;
+      try {
+        const res = await fetch(`/admin/services/${srv.id}/update`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome: novoNome.trim(), precoBase: novoPreco || srv.precoBase })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao atualizar', (data && data.message) || 'Não foi possível atualizar o serviço.');
+          return;
+        }
+        Object.assign(srv, data.service);
+        this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas no banco de dados.');
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      }
+    },
+    async deleteService(srv) {
+      if (!confirm(`Deseja remover o serviço "${srv.nome}"?`)) return;
+      try {
+        const res = await fetch(`/admin/services/${srv.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao remover', (data && data.message) || 'Não foi possível remover o serviço.');
+          return;
+        }
+        const idx = this.servicesCatalog.findIndex(s => s.id === srv.id);
+        if (idx !== -1) this.servicesCatalog.splice(idx, 1);
+        this.showAlert('success', 'Serviço Removido', 'Serviço excluído do catálogo.');
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      }
+    },
+    async openNewServiceModal() {
       const nome = prompt('Nome do novo serviço:');
       if (!nome) return;
       const cat = prompt('Categoria (ex: TECNOLOGIA & SOFTWARE, CONSULTORIA RH, IMPRESSÃO & GRÁFICA):', 'TECNOLOGIA & SOFTWARE') || 'TECNOLOGIA & SOFTWARE';
       const preco = prompt('Preço base (ex: AOA 250.000,00):', 'AOA 250.000,00') || 'AOA 250.000,00';
-      const id = Date.now();
-      this.servicesCatalog.push({
-        id,
-        nome,
-        codigo: 'SRV-NEW-' + String(this.servicesCatalog.length + 1).padStart(2, '0'),
-        descricao: 'Serviço profissional disponibilizado pela RACHI.',
-        categoria: cat.toUpperCase(),
-        precoBase: preco,
-        valorNum: parseFloat(preco.replace(/[^0-9]/g, '')) || 250000,
-        status: 'Ativo',
-        icon: 'layers'
-      });
-      this.showAlert('success', 'Serviço Criado', 'Novo serviço cadastrado no catálogo.');
+      try {
+        const res = await fetch('/admin/services/create', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome: nome.trim(), categoria: cat.toUpperCase(), precoBase: preco })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.service) {
+          this.showAlert('error', 'Erro ao criar serviço', (data && data.message) || 'Não foi possível guardar o serviço.');
+          return;
+        }
+        this.servicesCatalog.unshift(data.service);
+        this.showAlert('success', 'Serviço Criado', 'Novo serviço cadastrado no banco de dados.');
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      }
     },
 
     getStatusCount(key) {
