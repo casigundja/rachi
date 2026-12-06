@@ -2798,7 +2798,7 @@
                     <!-- Entrar / Perfil do Utilizador Autenticado (Com Template x-if para remoção garantida do DOM quando autenticado) -->
                     @guest
                     <div x-show="!currentUser" x-cloak>
-                        <button @click.stop="loginModal = true; authTab = 'login'; authError = ''" class="btn-entrar-nav group">
+                        <a href="/login" class="btn-entrar-nav group">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
                                 class="group-hover:translate-x-0.5 transition-transform">
@@ -2807,7 +2807,7 @@
                                 <line x1="15" y1="12" x2="3" y2="12" />
                             </svg>
                             <span>ENTRAR</span>
-                        </button>
+                        </a>
                     </div>
                     @endguest
 
@@ -3023,15 +3023,15 @@
                 <!-- Entrar / Conta no Mobile Menu -->
                 <div class="border-t border-slate-200 dark:border-white/10 pt-3">
                     <template x-if="!currentUser">
-                        <button type="button" @click="mobileMenuOpen = false; loginModal = true; authTab = 'login'; authError = ''"
-                                class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0050f0] hover:bg-[#003cb8] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer">
+                        <a href="/login" @click="mobileMenuOpen = false"
+                           class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#0050f0] hover:bg-[#003cb8] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
                                 <polyline points="10 17 15 12 10 7" />
                                 <line x1="15" y1="12" x2="3" y2="12" />
                             </svg>
                             <span>ENTRAR NA CONTA</span>
-                        </button>
+                        </a>
                     </template>
                     <template x-if="currentUser">
                         <div class="space-y-2">
