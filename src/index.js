@@ -8281,7 +8281,12 @@ __name(customer, "customer");
 var auth = new Hono2();
 auth.get("/api/session", async (c) => {
   const u = c.get("user");
-  if (!u) return c.json({ user: null });
+  let csrf = getCookie(c, "rachi_csrf");
+  if (!csrf || !/^[a-f0-9]{64}$/.test(csrf)) {
+    csrf = randomToken();
+    setCookie(c, "rachi_csrf", csrf, { httpOnly: false, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 43200 });
+  }
+  if (!u) return c.json({ user: null, csrf_token: csrf });
   let enrollments = [];
   try {
     enrollments = await c.get("db").query(
@@ -8293,7 +8298,7 @@ auth.get("/api/session", async (c) => {
       [u.id]
     );
   } catch (e) {}
-  return c.json({ user: { ...publicUser(u), enrollments } });
+  return c.json({ user: { ...publicUser(u), enrollments }, csrf_token: csrf });
 });
 auth.get("/academy/login", async (c, next) => {
   if (c.get("user")) return c.redirect("/aluno/dashboard");
@@ -8476,6 +8481,133 @@ auth.post("/login/2fa/verify", async (c) => {
   const isAdmin = ["admin", "super_admin"].includes(u.role_slug);
   const target2 = isAdmin ? "/admin-dashboard" : "/cliente/dashboard";
   return done(c, { redirect: target2, recovery_codes: newRecoveryCodes }, target2);
+});
+async function oauthFinishLogin(c, { provider, email: rawEmail, name }) {
+  const db = c.get("db");
+  const cleanEmail = String(rawEmail || "").trim().toLowerCase();
+  if (!cleanEmail) return fail(422, `O provedor ${provider} não forneceu um e-mail válido.`);
+  let existing = await db.one(
+    "SELECT u.id, u.status, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.deleted_at IS NULL",
+    [cleanEmail]
+  );
+  if (existing && TWO_FACTOR_ROLES.includes(existing.role_slug)) {
+    return html(shell("Acesso Restrito", `<h1>Autenticação Social Não Permitida</h1><p>Contas administrativas ou de funcionários devem iniciar sessão com palavra-passe e 2FA em <a href="/login">/login</a>.</p>`));
+  }
+  let userId = existing?.id;
+  if (!userId) {
+    const role = await db.one("SELECT id FROM roles WHERE slug='customer'");
+    const randPw = bcrypt.hashSync(randomToken(), 8);
+    const created = await db.one(
+      `INSERT INTO users(name, email, password, role_id, status, email_verified_at, created_at, updated_at)
+       VALUES($1, $2, $3, $4, 'active', now(), now(), now()) RETURNING id`,
+      [String(name || cleanEmail.split("@")[0]).slice(0, 255), cleanEmail, randPw, role?.id ?? 6]
+    );
+    userId = created.id;
+    await db.query(
+      `INSERT INTO customers(user_id, type, status, created_at, updated_at) VALUES($1, 'individual', 'active', now(), now())`,
+      [userId]
+    );
+  } else {
+    await db.query("UPDATE users SET email_verified_at=COALESCE(email_verified_at, now()), updated_at=now() WHERE id=$1", [userId]);
+  }
+  await loginSession(c, userId);
+  await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [userId]);
+  return c.redirect("/cliente/dashboard");
+}
+__name(oauthFinishLogin, "oauthFinishLogin");
+auth.get("/auth/google", async (c) => {
+  const clientId = c.env.GOOGLE_CLIENT_ID;
+  if (!clientId) return fail(503, "Login com Google aguarda configuração de GOOGLE_CLIENT_ID.");
+  const state = randomToken();
+  setCookie(c, "rachi_oauth_state", state, { httpOnly: true, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 600 });
+  const redirectUri = new URL("/auth/google/callback", c.req.url).toString();
+  const params = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, response_type: "code", scope: "openid email profile", state, prompt: "select_account" });
+  return c.redirect("https://accounts.google.com/o/oauth2/v2/auth?" + params.toString());
+});
+auth.get("/auth/google/callback", async (c) => {
+  const clientId = c.env.GOOGLE_CLIENT_ID, clientSecret = c.env.GOOGLE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) return fail(503, "Google OAuth não configurado.");
+  const state = c.req.query("state"), code = c.req.query("code"), saved = getCookie(c, "rachi_oauth_state");
+  deleteCookie(c, "rachi_oauth_state", { path: "/" });
+  if (!state || !saved || state !== saved || !code) return fail(403, "Estado OAuth inválido ou expirado.");
+  const redirectUri = new URL("/auth/google/callback", c.req.url).toString();
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ code, client_id: clientId, client_secret: clientSecret, redirect_uri: redirectUri, grant_type: "authorization_code" })
+  });
+  const tokenData = await tokenRes.json().catch(() => ({}));
+  if (!tokenData.access_token) return fail(401, "Falha ao autenticar com Google.");
+  const profileRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + tokenData.access_token } });
+  const profile = await profileRes.json().catch(() => ({}));
+  return oauthFinishLogin(c, { provider: "Google", email: profile.email, name: profile.name });
+});
+auth.get("/auth/facebook", async (c) => {
+  const clientId = c.env.FACEBOOK_CLIENT_ID;
+  if (!clientId) return fail(503, "Login com Facebook aguarda configuração de FACEBOOK_CLIENT_ID.");
+  const state = randomToken();
+  setCookie(c, "rachi_oauth_state", state, { httpOnly: true, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 600 });
+  const redirectUri = new URL("/auth/facebook/callback", c.req.url).toString();
+  const params = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, state, scope: "email,public_profile" });
+  return c.redirect("https://www.facebook.com/v19.0/dialog/oauth?" + params.toString());
+});
+auth.get("/auth/facebook/callback", async (c) => {
+  const clientId = c.env.FACEBOOK_CLIENT_ID, clientSecret = c.env.FACEBOOK_CLIENT_SECRET;
+  if (!clientId || !clientSecret) return fail(503, "Facebook OAuth não configurado.");
+  const state = c.req.query("state"), code = c.req.query("code"), saved = getCookie(c, "rachi_oauth_state");
+  deleteCookie(c, "rachi_oauth_state", { path: "/" });
+  if (!state || !saved || state !== saved || !code) return fail(403, "Estado OAuth inválido ou expirado.");
+  const redirectUri = new URL("/auth/facebook/callback", c.req.url).toString();
+  const tokenUrl = new URL("https://graph.facebook.com/v19.0/oauth/access_token");
+  tokenUrl.searchParams.set("client_id", clientId);
+  tokenUrl.searchParams.set("client_secret", clientSecret);
+  tokenUrl.searchParams.set("redirect_uri", redirectUri);
+  tokenUrl.searchParams.set("code", code);
+  const tokenData = await (await fetch(tokenUrl.toString())).json().catch(() => ({}));
+  if (!tokenData.access_token) return fail(401, "Falha ao autenticar com Facebook.");
+  const profileUrl = new URL("https://graph.facebook.com/me");
+  profileUrl.searchParams.set("fields", "id,name,email");
+  profileUrl.searchParams.set("access_token", tokenData.access_token);
+  const profile = await (await fetch(profileUrl.toString())).json().catch(() => ({}));
+  return oauthFinishLogin(c, { provider: "Facebook", email: profile.email, name: profile.name });
+});
+auth.post("/auth/claim", async (c) => {
+  await limit(c, "claim", 5);
+  const d = await body(c), address = email(d), db = c.get("db");
+  const guest = await db.one(
+    `SELECT u.id, u.name, u.email_verified_at, r.slug role_slug
+     FROM users u LEFT JOIN roles r ON r.id=u.role_id
+     WHERE lower(u.email)=$1 AND u.deleted_at IS NULL`,
+    [address]
+  );
+  if (!guest || guest.email_verified_at || guest.role_slug !== "customer") {
+    return c.json({ success: true, message: "Se existir uma compra como visitante pendente de ativação para este e-mail, enviaremos as instruções." });
+  }
+  const token = randomToken();
+  await db.query("INSERT INTO worker_sessions(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '15 minutes')", [await digest("activate:" + token), guest.id]);
+  if (c.env.RESEND_API_KEY) {
+    const link = new URL("/auth/activate?token=" + token, c.req.url).toString();
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + c.env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: c.env.MAIL_FROM || "no-reply@rachi.ao", to: address, subject: "Ative a sua conta RACHI", html: `<p>Olá ${esc(guest.name)}, clique para ativar a sua conta e ver as suas encomendas: <a href="${link}">${link}</a></p>` })
+    }).catch(() => {});
+  }
+  return c.json({ success: true, message: "Link de ativação emitido para " + address + (c.env.RESEND_API_KEY ? "." : " (envio por e-mail aguarda RESEND_API_KEY).") });
+});
+auth.get("/auth/activate", async (c) => {
+  const token = String(c.req.query("token") || "");
+  if (!/^[a-f0-9]{64}$/.test(token)) return fail(400, "Token de ativação inválido.");
+  const db = c.get("db");
+  const row = await db.one(
+    "SELECT user_id FROM worker_sessions WHERE token_hash=$1 AND expires_at>now()",
+    [await digest("activate:" + token)]
+  );
+  if (!row) return fail(404, "Token de ativação expirado ou inválido.");
+  await db.query("DELETE FROM worker_sessions WHERE token_hash=$1", [await digest("activate:" + token)]);
+  await db.query("UPDATE users SET email_verified_at=COALESCE(email_verified_at, now()), updated_at=now() WHERE id=$1", [row.user_id]);
+  await loginSession(c, row.user_id);
+  return c.redirect("/cliente/dashboard");
 });
 auth.post("/registro", async (c) => {
   await limit(c, "register", 5);
@@ -11005,6 +11137,78 @@ commerce.post("/api/orders/:id/paid", async (c) => {
   });
   return done(c, {});
 });
+commerce.post("/api/payments/reference", async (c) => {
+  const u = user(c), d = await body(c), db = c.get("db");
+  const orderId = integer(d.order_id);
+  const order = await db.one("SELECT o.id, o.number, o.total, o.payment_status, cu.user_id FROM orders o JOIN customers cu ON cu.id=o.customer_id WHERE o.id=$1", [orderId]);
+  if (!order) return fail(404, "Pedido não encontrado.");
+  if (!admin(u) && order.user_id !== u.id) return fail(403, "Acesso não autorizado.");
+  if (!c.env.PAYMENT_API_KEY) {
+    return c.json({
+      success: true,
+      mode: "manual",
+      entity: c.env.PAYMENT_ENTITY_ID || "00142",
+      reference: String(980000000 + Number(order.id)),
+      amount: Number(order.total),
+      message: "Referência provisória emitida. Gateway automático aguarda PAYMENT_API_KEY."
+    });
+  }
+  const gwRes = await fetch(c.env.PAYMENT_GATEWAY_URL || "https://gpo.appypay.co.ao/v2/charges", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + c.env.PAYMENT_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ amount: Number(order.total), currency: "AOA", merchantTransactionId: order.number, paymentMethod: "REF" })
+  });
+  const gw = await gwRes.json().catch(() => ({}));
+  if (!gwRes.ok) return fail(502, gw.message || "Falha ao gerar referência no provedor.");
+  await db.query("UPDATE payments SET transaction_id=$1, metadata=$2, updated_at=now() WHERE order_id=$3", [String(gw.id || gw.reference || order.number), JSON.stringify(gw), order.id]);
+  return c.json({ success: true, mode: "gateway", entity: gw.entity || c.env.PAYMENT_ENTITY_ID, reference: gw.reference, amount: Number(order.total) });
+});
+commerce.post("/api/payments/mcx-express", async (c) => {
+  const u = user(c), d = await body(c), db = c.get("db");
+  const orderId = integer(d.order_id);
+  const order = await db.one("SELECT o.id, o.number, o.total, cu.user_id FROM orders o JOIN customers cu ON cu.id=o.customer_id WHERE o.id=$1", [orderId]);
+  if (!order) return fail(404, "Pedido não encontrado.");
+  if (!admin(u) && order.user_id !== u.id) return fail(403, "Acesso não autorizado.");
+  if (!c.env.PAYMENT_API_KEY) {
+    return c.json({ success: true, mode: "manual", qr_payload: `MCX|RACHI|${order.number}|${Number(order.total)}`, amount: Number(order.total) });
+  }
+  const gwRes = await fetch(c.env.PAYMENT_GATEWAY_URL || "https://gpo.appypay.co.ao/v2/charges", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + c.env.PAYMENT_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ amount: Number(order.total), currency: "AOA", merchantTransactionId: order.number, paymentMethod: "GPO", phoneNumber: text(d, "phone", 30, false) })
+  });
+  const gw = await gwRes.json().catch(() => ({}));
+  if (!gwRes.ok) return fail(502, gw.message || "Falha ao iniciar Multicaixa Express.");
+  await db.query("UPDATE payments SET transaction_id=$1, metadata=$2, updated_at=now() WHERE order_id=$3", [String(gw.id || order.number), JSON.stringify(gw), order.id]);
+  return c.json({ success: true, mode: "gateway", qr_payload: gw.qrCode || gw.qr_payload || `MCX|RACHI|${order.number}|${Number(order.total)}`, amount: Number(order.total) });
+});
+commerce.post("/api/webhooks/payment", async (c) => {
+  const secret = c.env.PAYMENT_WEBHOOK_SECRET;
+  if (!secret) return fail(503, "Webhook de pagamento não configurado.");
+  const rawBody = await c.req.text();
+  const sig = (c.req.header("x-webhook-signature") || c.req.header("x-signature") || "").trim().toLowerCase();
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const expected = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(rawBody))), (b) => b.toString(16).padStart(2, "0")).join("");
+  if (!sig || sig !== expected) return fail(401, "Assinatura de webhook inválida.");
+  let payload;
+  try { payload = JSON.parse(rawBody); } catch { return fail(400, "JSON inválido."); }
+  const orderRef = String(payload.merchantTransactionId || payload.order_number || "");
+  const paidAmount = Number(payload.amount || 0);
+  const status = String(payload.status || "").toLowerCase();
+  if (!orderRef) return fail(422, "Referência do pedido ausente.");
+  const db = c.get("db");
+  const order = await db.one("SELECT id, total, payment_status FROM orders WHERE number=$1", [orderRef]);
+  if (!order) return fail(404, "Pedido não encontrado.");
+  if (order.payment_status === "paid") return c.json({ success: true, idempotent: true });
+  if (["paid", "succeeded", "confirmed", "approved"].includes(status)) {
+    if (Math.abs(paidAmount - Number(order.total)) > 0.01) return fail(422, "Montante pago diverge do total do pedido.");
+    await db.transaction(async () => {
+      await db.query("UPDATE orders SET payment_status='paid', status='processing', updated_at=now() WHERE id=$1", [order.id]);
+      await db.query("UPDATE payments SET status='approved', paid_at=now(), transaction_id=$2, metadata=$3, updated_at=now() WHERE order_id=$1", [order.id, String(payload.transactionId || orderRef), rawBody]);
+    });
+  }
+  return c.json({ success: true });
+});
 commerce.get("/api/quotes", async (c) => {
   const u = user(c), db = c.get("db");
   const isAdmin = admin(u);
@@ -11087,7 +11291,7 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
   <title>Verificação 2FA — RACHI</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"><\/script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"><\/script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"><\/script>
   <style>body { font-family: 'Plus Jakarta Sans', sans-serif; } h1,h2 { font-family: 'Outfit', sans-serif; }</style>
 </head>
 <body class="min-h-full bg-[#f4f6fb] text-slate-900 flex items-center justify-center p-4">
@@ -11450,6 +11654,21 @@ function loginPage(register = false) {
                         </button>
                     </div>
 
+                    <!-- Login Social (Clientes) -->
+                    <div class="pt-3 space-y-2">
+                        <div class="relative flex items-center justify-center">
+                            <span class="px-2 text-[11px] text-slate-400">ou entrar como cliente com</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="/auth/google" class="h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121d33] hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition">
+                                <span>Google</span>
+                            </a>
+                            <a href="/auth/facebook" class="h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121d33] hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition">
+                                <span>Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- Esqueci a Palavra-passe e Lembrar-me -->
                     <div class="flex items-center justify-between pt-3 text-xs">
                         <a href="#recuperar" onclick="handleForgotPassword(event)" class="login-sublink hover:underline underline-offset-2 transition">
@@ -11776,8 +11995,12 @@ app.use("*", async (c, next) => {
   c.header("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   c.header("Cache-Control", "private, no-store");
   if (!["GET", "HEAD", "OPTIONS"].includes(c.req.method)) {
-    const origin = c.req.header("origin");
-    if (origin !== new URL(c.req.url).origin || c.req.header("sec-fetch-site") === "cross-site") return fail(403, "Origem do pedido n\xE3o autorizada.");
+    if (c.req.path !== "/api/webhooks/payment") {
+      const origin = c.req.header("origin");
+      if (origin !== new URL(c.req.url).origin || c.req.header("sec-fetch-site") === "cross-site") return fail(403, "Origem do pedido n\xE3o autorizada.");
+      const csrfHeader = c.req.header("x-csrf-token"), csrfCookie = getCookie(c, "rachi_csrf");
+      if (csrfHeader && csrfCookie && csrfHeader !== csrfCookie) return fail(403, "Token CSRF inv\xE1lido.");
+    }
   }
   const db = c.env.DB ? new D1DB(c.env.DB) : (c.env.HYPERDRIVE ? new DB(c.env.HYPERDRIVE.connectionString) : null);
   c.set("db", db);
