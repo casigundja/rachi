@@ -9346,7 +9346,7 @@ async function persistProductImage(db, userId, image, altName) {
 __name(persistProductImage, "persistProductImage");
 catalog.get("/api/catalog", async (c) => {
   const db = c.get("db");
-  const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
+  const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.brand,p.badge,p.discount_percent,p.specs,p.rating,p.reviews_count,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
     c2.name category_name,
     (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id WHERE p.status='active' AND p.deleted_at IS NULL ORDER BY p.featured DESC,p.id DESC`);
   const courses = await db.query("SELECT id,name,slug,description,short_description,price,duration_hours,level,thumbnail,business_unit_id FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id DESC");
@@ -10608,9 +10608,9 @@ management.post("/admin/tec/products/create", async (c) => {
     const existingSku = await db.one("SELECT id FROM products WHERE sku=$1 AND deleted_at IS NULL", [sku]);
     const finalSku = existingSku ? (sku + "-" + Math.floor(10 + Math.random() * 89)) : sku;
     const prod = await db.one(
-      `INSERT INTO products(business_unit_id, category_id, sku, name, slug, description, short_description, price, cost_price, stock_quantity, minimum_stock, status, featured, created_at, updated_at)
-       VALUES(1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'active', $11, now(), now()) RETURNING *`,
-      [catRow.id, finalSku, nome, prodSlug, fullDesc, shortDesc, preco, oldPrice, est, minEst, featured]
+      `INSERT INTO products(business_unit_id, category_id, sku, name, brand, badge, discount_percent, slug, description, short_description, specs, rating, reviews_count, price, cost_price, stock_quantity, minimum_stock, status, featured, created_at, updated_at)
+       VALUES(1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, 'active', $17, now(), now()) RETURNING *`,
+      [catRow.id, finalSku, nome, marca, badge, String(d.discountPercent ?? ""), prodSlug, fullDesc, shortDesc, JSON.stringify(specs), rating, reviews, preco, oldPrice, est, minEst, featured]
     );
     if (image) {
       await db.query(
@@ -10689,9 +10689,9 @@ management.post("/admin/tec/products/:id/update", async (c) => {
     const conflictSku = await db.one("SELECT id FROM products WHERE sku=$1 AND id<>$2 AND deleted_at IS NULL", [sku, productId]);
     const finalSku = conflictSku ? existing.sku : sku;
     const prod = await db.one(
-      `UPDATE products SET category_id=$1, sku=$2, name=$3, description=$4, short_description=$5, price=$6, cost_price=$7, stock_quantity=$8, minimum_stock=$9, status=$10, featured=$11, updated_at=now()
-       WHERE id=$12 RETURNING *`,
-      [catRow.id, finalSku, nome, fullDesc, shortDesc, preco, oldPrice, est, minEst, nextStatus, featured, productId]
+      `UPDATE products SET category_id=$1, sku=$2, name=$3, brand=$4, badge=$5, discount_percent=$6, description=$7, short_description=$8, specs=$9, price=$10, cost_price=$11, stock_quantity=$12, minimum_stock=$13, status=$14, featured=$15, updated_at=now()
+       WHERE id=$16 RETURNING *`,
+      [catRow.id, finalSku, nome, marca, badge, String(d.discountPercent ?? ""), fullDesc, shortDesc, JSON.stringify(specs), preco, oldPrice, est, minEst, nextStatus, featured, productId]
     );
     const imgRow = await db.one("SELECT id FROM product_images WHERE product_id=$1 AND is_primary=1 LIMIT 1", [productId]);
     if (imgRow) {
@@ -10820,6 +10820,73 @@ commerce.post("/checkout", async (c) => {
 });
 
 // Endpoint Oficial para Pedidos da Loja RACHI Tec (Compatível com D1 SQLite e PostgreSQL)
+async function validatePromotion(db, rawCode, subtotal) {
+  const code = String(rawCode || "").trim().toUpperCase();
+  if (!code) return { valid: false, discount: 0, promo: null };
+  const promo = await db.one("SELECT * FROM promotions WHERE upper(code)=$1 AND status='active'", [code]);
+  if (!promo) return { valid: false, discount: 0, reason: "Cupão inválido ou inativo." };
+  const nowMs = Date.now();
+  if (promo.starts_at && new Date(promo.starts_at).getTime() > nowMs) return { valid: false, discount: 0, reason: "Promoção ainda não iniciada." };
+  if (promo.ends_at && new Date(promo.ends_at).getTime() < nowMs) return { valid: false, discount: 0, reason: "Promoção expirada." };
+  if (promo.max_uses !== null && promo.max_uses !== undefined && Number(promo.uses_count || 0) >= Number(promo.max_uses)) return { valid: false, discount: 0, reason: "Limite de utilizações atingido." };
+  if (Number(subtotal || 0) < Number(promo.min_order_total || 0)) return { valid: false, discount: 0, reason: `Valor mínimo de AOA ${Number(promo.min_order_total).toLocaleString("pt-AO")}.` };
+  const discount = promo.discount_type === "fixed"
+    ? Math.min(subtotal, Number(promo.discount_value || 0))
+    : Math.min(subtotal, Math.round(subtotal * (Number(promo.discount_value || 0) / 100) * 100) / 100);
+  return { valid: true, discount, promo };
+}
+__name(validatePromotion, "validatePromotion");
+management.get("/admin/promotions", async (c) => {
+  user(c, "admin");
+  const rows = await c.get("db").query("SELECT * FROM promotions ORDER BY id DESC");
+  return c.json({ success: true, promotions: rows });
+});
+management.post("/admin/promotions/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  const code = text({ code: String(d.code || "").trim().toUpperCase() }, "code", 50).replace(/[^A-Z0-9_-]/g, "");
+  const name = text(d, "name", 150);
+  const discountType = choice(d.discount_type, ["percent", "fixed"], "percent");
+  const discountValue = Number(d.discount_value || 0);
+  if (!Number.isFinite(discountValue) || discountValue <= 0) return fail(422, "Valor de desconto inválido.");
+  if (discountType === "percent" && discountValue > 100) return fail(422, "Desconto percentual não pode exceder 100%.");
+  const minOrderTotal = Math.max(0, Number(d.min_order_total || 0) || 0);
+  const maxUses = d.max_uses ? Math.max(1, parseInt(d.max_uses, 10)) : null;
+  const startsAt = d.starts_at ? String(d.starts_at).trim() : null;
+  const endsAt = d.ends_at ? String(d.ends_at).trim() : null;
+  const row = await db.one(
+    `INSERT INTO promotions(code, name, discount_type, discount_value, min_order_total, starts_at, ends_at, max_uses, uses_count, status, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, $6, $7, $8, 0, 'active', now(), now()) RETURNING *`,
+    [code, name, discountType, discountValue, minOrderTotal, startsAt, endsAt, maxUses]
+  );
+  await logActivity(db, currentUser.id, "promotion_created", "App\\Models\\Promotion", row.id, `Promoção '${code}' criada.`, c.req);
+  return c.json({ success: true, promotion: row });
+});
+management.post("/admin/promotions/:id/toggle", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id")), db = c.get("db");
+  const p = await db.one("SELECT id, code, status FROM promotions WHERE id=$1", [id]);
+  if (!p) return fail(404, "Promoção não encontrada.");
+  const next = p.status === "active" ? "inactive" : "active";
+  await db.query("UPDATE promotions SET status=$1, updated_at=now() WHERE id=$2", [next, id]);
+  await logActivity(db, currentUser.id, "promotion_toggled", "App\\Models\\Promotion", id, `Promoção '${p.code}' alterada para ${next}.`, c.req);
+  return c.json({ success: true, status: next });
+});
+management.post("/admin/promotions/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id")), db = c.get("db");
+  const p = await db.one("SELECT id, code FROM promotions WHERE id=$1", [id]);
+  if (!p) return fail(404, "Promoção não encontrada.");
+  await db.query("DELETE FROM promotions WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "promotion_deleted", "App\\Models\\Promotion", id, `Promoção '${p.code}' removida.`, c.req);
+  return c.json({ success: true });
+});
+commerce.post("/api/promotions/validate", async (c) => {
+  const d = await body(c), subtotal = Math.max(0, Number(d.subtotal || 0) || 0);
+  const res = await validatePromotion(c.get("db"), d.code, subtotal);
+  if (!res.valid) return fail(422, res.reason || "Cupão inválido.");
+  return c.json({ success: true, code: res.promo.code, name: res.promo.name, discount: res.discount });
+});
 commerce.post("/api/loja/pedidos", async (c) => {
   const d = await body(c);
   const db = c.get("db");
@@ -10923,8 +10990,12 @@ commerce.post("/api/loja/pedidos", async (c) => {
     });
   }
 
-  const shipping = Number(d.shipping || 0);
-  const discount = Number(d.discount || 0);
+  const shipping = Math.max(0, Number(d.shipping || 0) || 0);
+  const promoCheck = await validatePromotion(db, d.coupon_code, subtotal);
+  const discount = promoCheck.valid ? promoCheck.discount : 0;
+  if (promoCheck.valid && promoCheck.promo) {
+    await db.query("UPDATE promotions SET uses_count=uses_count+1, updated_at=now() WHERE id=$1", [promoCheck.promo.id]);
+  }
   const total = Math.max(0, (subtotal - discount) + shipping);
 
   // Gerar número sequencial sem nextval de PostgreSQL

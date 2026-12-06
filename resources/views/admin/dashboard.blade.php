@@ -10834,26 +10834,38 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const dbProds = Array.isArray(data.products) ? data.products : [];
         if (dbProds.length === 0) return;
 
-        const mapped = dbProds.map(p => ({
-          id: p.id,
-          nome: p.name,
-          slug: p.slug,
-          marca: 'RACHI Tec',
-          sku: p.sku || ('TEC-' + p.id),
-          cat: p.category_name || 'Equipamentos TI',
-          preco: 'AOA ' + Number(p.price || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 }),
-          preco_raw: Number(p.price || 0),
-          oldPrice: p.cost_price ? ('AOA ' + Number(p.cost_price).toLocaleString('pt-AO', { minimumFractionDigits: 2 })) : null,
-          est: Number(p.stock_quantity ?? 0),
-          min_est: Number(p.minimum_stock ?? 3),
-          vendas: 0,
-          status: p.status === 'active' ? 'Ativo' : 'Inativo',
-          image: p.image || '/images/hp-elitebook-studio.png',
-          shortDesc: p.short_description || '',
-          fullDesc: p.description || '',
-          created_at: p.created_at || null,
-          updated_at: p.updated_at || null
-        }));
+        const mapped = dbProds.map(p => {
+          let parsedSpecs = [];
+          if (Array.isArray(p.specs)) parsedSpecs = p.specs;
+          else if (typeof p.specs === 'string' && p.specs.trim()) {
+            try { parsedSpecs = JSON.parse(p.specs); } catch (e) { parsedSpecs = []; }
+          }
+          return {
+            id: p.id,
+            nome: p.name,
+            slug: p.slug,
+            marca: p.brand || 'RACHI Tec',
+            badge: p.badge || 'Novo',
+            discountPercent: p.discount_percent || '',
+            specs: parsedSpecs,
+            rating: p.rating || '5.0',
+            reviews: Number(p.reviews_count || 0),
+            sku: p.sku || ('TEC-' + p.id),
+            cat: p.category_name || 'Equipamentos TI',
+            preco: 'AOA ' + Number(p.price || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 }),
+            preco_raw: Number(p.price || 0),
+            oldPrice: p.cost_price ? ('AOA ' + Number(p.cost_price).toLocaleString('pt-AO', { minimumFractionDigits: 2 })) : null,
+            est: Number(p.stock_quantity ?? 0),
+            min_est: Number(p.minimum_stock ?? 3),
+            vendas: 0,
+            status: p.status === 'active' ? 'Ativo' : 'Inativo',
+            image: p.image || '/images/hp-elitebook-studio.png',
+            shortDesc: p.short_description || '',
+            fullDesc: p.description || '',
+            created_at: p.created_at || null,
+            updated_at: p.updated_at || null
+          };
+        });
 
         const merged = [...mapped];
         for (const existing of (this.sProducts || [])) {
