@@ -13,7 +13,7 @@
         content="Planos RACHI Academy com acesso a cursos práticos de tecnologia, IA, programação, dados, cibersegurança e liderança. Certificação reconhecida, mentorias e projetos reais.">
     <link rel="canonical" href="https://rachi.ao/academy">
 
-    <!-- Open Graph / Redes Sociais -->
+    
     <meta property="og:title" content="Planos RACHI Academy: matricule-se nos melhores cursos de tecnologia e IA">
     <meta property="og:description"
         content="Aprenda com prática, projetos reais e certificação profissional na maior academia tecnológica e executiva de Angola.">
@@ -30,14 +30,14 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Google Fonts: Encode Sans, Inter, Montserrat & Roboto Flex -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Roboto+Flex:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Bootstrap 5.3 CSS & JS -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <style>
@@ -139,15 +139,15 @@
 
     </style>
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -354,13 +354,13 @@
 
 <body class="bg-slate-50 text-slate-900 dark:bg-[#070f1e] dark:text-white selection:bg-[#00a3e0] selection:text-white transition-colors duration-300" x-data="rachiAcademyPlans()">
 
-    <!-- ============================================================== -->
-    <!-- 1. NAVBAR SUPERIOR OFICIAL                                     -->
-    <!-- ============================================================== -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
 
-            <!-- Logo Oficial -->
+            
             <div class="header-col-logo flex items-center gap-2 sm:gap-4 justify-start shrink-0 z-10">
                 <a href="/"
                     class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer transition-transform duration-200 hover:scale-[1.02] select-none"
@@ -375,14 +375,14 @@
                 </a>
             </div>
 
-                        <!-- Menu Central Cápsula Padronizada -->
+                        
             <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
             <nav class="flex items-center main-nav-capsule flex-shrink-0">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
 
-                <!-- Soluções Dropdown -->
+                
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false">
                     <button type="button" @click.stop="openSol = !openSol" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
                         <span>Soluções</span>
@@ -463,12 +463,12 @@
             </nav>
             </div>
 
-            <!-- Header Actions: Preferências & Acesso -->
+            
             <div class="header-col-auth flex items-center justify-end shrink-0 gap-2 z-10">
-                <!-- ============================================================================== -->
-<!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
-<!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
-<!-- ============================================================================== -->
+                
+
+
+
 <script>
     if (!window.rachiFloatingDock) {
         window.rachiFloatingDock = function() {
@@ -805,7 +805,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 <div class="rachi-dock-header flex items-center gap-1.5 sm:gap-2 notranslate" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
 
-    <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH) -->
+    
     <div class="relative">
         <button type="button"
                 id="rachi-lang-header-btn"
@@ -836,7 +836,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 <span class="text-[10px] font-black uppercase tracking-widest text-[#00a3e0]">Idioma / Language / 语言</span>
             </div>
             <div class="rachi-lang-menu-list">
-                <!-- Português -->
+                
                 <button type="button" @click="changeLang('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
                     <span class="rachi-lang-flag">🇦🇴</span>
                     <div class="rachi-lang-text">
@@ -846,7 +846,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'pt'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- English -->
+                
                 <button type="button" @click="changeLang('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
                     <span class="rachi-lang-flag">🇬🇧</span>
                     <div class="rachi-lang-text">
@@ -856,7 +856,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'en'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- Mandarim (中文) -->
+                
                 <button type="button" @click="changeLang('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
                     <span class="rachi-lang-flag">🇨🇳</span>
                     <div class="rachi-lang-text">
@@ -869,7 +869,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- 2. BOTÃO CIRCULAR DE TEMA (CLARO / ESCURO) COM EFEITO TOGGLE -->
+    
     <button type="button"
         id="rachi-theme-header-btn"
         onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}else{var d=document.documentElement.classList.toggle('dark');localStorage.setItem('rachi_theme',d?'dark':'light');window.dispatchEvent(new CustomEvent('rachi-theme-changed',{detail:{dark:d}}));}"
@@ -877,7 +877,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
+        
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -885,7 +885,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
+        
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
@@ -896,7 +896,7 @@ html:not(.dark) .btn-entrar-nav:hover {
     </button>
 </div>
 
-                                <!-- Chip do Usuário Logado (Client-side Session para páginas estáticas Worker) -->
+                                
                 <template x-if="isLoggedIn">
                     <div class="relative shrink-0" @click.outside="userMenuOpen = false">
                         <button type="button" @click.stop="userMenuOpen = !userMenuOpen"
@@ -935,7 +935,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </a>
                 </template>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] dark:hover:text-[#00a3e0] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -945,7 +945,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
         </div>
 
-        <!-- Menu Mobile Dropdown (Mesmo comportamento padronizado das outras páginas, sobrepondo sem empurrar) -->
+        
         <div x-show="mobileMenuOpen" 
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
@@ -956,7 +956,7 @@ html:not(.dark) .btn-entrar-nav:hover {
              @click.outside="mobileMenuOpen = false" 
              x-cloak
              class="header-dropdown lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 mt-1.5 p-5 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl rounded-2xl border border-slate-200/90 dark:border-white/15 space-y-3 text-sm shadow-2xl transition-all z-50 text-slate-800 dark:text-white">
-            <!-- Top Bar de Preferências Mobile: Idioma & Tema -->
+            
             <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
                 <div class="flex items-center gap-2">
@@ -1035,7 +1035,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </div>
     </header>
-    <!-- Header Scroll Script Padronizado -->
+    
     <script>
         (function() {
             function updateHeaderScroll() {
@@ -1053,7 +1053,7 @@ html:not(.dark) .btn-entrar-nav:hover {
     </script>
 
 
-    <!-- BREADCRUMBS (Padrão Corporativo Unificado RACHI) -->
+    
     <nav class="bg-slate-100/60 dark:bg-[#0c1527]/50 border-b border-slate-200/80 dark:border-white/5 py-3" style="margin-top: 75px;">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <ol class="flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -1064,24 +1064,24 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </nav>
 
-    <!-- ============================================================== -->
-    <!-- 2. HERO CAMPAIGN BANNER: CIBERSEGURANÇA (100% FULL BLEED)       -->
-    <!-- ============================================================== -->
+    
+    
+    
     <section id="home"
         class="relative w-full overflow-hidden bg-white dark:bg-[#060e1d] min-h-0 lg:min-h-[560px] flex items-stretch transition-colors duration-300 pt-2 pb-14 sm:py-8 lg:py-0">
 
-        <!-- FUNDO AZUL: IMAGEM OFICIAL DAS ONDAS 3D (100% WIDTH COM FUSÃO SUAVE NO DARK MODE) -->
+        
         <div class="absolute inset-0 w-full h-full">
             <img src="/images/set-bg-hero2.png" alt="Fundo Ondas 3D Cibersegurança"
                 class="w-full h-full object-cover object-right opacity-95 dark:opacity-85" />
-            <!-- Gradiente horizontal suave: garante leitura impecável no texto e fusão perfeita no Dark Mode -->
+            
             <div class="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-white via-white/95 to-white/70 lg:from-white lg:via-white/90 lg:to-white/40 dark:from-[#060e1d] dark:via-[#060e1d]/90 dark:to-[#060e1d]/60 pointer-events-none"></div>
-            <!-- Luzes ambientes e orbes de brilho neon no Dark Mode -->
+            
             <div class="hidden md:dark:block absolute top-1/4 left-10 w-96 h-96 bg-[#00a3e0]/15 rounded-full blur-[130px] pointer-events-none"></div>
             <div class="hidden md:dark:block absolute bottom-10 left-1/3 w-80 h-80 bg-[#0050f0]/20 rounded-full blur-[140px] pointer-events-none"></div>
         </div>
 
-        <!-- CURVA ORGÂNICA SVG: ATIVA NO MODO CLARO (Oculta no Dark Mode para fusão contínua sem cortes artificiais) -->
+        
         <div class="hidden lg:block dark:hidden absolute inset-0 w-full h-full pointer-events-none z-10">
             <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 640">
                 <path d="M 0,0 
@@ -1093,26 +1093,26 @@ html:not(.dark) .btn-entrar-nav:hover {
             </svg>
         </div>
 
-        <!-- CONTEÚDO PRINCIPAL EM GRID / FLEX -->
+        
         <div
             class="relative z-20 w-full max-w-[1700px] mx-auto flex flex-col lg:flex-row items-center justify-between min-h-0 lg:min-h-[560px]">
 
-            <!-- COLUNA DA ESQUERDA (CIBERSEGURANÇA DUAL-MODE) -->
+            
             <div
                 class="w-full lg:w-[55%] px-5 sm:px-12 lg:pl-16 xl:pl-28 lg:pr-8 pt-6 pb-4 sm:py-8 lg:py-12 text-slate-900 dark:text-white flex flex-col justify-center transition-colors duration-300">
 
-                <!-- Título Oficial Cibersegurança -->
+                
                 <h1
                     class="text-2xl sm:text-4xl lg:text-[44px] xl:text-[46px] font-sans font-bold text-slate-900 dark:text-white tracking-tight leading-snug sm:leading-[1.18] mb-3">
                     Seu próximo upgrade pode vir<br class="hidden sm:inline" /> com a Cibersegurança.
                 </h1>
 
-                <!-- Subtítulo Oficial -->
+                
                 <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-normal leading-relaxed mb-4 max-w-xl">
                     Matricule-se na RACHI Academy com até 40% OFF e domine a segurança de dados e defesa cibernética com instrutores seniores.
                 </p>
 
-                <!-- Bullet Points com Marcador Circular Azul com chevron (>) -->
+                
                 <div class="space-y-2 mb-6">
 
                     <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
@@ -1141,7 +1141,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                 </div>
 
-                <!-- Botão CTA Oficial com Gradiente RACHI -->
+                
                 <div>
                     <a href="#cursos"
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-xl bg-gradient-to-r from-[#0050f0] via-[#0066ff] to-[#00a3e0] hover:from-[#0042c7] hover:to-[#008ec4] text-white font-extrabold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-[#0050f0]/35 hover:shadow-xl hover:shadow-[#00a3e0]/50 hover:scale-105 active:scale-95 border border-white/20 cursor-pointer group">
@@ -1157,11 +1157,11 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             </div>
 
-            <!-- COLUNA DA DIREITA (ESCUDO 3D DE CIBERSEGURANÇA + MEDALHA) -->
+            
             <div class="w-full lg:w-[45%] relative min-h-0 sm:min-h-[320px] lg:min-h-[560px] flex items-center justify-center pt-4 pb-8 sm:py-6 lg:py-0">
 
                 <div class="relative w-fit mx-auto flex items-center justify-center px-4">
-                    <!-- MEDALHA 3D CIRCULAR AZUL: "ATÉ 40% OFF" -->
+                    
                     <div class="absolute -top-3 right-0 sm:top-1/2 sm:left-[-40px] sm:-translate-y-1/2 lg:left-[-70px] z-30">
                         <div
                             class="w-20 h-20 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-full bg-gradient-to-b from-[#005bf8] via-[#003db3] to-[#001d68] p-1.5 sm:p-3 shadow-[0_10px_25px_rgba(0,30,100,0.6)] dark:shadow-[0_0_35px_rgba(0,163,224,0.45)] flex items-center justify-center border-2 sm:border-4 border-[#0047d4] dark:border-[#00a3e0] ring-2 ring-[#002277] dark:ring-[#00a3e0]/30 transform hover:scale-105 transition-transform duration-300">
@@ -1175,7 +1175,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- ESCUDO 3D DE DEFESA & SEGURANÇA DIGITAL -->
+                    
                     <div class="relative z-20 flex flex-col items-center justify-center pt-2 sm:pt-4 lg:pt-0">
                         <div class="relative group">
                             <img src="/images/cybersecurity-shield-transparent.png"
@@ -1191,9 +1191,9 @@ html:not(.dark) .btn-entrar-nav:hover {
 
     </section>
 
-    <!-- ============================================================== -->
-    <!-- 6. CURSO ESPECIALIZADO: ENGENHARIA SOCIAL INSTITUCIONAL        -->
-    <!-- ============================================================== -->
+    
+    
+    
     <section class="py-14 sm:py-20 bg-slate-50/95 dark:bg-[#070f1e] border-t border-slate-200/80 dark:border-white/10 relative overflow-hidden transition-colors duration-300" id="cursos" x-data="{
         modalOpen: false,
         modalidadeSelecionada: 'Workshop Intensivo (60.000 Kz)',
@@ -1254,13 +1254,13 @@ html:not(.dark) .btn-entrar-nav:hover {
         }
     }">
         
-        <!-- Luzes ambientes com efeitos glow premium -->
+        
         <div class="hidden md:block absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] max-w-full h-[400px] bg-[#00a3e0]/10 rounded-full blur-[150px] pointer-events-none"></div>
         <div class="hidden md:block absolute bottom-10 right-10 w-72 h-72 bg-[#0050f0]/15 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
             
-            <!-- HEADER DA SEÇÃO: CURSO ESPECIALIZADO -->
+            
             <div class="text-center max-w-4xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/30 dark:border-[#00a3e0]/30 shadow-xs mb-4">
                     <i data-lucide="shield-check" class="w-4 h-4 text-[#0050f0] dark:text-[#00a3e0]"></i>
@@ -1274,9 +1274,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </p>
             </div>
 
-            <!-- BLOCO PRINCIPAL: OBJETIVO + IMAGEM DE ALTO IMPACTO -->
+            
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                <!-- COLUNA DO OBJETIVO & DESTAQUES (7 cols) -->
+                
                 <div class="lg:col-span-7 flex flex-col justify-between bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl shadow-slate-900/5 dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative overflow-hidden group">
                     <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
                     
@@ -1293,14 +1293,14 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- TEXTO OFICIAL DO OBJETIVO -->
+                        
                         <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 my-4">
                             <p class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed italic">
                                 "Capacitar colaboradores e gestores a reconhecer e neutralizar ataques de engenharia social no ambiente institucional, fortalecendo a cultura de segurança organizacional."
                             </p>
                         </div>
 
-                        <!-- BADGES COM PILARES -->
+                        
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
                             <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5 flex items-start gap-3">
                                 <i data-lucide="shield-alert" class="w-5 h-5 text-[#0050f0] dark:text-[#00a3e0] shrink-0 mt-0.5"></i>
@@ -1328,7 +1328,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- BOTÕES DE AÇÃO RÁPIDA -->
+                    
                     <div class="pt-6 sm:pt-8 mt-6 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-3.5">
                         <button @click="modalOpen = true; modalidadeSelecionada = 'Workshop Intensivo (60.000 Kz)'"
                             class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0050f0] via-[#0066ff] to-[#00a3e0] hover:from-[#0042c7] hover:to-[#008ec4] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-lg shadow-[#0050f0]/25 hover:shadow-xl hover:shadow-[#00a3e0]/40 hover:scale-[1.02] cursor-pointer inline-flex items-center gap-2">
@@ -1344,7 +1344,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- COLUNA DA IMAGEM E SELOS (5 cols) -->
+                
                 <div class="lg:col-span-5 relative flex flex-col justify-center rounded-3xl overflow-hidden border border-slate-200/90 dark:border-white/10 shadow-xl group">
                     <img src="/images/courses/engenharia-social.jpg" alt="Curso Especializado: Engenharia Social Institucional RACHI Academy"
                         class="w-full h-full min-h-[380px] lg:min-h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
@@ -1365,7 +1365,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </div>
 
-            <!-- SEÇÃO: CONTEÚDOS PROGRAMÁTICOS -->
+            
             <div class="pt-4">
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="text-xs uppercase font-extrabold tracking-widest text-[#0050f0] dark:text-[#00a3e0] block">Ementa Oficial</span>
@@ -1378,7 +1378,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Tópico 1 -->
+                    
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -1398,7 +1398,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Tópico 2 -->
+                    
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -1418,7 +1418,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Tópico 3 -->
+                    
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -1438,7 +1438,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Tópico 4 -->
+                    
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -1458,7 +1458,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Tópico 5 -->
+                    
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group md:col-span-2 lg:col-span-2 flex flex-col justify-between bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-[#071326] dark:via-[#071326] dark:to-[#0050f0]/10">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -1480,7 +1480,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </div>
 
-            <!-- SEÇÃO: MODALIDADES DA FORMAÇÃO & PREÇOS -->
+            
             <div class="pt-4" id="modalidades">
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <span class="text-xs uppercase font-extrabold tracking-widest text-[#0050f0] dark:text-[#00a3e0] block">Investimento &amp; Formatos</span>
@@ -1492,10 +1492,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </p>
                 </div>
 
-                <!-- CARDS DAS 3 MODALIDADES -->
+                
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-10">
                     
-                    <!-- 1. WORKSHOP INTENSIVO -->
+                    
                     <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group hover:-translate-y-1">
                         <div>
                             <span class="text-xs uppercase font-extrabold tracking-widest text-slate-500 dark:text-slate-400 block mb-2">Formato Prático</span>
@@ -1544,9 +1544,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 2. MINI-CURSO (DESTAQUE) -->
+                    
                     <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-[#0050f0]/5 via-white to-white dark:from-[#0050f0]/15 dark:via-[#071326] dark:to-[#071326] border-2 border-[#0050f0] dark:border-[#00a3e0] shadow-2xl shadow-[#0050f0]/15 dark:shadow-[0_20px_50px_rgba(0,163,224,0.25)] flex flex-col justify-between relative group hover:-translate-y-1 transform scale-100 md:scale-105 z-10">
-                        <!-- Selo de destaque -->
+                        
                         <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] text-white text-[11px] font-extrabold uppercase tracking-widest shadow-md">
                             Mais Completo &amp; Recomendado
                         </div>
@@ -1598,7 +1598,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 3. FORMAÇÃO IN-COMPANY -->
+                    
                     <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative group hover:-translate-y-1">
                         <div>
                             <span class="text-xs uppercase font-extrabold tracking-widest text-slate-500 dark:text-slate-400 block mb-2">Solução Corporativa</span>
@@ -1649,10 +1649,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </div>
 
-            <!-- SEÇÃO: CONTACTOS & PARCEIROS EM SOLUÇÕES INTELIGENTES -->
+            
             <div class="pt-4" id="contactos">
                 <div class="rounded-3xl bg-gradient-to-br from-[#071326] via-[#091b38] to-[#040914] border border-white/15 p-8 sm:p-10 lg:p-12 text-white relative overflow-hidden shadow-2xl">
-                    <!-- Glow decorativo -->
+                    
                     <div class="hidden md:block absolute -right-20 -bottom-20 w-96 h-96 bg-[#00a3e0]/20 rounded-full blur-[100px] pointer-events-none"></div>
                     <div class="hidden md:block absolute -left-20 -top-20 w-80 h-80 bg-[#0050f0]/30 rounded-full blur-[90px] pointer-events-none"></div>
 
@@ -1668,7 +1668,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 Agende a capacitação da sua instituição com a nossa equipa especializada ou tire dúvidas sobre inscrições de turmas e propostas In Company.
                             </p>
 
-                            <!-- DADOS DE CONTACTO DESTACADOS -->
+                            
                             <div class="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 text-sm sm:text-base">
                                 <a href="tel:+972888585" class="inline-flex items-center gap-2.5 font-bold hover:text-[#00a3e0] transition-colors group">
                                     <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#00a3e0] group-hover:bg-[#00a3e0] group-hover:text-slate-950 transition-all">
@@ -1705,7 +1705,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
         </div>
 
-        <!-- MODAL INTERATIVO DE INSCRIÇÃO / COTAÇÃO (ALPINES.JS) -->
+        
         <div x-show="modalOpen" x-cloak
             class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
             x-transition:enter="transition ease-out duration-300"
@@ -1721,7 +1721,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 x-transition:enter-start="opacity-0 scale-95"
                 x-transition:enter-end="opacity-100 scale-100">
                 
-                <!-- Botão fechar -->
+                
                 <button @click="modalOpen = false" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
@@ -1799,12 +1799,12 @@ html:not(.dark) .btn-entrar-nav:hover {
 
     </section>
 
-    <!-- ============================================================== -->
-    <!-- 5. HISTÓRIAS REAIS & TESTEMUNHOS DE ALUNOS                     -->
-    <!-- ============================================================== -->
-    <!-- ============================================================== -->
-    <!-- 5. HISTÓRIAS REAIS & TESTEMUNHOS DE ALUNOS (ANIMADO & OTIMIZADO) -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
+    
+    
     <section class="py-10 sm:py-14 bg-slate-100/70 dark:bg-[#070f1e] transition-colors duration-300 relative overflow-hidden" 
              id="depoimentos" 
              x-data="{ 
@@ -1841,12 +1841,12 @@ html:not(.dark) .btn-entrar-nav:hover {
              @mouseenter="isHovered = true" 
              @mouseleave="isHovered = false">
         
-        <!-- Luz ambiente sutil de fundo -->
+        
         <div class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] max-w-full h-[300px] bg-[#00a3e0]/10 rounded-full blur-[130px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-            <!-- Cabeçalho Otimizado -->
+            
             <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
                 <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
                     Histórias reais de quem escolheu a tecnologia para evoluir na carreira
@@ -1856,7 +1856,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </p>
             </div>
 
-            <!-- SLIDE 1: 3 Histórias -->
+            
             <div x-show="activeSlide === 1" 
                  x-transition:enter="transition ease-out duration-500" 
                  x-transition:enter-start="opacity-0 translate-y-3 scale-[0.99]" 
@@ -1866,17 +1866,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                  x-transition:leave-end="opacity-0 scale-[0.99]" 
                  class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
 
-                <!-- Depoimento 1: Mateus Cassoma -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-blue-500/20 dark:group-hover:text-cyan-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -1896,17 +1896,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Depoimento 2: Renata Miranda -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-purple-500/20 dark:group-hover:text-purple-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -1926,17 +1926,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Depoimento 3: Eduardo Manuel -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-emerald-500/20 dark:group-hover:text-emerald-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -1958,7 +1958,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             </div>
 
-            <!-- SLIDE 2: Mais 3 Histórias -->
+            
             <div x-show="activeSlide === 2" x-cloak 
                  x-transition:enter="transition ease-out duration-500" 
                  x-transition:enter-start="opacity-0 translate-y-3 scale-[0.99]" 
@@ -1968,17 +1968,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                  x-transition:leave-end="opacity-0 scale-[0.99]" 
                  class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
 
-                <!-- Depoimento 4: Teresa Muondo -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-red-500/20 dark:group-hover:text-red-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -1998,17 +1998,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Depoimento 5: Paulo Damião -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-amber-500/20 dark:group-hover:text-amber-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -2028,17 +2028,17 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Depoimento 6: Carla Fernandes -->
+                
                 <div class="relative p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 shadow-sm hover:shadow-xl hover:shadow-[#0050f0]/10 dark:hover:shadow-[0_15px_30px_rgba(0,163,224,0.15)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     
-                    <!-- Marca d'água decorativa de citação -->
+                    
                     <svg class="absolute top-4 right-4 w-7 h-7 text-slate-200/60 dark:text-white/5 pointer-events-none group-hover:text-sky-500/20 dark:group-hover:text-blue-400/20 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                     </svg>
 
                     <div>
-                        <!-- Topo com Estrelas -->
+                        
                         <div class="flex items-center gap-1 text-amber-400 mb-2.5 sm:mb-3">
                             <span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span><span class="text-xs sm:text-sm">★</span>
                         </div>
@@ -2060,16 +2060,16 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             </div>
 
-            <!-- CONTROLOS DO SLIDER (AUTO-PLAY + BARRA DE PROGRESSO + NAVEGAÇÃO COMPACTA) -->
+            
             <div class="flex flex-col items-center justify-center gap-2.5 mt-6 sm:mt-8">
-                <!-- Barra de progresso do auto-play suave -->
+                
                 <div class="w-28 h-1 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
                     <div class="h-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] transition-all duration-150 ease-linear rounded-full" 
                          :style="`width: ${progress}%`"></div>
                 </div>
 
                 <div class="flex items-center gap-2.5">
-                    <!-- Botão Slide Anterior -->
+                    
                     <button type="button" 
                             @click="prev()"
                             class="w-8 h-8 rounded-full bg-white dark:bg-[#0c1527] hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 transition-all cursor-pointer group"
@@ -2077,7 +2077,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <i data-lucide="chevron-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"></i>
                     </button>
 
-                    <!-- Pílulas Indicadoras com Animação -->
+                    
                     <div class="flex items-center gap-1.5">
                         <button type="button" 
                                 @click="goTo(1)"
@@ -2091,7 +2091,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 aria-label="Grupo de histórias 2"></button>
                     </div>
 
-                    <!-- Botão Próximo Slide -->
+                    
                     <button type="button" 
                             @click="next()"
                             class="w-8 h-8 rounded-full bg-white dark:bg-[#0c1527] hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-white flex items-center justify-center shadow-xs border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 transition-all cursor-pointer group"
@@ -2104,13 +2104,13 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </section>
 
-        <!-- ============================================================== -->
-    <!-- 7. PERGUNTAS FREQUENTES (FAQ)                                   -->
-    <!-- ============================================================== -->
+        
+    
+    
     <section class="py-12 sm:py-14 bg-white dark:bg-[#070f1e] border-t border-slate-200/80 dark:border-white/5 transition-colors duration-300 relative" id="faq" x-data="{ activeFaq: 1 }">
         <div class="max-w-2xl mx-auto px-4 sm:px-6">
 
-            <!-- Cabeçalho Compacto & Otimizado -->
+            
             <div class="text-center mb-6 sm:mb-7">
                 <span class="text-[11px] font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#00a3e0] bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 px-3 py-1 rounded-full border border-[#0050f0]/20 dark:border-[#00a3e0]/20 inline-block mb-2">
                     Tire Suas Dúvidas
@@ -2123,10 +2123,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </p>
             </div>
 
-            <!-- Accordion Compacto com Animação Suave -->
+            
             <div class="space-y-2.5">
 
-                <!-- FAQ 1 -->
+                
                 <div class="rounded-xl border transition-all duration-200 overflow-hidden cursor-pointer select-none"
                      :class="activeFaq === 1 
                         ? 'border-[#0050f0] dark:border-[#00a3e0] bg-white dark:bg-[#0c182e] shadow-sm ring-1 ring-[#0050f0]/15 dark:ring-[#00a3e0]/20' 
@@ -2159,7 +2159,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- FAQ 2 -->
+                
                 <div class="rounded-xl border transition-all duration-200 overflow-hidden cursor-pointer select-none"
                      :class="activeFaq === 2 
                         ? 'border-[#0050f0] dark:border-[#00a3e0] bg-white dark:bg-[#0c182e] shadow-sm ring-1 ring-[#0050f0]/15 dark:ring-[#00a3e0]/20' 
@@ -2192,7 +2192,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- FAQ 3 -->
+                
                 <div class="rounded-xl border transition-all duration-200 overflow-hidden cursor-pointer select-none"
                      :class="activeFaq === 3 
                         ? 'border-[#0050f0] dark:border-[#00a3e0] bg-white dark:bg-[#0c182e] shadow-sm ring-1 ring-[#0050f0]/15 dark:ring-[#00a3e0]/20' 
@@ -2230,14 +2230,14 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </section>
 
-        <!-- ============================================================ -->
-    <!-- FOOTER INSTITUCIONAL RACHI ACADEMY                          -->
-    <!-- ============================================================ -->
+        
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Academy -->
+                    
                     <a href="/academy" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-academy.webp" type="image/webp">
@@ -2291,7 +2291,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </footer>
 
-    <!-- Lógica Alpine.js & Lucide -->
+    
     <script>
         function rachiAcademyPlans() {
             return {
@@ -2883,12 +2883,12 @@ html:not(.dark) .btn-entrar-nav:hover {
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -3435,7 +3435,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 

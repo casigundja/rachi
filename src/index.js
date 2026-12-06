@@ -8186,9 +8186,9 @@ function email(data) {
   return e;
 }
 __name(email, "email");
-async function body(c) {
+async function body(c, maxBytes = 1e5) {
   const raw2 = await c.req.text();
-  if (raw2.length > 1e5) return fail(422, "Pedido muito grande.");
+  if (raw2.length > maxBytes) return fail(422, "Pedido muito grande.");
   if (c.req.header("content-type")?.includes("application/json")) {
     try {
       const d = JSON.parse(raw2);
@@ -9028,6 +9028,36 @@ __name(renderCourseShow, "renderCourseShow");
 
 // worker/catalog.ts
 var catalog = new Hono2();
+catalog.get("/api/product-images/:id", async (c) => {
+  const id = integer(c.req.param("id"));
+  const row = await c.get("db").one("SELECT mime_type, content FROM worker_attachments WHERE id=$1 AND service_request_id IS NULL", [id]);
+  if (!row || !row.content) return fail(404, "Imagem não encontrada.");
+  const allowed = ["image/png", "image/jpeg", "image/webp"];
+  const mime = allowed.includes(row.mime_type) ? row.mime_type : "application/octet-stream";
+  return new Response(new Uint8Array(row.content), {
+    headers: {
+      "Content-Type": mime,
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+});
+async function persistProductImage(db, userId, image, altName) {
+  const src = String(image ?? "").trim() || "/images/hp-elitebook-studio.png";
+  const m = src.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=\s]+)$/i);
+  if (!m) return src.slice(0, 255);
+  const mime = m[1].toLowerCase() === "image/jpg" ? "image/jpeg" : m[1].toLowerCase();
+  const ext = mime === "image/png" ? "png" : (mime === "image/webp" ? "webp" : "jpg");
+  const bin = Buffer.from(m[2].replace(/\s+/g, ""), "base64");
+  if (!bin.length || bin.length > 1500000) return "/images/hp-elitebook-studio.png";
+  const safeName = (String(altName || "produto").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "produto") + "." + ext;
+  const row = await db.one(
+    "INSERT INTO worker_attachments(service_request_id,user_id,name,mime_type,content) VALUES(NULL,$1,$2,$3,$4) RETURNING id",
+    [userId, safeName, mime, bin]
+  );
+  return row && row.id ? `/api/product-images/${row.id}` : "/images/hp-elitebook-studio.png";
+}
+__name(persistProductImage, "persistProductImage");
 catalog.get("/api/catalog", async (c) => {
   const db = c.get("db");
   const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
@@ -10155,7 +10185,7 @@ management.get("/api/stock", async (c) => {
 });
 management.post("/admin/tec/products/create", async (c) => {
   const currentUser = user(c, "admin");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
   const preco = Number(d.preco ?? d.price ?? 0);
   if (!Number.isFinite(preco) || preco <= 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o produto.");
@@ -10167,7 +10197,7 @@ management.post("/admin/tec/products/create", async (c) => {
   const est = Math.max(0, parseInt(d.est ?? d.stock_quantity ?? 10, 10) || 0);
   const minEst = Math.max(0, parseInt(d.min_est ?? d.minimum_stock ?? 3, 10) || 0);
   const badge = String(d.badge ?? "Novo").trim() || "Novo";
-  const image = String(d.image ?? "").trim() || "/images/hp-elitebook-studio.png";
+  const image = await persistProductImage(db, currentUser.id, d.image, nome);
   const shortDesc = String(d.shortDesc ?? d.short_description ?? "").trim();
   const fullDesc = String(d.fullDesc ?? d.description ?? "").trim();
   const specs = Array.isArray(d.specs) ? d.specs : [];
@@ -10236,7 +10266,7 @@ management.post("/admin/tec/products/create", async (c) => {
 management.post("/admin/tec/products/:id/update", async (c) => {
   const currentUser = user(c, "admin");
   const productId = integer(c.req.param("id"));
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const existing = await db.one("SELECT * FROM products WHERE id=$1 AND deleted_at IS NULL", [productId]);
   if (!existing) return fail(404, "Produto n\xE3o encontrado.");
   const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
@@ -10249,7 +10279,9 @@ management.post("/admin/tec/products/:id/update", async (c) => {
   const est = Math.max(0, parseInt(d.est ?? d.stock_quantity ?? existing.stock_quantity, 10) || 0);
   const minEst = Math.max(0, parseInt(d.min_est ?? d.minimum_stock ?? existing.minimum_stock, 10) || 0);
   const badge = String(d.badge ?? "Novo").trim() || "Novo";
-  const image = String(d.image ?? "").trim() || "/images/hp-elitebook-studio.png";
+  const image = await persistProductImage(db, currentUser.id, d.image, nome);
+  const rawStatus = String(d.status ?? "").trim().toLowerCase();
+  const nextStatus = ["inactive", "inativo"].includes(rawStatus) ? "inactive" : (["active", "ativo"].includes(rawStatus) ? "active" : existing.status);
   const shortDesc = String(d.shortDesc ?? d.short_description ?? "").trim();
   const fullDesc = String(d.fullDesc ?? d.description ?? "").trim();
   const specs = Array.isArray(d.specs) ? d.specs : [];
@@ -10269,9 +10301,9 @@ management.post("/admin/tec/products/:id/update", async (c) => {
     const conflictSku = await db.one("SELECT id FROM products WHERE sku=$1 AND id<>$2 AND deleted_at IS NULL", [sku, productId]);
     const finalSku = conflictSku ? existing.sku : sku;
     const prod = await db.one(
-      `UPDATE products SET category_id=$1, sku=$2, name=$3, description=$4, short_description=$5, price=$6, cost_price=$7, stock_quantity=$8, minimum_stock=$9, featured=$10, updated_at=now()
-       WHERE id=$11 RETURNING *`,
-      [catRow.id, finalSku, nome, fullDesc, shortDesc, preco, oldPrice, est, minEst, featured, productId]
+      `UPDATE products SET category_id=$1, sku=$2, name=$3, description=$4, short_description=$5, price=$6, cost_price=$7, stock_quantity=$8, minimum_stock=$9, status=$10, featured=$11, updated_at=now()
+       WHERE id=$12 RETURNING *`,
+      [catRow.id, finalSku, nome, fullDesc, shortDesc, preco, oldPrice, est, minEst, nextStatus, featured, productId]
     );
     const imgRow = await db.one("SELECT id FROM product_images WHERE product_id=$1 AND is_primary=1 LIMIT 1", [productId]);
     if (imgRow) {
@@ -10435,9 +10467,10 @@ commerce.post("/api/loja/pedidos", async (c) => {
       if (existingUser && existingUser.id) {
         userId = existingUser.id;
       } else {
+        const guestPw = bcrypt.hashSync(randomToken(), 8);
         const insertedUser = await db.one(
-          "INSERT INTO users(name, email, phone, role_id, status, created_at, updated_at) VALUES($1, $2, $3, 6, 'active', now(), now()) RETURNING id",
-          [name, email.toLowerCase(), phone]
+          "INSERT INTO users(name, email, phone, password, role_id, status, created_at, updated_at) VALUES($1, $2, $3, $4, 6, 'active', now(), now()) RETURNING id",
+          [name, email.toLowerCase(), phone, guestPw]
         );
         userId = insertedUser ? insertedUser.id : 1;
       }
@@ -11371,10 +11404,24 @@ __name(cartPage, "cartPage");
 // worker/index.ts
 var app = new Hono2();
 app.use("*", bodyLimit({ maxSize: 26 * 1024 * 1024, onError: /* @__PURE__ */ __name((c) => c.json({ success: false, message: "Pedido excede 26 MB." }, 413), "onError") }));
+var RACHI_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+function applySecurityHeaders(headers, isHtml = false) {
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  if (isHtml) {
+    headers.set("Cache-Control", "private, no-store");
+    headers.set("Content-Security-Policy", RACHI_CSP);
+  }
+  return headers;
+}
+__name(applySecurityHeaders, "applySecurityHeaders");
 app.use("*", async (c, next) => {
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Referrer-Policy", "strict-origin-when-cross-origin");
   c.header("X-Frame-Options", "SAMEORIGIN");
+  c.header("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   c.header("Cache-Control", "private, no-store");
   if (!["GET", "HEAD", "OPTIONS"].includes(c.req.method)) {
     const origin = c.req.header("origin");
@@ -11411,7 +11458,8 @@ app.get("/_session-page/:page", async (c) => {
   if (page === "admin-dashboard" && !admin(u)) return c.redirect("/cliente/dashboard");
   if (page === "aluno-dashboard" && !admin(u) && !student(u)) return c.redirect("/academy/cursos");
   const asset = await c.env.ASSETS.fetch(new Request(new URL("/pages/" + page + ".html", c.req.url)));
-  return new Response(asset.body, { status: asset.status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store" } });
+  const h = applySecurityHeaders(new Headers({ "Content-Type": "text/html; charset=utf-8" }), true);
+  return new Response(asset.body, { status: asset.status, headers: h });
 });
 app.onError((error, c) => {
   if (error instanceof HTTPException) return c.json({ success: false, message: error.message }, error.status);
@@ -11449,7 +11497,8 @@ var pages = {
 };
 var portals = { "/funcionario/dashboard": "requests", "/funcionario/pedidos": "orders", "/admin/utilizadores": "usuarios", "/admin/funcionarios": "usuarios", "/admin/clientes": "clientes", "/admin/produtos": "loja-produtos", "/admin/servicos": "grafica-produtos", "/admin/cursos": "academy-cursos", "/admin/pedidos": "loja-pedidos", "/admin/solicitacoes": "requests", "/admin/relatorios": "relatorios", "/funcionario/estoque": "stock", "/funcionario/solicitacoes": "requests" };
 function html(value) {
-  return new Response(value, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN" } });
+  const h = applySecurityHeaders(new Headers({ "Content-Type": "text/html; charset=utf-8" }), true);
+  return new Response(value, { headers: h });
 }
 __name(html, "html");
 var index_default = {
@@ -11491,7 +11540,7 @@ var index_default = {
       const serveHtml = async (assetPath) => {
         const res = await env.ASSETS.fetch(new Request(new URL(assetPath, url), request));
         if (!res.ok) return res;
-        const h = new Headers(res.headers);
+        const h = applySecurityHeaders(new Headers(res.headers), true);
         h.set("Content-Type", "text/html; charset=utf-8");
         return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
       };

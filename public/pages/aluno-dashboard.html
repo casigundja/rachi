@@ -12,7 +12,7 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -54,7 +54,7 @@
         });
     </script>
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -63,12 +63,12 @@
     <script src="/auth-session.js"></script>
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     
-    <!-- Alpine.js -->
+    
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- Tailwind CSS CDN -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -157,7 +157,7 @@
 </head>
 <body x-data="alunoDashboardApp()" x-init="initApp()" class="min-h-screen flex flex-col antialiased bg-[#f3f5f9] dark:bg-[#060a12] text-slate-900 dark:text-slate-100 transition-colors duration-200">
 
-    <!-- TOAST NOTIFICATION -->
+    
     <div x-show="toast.visible" 
          x-transition:enter="transition ease-out duration-300 transform"
          x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:translate-x-4"
@@ -177,30 +177,30 @@
         <button @click="toast.visible = false" class="text-slate-400 hover:text-slate-600 text-xs font-bold">✕</button>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- TOP NAVIGATION HEADER (MODELO ALURA)                              -->
-    <!-- ================================================================ -->
+    
+    
+    
     <header class="sticky top-0 z-50 w-full bg-white dark:bg-[#090f1d] border-b border-slate-200/90 dark:border-white/10 shadow-xs transition-colors duration-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-[68px] gap-4 sm:gap-6">
                 
-                <!-- 1. Esquerda: Logo Alura / RACHI Academy -->
+                
                 <div class="flex items-center gap-4 shrink-0">
-                    <!-- Mobile Hamburger -->
+                    
                     <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
 
                     <a href="/aluno-dashboard" class="flex items-center gap-2 group cursor-pointer" title="RACHI Academy">
-                        <!-- Logo Light Mode -->
+                        
                         <img src="/images/logo-rachi-dark.png" onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI" class="h-7 sm:h-8 w-auto object-contain block dark:hidden transition group-hover:scale-105">
-                        <!-- Logo Dark Mode -->
+                        
                         <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'" alt="RACHI" class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition group-hover:scale-105">
                         <span class="font-heading font-black text-lg sm:text-xl text-slate-900 dark:text-white tracking-tight">Academy</span>
                     </a>
                 </div>
 
-                <!-- 2. Centro: Barra de Pesquisa Arredondada (Alura Style) -->
+                
                 <div class="flex-1 max-w-md sm:max-w-lg mx-2 sm:mx-6 relative" @click.away="searchOpen = false">
                     <div class="relative w-full flex items-center">
                         <input type="text" 
@@ -210,13 +210,13 @@
                                placeholder="O que você quer aprender?" 
                                class="w-full bg-[#f1f4f9] dark:bg-[#0c1427] border border-transparent focus:border-blue-400 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-[#080d1a] text-xs sm:text-sm text-slate-800 dark:text-white rounded-full pl-5 pr-12 py-2 sm:py-2.5 outline-none transition placeholder-slate-400 shadow-inner">
                         
-                        <!-- Botão com ícone de pesquisa circular na extremidade direita -->
+                        
                         <button type="button" @click="searchOpen = true" class="absolute right-1.5 w-8 h-8 rounded-full bg-blue-100/70 dark:bg-white/10 hover:bg-blue-200/80 text-[#0050f0] dark:text-blue-400 flex items-center justify-center transition cursor-pointer">
                             <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         </button>
                     </div>
 
-                    <!-- Dropdown de Resultados da Pesquisa -->
+                    
                     <div x-show="searchOpen && (searchQuery.trim().length > 0)" 
                          x-cloak 
                          class="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-[#0c1220] border border-slate-200 dark:border-white/15 rounded-2xl shadow-2xl p-2 z-50 overflow-hidden text-slate-900 dark:text-white">
@@ -234,10 +234,10 @@
                     </div>
                 </div>
 
-                <!-- 3. Direita: Links Rápidos, Notificações e Perfil (Alura Style) -->
+                
                 <div class="flex items-center gap-4 sm:gap-6 shrink-0">
                     
-                    <!-- Links Rápidos: Início e Explorar Catálogo (Alura Exact Style) -->
+                    
                     <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-xs sm:text-sm">
                         <button @click="activeMainTab = 'dashboard'" 
                                 :class="activeMainTab === 'dashboard' ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'"
@@ -250,14 +250,14 @@
                         </a>
                     </nav>
 
-                    <!-- Notificações com badge vermelha (Alura Style) -->
+                    
                     <button @click="toastMessage('Nenhuma nova notificação', 'Avisos')" 
                             class="relative p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 transition cursor-pointer">
                         <i data-lucide="bell" class="w-5 h-5"></i>
                         <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#090f1d]"></span>
                     </button>
 
-                    <!-- Avatar / Dropdown de Usuário (Alura Style) -->
+                    
                     <div class="relative" @click.away="profileMenuOpen = false">
                         <button @click="profileMenuOpen = !profileMenuOpen" 
                                 class="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-blue-500/20 transition cursor-pointer">
@@ -266,7 +266,7 @@
                             </div>
                         </button>
 
-                        <!-- Menu Dropdown -->
+                        
                         <div x-show="profileMenuOpen" 
                              x-cloak 
                              x-transition:enter="transition ease-out duration-150"
@@ -320,12 +320,12 @@
         </div>
     </header>
 
-    <!-- ================================================================ -->
-    <!-- CORPO PRINCIPAL COM SIDEBAR LATERAL (MODELO ALURA)               -->
-    <!-- ================================================================ -->
+    
+    
+    
     <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 lg:gap-8 items-start">
 
-        <!-- Mobile Backdrop Overlay -->
+        
         <div x-show="sidebarOpen" 
              @click="sidebarOpen = false" 
              x-cloak 
@@ -337,13 +337,13 @@
              x-transition:leave-end="opacity-0"
              class="fixed inset-0 bg-slate-950/60 z-40 lg:hidden backdrop-blur-xs"></div>
 
-        <!-- ============================================================ -->
-        <!-- MENU LATERAL ESQUERDO (SIDEBAR ALURA)                        -->
-        <!-- ============================================================ -->
+        
+        
+        
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
                class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#090f1d] lg:bg-transparent lg:dark:bg-transparent p-5 lg:p-0 border-r lg:border-r-0 border-slate-200 dark:border-white/10 lg:sticky lg:top-24 lg:z-10 lg:w-60 xl:w-64 shrink-0 transition-transform duration-300 ease-in-out overflow-y-auto lg:overflow-visible">
             
-            <!-- Mobile Close Button -->
+            
             <div class="flex items-center justify-between mb-4 lg:hidden">
                 <span class="font-heading font-black text-sm text-slate-900 dark:text-white uppercase tracking-wider">Navegação</span>
                 <button @click="sidebarOpen = false" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">✕</button>
@@ -351,10 +351,10 @@
 
             <div class="space-y-4">
                 
-                <!-- Lista de Menus Superiores (Alura Style) -->
+                
                 <nav class="space-y-1">
                     
-                    <!-- 1. Início (Ativo: card branco com sombra sutil) -->
+                    
                     <button @click="activeMainTab = 'dashboard'; sidebarOpen = false" 
                             :class="activeMainTab === 'dashboard' ? 'bg-white dark:bg-[#0c1427] text-slate-900 dark:text-white font-bold shadow-xs border border-slate-200/80 dark:border-white/10' : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium'"
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer text-left">
@@ -362,7 +362,7 @@
                         <span>Início</span>
                     </button>
 
-                    <!-- 2. Modo Entrevista (Com badge NOVO azul) -->
+                    
                     <button @click="interviewModalOpen = true; sidebarOpen = false" 
                             class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium transition cursor-pointer text-left group">
                         <div class="flex items-center gap-3">
@@ -374,7 +374,7 @@
                         </span>
                     </button>
 
-                    <!-- 3. Carreira -->
+                    
                     <button @click="activeMainTab = 'formacoes'; sidebarOpen = false" 
                             :class="activeMainTab === 'formacoes' ? 'bg-white dark:bg-[#0c1427] text-slate-900 dark:text-white font-bold shadow-xs border border-slate-200/80 dark:border-white/10' : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium'"
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer text-left">
@@ -382,7 +382,7 @@
                         <span>Carreira</span>
                     </button>
 
-                    <!-- 4. Cursos e Certificados -->
+                    
                     <button @click="activeMainTab = 'certificados'; sidebarOpen = false" 
                             :class="activeMainTab === 'certificados' ? 'bg-white dark:bg-[#0c1427] text-slate-900 dark:text-white font-bold shadow-xs border border-slate-200/80 dark:border-white/10' : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium'"
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer text-left">
@@ -390,21 +390,21 @@
                         <span>Cursos e Certificados</span>
                     </button>
 
-                    <!-- 5. Meus Livros -->
+                    
                     <button @click="booksModalOpen = true; sidebarOpen = false" 
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium transition cursor-pointer text-left">
                         <i data-lucide="book-open" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
                         <span>Meus Livros</span>
                     </button>
 
-                    <!-- 6. Minhas Trilhas -->
+                    
                     <button @click="activeMainTab = 'formacoes'; sidebarOpen = false" 
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium transition cursor-pointer text-left">
                         <i data-lucide="git-fork" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
                         <span>Minhas Trilhas</span>
                     </button>
 
-                    <!-- 7. Eventos -->
+                    
                     <button @click="eventsModalOpen = true; sidebarOpen = false" 
                             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium transition cursor-pointer text-left">
                         <i data-lucide="calendar" class="w-4 h-4 text-slate-500 dark:text-slate-400"></i>
@@ -413,13 +413,13 @@
 
                 </nav>
 
-                <!-- Divisor Sutil -->
+                
                 <div class="h-px bg-slate-200 dark:bg-white/10 my-2"></div>
 
-                <!-- Seção Colapsável / Itens Secundários (Alura Style) -->
+                
                 <div class="space-y-2">
 
-                    <!-- Lembretes (com card e botão "Ver eventos") -->
+                    
                     <div class="space-y-2">
                         <button @click="remindersOpen = !remindersOpen" 
                                 class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5 font-medium transition cursor-pointer text-left">
@@ -446,38 +446,38 @@
             </div>
         </aside>
 
-        <!-- Backdrop para Mobile -->
+        
         <div x-show="sidebarOpen" 
              @click="sidebarOpen = false" 
              x-cloak 
              class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden"></div>
 
-        <!-- ============================================================ -->
-        <!-- ÁREA CENTRAL DE CONTEÚDO                                     -->
-        <!-- ============================================================ -->
+        
+        
+        
         <main class="flex-1 min-w-0 space-y-6">
 
-            <!-- ======================================================== -->
-            <!-- VIEW: DASHBOARD INICIAL (MODELO ALURA)                   -->
-            <!-- ======================================================== -->
+            
+            
+            
             <div x-show="activeMainTab === 'dashboard'" class="space-y-6">
 
-                <!-- 1. INDICADOR: â— CURSO EM ANDAMENTO (ALURA STYLE) -->
+                
                 <div>
                     <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">
                         <span class="w-2.5 h-2.5 rounded-full bg-[#10b981] animate-pulse"></span>
                         <span>CURSO EM ANDAMENTO</span>
                     </div>
 
-                    <!-- 2. CARD HERO DO CURSO EM ANDAMENTO (MODELO ALURA) -->
+                    
                     <div class="bg-white dark:bg-[#0b1220] border border-slate-200/90 dark:border-white/10 rounded-2xl lg:rounded-3xl shadow-xs overflow-hidden flex flex-col md:flex-row items-stretch transition-colors">
                         
-                        <!-- Coluna Esquerda: Título do Curso, Imagem de Capa, Botão "Continuar onde parou" e Aula Atual -->
+                        
                         <div class="flex-1 p-6 sm:p-8 flex flex-col justify-between">
                             
                             <div>
                                 <div class="flex items-start gap-4">
-                                    <!-- Imagem / Thumbnail sincronizada do Curso -->
+                                    
                                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border border-slate-200/80 dark:border-white/10 shadow-sm relative bg-slate-900">
                                         <img :src="activeCourse?.imagem || activeCourse?.thumbnail || ('/images/courses/' + activeCourse?.slug + '.jpg')" 
                                              :alt="activeCourse?.nome" 
@@ -495,7 +495,7 @@
                                 </div>
                             </div>
 
-                            <!-- Linha de Ação: Botão Azul + Texto da Aula Atual (Alura Exact Style) -->
+                            
                             <div class="mt-6 pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
                                 <button @click="openClassroom(activeCourse || enrolledCourses[0])" 
                                         class="px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0042c7] active:bg-[#0038a8] text-white font-bold text-xs sm:text-sm tracking-wide flex items-center gap-2.5 shadow-sm hover:shadow transition transform hover:-translate-y-0.5 cursor-pointer">
@@ -511,15 +511,15 @@
 
                         </div>
 
-                        <!-- Coluna Direita: Box Lilás / Azul Claro com Donut Circular de Progresso 91% (Alura Style) -->
+                        
                         <div class="w-full md:w-64 lg:w-72 bg-[#eef2ff] dark:bg-[#0e1935] p-6 sm:p-8 flex items-center justify-center border-t md:border-t-0 md:border-l border-slate-100 dark:border-white/5 shrink-0">
                             
-                            <!-- Donut Circular Progress Gauge -->
+                            
                             <div class="relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
                                 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                                    <!-- Círculo de Fundo (Track Cinza Claro) -->
+                                    
                                     <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="6.5" fill="transparent" class="text-slate-200 dark:text-slate-700/60" />
-                                    <!-- Círculo de Progresso Verde Alura (#10b981) -->
+                                    
                                     <circle cx="50" cy="50" r="40" 
                                             stroke="#10b981" 
                                             stroke-width="6.5" 
@@ -530,7 +530,7 @@
                                             class="transition-all duration-1000 ease-out" />
                                 </svg>
                                 
-                                <!-- Porcentagem Central -->
+                                
                                 <div class="absolute inset-0 flex items-center justify-center">
                                     <span class="text-2xl sm:text-3xl font-extrabold font-heading text-slate-800 dark:text-white" 
                                           x-text="(activeCourse?.progresso || 75) + '%'"></span>
@@ -543,7 +543,7 @@
                 </div>
 
 
-                <!-- 4. MEUS CURSOS: Grade com Filtros -->
+                
                 <section>
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
@@ -551,7 +551,7 @@
                             <p class="text-xs text-slate-500 dark:text-slate-400">Aceda aos seus cursos e continue de onde parou</p>
                         </div>
 
-                        <!-- Filtros -->
+                        
                         <div class="flex items-center gap-1 bg-white dark:bg-[#0b1220] p-1 rounded-xl border border-slate-200 dark:border-white/10 text-xs self-start shadow-2xs">
                             <button @click="courseFilter = 'all'" 
                                     :class="courseFilter === 'all' ? 'bg-[#0050f0] text-white font-bold' : 'text-slate-600 dark:text-slate-400 hover:text-slate-950 font-medium'"
@@ -571,20 +571,20 @@
                         </div>
                     </div>
 
-                    <!-- Cards de Cursos -->
+                    
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                         <template x-for="curso in filteredEnrolledCourses" :key="curso.id">
                             <div class="bg-white dark:bg-[#0b1220] border border-slate-200/90 dark:border-white/10 rounded-2xl overflow-hidden hover:shadow-lg transition-all flex flex-col justify-between group shadow-2xs">
                                 
-                                <!-- Topo com a Imagem Real do Curso Sincronizada -->
+                                
                                 <div class="h-32 p-4 flex flex-col justify-between relative overflow-hidden group/card-top">
-                                    <!-- Imagem real da capa do curso registado -->
+                                    
                                     <img :src="curso.imagem || curso.thumbnail || ('/images/courses/' + curso.slug + '.jpg')" 
                                          :alt="curso.nome"
                                          class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-500 group-hover:scale-105"
                                          onerror="this.style.display='none'">
                                     
-                                    <!-- Filtro de Gradiente para garantir legibilidade de alto contraste -->
+                                    
                                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/40 z-10"
                                          :class="curso.gradientClass ? curso.gradientClass + ' opacity-50 mix-blend-multiply' : ''"></div>
 
@@ -638,9 +638,9 @@
 
             </div>
 
-            <!-- ======================================================== -->
-            <!-- VIEW: FORMAÇÕES / CARREIRA                              -->
-            <!-- ======================================================== -->
+            
+            
+            
             <div x-show="activeMainTab === 'formacoes'" x-cloak class="space-y-6">
                 <div class="bg-white dark:bg-[#0b1220] border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 shadow-xs">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] bg-blue-50 dark:bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-200 dark:border-blue-500/20">
@@ -687,9 +687,9 @@
                 </div>
             </div>
 
-            <!-- ======================================================== -->
-            <!-- VIEW: CERTIFICADOS                                      -->
-            <!-- ======================================================== -->
+            
+            
+            
             <div x-show="activeMainTab === 'certificados'" x-cloak class="space-y-6">
                 <div class="bg-white dark:bg-[#0b1220] border border-slate-200/90 dark:border-white/10 rounded-2xl p-6 shadow-xs">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-200 dark:border-amber-500/20">
@@ -739,11 +739,11 @@
 
     </div>
 
-    <!-- ================================================================ -->
-    <!-- MODAIS DO DASHBOARD                                              -->
-    <!-- ================================================================ -->
+    
+    
+    
 
-    <!-- 1. SALA DE AULA INTERATIVA / PLAYER -->
+    
     <div x-show="classroomModal" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex flex-col">
@@ -772,7 +772,7 @@
         </header>
 
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-900">
-            <!-- Video Stage -->
+            
             <div class="flex-1 flex flex-col justify-between p-4 sm:p-6 bg-black relative">
                 <div class="relative w-full aspect-video max-h-[70vh] mx-auto bg-slate-950 rounded-2xl overflow-hidden flex items-center justify-center border border-white/10 shadow-2xl">
                     <div class="text-center p-6 space-y-4">
@@ -793,7 +793,7 @@
                 </div>
             </div>
 
-            <!-- Modules Sidebar -->
+            
             <div class="w-full lg:w-96 bg-white dark:bg-[#0c1220] border-l border-slate-200 dark:border-white/10 p-4 sm:p-5 overflow-y-auto">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Ementa do Curso</h3>
@@ -828,7 +828,7 @@
 
     </div>
 
-    <!-- 2. MODAL: CERTIFICADO OFICIAL -->
+    
     <div x-show="certificateModalOpen" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -882,7 +882,7 @@
 
     </div>
 
-    <!-- 3. MODAL: MODO ENTREVISTA -->
+    
     <div x-show="interviewModalOpen" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -908,7 +908,7 @@
         </div>
     </div>
 
-    <!-- 4. MODAL: MEUS LIVROS / MATERIAL DIDÁTICO -->
+    
     <div x-show="booksModalOpen" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -943,7 +943,7 @@
         </div>
     </div>
 
-    <!-- 5. MODAL: EVENTOS -->
+    
     <div x-show="eventsModalOpen" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -972,7 +972,7 @@
 
 
 
-    <!-- 7. MODAL: HISTÓRICO DE ACESSOS -->
+    
     <div x-show="accessLogsModal" 
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1016,9 +1016,9 @@
         </div>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- JAVASCRIPT: ALPINE APP DO DASHBOARD DO ALUNO                     -->
-    <!-- ================================================================ -->
+    
+    
+    
     <script>
         const serverAllCourses = [];
         const serverEnrolledCourses = [];
@@ -1043,14 +1043,7 @@
                 
                 toast: { visible: false, title: '', message: '' },
 
-                currentUser: serverCurrentUser || {
-                    id: 25,
-                    aluno_id: 104,
-                    nome: 'Casimiro Gundja',
-                    email: 'casimirogundja@outlook.com',
-                    tipo: 'aluno',
-                    status: 'ativo'
-                },
+                currentUser: serverCurrentUser || null,
 
                 studentStats: {
                     streakDays: 5,
@@ -1304,7 +1297,7 @@
         }
     </script>
 
-    <!-- Botão Flutuante de Modo Claro / Escuro no Canto Inferior Direito -->
+    
     <script>
     (function() {
         // ==============================================================================
@@ -1777,12 +1770,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2329,7 +2322,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

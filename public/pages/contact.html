@@ -9,7 +9,7 @@
     <script src="/auth-session.js"></script>
     <title>Contacto — Fale Connosco — RACHI Soluções Inteligentes</title>
     <meta name="description" content="Entre em contacto com a RACHI. Conte-nos o seu desafio e receba a solução ideal em tecnologia, gráfica, formação e capital humano em Angola.">
-    <!-- Open Graph / Redes Sociais (WhatsApp, Facebook, LinkedIn, Telegram) -->
+    
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rachi.ao/contacto">
     <meta property="og:site_name" content="RACHI">
@@ -22,18 +22,18 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Contacto — RACHI Soluções Inteligentes">
     <meta property="og:locale" content="pt_AO">
-    <!-- Google Fonts: Montserrat -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -572,23 +572,23 @@
 
 
 
-    <!-- ============================================================== -->
-    <!-- VIEW 1: PUBLIC PORTAL (EXACT CLONE OF https://rachi.ao/)   -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="currentView === 'public'">
         
-        <!-- HEADER COM SUPORTE TOTAL A MODO CLARO E ESCURO -->
+        
         <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
             <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Brand Logo -->
+                
                 <div class="header-col-logo flex-1 flex items-center justify-start min-w-0 z-10">
                     <a href="/" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
-                        <!-- Light Logo (for dark header at top) -->
+                        
                         <img src="/images/logo-rachi-light.png" 
                              onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'"
                              alt="RACHI" 
                              class="brand-logo-img logo-light filter drop-shadow-sm group-hover:drop-shadow-[0_0_12px_rgba(0,163,224,0.3)] transition-all">
-                        <!-- Dark Logo (for light header when scrolled) -->
+                        
                         <img src="/images/logo-rachi-dark.png" 
                              onerror="this.onerror=null; this.src='/images/logo-rachi.png'"
                              alt="RACHI" 
@@ -596,14 +596,14 @@
                     </a>
                 </div>
 
-                <!-- Main Navigation Links in Capsule -->
+                
                 <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
                     <nav class="flex items-center main-nav-capsule flex-shrink-0">
                         <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
-                    <!-- Sobre Nós Dropdown -->
+                    
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click="open = !open; solutionsOpen = false" class="nav-link flex items-center gap-1.5 focus:outline-none" :class="open ? 'nav-link-open' : ''">
                             <span>Sobre Nós</span>
@@ -658,7 +658,7 @@
                         </div>
                     </div>
 
-                    <!-- Soluções (Mega Menu Ecossistema RACHI) -->
+                    
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
@@ -666,7 +666,7 @@
                         :class="solutionsOpen ? 'text-[#0077c2] dark:text-white font-semibold' : ''">
                         <span class="relative py-1">
                             Soluções
-                            <!-- Linha ciano brilhante sob a palavra Soluções (idêntica à imagem) -->
+                            
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -692,7 +692,7 @@
                 </nav>
                 </div>
 
-                <!-- Header Actions (Entrar / Perfil de Usuário Conectado) -->
+                
                 <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                     
 
@@ -709,7 +709,7 @@
                                 <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-transform duration-200 shrink-0" :class="userMenuDropdown ? 'rotate-180 text-[#00a3e0] dark:text-[#00a3e0]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
 
-                            <!-- Menu Dropdown com Permissões & Design Premium -->
+                            
                             <div x-show="userMenuDropdown" x-cloak
                                  x-transition:enter="transition ease-out duration-200"
                                  x-transition:enter-start="opacity-0 translate-y-2 scale-95"
@@ -719,7 +719,7 @@
                                  x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                                  class="header-dropdown absolute right-0 mt-2.5 w-72 sm:w-80 bg-white/95 dark:bg-[#0c1829]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 rounded-2xl shadow-2xl shadow-slate-900/15 dark:shadow-black/60 p-2.5 z-50 text-xs text-slate-800 dark:text-white space-y-1">
                                 
-                                <!-- Header do Utilizador -->
+                                
                                 <div class="px-3.5 py-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-100 dark:border-white/5 mb-1.5 flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-black text-sm flex items-center justify-center shadow-xs shrink-0 ring-2 ring-white dark:ring-slate-800"
                                          x-text="currentUser.avatar || 'CG'"></div>
@@ -764,7 +764,7 @@
                         </div>
                     </template>
 
-                    <!-- Mobile Menu Button -->
+                    
                     <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0077c2] dark:hover:text-[#00a3e0] focus:outline-none" aria-label="Menu Principal">
                         <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -773,7 +773,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Menu Dropdown -->
+            
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl text-slate-800 dark:text-slate-100">
                 <a href="/#home" class="block font-medium py-1.5 hover:text-[#0077c2] dark:hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-slate-200 dark:border-white/10 pt-2">
@@ -802,9 +802,9 @@
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-<!-- Suporte Completo, Dinâmico, Otimizado e Equilibrado para Modo Escuro e Modo Claro -->
+        
+        
+
 <style>
     /* Container Principal do Painel */
     .solutions-mega-panel {
@@ -1292,7 +1292,7 @@
     }
 </style>
 
-<!-- Backdrop inteligente com suporte a tema e blur cinematográfico -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition-opacity ease-out duration-300"
      x-transition:enter-start="opacity-0"
@@ -1304,7 +1304,7 @@
      style="position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1020;"
      x-cloak></div>
 
-<!-- Painel Expansível de Soluções -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition ease-out duration-350"
      x-transition:enter-start="opacity-0 -translate-y-4 scale-[0.99]"
@@ -1317,12 +1317,12 @@
      class="solutions-mega-panel"
      x-cloak>
 
-    <!-- ============================================================== -->
-    <!-- 1. BLOCO SUPERIOR: HERO ECOSSISTEMA RACHI                      -->
-    <!-- Alterna perfeitamente entre Dark Mode e Light Mode             -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
     <div class="solutions-mega-hero">
-        <!-- Botão Fechar Painel (X) -->
+        
         <button type="button"
                 @click="solutionsOpen = false"
                 class="solutions-close-btn group"
@@ -1333,32 +1333,32 @@
             </svg>
         </button>
 
-        <!-- Banner Hero Seamless com Transição Perfeita em Ambos os Temas -->
+        
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
-            <!-- Versão Dark Mode -->
+            
             <img src="/images/solutions-mega-banner-feathered.png?v=8"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-dark"
                  loading="eager">
 
-            <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796511254"
+            
+            <img src="/images/banner_modo_claro.png?v=1796564705"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
         </div>
     </div>
 
-    <!-- Divisor Sutil -->
+    
     <div class="solutions-mega-divider"></div>
 
-    <!-- ============================================================== -->
-    <!-- 2. BLOCO INFERIOR: AS QUATRO ÁREAS DE ACTUAÇÃO (CARDS)         -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div class="solutions-mega-bottom">
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;">
             
-            <!-- Título e Kicker das Áreas -->
+            
             <div style="text-align: center; margin-bottom: 26px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
@@ -1370,16 +1370,16 @@
                 </h3>
             </div>
 
-            <!-- Grid com os 4 Cards das Soluções (Réplica Fiel do Print) -->
+            
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch;">
                 
-                <!-- CARD 01: RACHI HUMAN CAPITAL -->
+                
                 <div class="group solutions-unit-card solutions-card-capital cursor-pointer" @click="solutionsOpen = false; window.location.href = '/capital'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/capital'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-capital"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-capital">
                                 PESSOAS &amp; GESTÃO
@@ -1389,7 +1389,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-capital"></div>
                             <img src="/images/areas/rachi-3d-capital-trans.png?v=11"
@@ -1397,7 +1397,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Human<br>Capital
                         </h4>
@@ -1407,7 +1407,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/capital"
                            @click="solutionsOpen = false"
@@ -1429,13 +1429,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 02: RACHI ACADEMY -->
+                
                 <div class="group solutions-unit-card solutions-card-academy cursor-pointer" @click="solutionsOpen = false; window.location.href = '/academy'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/academy'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-academy"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-academy">
                                 CAPACITAÇÃO &amp; ENSINO
@@ -1445,7 +1445,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-academy"></div>
                             <img src="/images/areas/rachi-3d-academy-trans.png?v=11"
@@ -1453,7 +1453,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Academy
                         </h4>
@@ -1463,7 +1463,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/academy"
                            @click="solutionsOpen = false"
@@ -1485,13 +1485,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 03: RACHI TEC -->
+                
                 <div class="group solutions-unit-card solutions-card-tec cursor-pointer" @click="solutionsOpen = false; window.location.href = '/tec'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/tec'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-tec"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-tec">
                                 TECNOLOGIA &amp; TI
@@ -1501,7 +1501,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-tec"></div>
                             <img src="/images/areas/rachi-3d-tec-trans.png?v=11"
@@ -1509,7 +1509,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Tec
                         </h4>
@@ -1519,7 +1519,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/tec"
                            @click="solutionsOpen = false"
@@ -1545,13 +1545,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 04: RACHI PRINT -->
+                
                 <div class="group solutions-unit-card solutions-card-print cursor-pointer" @click="solutionsOpen = false; window.location.href = '/print'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/print'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-print"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-print">
                                 GRÁFICA &amp; PRODUÇÃO
@@ -1561,7 +1561,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-print"></div>
                             <img src="/images/areas/rachi-3d-print-trans.png?v=11"
@@ -1569,7 +1569,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Print
                         </h4>
@@ -1579,7 +1579,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/print"
                            @click="solutionsOpen = false"
@@ -1607,7 +1607,7 @@
     </div>
 </div>
 
-        <!-- Script de Rolagem Inteligente: Claro no modo claro, Escuro no modo escuro -->
+        
         <script>
             (function() {
                 function updateHeaderScroll() {
@@ -1629,17 +1629,17 @@
             })();
         </script>
 
-        <!-- SUB-PAGE: CONTACTO VIEW -->
+        
         <div class="min-h-screen bg-[#f8fafc] dark:bg-[#071326] transition-colors duration-300">
-            <!-- Hero Banner Executivo com suporte total a Modo Claro e Escuro -->
+            
             <section class="bg-gradient-to-b from-slate-100/70 via-white to-blue-50/30 dark:from-[#071326] dark:via-[#071326] dark:to-[#071326] text-slate-900 dark:text-white pt-12 pb-14 sm:pt-14 sm:pb-16 relative overflow-hidden border-b border-slate-200/90 dark:border-slate-800/80 transition-colors duration-300">
-                <!-- Luzes ambientes corporativas suaves -->
+                
                 <div class="hidden md:block absolute -top-24 -left-24 w-96 h-96 bg-blue-400/10 dark:bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="hidden md:block absolute top-1/2 right-0 w-96 h-96 bg-[#00a3e0]/10 dark:bg-[#00a3e0]/15 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="hidden md:block absolute -bottom-24 left-1/3 w-80 h-80 bg-[#f5a800]/5 dark:bg-[#f5a800]/10 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <!-- Breadcrumbs -->
+                    
                     <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6 font-medium">
                         <a href="/#home" class="hover:text-slate-900 dark:hover:text-white transition cursor-pointer flex items-center gap-1.5">
                             <i data-lucide="home" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -1658,7 +1658,7 @@
                             Conte-nos o seu desafio. A nossa equipa de consultores e especialistas técnicos responde com a máxima prontidão para impulsionar o seu negócio em Angola através do nosso ecossistema integrado.
                         </p>
 
-                        <!-- Pílulas de Acesso Rápido -->
+                        
                         <div class="mt-7 flex flex-wrap items-center gap-3">
                             <a href="https://wa.me/244972888585" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/90 dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 border border-emerald-300/80 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-all shadow-sm cursor-pointer hover:-translate-y-0.5 transform">
@@ -1679,12 +1679,12 @@
                 </div>
             </section>
 
-            <!-- SECTION: CANAIS & FORMULÁRIO EXECUTIVO -->
+            
             <section id="contacto" class="py-14 sm:py-16 md:py-20 bg-[#f8fafc] dark:bg-[#071326] transition-colors duration-300" aria-labelledby="contact-title">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                         
-                        <!-- Coluna da Esquerda: Canais Oficiais & Unidades -->
+                        
                         <div class="lg:col-span-5 flex flex-col justify-start space-y-5">
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-sky-400 bg-blue-50 dark:bg-blue-500/15 px-3.5 py-1 rounded-full border border-blue-100 dark:border-blue-500/30">
@@ -1698,9 +1698,9 @@
                                 </p>
                             </div>
 
-                            <!-- Cards de Contacto Interativos logo abaixo do título -->
+                            
                             <div class="space-y-3">
-                                <!-- E-mail -->
+                                
                                 <div class="contact-channel-card flex items-center justify-between p-4 sm:p-5 rounded-2xl group transition-all">
                                     <div class="flex items-center gap-3.5 min-w-0">
                                         <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#0050f0] dark:text-sky-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
@@ -1717,7 +1717,7 @@
                                     </button>
                                 </div>
 
-                                <!-- Telefone & WhatsApp -->
+                                
                                 <div class="contact-channel-card flex items-center justify-between p-4 sm:p-5 rounded-2xl group transition-all">
                                     <div class="flex items-center gap-3.5 min-w-0">
                                         <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
@@ -1735,7 +1735,7 @@
                                     </a>
                                 </div>
 
-                                <!-- Localização & Sede -->
+                                
                                 <div class="contact-channel-card flex items-center justify-between p-4 sm:p-5 rounded-2xl group transition-all">
                                     <div class="flex items-center gap-3.5 min-w-0">
                                         <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
@@ -1755,15 +1755,15 @@
                             </div>
                         </div>
 
-                        <!-- Coluna da Direita: Formulário Executivo de Alto Padrão & Dinâmico -->
+                        
                         <div class="lg:col-span-7 contact-form-card p-6 sm:p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between h-full"
                              x-data="contactForm()">
 
-                            <!-- Linha de Destaque Superior Corporativa RACHI -->
+                            
                             <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#00a3e0] via-[#0050f0] to-[#f5a800]"></div>
 
                             <div>
-                                <!-- Header do Formulário -->
+                                
                                 <div class="mb-5 pb-3 border-b border-slate-100 dark:border-slate-800">
                                     <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
                                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1777,7 +1777,7 @@
                                     </p>
                                 </div>
 
-                                <!-- Banner de Confirmação de Envio -->
+                                
                                 <div x-show="formSent" x-cloak x-transition:enter="transition ease-out duration-300 transform" x-transition:enter-start="opacity-0 -translate-y-2 scale-98" x-transition:enter-end="opacity-100 translate-y-0 scale-100" class="mb-4 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-700/60 text-emerald-900 dark:text-emerald-200 flex items-start gap-3 shadow-xs">
                                     <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                                         <i data-lucide="check-circle-2" class="w-4.5 h-4.5"></i>
@@ -1791,9 +1791,9 @@
                                     </button>
                                 </div>
 
-                                <!-- Campos do Formulário Executivo -->
+                                
                                 <form @submit.prevent="handleFormSubmit()" class="space-y-3.5">
-                                    <!-- Linha 1: Nome Completo & E-mail -->
+                                    
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                         <div>
                                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
@@ -1820,7 +1820,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Linha 2: Telefone & Unidade -->
+                                    
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                         <div>
                                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
@@ -1855,7 +1855,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Linha 3: Mensagem Dinâmica -->
+                                    
                                     <div>
                                         <div class="flex items-center justify-between mb-1.5">
                                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
@@ -1866,7 +1866,7 @@
                                         <textarea rows="3" required x-model="formData.mensagem" @input="charCount = $el.value.length" :placeholder="getPlaceholder()" class="contact-input w-full p-3 rounded-xl text-xs sm:text-sm placeholder:text-slate-400 resize-none transition-all"></textarea>
                                     </div>
 
-                                    <!-- Linha 4: Botão de Envio de Alto Padrão -->
+                                    
                                     <div class="pt-1">
                                         <button type="submit" :disabled="isSubmitting"
                                                 class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0050f0] via-[#0077c2] to-[#00a3e0] hover:from-[#003ebf] hover:to-[#0089c2] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer border border-transparent disabled:opacity-70 disabled:cursor-not-allowed group">
@@ -1890,7 +1890,7 @@
                                 </form>
                             </div>
 
-                            <!-- Rodapé de Confidencialidade -->
+                            
                             <div class="flex items-center justify-center gap-1.5 text-xs text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800/80 mt-3 text-center">
                                 <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
                                 <span>Os seus dados estão protegidos sob rigorosa política de confidencialidade corporativa.</span>
@@ -1900,7 +1900,7 @@
                 </div>
             </section>
 
-            <!-- SEÇÃƒO: FAQ - PERGUNTAS FREQUENTES -->
+            
             <section class="py-16 bg-[#f8fafc] dark:bg-[#071326] border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center mb-10">
@@ -1948,7 +1948,7 @@
             </section>
         </div>
 
-        <!-- FOOTER EXACT TO RACHI -->
+        
         <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300 mt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
@@ -2000,7 +2000,7 @@
         </footer>
     </div>
 
-    <!-- Script Implementation -->
+    
     <script>
         function contactForm() {
             return {
@@ -2149,7 +2149,7 @@
         });
     </script>
 
-    <!-- Toast Notification (Auto-Dismiss) - Royal Blue & White Palette -->
+    
     <div x-show="toast.show" 
          x-transition:enter="transition ease-out duration-300 transform" 
          x-transition:enter-start="opacity-0 translate-y-2 scale-95" 
@@ -2647,12 +2647,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -3199,7 +3199,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

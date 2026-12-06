@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="style" href="/build/assets/app-BmeisZIV.css" /><link rel="modulepreload" href="/build/assets/app-Dn06r9IG.js" /><link rel="stylesheet" href="/build/assets/app-BmeisZIV.css" />    <script defer src="/libs/alpine.js"></script>
     <script src="/libs/lucide.js"></script>
-    <!-- Script de Inicializa��o Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -371,19 +371,19 @@
     <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2"></head>
 <body x-data="{ currentTab: 'ethics', mobileMenuOpen: false, solutionsOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
-    <!-- EXACT NAV BAR -->
-    <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
+    
+    
         <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
             <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Log�tipo RACHI -->
+                
                 <div class="flex-1 flex items-center justify-start min-w-0">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
-                        <!-- Light Logo (for dark header at top) -->
+                        
                         <img src="/images/logo-rachi-light.png" 
                              onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'"
                              alt="RACHI" 
                              class="brand-logo-img logo-light filter drop-shadow-sm group-hover:drop-shadow-[0_0_12px_rgba(0,163,224,0.3)] transition-all">
-                        <!-- Dark Logo (for light header when scrolled) -->
+                        
                         <img src="/images/logo-rachi-dark.png" 
                              onerror="this.onerror=null; this.src='/images/logo-rachi.png'"
                              alt="RACHI" 
@@ -391,14 +391,14 @@
                     </a>
                 </div>
 
-                <!-- Coluna 2 (Centro): Navega��o em C�psula (Perfeitamente Centralizada) -->
+                
                 <div class="flex-shrink-0 flex items-center justify-center">
                     <nav class="hidden lg:flex items-center main-nav-capsule">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
-                    <!-- Sobre N�s Dropdown -->
+                    
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click="open = !open; solutionsOpen = false" class="nav-link flex items-center gap-1.5 focus:outline-none" :class="open ? 'nav-link-open' : ''">
                             <span>Sobre N�s</span>
@@ -453,7 +453,7 @@
                         </div>
                     </div>
 
-                    <!-- Solu��es (Mega Menu Ecossistema RACHI) -->
+                    
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
@@ -461,7 +461,7 @@
                         :class="solutionsOpen ? 'text-[#0077c2] dark:text-white font-semibold' : ''">
                         <span class="relative py-1">
                             Solu��es
-                            <!-- Linha ciano brilhante sob a palavra Solu��es (id�ntica � imagem) -->
+                            
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -487,13 +487,13 @@
                 </nav>
             </div>
 
-            <!-- Coluna 3 (Direita): Autentica��o e A��es R�pidas -->
+            
             <div class="flex-1 flex items-center justify-end min-w-0 gap-2.5 sm:gap-3">
                 
 
-                <!-- Header Auth State -->
+                
                                 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-white hover:text-[#00a3e0] focus:outline-none" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -502,7 +502,7 @@
             </div>
         </div>
 
-            <!-- Mobile Menu Dropdown -->
+            
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-[#071326]/95 backdrop-blur-2xl border-t border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl">
                 <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-white/10 pt-2">
@@ -531,9 +531,9 @@
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLU��ES (ECOSSISTEMA RACHI) -->
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-<!-- Suporte Completo, Dinâmico, Otimizado e Equilibrado para Modo Escuro e Modo Claro -->
+        
+        
+
 <style>
     /* Container Principal do Painel */
     .solutions-mega-panel {
@@ -1021,7 +1021,7 @@
     }
 </style>
 
-<!-- Backdrop inteligente com suporte a tema e blur cinematográfico -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition-opacity ease-out duration-300"
      x-transition:enter-start="opacity-0"
@@ -1033,7 +1033,7 @@
      style="position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1020;"
      x-cloak></div>
 
-<!-- Painel Expansível de Soluções -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition ease-out duration-350"
      x-transition:enter-start="opacity-0 -translate-y-4 scale-[0.99]"
@@ -1046,12 +1046,12 @@
      class="solutions-mega-panel"
      x-cloak>
 
-    <!-- ============================================================== -->
-    <!-- 1. BLOCO SUPERIOR: HERO ECOSSISTEMA RACHI                      -->
-    <!-- Alterna perfeitamente entre Dark Mode e Light Mode             -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
     <div class="solutions-mega-hero">
-        <!-- Botão Fechar Painel (X) -->
+        
         <button type="button"
                 @click="solutionsOpen = false"
                 class="solutions-close-btn group"
@@ -1062,32 +1062,32 @@
             </svg>
         </button>
 
-        <!-- Banner Hero Seamless com Transição Perfeita em Ambos os Temas -->
+        
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
-            <!-- Versão Dark Mode -->
+            
             <img src="/images/solutions-mega-banner-feathered.png?v=8"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-dark"
                  loading="eager">
 
-            <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796511254"
+            
+            <img src="/images/banner_modo_claro.png?v=1796564705"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
         </div>
     </div>
 
-    <!-- Divisor Sutil -->
+    
     <div class="solutions-mega-divider"></div>
 
-    <!-- ============================================================== -->
-    <!-- 2. BLOCO INFERIOR: AS QUATRO ÁREAS DE ACTUAÇÃO (CARDS)         -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div class="solutions-mega-bottom">
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;">
             
-            <!-- Título e Kicker das Áreas -->
+            
             <div style="text-align: center; margin-bottom: 26px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
@@ -1099,16 +1099,16 @@
                 </h3>
             </div>
 
-            <!-- Grid com os 4 Cards das Soluções (Réplica Fiel do Print) -->
+            
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch;">
                 
-                <!-- CARD 01: RACHI HUMAN CAPITAL -->
+                
                 <div class="group solutions-unit-card solutions-card-capital cursor-pointer" @click="solutionsOpen = false; window.location.href = '/capital'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/capital'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-capital"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-capital">
                                 PESSOAS &amp; GESTÃO
@@ -1118,7 +1118,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-capital"></div>
                             <img src="/images/areas/rachi-3d-capital-trans.png?v=11"
@@ -1126,7 +1126,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Human<br>Capital
                         </h4>
@@ -1136,7 +1136,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/capital"
                            @click="solutionsOpen = false"
@@ -1158,13 +1158,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 02: RACHI ACADEMY -->
+                
                 <div class="group solutions-unit-card solutions-card-academy cursor-pointer" @click="solutionsOpen = false; window.location.href = '/academy'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/academy'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-academy"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-academy">
                                 CAPACITAÇÃO &amp; ENSINO
@@ -1174,7 +1174,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-academy"></div>
                             <img src="/images/areas/rachi-3d-academy-trans.png?v=11"
@@ -1182,7 +1182,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Academy
                         </h4>
@@ -1192,7 +1192,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/academy"
                            @click="solutionsOpen = false"
@@ -1214,13 +1214,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 03: RACHI TEC -->
+                
                 <div class="group solutions-unit-card solutions-card-tec cursor-pointer" @click="solutionsOpen = false; window.location.href = '/tec'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/tec'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-tec"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-tec">
                                 TECNOLOGIA &amp; TI
@@ -1230,7 +1230,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-tec"></div>
                             <img src="/images/areas/rachi-3d-tec-trans.png?v=11"
@@ -1238,7 +1238,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Tec
                         </h4>
@@ -1248,7 +1248,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/tec"
                            @click="solutionsOpen = false"
@@ -1274,13 +1274,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 04: RACHI PRINT -->
+                
                 <div class="group solutions-unit-card solutions-card-print cursor-pointer" @click="solutionsOpen = false; window.location.href = '/print'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/print'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-print"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-print">
                                 GRÁFICA &amp; PRODUÇÃO
@@ -1290,7 +1290,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-print"></div>
                             <img src="/images/areas/rachi-3d-print-trans.png?v=11"
@@ -1298,7 +1298,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Print
                         </h4>
@@ -1308,7 +1308,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/print"
                            @click="solutionsOpen = false"
@@ -1336,7 +1336,7 @@
     </div>
 </div>
 
-        <!-- Script de Rolagem Inteligente (Estilo Klasse.ao): Escuro em cima, Claro ao rolar -->
+        
         <script>
             (function() {
                 function updateHeaderScroll() {
@@ -1419,7 +1419,7 @@
             </div>
         </div>
 
-        <!-- Canal de Reclama��es e Den�ncia -->
+        
         <div class="mt-12 p-8 rounded-3xl border border-rose-200 dark:border-rose-500/25 bg-rose-50/70 dark:bg-[#0c1829] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-2xl">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">Ouvidoria &amp; Whistleblowing</span>
@@ -1453,7 +1453,7 @@
 </section>
     </main>
 
-    <!-- FOOTER -->
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-12 pb-28 sm:pb-12 px-6 transition-colors duration-300">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
@@ -1977,12 +1977,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2529,7 +2529,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

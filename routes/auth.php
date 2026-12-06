@@ -144,7 +144,7 @@ Route::post('/login', function (Request $request) {
     }
 
     return back()->withErrors(['email' => $msg])->onlyInput('email');
-})->name('login.post');
+})->middleware('throttle:10,1')->name('login.post');
 
 Route::get('/registro', function () {
     return view('auth.register');
@@ -157,7 +157,7 @@ Route::post('/registro', function (Request $request, CustomerService $customerSe
     $validated = $request->validate([
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
-        'password' => 'required|confirmed|min:6',
+        'password' => 'required|confirmed|min:10',
         'type' => 'nullable|in:individual,company',
         'document' => 'nullable|string|max:30',
         'company_name' => 'nullable|string|max:255',
@@ -180,7 +180,7 @@ Route::post('/registro', function (Request $request, CustomerService $customerSe
     }
 
     return redirect('/cliente/dashboard')->withCookie($cookie)->with('success', 'Conta criada com sucesso!');
-})->name('register.post');
+})->middleware('throttle:5,1')->name('register.post');
 
 Route::match(['get', 'post'], '/logout', function (Request $request) {
     $token = $request->cookie('rachi_session');

@@ -2824,7 +2824,7 @@
                             </div>
                             <div class="text-left text-xs leading-tight">
                                 <div class="flex items-center gap-1">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate max-w-[95px] xl:max-w-[130px]" x-text="'Olá, ' + currentUserFirstName">Olá, Casimiro</span>
+                                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate max-w-[95px] xl:max-w-[130px]" x-text="currentUser ? ('Olá, ' + currentUserFirstName) : ''"></span>
                                     <svg class="w-3 h-3 text-slate-400 group-hover:text-[#00a3e0] transition-transform duration-200 shrink-0" :class="userMenuDropdown ? 'rotate-180 text-[#00a3e0]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
@@ -2849,11 +2849,11 @@
                             <!-- Header do Utilizador: Avatar CI + Nome + Email -->
                             <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-white/10 mb-2">
                                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/60 dark:from-slate-900 dark:to-slate-800 text-[#f5a800] border border-[#f5a800]/40 flex items-center justify-center font-black text-sm shrink-0 shadow-xs select-none">
-                                    <span x-text="userInitials">CI</span>
+                                    <span x-text="userInitials"></span>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser?.nome || currentUser?.name || 'Casimiro Gundja'"></h3>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="currentUser?.email || 'casimirogundja@outlook.com'"></p>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser?.nome || currentUser?.name || ''"></h3>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="currentUser?.email || ''"></p>
                                 </div>
                             </div>
 
@@ -2908,9 +2908,8 @@
                                 </a>
                             </nav>
 
-                            <!-- Footer do Menu com Sessão Iniciada e Botão Sair -->
                             <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                                <span>Sessão iniciada</span>
+                                <span x-text="currentUser ? 'Sessão iniciada' : ''"></span>
                                 <button type="button" @click="logout(); userMenuDropdown = false" class="text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-1 cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />

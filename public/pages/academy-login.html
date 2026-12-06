@@ -12,7 +12,7 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
     
-    <!-- Anti-Flash Dark Mode Script -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -41,7 +41,7 @@
         window.DB_ENROLLMENTS = [];
     </script>
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -50,16 +50,16 @@
     <script src="/auth-session.js"></script>
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
     
-    <!-- Alpine.js -->
+    
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- Bootstrap 5.3.3 CSS & JS -->
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Tailwind CSS -->
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -263,34 +263,34 @@
       x-data="rachiLmsApp()" 
       x-init="initApp()">
 
-    <!-- ============================================================== -->
-    <!-- ESTADO 1: TELA DE LOGIN & MATRÍCULA (MODELO COSMICO OFICIAL)    -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="view === 'auth'" class="min-h-screen grid grid-cols-1 lg:grid-cols-[26rem_1fr] xl:grid-cols-[28rem_1fr]">
-        <!-- COLUNA ESQUERDA: FORMULÁRIO DE INÍCIO DE SESSÃO / REGISTO -->
+        
         <section class="login-sidebar flex flex-col justify-between px-6 sm:px-12 pt-6 pb-8 relative z-20 min-h-screen transition-colors duration-300">
             
             <div class="w-full max-w-sm mx-auto mt-2 sm:mt-4 mb-auto">
 
-                <!-- Barra Superior com Voltar e Alternador de Tema -->
+                
                 <div class="flex items-center justify-between gap-4 mb-6">
                     <a href="/academy" class="inline-flex items-center gap-2 text-xs font-semibold login-sublink transition-colors group">
                         <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                         <span>Voltar à Academy</span>
                     </a>
 
-                    <!-- Botão Alternador Modo Claro / Escuro -->
+                    
                     
                 </div>
 
-                <!-- Logotipo RACHI Academy -->
+                
                 <div class="flex items-center gap-2 mb-6">
                     <img src="/images/logo-rachi-light.png" alt="RACHI" class="logo-dark-mode h-7 w-auto">
                     <img src="/images/logo-rachi-dark.png" alt="RACHI" class="logo-light-mode h-7 w-auto">
                     <span class="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-md bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 uppercase">Academy</span>
                 </div>
 
-                <!-- Título do Login -->
+                
                 <header class="mb-6">
                     <h1 class="login-title text-3xl font-bold leading-[1.2] tracking-tight">
                         <span x-show="mode === 'login'">Já estuda<br>com a gente?</span>
@@ -302,7 +302,7 @@
                     </p>
                 </header>
 
-                <!-- Banner de Sessão Já Autenticada -->
+                
                 <template x-if="currentUser && currentUser.nome && localStorage.getItem('rachi_academy_auth') === 'true'">
                     <div class="mb-4 p-3.5 rounded-xl bg-[#0050f0]/10 dark:bg-[#0050f0]/15 border border-[#0050f0]/30 dark:border-[#0050f0]/40 flex items-center justify-between gap-3 text-xs">
                         <div>
@@ -315,7 +315,7 @@
                     </div>
                 </template>
 
-                <!-- Alerta Oficial Bootstrap 5 (Compartilhado entre Login e Cadastro, com Auto-Dismiss) -->
+                
                 <template x-if="errorMessage && errorMessage.trim() !== ''">
                     <div 
                         x-transition:enter="transition ease-out duration-300"
@@ -327,7 +327,7 @@
                         class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2.5 p-3 my-3 shadow-lg position-relative overflow-hidden" 
                         role="alert">
                         
-                        <!-- Ícone oficial Bootstrap Exclamation Triangle -->
+                        
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-exclamation-triangle-fill flex-shrink-0 text-danger" viewBox="0 0 16 16">
                             <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                         </svg>
@@ -337,21 +337,21 @@
                             <span x-text="errorMessage"></span>
                         </div>
                         
-                        <!-- Botão nativo Bootstrap btn-close -->
+                        
                         <button type="button" class="btn-close" @click="errorMessage = ''" aria-label="Close"></button>
                         
-                        <!-- Barra regressiva que indica quando o alerta sumirá -->
+                        
                         <div class="position-absolute bottom-0 start-0 w-100" style="height: 3px; background: rgba(234, 134, 143, 0.25);">
                             <div class="bg-danger alert-countdown-bar" style="height: 100%;"></div>
                         </div>
                     </div>
                 </template>
 
-                <!-- FORMULÁRIO DE LOGIN -->
+                
                 <div x-show="mode === 'login'">
                     <form @submit.prevent="submitLogin()" class="space-y-4">
                         
-                        <!-- E-mail -->
+                        
                         <div>
                             <label for="login_email" class="login-label block text-xs font-semibold mb-1.5">
                                 E-mail ou Utilizador
@@ -366,7 +366,7 @@
                             >
                         </div>
 
-                        <!-- Palavra-passe -->
+                        
                         <div>
                             <label for="login_password" class="login-label block text-xs font-semibold mb-1.5">Palavra-passe</label>
                             <div class="relative">
@@ -389,7 +389,7 @@
                             </div>
                         </div>
 
-                        <!-- Botão ENTRAR -->
+                        
                         <div class="pt-2">
                             <button 
                                 type="submit" 
@@ -400,7 +400,7 @@
                             </button>
                         </div>
 
-                        <!-- Esqueci a Palavra-passe e Checkbox Lembrar-me -->
+                        
                         <div class="flex items-center justify-between pt-3 text-xs">
                             <a href="#recuperar" @click.prevent="forgotPassword()" class="login-sublink hover:underline underline-offset-2 transition">
                                 Esqueci-me da palavra-passe
@@ -415,7 +415,7 @@
                             </label>
                         </div>
 
-                        <!-- Card Informativo de Último Acesso Lembrado -->
+                        
                         <template x-if="lastRememberedAccess && loginForm.remember">
                             <div class="mt-3 p-2.5 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2 transition-all">
                                 <div class="flex items-center gap-1.5 truncate">
@@ -428,7 +428,7 @@
                     </form>
                 </div>
 
-                <!-- FORMULÁRIO DE REGISTRO / MATRÍCULA -->
+                
                 <div x-show="mode === 'register'" x-cloak>
                     <form @submit.prevent="submitRegister()" class="space-y-3.5">
                         <div>
@@ -461,25 +461,25 @@
 
             </div>
 
-            <!-- Rodapé esquerdo -->
+            
             <div class="pt-6 flex items-center justify-between text-xs login-footer-text">
                 <span>&copy; 2026 RACHI Academy</span>
                 <a href="/" class="login-action-link hover:underline transition font-semibold">Voltar ao site</a>
             </div>
         </section>
 
-        <!-- COLUNA DIREITA: CÓSMICA / BRANDING (COM BRILHO CIANO, NEBULOSA E ESTRELAS EM MOVIMENTO) -->
+        
         <aside class="relative hidden lg:flex flex-col items-center justify-center min-h-screen overflow-hidden bg-slate-950 select-none">
-            <!-- Nebulosa Cósmica -->
+            
             <div class="absolute inset-[-6%] bg-cover bg-center bg-no-repeat animate-nebula-flow opacity-85 pointer-events-none"
                  style="background-image: url('/images/bg-login-alura.png');">
             </div>
             
-            <!-- Estrelas em Movimento Canvas -->
+            
             <canvas id="cosmicParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
             <div class="relative z-20 flex flex-col items-center justify-center text-center my-auto px-6">
-                <!-- Logotipo Central com Brilho Ciano -->
+                
                 <div class="flex flex-col items-center justify-center gap-2">
                     <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-16 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,163,224,0.65)]">
                     <span class="text-xs font-heading font-black tracking-[0.3em] uppercase text-cyan-200 border border-[#00a3e0]/40 px-3.5 py-0.5 rounded-full bg-[#00a3e0]/15 shadow-sm shadow-[#00a3e0]/20">
@@ -492,12 +492,12 @@
     </div>
 
 
-    <!-- ============================================================== -->
-    <!-- ESTADO 2: DASHBOARD DO ALUNO (ETAPA 6 A 8 DO FLUXO OFICIAL)    -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="view === 'dashboard'" x-cloak class="min-h-screen bg-slate-50 dark:bg-[#070b14] flex flex-col transition-colors">
         
-        <!-- NAVBAR DO ESTUDANTE AUTENTICADO -->
+        
         <header class="w-full bg-white dark:bg-[#0b101d] border-b border-slate-200 dark:border-white/10 px-4 sm:px-8 py-3 sticky top-0 z-40 transition-colors">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
                 
@@ -511,7 +511,7 @@
                     </a>
                 </div>
 
-                <!-- Tabs do Dashboard -->
+                
                 <nav class="hidden md:flex items-center gap-2 bg-slate-100 dark:bg-[#12192c] p-1 rounded-full border border-slate-200 dark:border-white/10 text-xs font-semibold">
                     <button @click="dashboardTab = 'cursos'" 
                             :class="dashboardTab === 'cursos' ? 'bg-[#0050f0] text-white shadow' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'"
@@ -531,9 +531,9 @@
                     </button>
                 </nav>
 
-                <!-- Perfil do Aluno, Alternador de Tema & Sair -->
+                
                 <div class="flex items-center gap-3 sm:gap-4">
-                    <!-- Alternador de Tema -->
+                    
                     <button type="button" 
                             onclick="toggleRachiTheme()" 
                             aria-label="Alternar Tema Claro / Escuro" 
@@ -559,10 +559,10 @@
             </div>
         </header>
 
-        <!-- CONTEÚDO PRINCIPAL DO DASHBOARD -->
+        
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8">
             
-            <!-- ALERTA BOOTSTRAP PREMIUM: SESSÃO AUTENTICADA (COM AUTO-DISMISS E SEM SOBREPOSIÇÃO) -->
+            
             <div 
                 x-show="loginSuccessAlert" 
                 x-cloak 
@@ -575,7 +575,7 @@
                 class="alert alert-success relative mb-6 p-4 rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/85 via-[#0c221a] to-emerald-950/75 text-white shadow-xl shadow-emerald-950/50 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-hidden" 
                 role="alert">
                 
-                <!-- Lado Esquerdo: Ícone + Textos de Auditoria -->
+                
                 <div class="flex items-center gap-3.5 min-w-0">
                     <div class="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 shrink-0 shadow-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -596,7 +596,7 @@
                     </div>
                 </div>
 
-                <!-- Lado Direito: Ações Sem Sobreposição -->
+                
                 <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
                     <button 
                         type="button" 
@@ -618,14 +618,14 @@
                     </button>
                 </div>
 
-                <!-- Barra regressiva animada (Some automaticamente após 5.5s) -->
+                
                 <div class="position-absolute bottom-0 start-0 w-100" style="height: 3px; background: rgba(16, 185, 129, 0.2);">
                     <div class="bg-emerald-400 success-countdown-bar" style="height: 100%;"></div>
                 </div>
 
             </div>
             
-            <!-- Banner de Boas-Vindas & Status de Acesso -->
+            
             <div class="mb-8 p-6 rounded-3xl bg-gradient-to-r from-[#0d162a] via-[#101e38] to-[#0d162a] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0050f0]/20 text-[#00a3e0] text-xs font-bold uppercase tracking-wider mb-2">
@@ -640,7 +640,7 @@
                         Acompanhe seu aprendizado, retome suas aulas e consulte seu histórico de acessos.
                     </p>
                 </div>
-                <!-- Box de Último Acesso Registrado (Conforme regra 2 do prompt) -->
+                
                 <div class="bg-black/40 border border-white/10 rounded-2xl p-4 text-xs shrink-0 max-w-xs">
                     <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1 flex items-center gap-1">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
@@ -655,7 +655,7 @@
                 </div>
             </div>
 
-            <!-- SUB-ABA 1: MEUS CURSOS (ETAPA 8: EXIBIR "MEUS CURSOS") -->
+            
             <div x-show="dashboardTab === 'cursos'">
                 
                 <div class="flex items-center justify-between mb-6">
@@ -672,24 +672,24 @@
                     </button>
                 </div>
 
-                <!-- Grid de Meus Cursos -->
+                
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <template x-for="course in enrolledCourses" :key="course.id">
                         <div class="rounded-2xl bg-[#0e1526] border border-white/10 hover:border-[#00a3e0]/40 transition-all flex flex-col justify-between overflow-hidden shadow-xl group">
                             
                             <div>
-                                <!-- Header do Card com Gradiente e Categoria -->
+                                
                                 <div :class="course.gradientClass" class="p-4 h-28 relative overflow-hidden flex items-start justify-between">
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-black/40 text-white backdrop-blur-sm border border-white/20" x-text="course.categoria"></span>
                                     <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-500/90 text-black" x-text="course.status"></span>
                                 </div>
 
-                                <!-- Conteúdo do Card -->
+                                
                                 <div class="p-5">
                                     <h3 class="text-base font-bold text-white group-hover:text-[#00a3e0] transition-colors" x-text="course.nome"></h3>
                                     <p class="text-xs text-slate-300 mt-1.5 line-clamp-2 leading-relaxed" x-text="course.descricao"></p>
 
-                                    <!-- Barra de Progresso do Curso (Conforme etapa 4 do prompt) -->
+                                    
                                     <div class="mt-4 pt-4 border-t border-white/5">
                                         <div class="flex items-center justify-between text-xs mb-1.5">
                                             <span class="text-slate-400">Progresso</span>
@@ -707,7 +707,7 @@
                                 </div>
                             </div>
 
-                            <!-- Botão de Ação: Selecionar Curso (Etapa 9: Aluno seleciona um curso) -->
+                            
                             <div class="p-5 pt-0">
                                 <button 
                                     @click="selectAndValidateCourse(course.id)"
@@ -723,7 +723,7 @@
 
             </div>
 
-            <!-- SUB-ABA 2: HISTÓRICO DE ACESSOS (REGRA 2 DO PROMPT) -->
+            
             <div x-show="dashboardTab === 'acessos'" x-cloak>
                 <div class="mb-6 flex items-center justify-between">
                     <div>
@@ -735,7 +735,7 @@
                     </div>
                 </div>
 
-                <!-- Tabela de Acessos Conforme Tabela do Prompt -->
+                
                 <div class="rounded-2xl bg-[#0e1526] border border-white/10 overflow-hidden shadow-xl">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
@@ -772,7 +772,7 @@
                 </div>
             </div>
 
-            <!-- SUB-ABA 3: CATÁLOGO COMPLETO COM MATRÍCULA -->
+            
             <div x-show="dashboardTab === 'catalogo'" x-cloak>
                 <div class="mb-6">
                     <h2 class="text-xl font-heading font-bold text-white">Todos os Cursos da RACHI Academy</h2>
@@ -805,13 +805,13 @@
     </div>
 
 
-    <!-- ============================================================== -->
-    <!-- ESTADO 3: TELA DE GERENCIAMENTO DO CURSO & CLASSROOM            -->
-    <!-- (ETAPA 10 E 11: MÓDULOS, AULAS, MATERIAIS, PROGRESSO)           -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
     <div x-show="view === 'course_view'" x-cloak class="min-h-screen bg-[#070b14] flex flex-col">
         
-        <!-- HEADER DO CURSO (COM VOLTAR AO DASHBOARD) -->
+        
         <header class="w-full bg-[#0b101d] border-b border-white/10 px-4 sm:px-8 py-3 sticky top-0 z-40">
             <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
                 
@@ -841,23 +841,23 @@
             </div>
         </header>
 
-        <!-- LAYOUT DA SALA DE AULA: 2 COLUNAS (PLAYER + CONTEÚDO À ESQ., MÓDULOS À DIR.) -->
+        
         <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-[1fr_22rem] gap-8">
             
-            <!-- ÁREA PRINCIPAL: PLAYER DE AULA & DETALHES -->
+            
             <div class="flex flex-col gap-6">
                 
-                <!-- Player de Vídeo da Aula -->
+                
                 <div class="w-full aspect-video rounded-3xl bg-black border border-white/10 overflow-hidden relative shadow-2xl flex flex-col justify-between p-6 group">
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40 pointer-events-none"></div>
                     
-                    <!-- Topo do Player -->
+                    
                     <div class="relative z-10 flex items-center justify-between text-xs text-white">
                         <span class="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-white/10 font-mono" x-text="'Módulo ' + activeModuleIndex + ' &bull; Aula ' + activeLesson.ordem"></span>
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0050f0] uppercase" x-text="activeLesson.duracao"></span>
                     </div>
 
-                    <!-- Centro do Player (Play Button Decorativo) -->
+                    
                     <div class="relative z-10 flex flex-col items-center justify-center my-auto">
                         <div class="w-16 h-16 rounded-full bg-[#0050f0]/90 hover:bg-[#0050f0] text-white flex items-center justify-center shadow-xl shadow-[#0050f0]/40 transition transform hover:scale-110 cursor-pointer">
                             <i data-lucide="play" class="w-7 h-7 fill-current translate-x-0.5"></i>
@@ -865,7 +865,7 @@
                         <span class="text-xs text-slate-300 mt-3">Reprodução em Alta Definição (1080p)</span>
                     </div>
 
-                    <!-- Rodapé do Player com Barra de Tempo -->
+                    
                     <div class="relative z-10 space-y-2">
                         <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden cursor-pointer">
                             <div class="h-full bg-[#00a3e0] w-1/3"></div>
@@ -877,7 +877,7 @@
                     </div>
                 </div>
 
-                <!-- Detalhes da Aula Selecionada & Ação de Conclusão -->
+                
                 <div class="p-6 rounded-2xl bg-[#0e1526] border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div class="flex items-center gap-2 text-xs text-sky-400 font-bold uppercase tracking-wider mb-1">
@@ -888,7 +888,7 @@
                         <p class="text-xs text-slate-300 mt-1 leading-relaxed max-w-xl" x-text="activeLesson.descricao"></p>
                     </div>
 
-                    <!-- Botão Marcar Como Concluída (Atualiza percentual conforme regra) -->
+                    
                     <div class="shrink-0">
                         <button 
                             @click="toggleLessonCompleted(activeLesson.id)"
@@ -900,7 +900,7 @@
                     </div>
                 </div>
 
-                <!-- Materiais de Apoio / Atividades da Aula -->
+                
                 <div class="p-6 rounded-2xl bg-[#0e1526] border border-white/10">
                     <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
                         <i data-lucide="file-text" class="w-4 h-4 text-[#00a3e0]"></i>
@@ -932,10 +932,10 @@
 
             </div>
 
-            <!-- LATERAL DIREITA: ESTRUTURA DO CURSO (MÓDULOS & AULAS - CONFORME REGRA 6) -->
+            
             <div class="space-y-4">
                 
-                <!-- Card de Informações Gerais do Curso -->
+                
                 <div class="p-5 rounded-2xl bg-[#0e1526] border border-white/10 space-y-3">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Informações do Curso</h3>
                     
@@ -960,7 +960,7 @@
                     </div>
                 </div>
 
-                <!-- Lista Hierárquica de Módulos e Aulas -->
+                
                 <div class="rounded-2xl bg-[#0e1526] border border-white/10 overflow-hidden">
                     <div class="p-4 bg-[#121a2e] border-b border-white/10 flex items-center justify-between">
                         <span class="text-xs font-bold text-white uppercase tracking-wider">Conteúdo Programático</span>
@@ -970,13 +970,13 @@
                     <div class="divide-y divide-white/5 max-h-[500px] overflow-y-auto">
                         <template x-for="(modulo, mIdx) in currentCourse.modulos" :key="modulo.id">
                             <div class="p-3">
-                                <!-- Título do Módulo -->
+                                
                                 <div class="flex items-center justify-between text-xs font-bold text-slate-200 mb-2">
                                     <span x-text="'Módulo ' + (mIdx + 1) + ': ' + modulo.nome"></span>
                                     <span class="text-[10px] text-slate-500 font-normal" x-text="modulo.aulas.length + ' aulas'"></span>
                                 </div>
 
-                                <!-- Lista de Aulas do Módulo -->
+                                
                                 <div class="space-y-1.5 pl-2">
                                     <template x-for="aula in modulo.aulas" :key="aula.id">
                                         <button 
@@ -986,7 +986,7 @@
                                             class="w-full text-left p-2 rounded-xl border transition flex items-center justify-between text-xs">
                                             
                                             <div class="flex items-center gap-2 truncate">
-                                                <!-- Ícone de Status da Aula (✓, ▶, ou 🔒) -->
+                                                
                                                 <span x-show="isLessonCompleted(aula.id)" class="text-emerald-400 font-bold shrink-0">✓</span>
                                                 <span x-show="!isLessonCompleted(aula.id) && !aula.bloqueada" class="text-sky-400 font-bold shrink-0">▶</span>
                                                 <span x-show="aula.bloqueada" class="text-slate-600 font-bold shrink-0">🔒</span>
@@ -1010,9 +1010,9 @@
     </div>
 
 
-    <!-- ============================================================== -->
-    <!-- MODAL DE CERTIFICADO OFICIAL (CONQUISTADO AOS 100%)            -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="certificateModalOpen" x-cloak class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4" @click.self="certificateModalOpen = false">
         <div class="max-w-2xl w-full bg-[#0d1628] border-2 border-emerald-500/50 rounded-3xl p-8 shadow-2xl text-center relative overflow-hidden">
             <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -1050,9 +1050,9 @@
     </div>
 
 
-    <!-- ============================================================== -->
-    <!-- MODAL DE ACESSO NEGADO / SEM MATRÍCULA (REGRA 5 DO PROMPT)     -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="accessDeniedModal" x-cloak class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
         <div class="max-w-md w-full bg-[#160e18] border border-rose-500/40 rounded-3xl p-6 text-center shadow-2xl">
             <div class="w-14 h-14 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto mb-3">
@@ -1074,9 +1074,9 @@
     </div>
 
 
-    <!-- ============================================================== -->
-    <!-- LÓGICA ALPINE.JS DO LMS (IMPLEMENTAÇÃO INTEGRAL DO FLUXO)       -->
-    <!-- ============================================================== -->
+    
+    
+    
     <script>
         // Animação de poeira cósmica
         function initCosmicParticles() {
@@ -1194,61 +1194,8 @@
                     password: ''
                 },
 
-                // BANCO DE DADOS DE USUÁRIOS & MATRÍCULAS (TABELAS 'users', 'customers', 'course_enrollments')
-                registeredUsers: [
-                    {
-                        id: 25,
-                        aluno_id: 104,
-                        nome: 'Casimiro Gundja',
-                        email: 'casimirogundja@outlook.com',
-                        senha: '123456',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-081',
-                        curso_matriculado: 'Cibersegurança e Proteção de Dados'
-                    },
-                    {
-                        id: 26,
-                        aluno_id: 105,
-                        nome: 'Aluno Demonstração',
-                        email: 'aluno@rachi.ao',
-                        senha: '123456',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-092',
-                        curso_matriculado: 'Competências Digitais & Produtividade com IA'
-                    },
-                    {
-                        id: 1,
-                        aluno_id: null,
-                        nome: 'Super Administrador RACHI',
-                        email: 'admin@rachi.ao',
-                        senha: 'admin123',
-                        tipo: 'admin',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'ADM-2026-001',
-                        curso_matriculado: 'Gestão Empresarial & Cibersegurança'
-                    },
-                    {
-                        id: 2,
-                        aluno_id: 102,
-                        nome: 'Casimiro Gundja (Técnico RACHI Tec)',
-                        email: 'tecnico@rachi.ao',
-                        senha: 'RachiTec@2026',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-104',
-                        curso_matriculado: 'Desenvolvimento Web Full-Stack & APIs'
-                    }
-                ],
+                // BANCO DE DADOS DE USUÁRIOS & MATRÍCULAS (carregado via API / sessão)
+                registeredUsers: [],
 
                 getRegisteredUsers() {
                     let users = [...this.registeredUsers];
@@ -1290,14 +1237,7 @@
 
 
                 // 2. USUÁRIO ATUALMENTE AUTENTICADO
-                currentUser: {
-                    id: 25,
-                    aluno_id: 104,
-                    nome: 'Casimiro Gundja',
-                    email: 'casimirogundja@outlook.com',
-                    tipo: 'aluno',
-                    status: 'ativo'
-                },
+                currentUser: null,
 
                 // 3. TABELA DE REGISTRO DE ACESSOS (REGRA 2 DO PROMPT)
                 accessHistory: [
@@ -2315,12 +2255,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2867,7 +2807,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

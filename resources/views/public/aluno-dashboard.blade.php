@@ -1043,14 +1043,7 @@
                 
                 toast: { visible: false, title: '', message: '' },
 
-                currentUser: serverCurrentUser || {
-                    id: 25,
-                    aluno_id: 104,
-                    nome: 'Casimiro Gundja',
-                    email: 'casimirogundja@outlook.com',
-                    tipo: 'aluno',
-                    status: 'ativo'
-                },
+                currentUser: serverCurrentUser || null,
 
                 studentStats: {
                     streakDays: 5,

@@ -25,7 +25,7 @@
     <script src="/libs/lucide.js"></script>
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
 
-    <!-- Anti-Flash de Tema -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -233,7 +233,7 @@
 </head>
 <body class="rc-body antialiased" x-data="complaintsPortal('reclamacao')">
 
-    <!-- HEADER LIMPO -->
+    
     <header class="rc-header sticky top-0 z-40 px-4 sm:px-8 py-3">
         <div class="max-w-4xl mx-auto flex items-center justify-between">
             <a href="/" class="flex items-center shrink-0" title="Voltar à página inicial">
@@ -248,10 +248,10 @@
         </div>
     </header>
 
-    <!-- CONTEÚDO CENTRALIZADO E DIRECTO -->
+    
     <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-8 sm:py-10">
 
-        <!-- Título Compacto -->
+        
         <div class="text-center mb-6">
             <h1 class="rc-title text-2xl sm:text-3xl font-extrabold tracking-tight">
                 Reclamações e Denúncia
@@ -261,10 +261,10 @@
             </p>
         </div>
 
-        <!-- CARTÃO ÚNICO E PRÁTICO -->
+        
         <section class="rc-card rounded-3xl p-5 sm:p-7">
 
-            <!-- Seletor Rápido em 3 Abas -->
+            
             <div class="rc-tabs grid grid-cols-3 gap-1 p-1 rounded-2xl mb-6 text-xs font-bold">
                 <button type="button"
                         @click="switchMode('reclamacao')"
@@ -286,7 +286,7 @@
                 </button>
             </div>
 
-            <!-- 1. CONFIRMAÇÃO DE ENVIO -->
+            
             <div x-show="submittedResult" x-cloak class="space-y-5 text-center py-2">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -321,7 +321,7 @@
                 </div>
             </div>
 
-            <!-- 2. CONSULTAR PROTOCOLO -->
+            
             <div x-show="!submittedResult && activeTab === 'consultar'" x-cloak class="space-y-4">
                 <form @submit.prevent="submitLookup()" class="flex flex-col sm:flex-row gap-2.5">
                     <input type="text"
@@ -357,13 +357,13 @@
                 </div>
             </div>
 
-            <!-- 3. FORMULÁRIO SIMPLIFICADO (RECLAMAÇÃO OU DENÚNCIA) -->
+            
             <form x-show="!submittedResult && (activeTab === 'reclamacao' || activeTab === 'denuncia')"
                   @submit.prevent="submitForm()"
                   enctype="multipart/form-data"
                   class="space-y-4">
                 <input type="hidden" name="_token" value="" autocomplete="off">
-                <!-- Switch compacto de Anonimato (apenas em Denúncia) -->
+                
                 <div x-show="activeTab === 'denuncia'" x-cloak class="rc-anon-bar rounded-xl px-4 py-3 flex items-center justify-between gap-3">
                     <div class="text-xs font-bold flex items-center gap-2">
                         <i data-lucide="eye-off" class="w-4 h-4 shrink-0"></i>
@@ -380,7 +380,7 @@
 
                 <div x-show="formError" x-cloak class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold" x-text="formError"></div>
 
-                <!-- Linha 1: Unidade + Motivo -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="rc-label block text-xs font-bold mb-1">Unidade <span class="text-rose-500">*</span></label>
@@ -421,7 +421,7 @@
                     </div>
                 </div>
 
-                <!-- Linha 2: Nome + E-mail (Oculto quando Anónimo) -->
+                
                 <div x-show="!(activeTab === 'denuncia' && form.is_anonymous)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="rc-label block text-xs font-bold mb-1">Seu Nome <span class="text-rose-500">*</span></label>
@@ -441,7 +441,7 @@
                     </div>
                 </div>
 
-                <!-- Linha 3: Mensagem Directa -->
+                
                 <div>
                     <label class="rc-label block text-xs font-bold mb-1">Descrição <span class="text-rose-500">*</span></label>
                     <textarea x-model="form.description"
@@ -454,7 +454,7 @@
                               class="rc-input w-full rounded-xl px-3.5 py-2.5 text-sm leading-relaxed"></textarea>
                 </div>
 
-                <!-- Linha 4: Anexo compacto + Botão Enviar -->
+                
                 <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2 min-w-0">
                         <label class="rc-attach px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-2 cursor-pointer transition truncate max-w-full">
@@ -489,7 +489,7 @@
             </form>
         </section>
 
-        <!-- Rodapé Resumido de 1 Linha -->
+        
         <div class="mt-6 text-center rc-muted text-xs space-y-2">
             <p>Sede &amp; Livro Físico: Rua Ndunduma, Miramar – Luanda · <a href="mailto:geral@rachi.ao" class="rc-link underline">geral@rachi.ao</a> · +244 972 888 585</p>
             <div class="flex flex-wrap justify-center gap-3 text-[11px]">
@@ -1149,12 +1149,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -1701,7 +1701,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

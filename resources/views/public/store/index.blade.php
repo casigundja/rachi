@@ -1068,11 +1068,11 @@
                                 <div>
                                     <div class="flex items-center gap-3">
                                         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-900 dark:to-slate-800 text-[#f5a800] border border-[#f5a800]/40 flex items-center justify-center font-black text-sm shrink-0 shadow-sm select-none">
-                                            <span x-text="userInitials">CC</span>
+                                            <span x-text="userInitials"></span>
                                         </div>
                                         <div class="min-w-0 flex-1">
-                                            <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser.name || 'Casimiro Custódio'"></h3>
-                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate" x-text="currentUser.email || 'casimirogundja@outlook.com'"></p>
+                                            <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser.name || ''"></h3>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate" x-text="currentUser.email || ''"></p>
                                         </div>
                                     </div>
 
@@ -1109,7 +1109,7 @@
                                     </nav>
 
                                     <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                                        <span>Sessão iniciada</span>
+                                        <span x-text="userLoggedIn ? 'Sessão iniciada' : ''"></span>
                                         <button type="button" @click="logout(); userMenuOpen = false" class="text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-1 cursor-pointer">
                                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                                             <span>Sair</span>
@@ -2893,10 +2893,10 @@
                     <div class="bg-gradient-to-r from-slate-50 via-amber-50/50 to-slate-50 border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between">
                         <div>
                             <span class="text-[10px] text-amber-800 font-black uppercase tracking-wider">Conta Corporativa RACHI Tec</span>
-                            <h4 class="font-black text-sm text-slate-900" x-text="(currentUser.name || 'Casimiro Custódio') + ' • Cliente Verificado'">Casimiro Custódio • Cliente Verificado</h4>
+                            <h4 class="font-black text-sm text-slate-900" x-text="(currentUser.name || 'Cliente') + ' • Cliente Verificado'"></h4>
                             <p class="text-[11px] text-slate-600 mt-0.5">Facturação oficial com NIF, cotações em lote e entregas corporativas em Luanda.</p>
                         </div>
-                        <span class="w-10 h-10 rounded-xl bg-[#071326] text-[#f5a800] flex items-center justify-center font-black text-sm border border-[#f5a800]/40 shadow-xs" x-text="userInitials">CC</span>
+                        <span class="w-10 h-10 rounded-xl bg-[#071326] text-[#f5a800] flex items-center justify-center font-black text-sm border border-[#f5a800]/40 shadow-xs" x-text="userInitials"></span>
                     </div>
 
                     <form @submit.prevent="saveUserData()" class="space-y-3 pt-1">
@@ -3845,8 +3845,8 @@
                 },
 
                 get currentUserFirstName() {
-                    if (!this.currentUser || !this.currentUser.name) return 'Casimiro';
-                    return this.currentUser.name.trim().split(/s+/)[0];
+                    if (!this.currentUser || !this.currentUser.name) return '';
+                    return this.currentUser.name.trim().split(/\s+/)[0];
                 },
 
                 selectCategory(catId) {

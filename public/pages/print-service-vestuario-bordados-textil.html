@@ -10,19 +10,19 @@
     <title>Vestuário Corporativo, Bordados &amp; Estampagem — RACHI Print (Gráfica &amp; Produção)</title>
     <meta name="description" content="Polos, camisas sociais, coletes, t-shirts e bonés personalizados com bordado computadorizado, DTF têxtil e serigrafia.">
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -292,7 +292,7 @@
 </style>
     <link rel="stylesheet" href="/css/print-services.css?v=20261011-2">
 
-    <!-- Alpine Store & Global Modal Logic (Loaded before body parsing) -->
+    
     <script>
         function printServiceStudio() {
             return {
@@ -516,13 +516,13 @@
 </head>
 <body x-data="printServiceStudio()" class="print-service-page antialiased selection:bg-amber-500 selection:text-white">
 
-    <!-- ============================================================ -->
-    <!-- DUAL THEME HEADER                                            -->
-    <!-- ============================================================ -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial & Voltar para Unidade -->
+            
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                 <a href="/print" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#f5a800] dark:hover:text-[#f5a800] transition-colors group" title="Voltar para RACHI Print">
                     <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
@@ -540,13 +540,13 @@
                 </a>
             </div>
 
-            <!-- Main Navigation -->
+            
             <nav class="hidden lg:flex items-center main-nav-capsule">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
                 
-                <!-- Solutions Dropdown -->
+                
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false">
                     <button type="button" @click="openSol = !openSol; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
                         <span>Soluções</span>
@@ -619,7 +619,7 @@
                 </a>
             </nav>
 
-            <!-- Header Actions -->
+            
             <div class="flex items-center gap-2 sm:gap-2.5">
                 <button type="button"
                         onclick="toggleRachiTheme()"
@@ -640,7 +640,7 @@
                     <span>Solicitar Cotação</span>
                 </button>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-700 dark:text-white hover:text-amber-500 focus:outline-none" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -649,7 +649,7 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
+        
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden absolute top-full left-3 right-3 mt-2 bg-white/98 dark:bg-[#080c16]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl transition-colors z-50">
             <a href="/" class="block font-medium py-1.5 text-slate-800 dark:text-white hover:text-amber-600 dark:hover:text-amber-400">Home</a>
             <div class="border-t border-slate-200 dark:border-white/10 pt-2">
@@ -668,9 +668,9 @@
         </div>
     </header>
 
-    <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-    <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-<!-- Suporte Completo, Dinâmico, Otimizado e Equilibrado para Modo Escuro e Modo Claro -->
+    
+    
+
 <style>
     /* Container Principal do Painel */
     .solutions-mega-panel {
@@ -1158,7 +1158,7 @@
     }
 </style>
 
-<!-- Backdrop inteligente com suporte a tema e blur cinematográfico -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition-opacity ease-out duration-300"
      x-transition:enter-start="opacity-0"
@@ -1170,7 +1170,7 @@
      style="position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1020;"
      x-cloak></div>
 
-<!-- Painel Expansível de Soluções -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition ease-out duration-350"
      x-transition:enter-start="opacity-0 -translate-y-4 scale-[0.99]"
@@ -1183,12 +1183,12 @@
      class="solutions-mega-panel"
      x-cloak>
 
-    <!-- ============================================================== -->
-    <!-- 1. BLOCO SUPERIOR: HERO ECOSSISTEMA RACHI                      -->
-    <!-- Alterna perfeitamente entre Dark Mode e Light Mode             -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
     <div class="solutions-mega-hero">
-        <!-- Botão Fechar Painel (X) -->
+        
         <button type="button"
                 @click="solutionsOpen = false"
                 class="solutions-close-btn group"
@@ -1199,32 +1199,32 @@
             </svg>
         </button>
 
-        <!-- Banner Hero Seamless com Transição Perfeita em Ambos os Temas -->
+        
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
-            <!-- Versão Dark Mode -->
+            
             <img src="/images/solutions-mega-banner-feathered.png?v=8"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-dark"
                  loading="eager">
 
-            <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796511254"
+            
+            <img src="/images/banner_modo_claro.png?v=1796564706"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
         </div>
     </div>
 
-    <!-- Divisor Sutil -->
+    
     <div class="solutions-mega-divider"></div>
 
-    <!-- ============================================================== -->
-    <!-- 2. BLOCO INFERIOR: AS QUATRO ÁREAS DE ACTUAÇÃO (CARDS)         -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div class="solutions-mega-bottom">
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;">
             
-            <!-- Título e Kicker das Áreas -->
+            
             <div style="text-align: center; margin-bottom: 26px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
@@ -1236,16 +1236,16 @@
                 </h3>
             </div>
 
-            <!-- Grid com os 4 Cards das Soluções (Réplica Fiel do Print) -->
+            
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch;">
                 
-                <!-- CARD 01: RACHI HUMAN CAPITAL -->
+                
                 <div class="group solutions-unit-card solutions-card-capital cursor-pointer" @click="solutionsOpen = false; window.location.href = '/capital'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/capital'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-capital"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-capital">
                                 PESSOAS &amp; GESTÃO
@@ -1255,7 +1255,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-capital"></div>
                             <img src="/images/areas/rachi-3d-capital-trans.png?v=11"
@@ -1263,7 +1263,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Human<br>Capital
                         </h4>
@@ -1273,7 +1273,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/capital"
                            @click="solutionsOpen = false"
@@ -1295,13 +1295,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 02: RACHI ACADEMY -->
+                
                 <div class="group solutions-unit-card solutions-card-academy cursor-pointer" @click="solutionsOpen = false; window.location.href = '/academy'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/academy'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-academy"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-academy">
                                 CAPACITAÇÃO &amp; ENSINO
@@ -1311,7 +1311,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-academy"></div>
                             <img src="/images/areas/rachi-3d-academy-trans.png?v=11"
@@ -1319,7 +1319,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Academy
                         </h4>
@@ -1329,7 +1329,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/academy"
                            @click="solutionsOpen = false"
@@ -1351,13 +1351,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 03: RACHI TEC -->
+                
                 <div class="group solutions-unit-card solutions-card-tec cursor-pointer" @click="solutionsOpen = false; window.location.href = '/tec'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/tec'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-tec"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-tec">
                                 TECNOLOGIA &amp; TI
@@ -1367,7 +1367,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-tec"></div>
                             <img src="/images/areas/rachi-3d-tec-trans.png?v=11"
@@ -1375,7 +1375,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Tec
                         </h4>
@@ -1385,7 +1385,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/tec"
                            @click="solutionsOpen = false"
@@ -1411,13 +1411,13 @@
                     </div>
                 </div>
 
-                <!-- CARD 04: RACHI PRINT -->
+                
                 <div class="group solutions-unit-card solutions-card-print cursor-pointer" @click="solutionsOpen = false; window.location.href = '/print'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/print'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-print"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-print">
                                 GRÁFICA &amp; PRODUÇÃO
@@ -1427,7 +1427,7 @@
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-print"></div>
                             <img src="/images/areas/rachi-3d-print-trans.png?v=11"
@@ -1435,7 +1435,7 @@
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Print
                         </h4>
@@ -1445,7 +1445,7 @@
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/print"
                            @click="solutionsOpen = false"
@@ -1476,9 +1476,9 @@
 
     <main class="pt-28 pb-16">
 
-        <!-- ======================================================== -->
-        <!-- BREADCRUMB                                               -->
-        <!-- ======================================================== -->
+        
+        
+        
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
                 <a href="/" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Portal RACHI</a>
@@ -1491,9 +1491,9 @@
             </nav>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- 1. HERO DO SERVIÇO                                       -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
             <div class="print-service-hero relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#080c16] via-[#101a2f] to-[#080c16] border border-amber-500/25 overflow-hidden shadow-2xl text-white">
                 <div class="hidden md:block absolute -top-24 -right-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -1519,7 +1519,7 @@
                         </p>
 
 
-                        <!-- Botões de Ação Imediata -->
+                        
                         <div class="print-service-actions pt-4 flex flex-col sm:flex-row items-center gap-4">
                             <button type="button" @click="openQuoteModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#f5a800] to-[#e08b00] hover:from-[#e08b00] hover:to-[#c67a00] text-[#080c16] font-bold text-sm transition shadow-lg shadow-amber-500/25 cursor-pointer">
                                 <i data-lucide="send" class="w-4 h-4"></i>
@@ -1535,7 +1535,7 @@
                         </div>
                     </div>
 
-                    <!-- Card Visual em Destaque -->
+                    
                     <div class="lg:col-span-4">
                         <div class="print-service-visual relative rounded-3xl overflow-hidden p-6 bg-gradient-to-b from-white/10 to-white/5 border border-white/15 backdrop-blur-xl shadow-2xl flex flex-col items-center text-center group">
                                                             <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden mb-6 relative border border-white/10 shadow-lg">
@@ -1567,9 +1567,9 @@
         </section>
 
 
-        <!-- ======================================================== -->
-        <!-- 3. CATÁLOGO DE PRODUTOS & AMOSTRAS DESTA LINHA          -->
-        <!-- ======================================================== -->
+        
+        
+        
                 <section id="catalogo-produtos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-500 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800">
@@ -1586,7 +1586,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                                     <div id="produto-polos-camisas-sociais-coletes-executivos" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                         <div>
-                            <!-- Imagem do Produto com Botão de Zoom -->
+                            
                             <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
                                  @click="openModal('/images/portfolio-print/vestuario-corporativo.jpg', 'Polos, Camisas Sociais &amp; Coletes Executivos', 'Linha executiva de coletes acolchoados, polos piquet com detalhes contrastantes na gola, camisas sociais de manga comprida e t-shirts institucionais.', 'Bordado Computadorizado HD')">
                                 <img src="/images/portfolio-print/vestuario-corporativo.jpg" alt="Polos, Camisas Sociais &amp; Coletes Executivos" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
@@ -1601,7 +1601,7 @@
                                 </div>
                             </div>
 
-                            <!-- Informações do Produto -->
+                            
                             <div class="p-6">
                                 <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
                                     Polos, Camisas Sociais &amp; Coletes Executivos
@@ -1633,7 +1633,7 @@
                                                             </div>
                         </div>
 
-                        <!-- Ações para Solicitar -->
+                        
                         <div class="p-6 pt-0 space-y-2.5">
                             <button type="button"
                                     @click="requestProduct('Polos, Camisas Sociais &amp; Coletes Executivos')"
@@ -1652,7 +1652,7 @@
                     </div>
                                     <div id="produto-prancha-completa-de-uniformizacao-de-marca" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                         <div>
-                            <!-- Imagem do Produto com Botão de Zoom -->
+                            
                             <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
                                  @click="openModal('/images/portfolio-print/prancha-vestuario-branding.jpg', 'Prancha Completa de Uniformização de Marca', 'Sistema coordenado de fardamento frente e verso garantindo unidade visual entre equipas técnicas, comerciais e atendimento.', 'Padronização Frente &amp; Costas')">
                                 <img src="/images/portfolio-print/prancha-vestuario-branding.jpg" alt="Prancha Completa de Uniformização de Marca" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
@@ -1667,7 +1667,7 @@
                                 </div>
                             </div>
 
-                            <!-- Informações do Produto -->
+                            
                             <div class="p-6">
                                 <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
                                     Prancha Completa de Uniformização de Marca
@@ -1699,7 +1699,7 @@
                                                             </div>
                         </div>
 
-                        <!-- Ações para Solicitar -->
+                        
                         <div class="p-6 pt-0 space-y-2.5">
                             <button type="button"
                                     @click="requestProduct('Prancha Completa de Uniformização de Marca')"
@@ -1718,7 +1718,7 @@
                     </div>
                                     <div id="produto-bones-corporativos-bordados-trucker" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                         <div>
-                            <!-- Imagem do Produto com Botão de Zoom -->
+                            
                             <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
                                  @click="openModal('/images/portfolio-print/bones-corporativos-rachi.jpg', 'Bonés Corporativos Bordados &amp; Trucker', 'Bonés estruturados em sarja de algodão ou modelo trucker com rede respirável, personalizados com bordado 3D ou estampa de alta definição.', '4 Cores Oficiais &amp; Ajuste Snapback')">
                                 <img src="/images/portfolio-print/bones-corporativos-rachi.jpg" alt="Bonés Corporativos Bordados &amp; Trucker" class="max-h-full max-w-full object-contain filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.12)] group-hover:scale-110 transition-transform duration-500" loading="lazy">
@@ -1733,7 +1733,7 @@
                                 </div>
                             </div>
 
-                            <!-- Informações do Produto -->
+                            
                             <div class="p-6">
                                 <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition leading-snug">
                                     Bonés Corporativos Bordados &amp; Trucker
@@ -1765,7 +1765,7 @@
                                                             </div>
                         </div>
 
-                        <!-- Ações para Solicitar -->
+                        
                         <div class="p-6 pt-0 space-y-2.5">
                             <button type="button"
                                     @click="requestProduct('Bonés Corporativos Bordados &amp; Trucker')"
@@ -1785,9 +1785,9 @@
                             </div>
         </section>
         
-        <!-- ======================================================== -->
-        <!-- 5. OUTROS SERVIÇOS DO CATÁLOGO RACHI PRINT               -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between mb-8">
                 <div>
@@ -1937,9 +1937,9 @@
                             </div>
         </section>
 
-        <!-- ============================================================ -->
-        <!-- LIGHTBOX MODAL DE PRODUTO / AMOSTRA                          -->
-        <!-- ============================================================ -->
+        
+        
+        
         <div x-show="activeModalImage !== null" 
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
@@ -1961,20 +1961,20 @@
                  x-transition:leave-end="opacity-0 scale-95 translate-y-4"
                  class="relative w-full max-w-4xl bg-white dark:bg-[#0c1322] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10">
                 
-                <!-- Close Button -->
+                
                 <button @click="closeModal()" 
                         class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-slate-900/60 hover:bg-slate-900 text-white flex items-center justify-center transition shadow-lg cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
 
-                <!-- Modal Content Grid -->
+                
                 <div class="grid grid-cols-1 md:grid-cols-2">
                     <div class="relative bg-gradient-to-b from-slate-900 via-[#0a1424] to-[#060c18] flex items-center justify-center p-8 min-h-[300px] md:min-h-[420px] max-h-[500px] overflow-hidden">
                         <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,168,0,0.14),transparent_65%)] pointer-events-none"></div>
                         <img :src="activeModalImage" :alt="activeModalTitle" class="relative z-10 max-h-[420px] w-auto max-w-full object-contain filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-transform duration-300">
                     </div>
 
-                    <!-- Product Details -->
+                    
                     <div class="p-6 sm:p-8 flex flex-col justify-between">
                         <div>
                             <div class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 mb-3"
@@ -2010,9 +2010,9 @@
             </div>
         </div>
 
-        <!-- ============================================================ -->
-        <!-- MODAL FORMULÁRIO DE COTAÇÃO (SALVA NO BANCO & ADMIN)          -->
-        <!-- ============================================================ -->
+        
+        
+        
         <div x-show="showQuoteModal"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0"
@@ -2036,7 +2036,7 @@
                  x-transition:leave-end="opacity-0 scale-95 translate-y-4"
                  class="relative w-full max-w-2xl bg-white dark:bg-[#0c1322] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8 z-20">
 
-                <!-- Botão Fechar -->
+                
                 <button type="button"
                         @click="closeQuoteModal()"
                         onclick="window.rachiCloseQuoteModal(); return false;"
@@ -2044,9 +2044,9 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
 
-                <!-- Estado 1: Formulário de Solicitação -->
+                
                 <div x-show="!quoteSuccess" id="quote-modal-form-content" class="p-6 sm:p-8">
-                    <!-- Header do Modal -->
+                    
                     <div class="mb-6">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[#f5a800] text-xs font-bold uppercase tracking-wider mb-2">
                             <i data-lucide="printer" class="w-3.5 h-3.5"></i>
@@ -2059,7 +2059,7 @@
                             Preencha as informações do solicitante. A sua solicitação será registada no sistema e a equipa comercial responderá com a proforma oficial em até 2 horas úteis.
                         </p>
 
-                        <!-- Item Selecionado -->
+                        
                         <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-bold">
                                 <i data-lucide="package" class="w-4 h-4"></i>
@@ -2072,7 +2072,7 @@
                         <input type="hidden" id="modal-quote-product-input" name="produto">
                     </div>
 
-                    <!-- Mensagem de Erro (se houver) -->
+                    
                     <div x-show="quoteErrorMsg" 
                          x-transition 
                          class="mb-4 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2.5">
@@ -2080,10 +2080,10 @@
                         <span x-text="quoteErrorMsg"></span>
                     </div>
 
-                    <!-- Formulário -->
+                    
                     <form @submit.prevent="submitQuote()" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Nome Completo -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Nome do Solicitante <span class="text-rose-500">*</span>
@@ -2095,7 +2095,7 @@
                                        class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
                             </div>
 
-                            <!-- Empresa / Instituição -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Empresa / Instituição
@@ -2108,7 +2108,7 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Telefone / WhatsApp -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Telefone / WhatsApp <span class="text-rose-500">*</span>
@@ -2120,7 +2120,7 @@
                                        class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
                             </div>
 
-                            <!-- E-mail -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     E-mail Corporativo <span class="text-rose-500">*</span>
@@ -2134,7 +2134,7 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Quantidade Estimada -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Quantidade / Tiragem Estimada
@@ -2145,7 +2145,7 @@
                                        class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition">
                             </div>
 
-                            <!-- Prazo Desejado -->
+                            
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Prazo de Entrega Desejado
@@ -2159,7 +2159,7 @@
                             </div>
                         </div>
 
-                        <!-- Especificações / Mensagem -->
+                        
                         <div>
                             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                                 Especificações &amp; Requisitos Adicionais
@@ -2170,7 +2170,7 @@
                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"></textarea>
                         </div>
 
-                        <!-- Ações do Formulário -->
+                        
                         <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
                             <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                 <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
@@ -2203,7 +2203,7 @@
                     </form>
                 </div>
 
-                <!-- Estado 2: Sucesso com Protocolo -->
+                
                 <div x-show="quoteSuccess" id="quote-modal-success-content" class="p-8 text-center" x-cloak>
                     <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 mx-auto flex items-center justify-center mb-4">
                         <i data-lucide="check-circle-2" class="w-8 h-8"></i>
@@ -2221,7 +2221,7 @@
                         O seu pedido de cotação para <strong class="text-slate-900 dark:text-white" id="quote-success-product-display" x-text="quoteProduct"></strong> foi enviado para o departamento de produção e já está disponível em <strong class="text-amber-500">Solicitações &amp; Ordens</strong> da administração.
                     </p>
 
-                    <!-- Box de Protocolo -->
+                    
                     <div class="my-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 max-w-sm mx-auto">
                         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                             Número de Protocolo Oficial
@@ -2252,14 +2252,14 @@
 
     </main>
 
-        <!-- ============================================================ -->
-    <!-- FOOTER                                                       -->
-    <!-- ============================================================ -->
+        
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-8 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Print -->
+                    
                     <a href="/print" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-print.webp" type="image/webp">
@@ -2311,7 +2311,7 @@
         </div>
     </footer>
 
-    <!-- Bottom Scripts -->
+    
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             if (window.lucide) {
@@ -2791,12 +2791,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -3343,7 +3343,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

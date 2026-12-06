@@ -10,19 +10,19 @@
     <title>Cedência temporária de trabalhadores — RACHI Human Capital</title>
     <meta name="description" content="Disponibilização temporária de trabalhadores qualificados para a sua empresa.">
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -357,13 +357,13 @@
 </head>
 <body x-data="servicePageApp()">
 
-    <!-- ============================================================ -->
-    <!-- DUAL THEME HEADER                                            -->
-    <!-- ============================================================ -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial & Voltar para Unidade -->
+            
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                 <a href="/capital" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#10b981] dark:hover:text-[#10b981] transition-colors group" title="Voltar para RACHI Human Capital">
                     <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
@@ -381,7 +381,7 @@
                 </a>
             </div>
 
-            <!-- Main Navigation -->
+            
             <nav class="hidden lg:flex items-center main-nav-capsule">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
@@ -400,14 +400,14 @@
                 </a>
             </nav>
 
-            <!-- Header Actions -->
+            
             <div class="flex items-center gap-2.5 sm:gap-3">
                 <button type="button" @click="openProposalModal()" class="btn-cta-emerald group hidden sm:inline-flex cursor-pointer">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>Pedir Proposta</span>
                 </button>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#10b981] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -417,7 +417,7 @@
 
         </div>
 
-        <!-- Mobile Menu Dropdown -->
+        
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden absolute top-full left-3 right-3 mt-2 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl z-50">
             <a href="/" class="block font-medium py-1.5 text-slate-800 dark:text-white hover:text-[#10b981]">Home</a>
             <div class="border-t border-slate-200 dark:border-white/10 pt-2">
@@ -438,9 +438,9 @@
 
     <main class="pt-24 sm:pt-28">
 
-        <!-- ======================================================== -->
-        <!-- BREADCRUMBS                                              -->
-        <!-- ======================================================== -->
+        
+        
+        
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
                 <a href="/" class="hover:text-emerald-500 transition">Portal RACHI</a>
@@ -453,9 +453,9 @@
             </nav>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- 1. HERO DO SERVIÇO                                       -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
             <div class="relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#071326] via-[#0d2238] to-[#071326] border border-emerald-500/25 overflow-hidden shadow-2xl text-white">
                 <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -480,7 +480,7 @@
                             Disponibilizamos profissionais rigorosamente avaliados e contratados pela RACHI para alocação temporária em empresas de diversos segmentos em Angola. Ideal para demandas sazonais, projetos pontuais, substituições de licenças ou reforço da sua equipa sem encargos de rescisão contratual nem passivos laborais.
                         </p>
 
-                        <!-- Destaques Rápidos: SLA, Garantia, Preço Base -->
+                        
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
                             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
                                 <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5 mb-1">
@@ -510,7 +510,7 @@
                             </div>
                         </div>
 
-                        <!-- Botões de Ação Imediata -->
+                        
                         <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
                             <button type="button" @click="openProposalModal()" class="btn-cta-emerald w-full sm:w-auto px-7 py-4 text-sm font-bold shadow-lg shadow-emerald-500/25 cursor-pointer">
                                 <i data-lucide="send" class="w-4 h-4"></i>
@@ -526,7 +526,7 @@
                         </div>
                     </div>
 
-                    <!-- Imagem Oficial em Destaque do Serviço -->
+                    
                                             <div class="lg:col-span-5">
                             <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-white/5 group">
                                 <img src="/images/services/service-cedencia-temporaria.jpg" alt="Cedência temporária de trabalhadores" class="w-full h-72 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
@@ -544,13 +544,13 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 2. O QUE ESTÁ INCLUÍDO & ETAPAS DE EXECUÇÃO               -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
-                <!-- O Que Inclui (7 cols) -->
+                
                 <div class="lg:col-span-7 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
@@ -597,7 +597,7 @@
                     </div>
                 </div>
 
-                <!-- Como Funciona - Processo em 4 Etapas (5 cols) -->
+                
                 <div class="lg:col-span-5 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 flex items-center justify-center border border-blue-200 dark:border-blue-800">
@@ -659,9 +659,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 3. TABELA DE PREÇOS & PACOTES EM KWANZAS                -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="text-xs font-bold uppercase tracking-widest text-[#10b981] px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800">
@@ -675,7 +675,7 @@
                 </p>
             </div>
 
-            <!-- Grade dos 3 Planos -->
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     <div class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border bg-white dark:bg-[#071326] border-slate-200 dark:border-slate-800 shadow-sm">
                         
@@ -812,7 +812,7 @@
                     </div>
                             </div>
 
-            <!-- Nota de Transparência -->
+            
             <div class="mt-8 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
                 <i data-lucide="info" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
                 <div>
@@ -821,9 +821,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 4. MEIOS DE SOLICITAR O SERVIÇO                         -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section id="solicitar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-24">
             <div class="bg-white dark:bg-[#071326] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-10 lg:p-12">
                 
@@ -842,7 +842,7 @@
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Canais Diretos</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                        <!-- WhatsApp Oficial -->
+                        
                         <div class="p-6 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/30 flex flex-col justify-between gap-4">
                             <div class="space-y-3">
                                 <div class="flex items-center gap-3">
@@ -866,7 +866,7 @@
                             </button>
                         </div>
 
-                        <!-- Linhas e Contactos -->
+                        
                         <div class="flex flex-col justify-between gap-4">
                             <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#0a1a33]/60 border border-slate-200 dark:border-slate-800 space-y-3 flex-1">
                                 <div class="flex items-center gap-3 text-xs">
@@ -912,9 +912,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 5. OUTROS SERVIÇOS DA RACHI HUMAN CAPITAL                -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
@@ -1060,14 +1060,14 @@
 
     </main>
 
-    <!-- ============================================================ -->
-    <!-- FOOTER                                                       -->
-    <!-- ============================================================ -->
+    
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Human Capital -->
+                    
                     <a href="/capital" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-human-capital.webp" type="image/webp">
@@ -1120,9 +1120,9 @@
         </div>
     </footer>
 
-    <!-- ============================================================ -->
-    <!-- POPUP MODAL: FORMULÁRIO DE SOLICITAÇÃO                       -->
-    <!-- ============================================================ -->
+    
+    
+    
     <div x-show="showProposalModal" x-cloak @keydown.escape.window="closeProposalModal()"
          class="fixed inset-0 z-[999] flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
         <div @click="closeProposalModal()" class="fixed inset-0 bg-[#071326]/75 backdrop-blur-sm transition-opacity"></div>
@@ -1208,7 +1208,7 @@
                     </form>
                 </div>
 
-                <!-- Feedback de Sucesso -->
+                
                 <div x-show="formSubmitted" class="py-6 text-center space-y-4">
                     <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-[#10b981] flex items-center justify-center mx-auto border border-emerald-500/30">
                         <i data-lucide="check-circle" class="w-7 h-7"></i>
@@ -1753,12 +1753,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2305,7 +2305,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

@@ -1194,61 +1194,8 @@
                     password: ''
                 },
 
-                // BANCO DE DADOS DE USUÁRIOS & MATRÍCULAS (TABELAS 'users', 'customers', 'course_enrollments')
-                registeredUsers: [
-                    {
-                        id: 25,
-                        aluno_id: 104,
-                        nome: 'Casimiro Gundja',
-                        email: 'casimirogundja@outlook.com',
-                        senha: '123456',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-081',
-                        curso_matriculado: 'Cibersegurança e Proteção de Dados'
-                    },
-                    {
-                        id: 26,
-                        aluno_id: 105,
-                        nome: 'Aluno Demonstração',
-                        email: 'aluno@rachi.ao',
-                        senha: '123456',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-092',
-                        curso_matriculado: 'Competências Digitais & Produtividade com IA'
-                    },
-                    {
-                        id: 1,
-                        aluno_id: null,
-                        nome: 'Super Administrador RACHI',
-                        email: 'admin@rachi.ao',
-                        senha: 'admin123',
-                        tipo: 'admin',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'ADM-2026-001',
-                        curso_matriculado: 'Gestão Empresarial & Cibersegurança'
-                    },
-                    {
-                        id: 2,
-                        aluno_id: 102,
-                        nome: 'Casimiro Gundja (Técnico RACHI Tec)',
-                        email: 'tecnico@rachi.ao',
-                        senha: 'RachiTec@2026',
-                        tipo: 'aluno',
-                        status: 'ativo',
-                        has_matricula: true,
-                        matricula_status: 'ativa',
-                        matricula_codigo: 'RAC-2026-104',
-                        curso_matriculado: 'Desenvolvimento Web Full-Stack & APIs'
-                    }
-                ],
+                // BANCO DE DADOS DE USUÁRIOS & MATRÍCULAS (carregado via API / sessão)
+                registeredUsers: [],
 
                 getRegisteredUsers() {
                     let users = [...this.registeredUsers];
@@ -1290,14 +1237,7 @@
 
 
                 // 2. USUÁRIO ATUALMENTE AUTENTICADO
-                currentUser: {
-                    id: 25,
-                    aluno_id: 104,
-                    nome: 'Casimiro Gundja',
-                    email: 'casimirogundja@outlook.com',
-                    tipo: 'aluno',
-                    status: 'ativo'
-                },
+                currentUser: null,
 
                 // 3. TABELA DE REGISTRO DE ACESSOS (REGRA 2 DO PROMPT)
                 accessHistory: [

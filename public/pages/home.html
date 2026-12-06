@@ -20,7 +20,7 @@
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Open Graph / Redes Sociais (WhatsApp, Facebook, LinkedIn, Telegram) -->
+    
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rachi.ao/">
     <meta property="og:site_name" content="RACHI">
@@ -34,13 +34,13 @@
     <meta property="og:image:alt" content="RACHI — Soluções Inteligentes em Angola">
     <meta property="og:locale" content="pt_AO">
 
-    <!-- Twitter Card -->
+    
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="RACHI — Soluções Inteligentes em Angola">
     <meta name="twitter:description" content="Ecossistema integrado: Tecnologia &amp; TI, Produção Gráfica, Formação Executiva e Capital Humano.">
     <meta name="twitter:image" content="https://rachi.ao/images/og-rachi.png">
 
-    <!-- Dados Estruturados Schema.org (JSON-LD) -->
+    
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -83,19 +83,19 @@
       ]
     }
     </script>
-    <!-- Google Fonts: Montserrat -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -2656,31 +2656,31 @@
 
 
 
-    <!-- ============================================================== -->
-    <!-- VIEW 1: PUBLIC PORTAL (EXACT CLONE OF https://rachi.ao/)   -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="currentView === 'public'">
 
-        <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
+        
         <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
             <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
-                <!-- Coluna 1 (Esquerda): Logótipo RACHI -->
+                
                 <div class="header-col-logo flex-1 flex items-center justify-start min-w-0 z-10">
                     <a href="#home" @click.prevent="goToHome(); solutionsOpen = false"
                         class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
-                        <!-- Light Logo (for dark header at top) -->
+                        
                         <img src="/images/logo-rachi-light.png"
                             onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'"
                             alt="RACHI"
                             class="brand-logo-img logo-light filter drop-shadow-sm group-hover:drop-shadow-[0_0_12px_rgba(0,163,224,0.3)] transition-all">
-                        <!-- Dark Logo (for light header when scrolled) -->
+                        
                         <img src="/images/logo-rachi-dark.png"
                             onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI"
                             class="brand-logo-img logo-dark filter drop-shadow-sm group-hover:drop-shadow-[0_0_12px_rgba(0,163,224,0.2)] transition-all">
                     </a>
                 </div>
 
-                <!-- Coluna 2 (Centro): Navegação em Cápsula (Centralizada e Protegida) -->
+                
                 <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
                     <nav class="flex items-center main-nav-capsule flex-shrink-0">
                         <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer"
@@ -2688,7 +2688,7 @@
                             <span>Home</span>
                         </a>
 
-                    <!-- Sobre Nós Dropdown -->
+                    
                     <div class="relative" x-data="{ open: false }" @click.outside="open = false; solutionsOpen = false" @keydown.escape.window="open = false; solutionsOpen = false" >
                         <button type="button" @click.stop="open = !open; solutionsOpen = false"
                             class="nav-link flex items-center gap-1.5 focus:outline-none"
@@ -2756,7 +2756,7 @@
                         </div>
                     </div>
 
-                    <!-- Soluções (Mega Menu Ecossistema RACHI) -->
+                    
                     <button type="button"
                         id="btn-nav-solutions"
                         @click.stop="solutionsOpen = !solutionsOpen"
@@ -2764,7 +2764,7 @@
                         :class="solutionsOpen ? 'text-white font-semibold' : (['capital','academy','tec','print'].includes(currentTab) ? 'active' : '')">
                         <span class="relative py-1 inline-block">
                             Soluções
-                            <!-- Linha ciano brilhante sob a palavra Soluções (idêntica à imagem de referência) -->
+                            
                             <span x-show="solutionsOpen"
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 scale-x-0"
@@ -2790,13 +2790,13 @@
                 </nav>
                 </div>
 
-                <!-- Coluna 3 (Direita): Autenticação, Perfil e Ações Rápidas -->
+                
                 <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
                     
-                    <!-- ============================================================================== -->
-<!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
-<!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
-<!-- ============================================================================== -->
+                    
+
+
+
 <script>
     if (!window.rachiFloatingDock) {
         window.rachiFloatingDock = function() {
@@ -3133,7 +3133,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 <div class="rachi-dock-header flex items-center gap-1.5 sm:gap-2 notranslate" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
 
-    <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH) -->
+    
     <div class="relative">
         <button type="button"
                 id="rachi-lang-header-btn"
@@ -3164,7 +3164,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 <span class="text-[10px] font-black uppercase tracking-widest text-[#00a3e0]">Idioma / Language / 语言</span>
             </div>
             <div class="rachi-lang-menu-list">
-                <!-- Português -->
+                
                 <button type="button" @click="changeLang('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
                     <span class="rachi-lang-flag">🇦🇴</span>
                     <div class="rachi-lang-text">
@@ -3174,7 +3174,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'pt'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- English -->
+                
                 <button type="button" @click="changeLang('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
                     <span class="rachi-lang-flag">🇬🇧</span>
                     <div class="rachi-lang-text">
@@ -3184,7 +3184,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'en'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- Mandarim (中文) -->
+                
                 <button type="button" @click="changeLang('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
                     <span class="rachi-lang-flag">🇨🇳</span>
                     <div class="rachi-lang-text">
@@ -3197,7 +3197,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- 2. BOTÃO CIRCULAR DE TEMA (CLARO / ESCURO) COM EFEITO TOGGLE -->
+    
     <button type="button"
         id="rachi-theme-header-btn"
         onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}else{var d=document.documentElement.classList.toggle('dark');localStorage.setItem('rachi_theme',d?'dark':'light');window.dispatchEvent(new CustomEvent('rachi-theme-changed',{detail:{dark:d}}));}"
@@ -3205,7 +3205,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
+        
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -3213,7 +3213,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
+        
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
@@ -3224,7 +3224,7 @@ html:not(.dark) .btn-entrar-nav:hover {
     </button>
 </div>
 
-                    <!-- Entrar / Perfil do Utilizador Autenticado (Com Template x-if para remoção garantida do DOM quando autenticado) -->
+                    
                                         <div x-show="!currentUser" x-cloak>
                         <button @click.stop="loginModal = true; authTab = 'login'; authError = ''" class="btn-entrar-nav group">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -3239,7 +3239,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                     
                     <div x-show="currentUser" x-cloak class="relative" x-data="{ userMenuDropdown: false }" @click.outside="userMenuDropdown = false">
-                        <!-- Botão Trigger Cápsula Idêntico ao Print -->
+                        
                         <button type="button" @click.stop="userMenuDropdown = !userMenuDropdown"
                             class="user-menu-capsule flex items-center gap-2 py-1 px-2.5 sm:px-3 rounded-full bg-slate-100/90 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-white/10 transition-all cursor-pointer select-none group"
                             aria-label="Menu do Utilizador"
@@ -3251,7 +3251,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                             <div class="text-left text-xs leading-tight">
                                 <div class="flex items-center gap-1">
-                                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate max-w-[95px] xl:max-w-[130px]" x-text="'Olá, ' + currentUserFirstName">Olá, Casimiro</span>
+                                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate max-w-[95px] xl:max-w-[130px]" x-text="currentUser ? ('Olá, ' + currentUserFirstName) : ''"></span>
                                     <svg class="w-3 h-3 text-slate-400 group-hover:text-[#00a3e0] transition-transform duration-200 shrink-0" :class="userMenuDropdown ? 'rotate-180 text-[#00a3e0]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path>
                                     </svg>
@@ -3260,7 +3260,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </button>
 
-                        <!-- Popover Dropdown Estilo Executivo Moderno (Fiel ao Modelo do Print) -->
+                        
                         <div x-show="userMenuDropdown" x-cloak
                              x-transition:enter="transition ease-out duration-150"
                              x-transition:enter-start="opacity-0 translate-y-1 scale-95"
@@ -3270,21 +3270,21 @@ html:not(.dark) .btn-entrar-nav:hover {
                              x-transition:leave-end="opacity-0 translate-y-1 scale-95"
                              class="user-menu-dropdown header-dropdown absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white dark:bg-[#071326] text-slate-800 dark:text-white rounded-2xl shadow-2xl border border-slate-200 dark:border-white/10 p-4 z-50 text-left">
                             
-                            <!-- Arrow Tip -->
+                            
                             <div class="w-3.5 h-3.5 bg-white dark:bg-[#071326] border-t border-l border-slate-200 dark:border-white/10 rotate-45 absolute -top-2 right-6 pointer-events-none"></div>
 
-                            <!-- Header do Utilizador: Avatar CI + Nome + Email -->
+                            
                             <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-white/10 mb-2">
                                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-50 to-amber-100/60 dark:from-slate-900 dark:to-slate-800 text-[#f5a800] border border-[#f5a800]/40 flex items-center justify-center font-black text-sm shrink-0 shadow-xs select-none">
-                                    <span x-text="userInitials">CI</span>
+                                    <span x-text="userInitials"></span>
                                 </div>
                                 <div class="min-w-0 flex-1">
-                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser?.nome || currentUser?.name || 'Casimiro Gundja'"></h3>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="currentUser?.email || 'casimirogundja@outlook.com'"></p>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm leading-tight truncate" x-text="currentUser?.nome || currentUser?.name || ''"></h3>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="currentUser?.email || ''"></p>
                                 </div>
                             </div>
 
-                            <!-- Links de Acesso -->
+                            
                             <nav class="flex flex-col space-y-1">
                                 <button type="button" @click="openAcademyAluno(); userMenuDropdown = false"
                                     class="w-full flex items-center justify-between py-2 px-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5 transition group text-left cursor-pointer">
@@ -3335,9 +3335,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </a>
                             </nav>
 
-                            <!-- Footer do Menu com Sessão Iniciada e Botão Sair -->
                             <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
-                                <span>Sessão iniciada</span>
+                                <span x-text="currentUser ? 'Sessão iniciada' : ''"></span>
                                 <button type="button" @click="logout(); userMenuDropdown = false" class="text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300 font-bold flex items-center gap-1 cursor-pointer">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -3348,7 +3347,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Mobile Menu Button -->
+                    
                     <button @click.stop="mobileMenuOpen = !mobileMenuOpen"
                         class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] dark:hover:text-[#00a3e0] focus:outline-none transition"
                         aria-label="Menu Principal">
@@ -3360,7 +3359,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </div>
 
-            <!-- Mobile Menu Dropdown -->
+            
             <div x-show="mobileMenuOpen" 
                  x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
@@ -3371,11 +3370,11 @@ html:not(.dark) .btn-entrar-nav:hover {
                  @click.outside="mobileMenuOpen = false" 
                  x-cloak
                 class="header-dropdown lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-6 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl text-slate-800 dark:text-white border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl z-50">
-                <!-- Top Bar de Preferências Mobile: Idioma & Tema (Recomendação Principal de UX) -->
+                
                 <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
                     <div class="flex items-center gap-2">
-                        <!-- Idioma Mobile Dropdown -->
+                        
                         <div class="relative" x-data="{ mobileLangOpen: false }" @click.outside="mobileLangOpen = false">
                             <button type="button" @click="mobileLangOpen = !mobileLangOpen"
                                     class="flex items-center gap-1.5 h-8.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-xs font-bold text-slate-800 dark:text-white transition"
@@ -3400,7 +3399,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- Tema Mobile Toggle Circular -->
+                        
                         <button type="button"
                                 onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}"
                                 class="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200/80 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-amber-400 transition cursor-pointer"
@@ -3448,7 +3447,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <a href="/contacto" @click="mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Contacto</a>
                 </div>
 
-                <!-- Entrar / Conta no Mobile Menu -->
+                
                 <div class="border-t border-slate-200 dark:border-white/10 pt-3">
                     <template x-if="!currentUser">
                         <button type="button" @click="mobileMenuOpen = false; loginModal = true; authTab = 'login'; authError = ''"
@@ -3490,9 +3489,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </header>
 
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-        <!-- MEGA PAINEL DE SOLUÇÕES (ECOSSISTEMA RACHI) -->
-<!-- Suporte Completo, Dinâmico, Otimizado e Equilibrado para Modo Escuro e Modo Claro -->
+        
+        
+
 <style>
     /* Container Principal do Painel */
     .solutions-mega-panel {
@@ -3980,7 +3979,7 @@ html:not(.dark) .btn-entrar-nav:hover {
     }
 </style>
 
-<!-- Backdrop inteligente com suporte a tema e blur cinematográfico -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition-opacity ease-out duration-300"
      x-transition:enter-start="opacity-0"
@@ -3992,7 +3991,7 @@ html:not(.dark) .btn-entrar-nav:hover {
      style="position: fixed; inset: 0; background: rgba(2, 6, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1020;"
      x-cloak></div>
 
-<!-- Painel Expansível de Soluções -->
+
 <div x-show="solutionsOpen"
      x-transition:enter="transition ease-out duration-350"
      x-transition:enter-start="opacity-0 -translate-y-4 scale-[0.99]"
@@ -4005,12 +4004,12 @@ html:not(.dark) .btn-entrar-nav:hover {
      class="solutions-mega-panel"
      x-cloak>
 
-    <!-- ============================================================== -->
-    <!-- 1. BLOCO SUPERIOR: HERO ECOSSISTEMA RACHI                      -->
-    <!-- Alterna perfeitamente entre Dark Mode e Light Mode             -->
-    <!-- ============================================================== -->
+    
+    
+    
+    
     <div class="solutions-mega-hero">
-        <!-- Botão Fechar Painel (X) -->
+        
         <button type="button"
                 @click="solutionsOpen = false"
                 class="solutions-close-btn group"
@@ -4021,32 +4020,32 @@ html:not(.dark) .btn-entrar-nav:hover {
             </svg>
         </button>
 
-        <!-- Banner Hero Seamless com Transição Perfeita em Ambos os Temas -->
+        
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; display: flex; justify-content: center; align-items: center;">
-            <!-- Versão Dark Mode -->
+            
             <img src="/images/solutions-mega-banner-feathered.png?v=8"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-dark"
                  loading="eager">
 
-            <!-- Versão Light Mode (Banner Oficial com Fundo Transparente) -->
-            <img src="/images/banner_modo_claro.png?v=1796511254"
+            
+            <img src="/images/banner_modo_claro.png?v=1796564705"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
         </div>
     </div>
 
-    <!-- Divisor Sutil -->
+    
     <div class="solutions-mega-divider"></div>
 
-    <!-- ============================================================== -->
-    <!-- 2. BLOCO INFERIOR: AS QUATRO ÁREAS DE ACTUAÇÃO (CARDS)         -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div class="solutions-mega-bottom">
         <div style="width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 24px;">
             
-            <!-- Título e Kicker das Áreas -->
+            
             <div style="text-align: center; margin-bottom: 26px;">
                 <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                     <span style="display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #00a3e0;"></span>
@@ -4058,16 +4057,16 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </h3>
             </div>
 
-            <!-- Grid com os 4 Cards das Soluções (Réplica Fiel do Print) -->
+            
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: stretch;">
                 
-                <!-- CARD 01: RACHI HUMAN CAPITAL -->
+                
                 <div class="group solutions-unit-card solutions-card-capital cursor-pointer" @click="solutionsOpen = false; window.location.href = '/capital'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/capital'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-capital"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-capital">
                                 PESSOAS &amp; GESTÃO
@@ -4077,7 +4076,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-capital"></div>
                             <img src="/images/areas/rachi-3d-capital-trans.png?v=11"
@@ -4085,7 +4084,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Human<br>Capital
                         </h4>
@@ -4095,7 +4094,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/capital"
                            @click="solutionsOpen = false"
@@ -4117,13 +4116,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- CARD 02: RACHI ACADEMY -->
+                
                 <div class="group solutions-unit-card solutions-card-academy cursor-pointer" @click="solutionsOpen = false; window.location.href = '/academy'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/academy'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-academy"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-academy">
                                 CAPACITAÇÃO &amp; ENSINO
@@ -4133,7 +4132,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-academy"></div>
                             <img src="/images/areas/rachi-3d-academy-trans.png?v=11"
@@ -4141,7 +4140,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Academy
                         </h4>
@@ -4151,7 +4150,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/academy"
                            @click="solutionsOpen = false"
@@ -4173,13 +4172,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- CARD 03: RACHI TEC -->
+                
                 <div class="group solutions-unit-card solutions-card-tec cursor-pointer" @click="solutionsOpen = false; window.location.href = '/tec'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/tec'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-tec"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-tec">
                                 TECNOLOGIA &amp; TI
@@ -4189,7 +4188,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-tec"></div>
                             <img src="/images/areas/rachi-3d-tec-trans.png?v=11"
@@ -4197,7 +4196,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Tec
                         </h4>
@@ -4207,7 +4206,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/tec"
                            @click="solutionsOpen = false"
@@ -4233,13 +4232,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- CARD 04: RACHI PRINT -->
+                
                 <div class="group solutions-unit-card solutions-card-print cursor-pointer" @click="solutionsOpen = false; window.location.href = '/print'" role="link" tabindex="0" @keydown.enter="solutionsOpen = false; window.location.href = '/print'">
-                    <!-- Barra de Destaque Superior -->
+                    
                     <div class="solutions-card-accent-bar solutions-bar-print"></div>
 
                     <div>
-                        <!-- Topo: Pill Badge + Número D'Água -->
+                        
                         <div class="solutions-card-header-row">
                             <span class="solutions-card-tag solutions-tag-print">
                                 GRÁFICA &amp; PRODUÇÃO
@@ -4249,7 +4248,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </span>
                         </div>
 
-                        <!-- Gráfico 3D com Aura Radial -->
+                        
                         <div class="solutions-card-visual">
                             <div class="solutions-visual-glow solutions-glow-print"></div>
                             <img src="/images/areas/rachi-3d-print-trans.png?v=11"
@@ -4257,7 +4256,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                  loading="lazy">
                         </div>
 
-                        <!-- Título e Descrição (Alinhados à Esquerda) -->
+                        
                         <h4 class="solutions-card-title">
                             RACHI Print
                         </h4>
@@ -4267,7 +4266,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                         </div>
 
-                    <!-- Botões de Ação Inferiores -->
+                    
                     <div class="solutions-card-actions">
                         <a href="/print"
                            @click="solutionsOpen = false"
@@ -4295,7 +4294,7 @@ html:not(.dark) .btn-entrar-nav:hover {
     </div>
 </div>
 
-        <!-- Script de Rolagem Inteligente (Estilo Klasse.ao): Adaptável ao Tema -->
+        
         <script>
                 (function () {
                     function updateHeaderScroll() {
@@ -4312,16 +4311,16 @@ html:not(.dark) .btn-entrar-nav:hover {
                 })();
         </script>
 
-        <!-- SUB-PAGE: HOME -->
+        
         <div x-show="currentTab === 'home'">
-            <!-- HERO SECTION EXACT MATCH TO PRINT & HOM.RACHI.AO -->
+            
             <section id="home" class="hero-home">
-                <!-- Ambient Pulsing Glow behind Hero -->
+                
                 
 
                 <div class="container hero-home-container">
                     <div class="hero-content text-center">
-                        <!-- Main Animated Hero Title -->
+                        
                         <h1 class="hero-title reveal">
                             <span class="hero-title-line">
                                 UM <span class="hero-highlight hero-highlight--gold">ECOSSISTEMA</span> DE
@@ -4331,7 +4330,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </span>
                         </h1>
 
-                        <!-- Enhanced Dynamic Subtitle with Floating Badges -->
+                        
                         <div class="hero-subtitle-box reveal delay-1">
                             <p class="hero-subtitle">
                                 <span class="hero-subtitle-lead">para impulsionar</span>
@@ -4365,7 +4364,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
 
                     <div class="hero-visual-wrap reveal delay-2">
-                        <!-- Imagem Hero para Modo Claro -->
+                        
                         <picture class="hero-visual-light">
                             <source srcset="/images/hero-ecosystem-transparent.png" type="image/png">
                             <img class="hero-visual hero-visual-light"
@@ -4374,7 +4373,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 fetchpriority="high" decoding="async">
                         </picture>
 
-                        <!-- Imagem Hero para Modo Escuro -->
+                        
                         <picture class="hero-visual-dark">
                             <source srcset="/images/hero-ecosystem-transparent.png" type="image/png">
                             <img class="hero-visual hero-visual-dark"
@@ -4450,9 +4449,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </section>
 
 
-            <!-- ========================================================= -->
-            <!-- SECTION: SOBRE NÓS (QUEM SOMOS)                          -->
-            <!-- ========================================================= -->
+            
+            
+            
             <section id="sobre" class="py-20 bg-white dark:bg-[#071326] border-t border-slate-100 dark:border-white/10 transition-colors" aria-labelledby="about-title">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -4510,7 +4509,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 3 Cards: Negócio Integrado, Parceria B2B, Crescimento Sustentável -->
+                    
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
                         <div
                             class="p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/60 hover:bg-white dark:hover:bg-slate-800/80 hover:shadow-xl hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 group">
@@ -4544,7 +4543,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Stats Bar -->
+                    
                     <div
                         class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 mt-12 py-6 sm:py-8 px-4 sm:px-6 bg-[#071326] text-white rounded-2xl shadow-xl text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-700/80">
                         <div class="pb-4 sm:pb-0">
@@ -4564,7 +4563,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Porquê Existimos: 4 Pilares -->
+                    
                     <div class="mt-20 pt-16 border-t border-slate-200">
                         <div class="max-w-3xl mb-12">
                             <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">Porquê
@@ -4580,7 +4579,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <!-- Pilar 1 -->
+                            
                             <div onclick="window.location.href='/capital'"
                                 role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/capital'"
                                 class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer group">
@@ -4596,7 +4595,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- Pilar 2 -->
+                            
                             <div onclick="window.location.href='/academy'"
                                 role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/academy'"
                                 class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer group">
@@ -4612,7 +4611,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- Pilar 3 -->
+                            
                             <div onclick="window.location.href='/tec'"
                                 role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/tec'"
                                 class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer group">
@@ -4628,7 +4627,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- Pilar 4 -->
+                            
                             <div onclick="window.location.href='/print'"
                                 role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/print'"
                                 class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-200 cursor-pointer group">
@@ -4648,9 +4647,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- SECTION: O QUE FAZEMOS                                   -->
-            <!-- ========================================================= -->
+            
+            
+            
             <section id="o-que-fazemos" class="py-20 bg-slate-50 dark:bg-[#060f1e] border-t border-slate-200 dark:border-white/10 transition-colors"
                 aria-labelledby="what-we-do-title">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
@@ -4709,11 +4708,11 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Ecosystem Infographic Diagram -->
-                    <!-- ECOSYSTEM INFOGRAPHIC DIAGRAM (100% VETORIAL, NÍTIDO EM RETINA/4K) -->
+                    
+                    
                     <div
                         class="mt-16 bg-white dark:bg-slate-900/90 p-6 sm:p-10 md:p-12 rounded-3xl border border-slate-200/80 dark:border-white/10 shadow-2xl relative overflow-hidden">
-                        <!-- Subtle background illumination -->
+                        
                         <div
                             class="hidden md:block absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none">
                         </div>
@@ -4735,10 +4734,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </p>
                         </div>
 
-                        <!-- DIAGRAM CONTENT (DESKTOP TREE & RESPONSIVE GRID) -->
+                        
                         <div class="relative max-w-5xl mx-auto z-10">
 
-                            <!-- DESKTOP CONNECTOR SVG OVERLAY (Hidden on mobile) -->
+                            
                             <div class="hidden lg:block absolute inset-0 pointer-events-none z-0">
                                 <svg class="w-full h-full" viewBox="0 0 1000 460" fill="none"
                                     preserveAspectRatio="none">
@@ -4775,39 +4774,39 @@ html:not(.dark) .btn-entrar-nav:hover {
                                         </linearGradient>
                                     </defs>
 
-                                    <!-- Left Lines -->
-                                    <!-- Top Left to Center -->
+                                    
+                                    
                                     <path d="M 360 75 C 430 75, 430 195, 465 205" stroke="url(#lineGradLeft1)"
                                         stroke-width="2.5" stroke-linecap="round" />
                                     <circle cx="430" cy="135" r="4.5" fill="#2563eb" stroke="#ffffff"
                                         stroke-width="2" />
 
-                                    <!-- Middle Left to Center -->
+                                    
                                     <path d="M 360 230 L 450 230" stroke="url(#lineGradLeft2)" stroke-width="2.5"
                                         stroke-linecap="round" />
                                     <circle cx="405" cy="230" r="4.5" fill="#f59e0b" stroke="#ffffff"
                                         stroke-width="2" />
 
-                                    <!-- Bottom Left to Center -->
+                                    
                                     <path d="M 360 385 C 430 385, 430 265, 465 255" stroke="url(#lineGradLeft3)"
                                         stroke-width="2.5" stroke-linecap="round" />
                                     <circle cx="430" cy="325" r="4.5" fill="#10b981" stroke="#ffffff"
                                         stroke-width="2" />
 
-                                    <!-- Right Lines -->
-                                    <!-- Top Right to Center -->
+                                    
+                                    
                                     <path d="M 640 75 C 570 75, 570 195, 535 205" stroke="url(#lineGradRight1)"
                                         stroke-width="2.5" stroke-linecap="round" />
                                     <circle cx="570" cy="135" r="4.5" fill="#06b6d4" stroke="#ffffff"
                                         stroke-width="2" />
 
-                                    <!-- Middle Right to Center -->
+                                    
                                     <path d="M 640 230 L 550 230" stroke="url(#lineGradRight2)" stroke-width="2.5"
                                         stroke-linecap="round" />
                                     <circle cx="595" cy="230" r="4.5" fill="#9333ea" stroke="#ffffff"
                                         stroke-width="2" />
 
-                                    <!-- Bottom Right to Center -->
+                                    
                                     <path d="M 640 385 C 570 385, 570 265, 535 255" stroke="url(#lineGradRight3)"
                                         stroke-width="2.5" stroke-linecap="round" />
                                     <circle cx="570" cy="325" r="4.5" fill="#f97316" stroke="#ffffff"
@@ -4815,12 +4814,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </svg>
                             </div>
 
-                            <!-- 3-Column Content Grid -->
+                            
                             <div class="grid grid-cols-1 lg:grid-cols-11 gap-6 lg:gap-8 items-center relative z-10">
 
-                                <!-- LEFT COLUMN (3 Pillars) -->
+                                
                                 <div class="lg:col-span-4 space-y-4">
-                                    <!-- 01: Formalização Empresarial -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-blue-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <div
@@ -4840,7 +4839,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                             class="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow"></span>
                                     </div>
 
-                                    <!-- 02: Recursos Humanos -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-amber-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-amber-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <div
@@ -4860,7 +4859,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                             class="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-white shadow"></span>
                                     </div>
 
-                                    <!-- 03: Formação Profissional -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-emerald-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <div
@@ -4881,19 +4880,19 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </div>
                                 </div>
 
-                                <!-- CENTER HUB: RACHI CENTRAL NODE -->
+                                
                                 <div class="lg:col-span-3 flex flex-col items-center justify-center py-4 lg:py-0">
                                     <div class="relative group">
-                                        <!-- Animated Ambient Glow -->
+                                        
                                         <div
                                             class="absolute -inset-2 rounded-full bg-gradient-to-r from-blue-500 via-amber-400 to-cyan-400 opacity-30 group-hover:opacity-60 blur-md transition duration-500">
                                         </div>
 
-                                        <!-- Central Node Badge -->
+                                        
                                         <div
                                             class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#071326] border-4 border-white shadow-2xl flex flex-col items-center justify-center text-center p-3 transition-transform duration-300 group-hover:scale-105">
 
-                                            <!-- Brand Graphic Emblem -->
+                                            
                                             <div class="w-10 h-10 sm:w-12 sm:h-12 mb-1 flex items-center justify-center">
                                                 <img src="/images/rachi-symbol-official.png" alt="RACHI" class="w-9 h-9 sm:w-11 sm:h-11 object-contain drop-shadow">
                                             </div>
@@ -4907,7 +4906,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                                 SOLUÇÕES INTELIGENTES
                                             </span>
 
-                                            <!-- Connector Points around Circle -->
+                                            
                                             <span
                                                 class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#00a3e0] border-2 border-white shadow"></span>
                                             <span
@@ -4920,9 +4919,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </div>
                                 </div>
 
-                                <!-- RIGHT COLUMN (3 Pillars) -->
+                                
                                 <div class="lg:col-span-4 space-y-4">
-                                    <!-- 04: Tecnologia e Digitalização -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-cyan-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-cyan-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span
@@ -4942,7 +4941,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                         </div>
                                     </div>
 
-                                    <!-- 05: Comunicação Institucional -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-purple-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-purple-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span
@@ -4962,7 +4961,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                         </div>
                                     </div>
 
-                                    <!-- 06: Produção Gráfica -->
+                                    
                                     <div
                                         class="group bg-white hover:bg-orange-50/50 p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-orange-500 shadow-sm hover:shadow-lg transition-all duration-300 flex items-center gap-4 relative">
                                         <span
@@ -4986,7 +4985,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- Bottom Badges / Trust Points -->
+                        
                         <div
                             class="mt-10 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold text-slate-500">
                             <div class="flex items-center gap-2">
@@ -5006,12 +5005,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- SECTION: PARCEIROS ESTRATÉGICOS (SPLIT BENTO ARCHITECTURE) -->
             
-                        <!-- ========================================================= -->
-            <!-- SECTION: O NOSSO DIFERENCIAL                              -->
-            <!-- ========================================================= -->
+            
+            
+                        
+            
+            
             <section id="diferencial" class="diff-section py-20 transition-colors duration-300" aria-labelledby="diferencial-title">
                 <style>
                     /* Base Light Mode — O Nosso Diferencial */
@@ -5313,23 +5312,23 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
                     
-                    <!-- Top Flex: Hero with Title & Corporate Team Visual -->
+                    
                     <div class="diff-hero-flex mb-16">
                         
-                        <!-- Left: Title, Decorative Pill Bar, Subtitle -->
+                        
                         <div class="diff-hero-text w-full">
                             <h2 id="diferencial-title" class="diff-main-title text-4xl sm:text-5xl lg:text-6xl font-[850] uppercase tracking-tight">
                                 O NOSSO<br>
                                 <span class="diff-title-accent">DIFERENCIAL</span>
                             </h2>
                             
-                            <!-- Decorative dual-color bar (Blue & Yellow) -->
+                            
                             <div class="flex items-center gap-1.5 mt-5 mb-6">
                                 <span class="diff-pill-blue w-10 h-1.5 rounded-full"></span>
                                 <span class="diff-pill-gold w-10 h-1.5 rounded-full"></span>
                             </div>
 
-                            <!-- Subtitle -->
+                            
                             <div class="space-y-1">
                                 <p class="diff-hero-sub text-xl sm:text-2xl font-semibold">
                                     Integramos soluções.
@@ -5340,7 +5339,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- Right: Corporate Team Image Visual (Dual-Theme: Light & Dark) -->
+                        
                         <div class="diff-hero-image w-full">
                             <div class="diff-visual-wrap relative">
                                 <div class="diff-visual-card relative">
@@ -5357,10 +5356,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Middle Content: Foco no que realmente importa + 3 Parágrafos -->
+                    
                     <div class="diff-content-grid pt-8">
                         
-                        <!-- Left: Circular Icon Badge + Tagline -->
+                        
                         <div class="diff-tagline-col pt-2">
                             <div class="diff-target-badge w-14 h-14 rounded-full flex items-center justify-center mb-4">
                                 <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -5374,7 +5373,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </p>
                         </div>
 
-                        <!-- Right: 3 Text Paragraphs with Bold Emphasis -->
+                        
                         <div class="diff-text-col space-y-6 text-base sm:text-lg leading-relaxed">
                             <p>
                                 O diferencial da RACHI está na capacidade de <strong class="font-bold">integrar</strong>, num só ecossistema, <strong class="font-bold">soluções essenciais</strong> para a estruturação, modernização e crescimento das empresas.
@@ -5389,10 +5388,10 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                     </div>
 
-                    <!-- Highlight Card: O QUE NOS TORNA DIFERENTES -->
+                    
                     <div class="diff-pillars-box">
                         
-                        <!-- Card Header -->
+                        
                         <div class="text-center max-w-xl mx-auto mb-12">
                             <h3 class="diff-pillars-heading text-xl sm:text-2xl font-[850] uppercase tracking-wider">
                                 O QUE NOS TORNA DIFERENTES
@@ -5403,10 +5402,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- 5 Columns Grid -->
+                        
                         <div class="diff-cards-grid">
                             
-                            <!-- 1. INTEGRAÇÃO -->
+                            
                             <div class="diff-pillar-item flex flex-col items-center text-center group">
                                 <div class="diff-icon-blue w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                     <i data-lucide="puzzle" class="w-6 h-6"></i>
@@ -5419,7 +5418,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- 2. ABORDAGEM PRÁTICA -->
+                            
                             <div class="diff-pillar-item flex flex-col items-center text-center group">
                                 <div class="diff-icon-amber w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                     <i data-lucide="user" class="w-6 h-6"></i>
@@ -5432,7 +5431,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- 3. ORIENTAÇÃO PARA RESULTADOS -->
+                            
                             <div class="diff-pillar-item flex flex-col items-center text-center group">
                                 <div class="diff-icon-emerald w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                     <i data-lucide="trending-up" class="w-6 h-6"></i>
@@ -5445,7 +5444,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- 4. SOLUÇÕES AJUSTADAS -->
+                            
                             <div class="diff-pillar-item flex flex-col items-center text-center group">
                                 <div class="diff-icon-purple w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                     <i data-lucide="user-check" class="w-6 h-6"></i>
@@ -5458,7 +5457,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </p>
                             </div>
 
-                            <!-- 5. PARCEIRA DE CONFIANÇA -->
+                            
                             <div class="diff-pillar-item flex flex-col items-center text-center group">
                                 <div class="diff-icon-cyan w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200 shadow-sm">
                                     <i data-lucide="shield-check" class="w-6 h-6"></i>
@@ -5479,24 +5478,24 @@ html:not(.dark) .btn-entrar-nav:hover {
             </section>
 
 
-<!-- ========================================================= -->
+
             <section id="parceiros" class="relative py-20 lg:py-28 bg-[#f8fafc] overflow-hidden border-t border-slate-200" aria-labelledby="partners-title">
-                <!-- Ambient Backdrop Glows -->
+                
                 <div class="absolute top-0 right-1/4 w-96 h-96 bg-blue-400/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
                 <div class="absolute bottom-0 left-10 w-80 h-80 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                         
-                        <!-- Left Column: Sticky Editorial Header (lg:col-span-5) -->
+                        
                         <div class="lg:col-span-5 lg:sticky lg:top-28">
-                            <!-- Eyebrow Badge -->
+                            
                             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a3e0]/10 border border-[#00a3e0]/20 text-[#00a3e0] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
                                 <span class="w-2 h-2 rounded-full bg-[#00a3e0] animate-pulse"></span>
                                 <span>Parcerias Estratégicas</span>
                             </div>
 
-                            <!-- Section Title -->
+                            
                             <h2 id="partners-title" class="text-3xl sm:text-4xl font-[900] text-[#071326] tracking-tight leading-[1.15] uppercase">
                                 Marcas e instituições <br>
                                 <span class="partners-title-gradient text-transparent bg-clip-text bg-gradient-to-r from-[#00a3e0] via-[#0b4ea8] to-[#071326]">
@@ -5504,12 +5503,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </span>
                             </h2>
 
-                            <!-- Subtitle -->
+                            
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-4">
                                 Colaboramos com organizações que partilham o compromisso de elevar empresas e profissionais em Angola, somando forças para criar soluções de alto impacto.
                             </p>
 
-                            <!-- Metrics & Trust Box -->
+                            
                             <div class="mt-8 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center justify-between gap-4">
                                 <div class="flex items-center gap-3.5">
                                     <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-sm">
@@ -5525,7 +5524,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 </span>
                             </div>
 
-                            <!-- CTA Block -->
+                            
                             <div class="mt-6 pt-6 border-t border-slate-200/70 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                                 <a href="/contacto" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#071326] hover:bg-[#0b1c3d] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-200 group">
                                     <span>Seja Nosso Parceiro</span>
@@ -5537,10 +5536,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- Right Column: Refined Logo Grid — Proporcional & Equilibrado (lg:col-span-7) -->
+                        
                         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-stretch">
                             
-                             <!-- CARD 1: INOV QUIMUA -->
+                             
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-blue-400/50 dark:hover:border-blue-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#00a3e0] to-[#0b4ea8] opacity-80"></div>
                                 <img src="/images/inov-quimua-tight.png"
@@ -5555,7 +5554,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 2: HELTON PLUS -->
+                            
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-amber-400/50 dark:hover:border-amber-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#f5a800] to-amber-600 opacity-80"></div>
                                 <img src="/images/helton-plus-tight.png"
@@ -5570,7 +5569,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 3: REPALANGA -->
+                            
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-cyan-400/50 dark:hover:border-cyan-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#00a3e0] to-cyan-600 opacity-80"></div>
                                 <img src="/images/repalanga-clean.png"
@@ -5585,7 +5584,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 4: REDE DO REINO -->
+                            
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-green-400/50 dark:hover:border-green-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-green-500 to-emerald-700 opacity-80"></div>
                                 <img src="/images/rede-do-reino-clean.png"
@@ -5600,7 +5599,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 5: KUMOSI PRESTAÇÃO DE SERVIÇOS -->
+                            
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-amber-400/50 dark:hover:border-amber-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-amber-500 via-emerald-500 to-[#0b4ea8] opacity-80"></div>
                                 <img src="/images/kumosi-badge.png"
@@ -5609,7 +5608,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 6: KLASSE (DESTAQUE COM LINK OFICIAL EXCLUSIVO) -->
+                            
                             <a href="https://klasse.ao/" target="_blank" rel="noopener noreferrer"
                                class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-emerald-300/80 dark:border-emerald-500/30 hover:border-emerald-500 shadow-xs hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden cursor-pointer">
                                 <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-600"></div>
@@ -5640,9 +5639,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- SECTION: TESTEMUNHOS                                    -->
-            <!-- ========================================================= -->
+            
+            
+            
             <section id="depoimentos" class="py-20 bg-slate-50 dark:bg-[#071326] border-t border-slate-200 dark:border-white/10 transition-colors"
                 aria-labelledby="testimonials-title">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
@@ -5659,7 +5658,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </p>
                     </div>
 
-                    <!-- Testimonial Cards -->
+                    
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div
                             class="p-8 rounded-3xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
@@ -5746,12 +5745,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- SECTION: AS 4 UNIDADES (SOLUÇÕES INTEGRADAS)              -->
-            <!-- ========================================================= -->
+            
+            
+            
             <section id="solucoes"
                 class="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#060f1e] dark:via-[#071326] dark:to-[#060f1e] border-t border-slate-200/80 dark:border-white/10 relative overflow-hidden transition-colors duration-300">
-                <!-- Background decorative ambient lights -->
+                
                 <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/5 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none">
                 </div>
                 <div
@@ -5778,15 +5777,15 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
-                        <!-- 01: RACHI HUMAN CAPITAL -->
+                        
                         <div onclick="window.location.href='/capital'"
                             role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/capital'"
                             class="group bg-white dark:bg-slate-900/90 rounded-3xl p-7 border border-slate-200/90 dark:border-white/10 hover:border-emerald-400 dark:hover:border-emerald-500 shadow-md dark:shadow-black/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden cursor-pointer">
-                            <!-- Top accent gradient line -->
+                            
                             <div
                                 class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 to-teal-400">
                             </div>
-                            <!-- Watermark 01 -->
+                            
                             <span
                                 class="absolute top-4 right-5 text-4xl font-[900] text-slate-100 dark:text-slate-800/60 group-hover:text-emerald-100 dark:group-hover:text-emerald-950/60 transition-colors pointer-events-none select-none">
                                 01
@@ -5800,12 +5799,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </span>
                                 </div>
 
-                                <!-- Official Brand Logo -->
+                                
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796511254" type="image/webp">
-                                        <img src="/images/areas/rachi-human-capital.png?v=1796511254"
+                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796564705" type="image/webp">
+                                        <img src="/images/areas/rachi-human-capital.png?v=1796564705"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-human-capital.png'"
                                             alt="RACHI Human Capital"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5844,15 +5843,15 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- 02: RACHI ACADEMY -->
+                        
                         <div onclick="window.location.href='/academy'"
                             role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/academy'"
                             class="group bg-white dark:bg-slate-900/90 rounded-3xl p-7 border border-slate-200/90 dark:border-white/10 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-md dark:shadow-black/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden cursor-pointer">
-                            <!-- Top accent gradient line -->
+                            
                             <div
                                 class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-500">
                             </div>
-                            <!-- Watermark 02 -->
+                            
                             <span
                                 class="absolute top-4 right-5 text-4xl font-[900] text-slate-100 dark:text-slate-800/60 group-hover:text-indigo-100 dark:group-hover:text-indigo-950/60 transition-colors pointer-events-none select-none">
                                 02
@@ -5866,12 +5865,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </span>
                                 </div>
 
-                                <!-- Official Brand Logo -->
+                                
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-academy.webp?v=1796511254" type="image/webp">
-                                        <img src="/images/areas/rachi-academy.png?v=1796511254"
+                                        <source srcset="/images/areas/rachi-academy.webp?v=1796564705" type="image/webp">
+                                        <img src="/images/areas/rachi-academy.png?v=1796564705"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-academy.png'"
                                             alt="RACHI Academy"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5911,14 +5910,14 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- 03: RACHI TEC -->
+                        
                         <div onclick="window.location.href='/tec'"
                             role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/tec'"
                             class="group bg-white dark:bg-slate-900/90 rounded-3xl p-7 border border-slate-200/90 dark:border-white/10 hover:border-sky-400 dark:hover:border-sky-500 shadow-md dark:shadow-black/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden cursor-pointer">
-                            <!-- Top accent gradient line -->
+                            
                             <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-500 to-blue-600">
                             </div>
-                            <!-- Watermark 03 -->
+                            
                             <span
                                 class="absolute top-4 right-5 text-4xl font-[900] text-slate-100 dark:text-slate-800/60 group-hover:text-sky-100 dark:group-hover:text-sky-950/60 transition-colors pointer-events-none select-none">
                                 03
@@ -5932,12 +5931,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </span>
                                 </div>
 
-                                <!-- Official Brand Logo -->
+                                
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-tec.webp?v=1796511254" type="image/webp">
-                                        <img src="/images/areas/rachi-tec.png?v=1796511254"
+                                        <source srcset="/images/areas/rachi-tec.webp?v=1796564705" type="image/webp">
+                                        <img src="/images/areas/rachi-tec.png?v=1796564705"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-tec.png'"
                                             alt="RACHI Tec"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5977,15 +5976,15 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </div>
                         </div>
 
-                        <!-- 04: RACHI PRINT -->
+                        
                         <div onclick="window.location.href='/print'"
                             role="link" tabindex="0" onkeydown="if(event.key==='Enter') window.location.href='/print'"
                             class="group bg-white dark:bg-slate-900/90 rounded-3xl p-7 border border-slate-200/90 dark:border-white/10 hover:border-amber-400 dark:hover:border-amber-500 shadow-md dark:shadow-black/50 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden cursor-pointer">
-                            <!-- Top accent gradient line -->
+                            
                             <div
                                 class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-400">
                             </div>
-                            <!-- Watermark 04 -->
+                            
                             <span
                                 class="absolute top-4 right-5 text-4xl font-[900] text-slate-100 dark:text-slate-800/60 group-hover:text-amber-100 dark:group-hover:text-amber-950/60 transition-colors pointer-events-none select-none">
                                 04
@@ -5999,12 +5998,12 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </span>
                                 </div>
 
-                                <!-- Official Brand Logo -->
+                                
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-print.webp?v=1796511254" type="image/webp">
-                                        <img src="/images/areas/rachi-print.png?v=1796511254"
+                                        <source srcset="/images/areas/rachi-print.webp?v=1796564705" type="image/webp">
+                                        <img src="/images/areas/rachi-print.png?v=1796564705"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-print.png'"
                                             alt="RACHI Print"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -6045,7 +6044,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                     </div>
 
-                    <!-- Bottom Quick Assurance Bar -->
+                    
                     <div
                         class="mt-14 p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
                         <div class="flex items-center gap-3">
@@ -6069,9 +6068,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-                                    <!-- ========================================================= -->
-            <!-- SECTION: ÉTICA E COMPLIANCE                              -->
-            <!-- ========================================================= -->
+                                    
+            
+            
             <section id="etica" class="py-20 bg-slate-900 text-white relative overflow-hidden"
                 aria-labelledby="ethics-title">
                 <div class="absolute inset-0 bg-cover bg-center opacity-10"
@@ -6093,9 +6092,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </p>
                     </div>
 
-                    <!-- 4 Pillars of Ethics -->
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <!-- 1 -->
+                        
                         <div
                             class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md hover:border-amber-400 transition">
                             <span class="text-amber-400 text-xs font-black uppercase tracking-widest">Pilar 01</span>
@@ -6105,7 +6104,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 compromissos contratuais.
                             </p>
                         </div>
-                        <!-- 2 -->
+                        
                         <div
                             class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md hover:border-cyan-400 transition">
                             <span class="text-cyan-400 text-xs font-black uppercase tracking-widest">Pilar 02</span>
@@ -6115,7 +6114,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 práticas empresariais.
                             </p>
                         </div>
-                        <!-- 3 -->
+                        
                         <div
                             class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md hover:border-blue-400 transition">
                             <span class="text-blue-400 text-xs font-black uppercase tracking-widest">Pilar 03</span>
@@ -6125,7 +6124,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 informações dos clientes.
                             </p>
                         </div>
-                        <!-- 4 -->
+                        
                         <div
                             class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md hover:border-emerald-400 transition">
                             <span class="text-emerald-400 text-xs font-black uppercase tracking-widest">Pilar 04</span>
@@ -6137,7 +6136,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Canal Oficial de Reclamações e Denúncia -->
+                    
                     <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-slate-800/85 border border-slate-700/80 backdrop-blur-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div class="max-w-2xl">
                             <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-400 mb-2">
@@ -6166,9 +6165,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- SECTION: LOJA (DESTAQUES & MAIS COMPRADOS COM CARROSSEL)   -->
-            <!-- ========================================================= -->
+            
+            
+            
             <section id="loja" class="py-20 bg-white dark:bg-[#071326] border-t border-slate-200 dark:border-white/10 transition-colors duration-300">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
                     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
@@ -6188,7 +6187,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
 
                         <div class="flex flex-wrap items-center gap-3">
-                            <!-- Controlos para passar/deslizar produtos -->
+                            
                             <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-xl border border-slate-200 dark:border-white/10">
                                 <button @click="prevFeaturedProduct()"
                                     class="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-center shadow-sm transition active:scale-95"
@@ -6250,7 +6249,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Slider / Carrossel: Produtos em Destaque & Mais Comprados -->
+                    
                     <div class="relative overflow-hidden" @mouseenter="featuredPaused = true"
                         @mouseleave="featuredPaused = false">
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500">
@@ -6302,7 +6301,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             </template>
                         </div>
 
-                        <!-- Indicadores de Carrossel -->
+                        
                         <div class="flex justify-center items-center gap-2 mt-6">
                             <template x-for="(dot, idx) in (featuredProducts.length - 2)" :key="idx">
                                 <button @click="featuredIndex = idx; $nextTick(() => lucide.createIcons())"
@@ -6316,7 +6315,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             </section>
 
 
-            <!-- IDENTITY MODAL (MISSÃO, VISÃO E VALORES) - DARK LUXURY GLASS REDESIGN -->
+            
             <div id="identity-modal" x-show="identityModalOpen" x-cloak
                 @keydown.escape.window="closeIdentityModal()"
                 @click.self="closeIdentityModal()"
@@ -6336,10 +6335,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     x-transition:leave-end="opacity-0 scale-95 translate-y-4"
                     class="bg-[#050e1f]/95 backdrop-blur-2xl rounded-3xl max-w-4xl w-full p-7 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_50px_rgba(0,163,224,0.14)] border border-sky-500/25 relative overflow-hidden text-white">
 
-                    <!-- Ambient Glow Effect inside Modal -->
+                    
                     <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
-                    <!-- Close Button -->
+                    
                     <button @click="closeIdentityModal()"
                         aria-label="Fechar janela"
                         class="absolute top-5 right-5 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-200 z-10">
@@ -6348,7 +6347,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </svg>
                     </button>
 
-                    <!-- Header -->
+                    
                     <div class="relative z-10">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-[11px] font-extrabold uppercase tracking-widest mb-3">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
@@ -6362,9 +6361,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </p>
                     </div>
 
-                    <!-- 3 Pillars Cards -->
+                    
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10">
-                        <!-- 01 Missão -->
+                        
                         <div class="rounded-2xl p-6 bg-gradient-to-b from-blue-950/40 to-slate-900/80 border border-blue-500/25 hover:border-blue-400/50 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_rgba(0,163,224,0.2)] flex flex-col justify-between relative group overflow-hidden">
                             <div class="absolute -top-12 -right-12 w-24 h-24 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all duration-300"></div>
                             <div>
@@ -6387,7 +6386,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             <div class="w-8 h-0.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(0,163,224,0.8)] mt-5"></div>
                         </div>
 
-                        <!-- 02 Visão -->
+                        
                         <div class="rounded-2xl p-6 bg-gradient-to-b from-amber-950/40 to-slate-900/80 border border-amber-500/25 hover:border-amber-400/50 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_rgba(245,168,0,0.2)] flex flex-col justify-between relative group overflow-hidden">
                             <div class="absolute -top-12 -right-12 w-24 h-24 bg-amber-500/10 rounded-full blur-xl group-hover:bg-amber-500/20 transition-all duration-300"></div>
                             <div>
@@ -6409,7 +6408,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             <div class="w-8 h-0.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,168,0,0.8)] mt-5"></div>
                         </div>
 
-                        <!-- 03 Valores -->
+                        
                         <div class="rounded-2xl p-6 bg-gradient-to-b from-emerald-950/40 to-slate-900/80 border border-emerald-500/25 hover:border-emerald-400/50 transition-all duration-300 hover:-translate-y-1 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_16px_36px_rgba(16,185,129,0.2)] flex flex-col justify-between relative group overflow-hidden">
                             <div class="absolute -top-12 -right-12 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all duration-300"></div>
                             <div>
@@ -6431,7 +6430,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Footer Action Button -->
+                    
                     <div class="mt-8 pt-2 text-center relative z-10">
                         <button @click="closeIdentityModal()"
                             class="px-8 py-3 rounded-full bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-sky-400/50 text-slate-200 hover:text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 shadow-lg hover:shadow-sky-500/20 hover:-translate-y-0.5 inline-flex items-center gap-2">
@@ -6444,7 +6443,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 
 
-        <!-- PRODUCT DETAILS MODAL -->
+        
         <div x-show="productModalOpen" x-cloak
             class="fixed inset-0 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" style="z-index: 2000 !important;">
             <div @click.away="productModalOpen = false"
@@ -6502,7 +6501,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
 
 
-                <!-- FOOTER CORPORATIVO OFICIAL RACHI -->
+                
         <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300 mt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
@@ -6568,9 +6567,9 @@ html:not(.dark) .btn-entrar-nav:hover {
         </footer>
     </div>
 
-    <!-- ============================================================== -->
-    <!-- ALERTA TOAST FLUTUANTE DINÂMICO (SUCESSO, LOGOUT, ERRO, AVISO)  -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="loginToast.show"
          x-cloak
          x-transition:enter="transition ease-out duration-300 transform"
@@ -6589,7 +6588,7 @@ html:not(.dark) .btn-entrar-nav:hover {
              'border-sky-500/50 shadow-sky-500/10': loginToast.type === 'info'
          }">
         <div class="flex items-start gap-3.5">
-            <!-- Ícone Condicional por Tipo de Alerta -->
+            
             <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 border"
                  :class="{
                      'bg-emerald-500/20 text-emerald-400 border-emerald-500/30': loginToast.type === 'success',
@@ -6598,31 +6597,31 @@ html:not(.dark) .btn-entrar-nav:hover {
                      'bg-amber-500/20 text-amber-400 border-amber-500/30': loginToast.type === 'warning',
                      'bg-sky-500/20 text-sky-400 border-sky-500/30': loginToast.type === 'info'
                  }">
-                <!-- Sucesso (Checkmark) -->
+                
                 <template x-if="loginToast.type === 'success'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                     </svg>
                 </template>
-                <!-- Logout / Desconectar -->
+                
                 <template x-if="loginToast.type === 'logout'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                     </svg>
                 </template>
-                <!-- Erro (Cross / Alert) -->
+                
                 <template x-if="loginToast.type === 'error'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
                 </template>
-                <!-- Aviso (Triangle) -->
+                
                 <template x-if="loginToast.type === 'warning'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                     </svg>
                 </template>
-                <!-- Info (Info circle) -->
+                
                 <template x-if="loginToast.type === 'info'">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -6630,7 +6629,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </template>
             </div>
 
-            <!-- Conteúdo do Alerta -->
+            
             <div class="flex-1 min-w-0">
                 <div class="font-bold text-sm text-white flex items-center gap-2">
                     <span x-text="loginToast.title"></span>
@@ -6647,7 +6646,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 <p class="text-xs text-slate-300 mt-0.5 leading-relaxed break-words" x-text="loginToast.message"></p>
             </div>
 
-            <!-- Botão Fechar -->
+            
             <button @click="closeLoginToast()"
                     class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition leading-none">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -6656,7 +6655,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             </button>
         </div>
 
-        <!-- Barra de Progresso com Contagem Decrescente Automática -->
+        
         <div class="w-full bg-white/10 h-1 rounded-full mt-3 overflow-hidden">
             <div :key="loginToast.progressKey"
                  class="toast-progress-bar h-full w-full"
@@ -6671,9 +6670,9 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- ============================================================== -->
-    <!-- MODAL: ENTRAR E CRIAR CONTA UNIFICADO (LIGHT & DARK MODE)      -->
-    <!-- ============================================================== -->
+    
+    
+    
     <div x-show="loginModal"
         class="fixed inset-0 bg-slate-950/75 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto transition-all duration-300 no-scrollbar scrollbar-none"
         style="z-index: 2000 !important;"
@@ -6682,18 +6681,18 @@ html:not(.dark) .btn-entrar-nav:hover {
         @click.self="loginModal = false">
         <div :class="authTab === 'register' ? 'max-w-xl max-h-[88vh] overflow-y-auto my-auto no-scrollbar scrollbar-none' : 'max-w-md my-auto overflow-hidden'"
              class="bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-[#071326] border border-slate-200 dark:border-slate-700/80 rounded-3xl w-full p-5 sm:p-6 shadow-2xl text-slate-800 dark:text-white relative transition-all duration-300">
-            <!-- Glow background effect -->
+            
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 dark:bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-600/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- Header: Logo & Botão Fechar -->
+            
             <div class="flex justify-between items-center mb-4 relative z-10">
                 <div class="flex items-center">
-                    <!-- Dark Logo para Modo Claro -->
+                    
                     <img src="/images/logo-rachi-dark.png" 
                          onerror="this.onerror=null; this.src='/images/logo-rachi.png'"
                          alt="RACHI" class="h-8 object-contain dark:hidden">
-                    <!-- Light Logo para Modo Escuro -->
+                    
                     <img src="/images/logo-rachi-light.png" 
                          onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'"
                          alt="RACHI" class="h-8 object-contain hidden dark:block">
@@ -6705,7 +6704,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </button>
             </div>
 
-            <!-- Título e Descrição Dinâmicos -->
+            
             <div class="relative z-10 mb-4">
                 <template x-if="authTab === 'login'">
                     <div>
@@ -6729,7 +6728,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </template>
             </div>
 
-            <!-- Alerta de Erro Unificado (Com desaparecimento automático e transição suave) -->
+            
             <div x-show="authError" x-cloak
                 x-transition:enter="transition ease-out duration-300 transform"
                 x-transition:enter-start="opacity-0 -translate-y-2 scale-95"
@@ -6749,9 +6748,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </button>
             </div>
 
-            <!-- ABA 1: FORMULÁRIO DE LOGIN -->
+            
             <form x-show="authTab === 'login'" @submit.prevent="submitUnifiedLogin()" class="space-y-4 relative z-10">
-                <!-- Campo E-mail -->
+                
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
                         E-mail
@@ -6771,7 +6770,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <p x-show="authErrors.email" x-text="authErrors.email" class="text-[11px] text-rose-500 font-semibold mt-1" x-cloak></p>
                 </div>
 
-                <!-- Campo Palavra-passe -->
+                
                 <div>
                     <div class="flex justify-between items-center mb-1.5">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
@@ -6797,7 +6796,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <p x-show="authErrors.password" x-text="authErrors.password" class="text-[11px] text-rose-500 font-semibold mt-1" x-cloak></p>
                 </div>
 
-                <!-- Botão de Ação: Login -->
+                
                 <button type="submit"
                         :disabled="authLoading"
                         class="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0050f0] via-[#0284c7] to-[#00a3e0] hover:from-[#0040d0] hover:to-[#0274b5] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 transform active:scale-[0.99] cursor-pointer">
@@ -6820,7 +6819,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </template>
                 </button>
 
-                <!-- Footer Link -->
+                
                 <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
                     Ainda não tem conta?
                     <button type="button" @click="authTab = 'register'; authError = ''"
@@ -6830,9 +6829,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </p>
             </form>
 
-            <!-- ABA 2: FORMULÁRIO DE CRIAR CONTA -->
+            
             <form x-show="authTab === 'register'" @submit.prevent="submitRegister()" class="space-y-3 relative z-10">
-                <!-- Tipo de cliente -->
+                
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                         Tipo de cliente
@@ -6853,7 +6852,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Nome Completo / Nome da Empresa & NIF (opcional) -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
@@ -6874,7 +6873,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- E-mail -->
+                
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
                         E-mail
@@ -6884,7 +6883,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                            class="w-full bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 focus:border-[#0050f0] dark:focus:border-amber-400 focus:ring-1 focus:ring-[#0050f0] dark:focus:ring-amber-400 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 transition outline-none">
                 </div>
 
-                <!-- Telefone (opcional) & WhatsApp (opcional) -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
@@ -6905,7 +6904,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
 
 
-                <!-- Morada (opcional) -->
+                
                 <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/60 space-y-2">
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
@@ -6916,7 +6915,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </p>
                     </div>
 
-                    <!-- Província e Município -->
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-0.5">
@@ -6955,7 +6954,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- Distrito / Bairro e Rua -->
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-0.5">
@@ -6975,7 +6974,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- N.º e Referência -->
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
                             <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-0.5">
@@ -6996,7 +6995,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Palavra-passe & Confirmação -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
@@ -7016,13 +7015,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- Termos e Privacidade (Lei 22/11 de Angola) -->
+                
                 <label class="flex items-start gap-2 text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer pt-1">
                     <input type="checkbox" x-model="registerForm.terms_accepted" required class="mt-0.5 accent-[#0050f0]">
                     <span>Concordo com os <a href="/termos" target="_blank" class="text-blue-600 dark:text-amber-400 underline font-semibold">Termos de Uso</a> e a <a href="/privacidade" target="_blank" class="text-blue-600 dark:text-amber-400 underline font-semibold">Política de Privacidade</a> (Lei n.º 22/11 de Angola).</span>
                 </label>
 
-                <!-- Botão de Ação: Criar Conta -->
+                
                 <button type="submit"
                         :disabled="authLoading"
                         class="w-full mt-3 py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-700 hover:to-cyan-700 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 transform active:scale-[0.99] cursor-pointer">
@@ -7045,7 +7044,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </template>
                 </button>
 
-                <!-- Footer Link -->
+                
                 <p class="text-center text-xs text-slate-500 dark:text-slate-400 dark:text-slate-400 pt-1">
                     Já tem uma conta registada?
                     <button type="button" @click="authTab = 'login'; authError = ''"
@@ -7057,17 +7056,17 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- MODAL INFORMATIVO: MATRÍCULA NECESSÁRIA NA ACADEMY (RESPONDE A DARK MODE E MODO CLARO) -->
+    
     <div x-show="matriculaModalOpen" 
          class="fixed inset-0 bg-slate-950/75 dark:bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto transition-all duration-300" style="z-index: 2000 !important;" 
          x-cloak 
          @click.self="matriculaModalOpen = false">
         <div class="bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-[#071326] border border-slate-200 dark:border-slate-700/80 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-slate-800 dark:text-white relative overflow-hidden transition-all duration-300">
-            <!-- Glow background effect -->
+            
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/10 dark:bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-600/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- Botão Fechar -->
+            
             <div class="flex justify-end mb-1 relative z-10">
                 <button @click="matriculaModalOpen = false" 
                         class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:bg-slate-800/80 dark:hover:bg-slate-700 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition text-xl font-bold cursor-pointer"
@@ -7076,7 +7075,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </button>
             </div>
 
-            <!-- Ícone -->
+            
             <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/20 dark:text-amber-400 dark:border-amber-500/30 flex items-center justify-center mx-auto mb-4 relative z-10 shadow-sm">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -7107,7 +7106,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- CART SLIDE-OVER -->
+    
     <div x-show="cartDrawer" class="fixed inset-0 overflow-hidden" style="z-index: 10000002 !important;" x-cloak>
         <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" @click="cartDrawer = false"></div>
         <div class="absolute inset-y-0 right-0 max-w-md w-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-2xl flex flex-col z-20">
@@ -7143,7 +7142,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span class="text-amber-600 dark:text-amber-400 font-black" x-text="cartTotal.toLocaleString('pt-AO') + ' AOA'"></span>
                 </div>
 
-                <!-- Formulário de Identificação do Cliente para Factura Proforma (quando não autenticado) -->
+                
                 <template x-if="!currentUser && cartCheckoutStep === 'identity'">
                     <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-700 text-xs">
                         <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300 text-[11px] leading-relaxed">
@@ -7207,7 +7206,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 
     
-    <!-- Script Implementation -->
+    
     <script>
         function rachiApp() {
             return {
@@ -8204,12 +8203,12 @@ html:not(.dark) .btn-entrar-nav:hover {
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -8756,9 +8755,9 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
-    <!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+    
     <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

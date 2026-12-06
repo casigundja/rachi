@@ -10,20 +10,20 @@
     <title>RACHI Tec — Digitalização, Sistemas de Gestão, Websites &amp; Transformação Digital</title>
     <meta name="description" content="RACHI Tec — Digitalização, sistemas de gestão, websites, transformação digital e suporte técnico especializado em Angola.">
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -499,13 +499,13 @@
 </head>
 <body x-data="{ mobileMenuOpen: false, tecModalOpen: false, tecService: 'Consultoria e Transformação Digital', tecNome: '', tecEmail: '', tecTelefone: '', tecEmpresa: '', tecDetalhes: '', tecSubmitting: false, tecProtocol: '', tecError: '' }">
 
-    <!-- ============================================================ -->
-    <!-- DUAL THEME HEADER (Dark top -> Light scrolled)               -->
-    <!-- ============================================================ -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial -->
+            
             <div class="header-col-logo flex-1 flex items-center gap-2 sm:gap-4 justify-start min-w-0 z-10">
                 <a href="/" class="flex items-center gap-2.5 sm:gap-3 group text-decoration-none select-none" title="Ir para a página inicial (Portal RACHI)">
                     <picture class="flex items-center shrink-0">
@@ -518,14 +518,14 @@
                 </a>
             </div>
 
-            <!-- Main Navigation -->
+            
             <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
             <nav class="flex items-center main-nav-capsule flex-shrink-0">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
                 
-                <!-- Soluções Dropdown -->
+                
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false" >
                     <button @click.stop="openSol = !openSol" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
                         <span>Soluções</span>
@@ -603,12 +603,12 @@
             </nav>
             </div>
 
-            <!-- Header Actions: Preferências & Acesso -->
+            
             <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
-                <!-- ============================================================================== -->
-<!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
-<!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
-<!-- ============================================================================== -->
+                
+
+
+
 <script>
     if (!window.rachiFloatingDock) {
         window.rachiFloatingDock = function() {
@@ -945,7 +945,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 <div class="rachi-dock-header flex items-center gap-1.5 sm:gap-2 notranslate" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
 
-    <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH) -->
+    
     <div class="relative">
         <button type="button"
                 id="rachi-lang-header-btn"
@@ -976,7 +976,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 <span class="text-[10px] font-black uppercase tracking-widest text-[#00a3e0]">Idioma / Language / 语言</span>
             </div>
             <div class="rachi-lang-menu-list">
-                <!-- Português -->
+                
                 <button type="button" @click="changeLang('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
                     <span class="rachi-lang-flag">🇦🇴</span>
                     <div class="rachi-lang-text">
@@ -986,7 +986,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'pt'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- English -->
+                
                 <button type="button" @click="changeLang('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
                     <span class="rachi-lang-flag">🇬🇧</span>
                     <div class="rachi-lang-text">
@@ -996,7 +996,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'en'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- Mandarim (中文) -->
+                
                 <button type="button" @click="changeLang('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
                     <span class="rachi-lang-flag">🇨🇳</span>
                     <div class="rachi-lang-text">
@@ -1009,7 +1009,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- 2. BOTÃO CIRCULAR DE TEMA (CLARO / ESCURO) COM EFEITO TOGGLE -->
+    
     <button type="button"
         id="rachi-theme-header-btn"
         onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}else{var d=document.documentElement.classList.toggle('dark');localStorage.setItem('rachi_theme',d?'dark':'light');window.dispatchEvent(new CustomEvent('rachi-theme-changed',{detail:{dark:d}}));}"
@@ -1017,7 +1017,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
+        
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -1025,7 +1025,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
+        
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
@@ -1046,7 +1046,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span>Solicitar Proposta</span>
                 </button>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl hover:text-[#00a3e0] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -1055,9 +1055,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown (Floating Overlay) -->
+        
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown absolute top-full left-3 right-3 mt-2 lg:hidden bg-white/98 dark:bg-[#071326]/98 text-slate-800 dark:text-white backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl transition-colors z-50">
-            <!-- Top Bar de Preferências Mobile: Idioma & Tema -->
+            
             <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
                 <div class="flex items-center gap-2">
@@ -1110,7 +1110,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </header>
 
-        <!-- Header Scroll Script -->
+        
     <script>
         (function() {
             function updateHeaderScroll() {
@@ -1128,15 +1128,15 @@ html:not(.dark) .btn-entrar-nav:hover {
         })();
     </script>
 
-    <!-- ============================================================ -->
-    <!-- MAIN CONTENT                                                 -->
-    <!-- ============================================================ -->
+    
+    
+    
     <main class="flex-1" style="padding-top: 75px;">
         
-        <!-- ======================================================== -->
-        <!-- 1. HERO BANNER: RACHI TEC — TECNOLOGIA PARA CRESCER     -->
-        <!-- ======================================================== -->
-        <!-- Breadcrumbs Navigation Bar (Theme Adaptive) -->
+        
+        
+        
+        
         <div class="breadcrumb-nav-bar py-3 px-4 sm:px-6 lg:px-8">
             <div class="max-w-7xl mx-auto flex items-center justify-between">
                 <nav class="flex items-center gap-2 text-xs font-medium">
@@ -1149,24 +1149,24 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- 1. HERO BANNER: RACHI TEC — TECNOLOGIA PARA CRESCER     -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section id="tec-hero-banner" class="relative w-full bg-[#eef2f6] dark:bg-[#030d1c] overflow-hidden select-none transition-colors duration-300">
-            <!-- 2048 x 710 Aspect Ratio Container -->
+            
             <div class="hero-carousel-container w-full" style="aspect-ratio: 2048 / 710;">
                 
-                <!-- Dark Mode Artwork (Default & Dark) -->
+                
                 <img src="/images/tec-hero-banner@2x.png"
                      alt="TECNOLOGIA PARA CRESCER — AS MELHORES SOLUÇÕES PASSAM PELA RACHI TEC"
                      class="w-full h-full object-cover hidden dark:block select-none pointer-events-none">
                 
-                <!-- Light Mode Artwork -->
+                
                 <img src="/images/tec-hero-banner-light@2x.png"
                      alt="TECNOLOGIA PARA CRESCER — AS MELHORES SOLUÇÕES PASSAM PELA RACHI TEC"
                      class="w-full h-full object-cover block dark:hidden select-none pointer-events-none">
 
-                <!-- Hotspot Desktop: VER LOJA RACHI TEC -->
+                
                 <a href="/loja"
                    class="hidden sm:block absolute z-20 group rounded-2xl transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer"
                    style="left: 7.76%; top: 82.39%; width: 15.23%; height: 8.17%; outline: none !important; border: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent;"
@@ -1175,7 +1175,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span class="absolute inset-0 rounded-2xl transition-all duration-300 tec-hotspot-pulse group-hover:shadow-[0_0_35px_rgba(212,238,48,0.9)] pointer-events-none"></span>
                 </a>
 
-                <!-- Link Touch Overlay no Mobile (Toda a área do banner ativa a loja) -->
+                
                 <a href="/loja"
                    class="sm:hidden absolute inset-0 z-10 cursor-pointer"
                    title="Explorar Loja RACHI Tec"
@@ -1183,7 +1183,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </a>
             </div>
 
-            <!-- Faixa CTA Mobile Direta da Loja -->
+            
             <div class="sm:hidden bg-slate-100 dark:bg-[#071326] border-b border-slate-200 dark:border-white/10 px-4 py-2.5 flex items-center justify-between text-xs">
                 <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5 font-medium">
                     <span class="text-[#d4ee30]">⚡</span>
@@ -1196,14 +1196,14 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 4 FEATURE CARDS: Suporte, Instalação, Entrega, Garantia -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="feature-cards-strip w-full shadow-xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x feature-card-divider">
                     
-                    <!-- 1. Suporte Técnico -->
+                    
                     <div class="flex items-center gap-4 px-4 sm:px-6 py-3.5 sm:py-2 group">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105"
                              style="background-color: #d97706;">
@@ -1222,7 +1222,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 2. Instalação Incluída -->
+                    
                     <div class="flex items-center gap-4 px-4 sm:px-6 py-3.5 sm:py-2 group">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105"
                              style="background-color: #00a3e0;">
@@ -1249,7 +1249,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 3. Entrega em Luanda -->
+                    
                     <div class="flex items-center gap-4 px-4 sm:px-6 py-3.5 sm:py-2 group">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105"
                              style="background-color: #d90466;">
@@ -1270,7 +1270,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                     </div>
 
-                    <!-- 4. Garantia RACHI -->
+                    
                     <div class="flex items-center gap-4 px-4 sm:px-6 py-3.5 sm:py-2 group">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105"
                              style="background-color: #16a34a;">
@@ -1293,9 +1293,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 2. OS NOSSOS SERVIÇOS (As 5 Soluções Especializadas)    -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section id="servicos-tec" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16 tec-reveal">
@@ -1312,14 +1312,14 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </p>
             </div>
 
-            <!-- Grade de Serviços (5 Serviços Oficiais com Imagens e Personagens RACHI) -->
-            <!-- Linha 1: 3 Serviços -->
+            
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
 
-                <!-- SERVIÇO 1: Consultoria em transformação digital -->
+                
                 <a href="/tec/servicos/consultoria-transformacao-digital" class="service-card card-accent-sky group text-decoration-none tec-reveal delay-100">
                     <div>
-                        <!-- Imagem Oficial do Serviço com Logótipo RACHI no Fundo -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-consultoria-transformacao-digital.jpg" alt="Consultoria em transformação digital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1336,7 +1336,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Apoio estratégico para modernizar a empresa com tecnologia, processos e cultura digital.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-sky">✓</span>
@@ -1369,10 +1369,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 2: Criação de websites -->
+                
                 <a href="/tec/servicos/criacao-websites" class="service-card card-accent-indigo group text-decoration-none tec-reveal delay-200">
                     <div>
-                        <!-- Imagem Oficial do Serviço com Logótipo RACHI no Fundo -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-criacao-websites.jpg" alt="Criação de websites" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1389,7 +1389,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Desenvolvimento de websites institucionais, páginas comerciais e lojas online responsivas.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-indigo">✓</span>
@@ -1422,10 +1422,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 3: Digitalização de processos empresariais -->
+                
                 <a href="/tec/servicos/digitalizacao-processos" class="service-card card-accent-amber group text-decoration-none tec-reveal delay-300">
                     <div>
-                        <!-- Imagem Oficial do Serviço com Logótipo RACHI no Fundo -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-digitalizacao-processos.jpg" alt="Digitalização de processos empresariais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1442,7 +1442,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Mapeamos e digitalizamos processos internos para reduzir papel, erros e tempos de operação.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-amber">✓</span>
@@ -1477,13 +1477,13 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             </div>
 
-            <!-- Linha 2: 2 Serviços Centralizados e Harmonizados -->
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-8 items-stretch">
 
-                <!-- SERVIÇO 4: Implementação de sistemas de gestão -->
+                
                 <a href="/tec/servicos/implementacao-sistemas-gestao" class="service-card card-accent-emerald group text-decoration-none tec-reveal delay-150">
                     <div>
-                        <!-- Imagem Oficial do Serviço com Logótipo RACHI no Fundo -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-implementacao-sistemas-gestao.jpg" alt="Implementação de sistemas de gestão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1500,7 +1500,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Implementação e configuração de sistemas de gestão adaptados à realidade da sua empresa.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-emerald">✓</span>
@@ -1533,10 +1533,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 5: Suporte técnico especializado -->
+                
                 <a href="/tec/servicos/suporte-tecnico-especializado" class="service-card card-accent-cyan group text-decoration-none tec-reveal delay-250">
                     <div>
-                        <!-- Imagem Oficial do Serviço com Logótipo RACHI no Fundo -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-suporte-tecnico-especializado.jpg" alt="Suporte técnico especializado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1553,7 +1553,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Assistência técnica contínua a sistemas, equipamentos e utilizadores para manter a operação estável.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-cyan">✓</span>
@@ -1590,9 +1590,9 @@ html:not(.dark) .btn-entrar-nav:hover {
 
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 3. CTA SECTION (Contacto & Proposta)                     -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 tec-reveal delay-100">
             <div class="relative rounded-3xl p-6 sm:p-14 bg-gradient-to-br from-[#071326] via-[#0d1f3d] to-[#071326] border border-sky-500/30 overflow-hidden shadow-2xl text-center text-white">
                 <div class="hidden md:block absolute -top-20 -right-20 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1624,14 +1624,14 @@ html:not(.dark) .btn-entrar-nav:hover {
 
     </main>
 
-    <!-- ============================================================ -->
-    <!-- FOOTER                                                       -->
-    <!-- ============================================================ -->
+    
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Tec -->
+                    
                     <a href="/" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-tec.webp" type="image/webp">
@@ -1713,7 +1713,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             }
         });
     </script>
-    <!-- MODAL INTERATIVO DE PROPOSTA RACHI TEC -->
+    
     <div x-show="tecModalOpen" x-cloak
         class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
         x-transition:enter="transition ease-out duration-300"
@@ -2298,12 +2298,12 @@ html:not(.dark) .btn-entrar-nav:hover {
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2850,7 +2850,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

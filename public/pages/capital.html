@@ -10,20 +10,20 @@
     <title>RACHI Human Capital — Serviços Empresariais, Recursos Humanos &amp; Contabilidade</title>
     <meta name="description" content="RACHI Human Capital — Serviços empresariais, recursos humanos, contabilidade e regularização documental em Angola.">
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
     
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -391,13 +391,13 @@
 </head>
 <body x-data="{ mobileMenuOpen: false }">
 
-    <!-- ============================================================ -->
-    <!-- DUAL THEME HEADER                                            -->
-    <!-- ============================================================ -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial -->
+            
             <div class="header-col-logo flex-1 flex items-center gap-2 sm:gap-4 justify-start min-w-0 z-10">
                 <a href="/" class="flex items-center gap-2.5 sm:gap-3 group text-decoration-none select-none" title="Ir para a página inicial (Portal RACHI)">
                     <picture class="flex items-center shrink-0">
@@ -410,14 +410,14 @@
                 </a>
             </div>
 
-            <!-- Main Navigation -->
+            
             <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
             <nav class="flex items-center main-nav-capsule flex-shrink-0">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
                 
-                <!-- Soluções Dropdown -->
+                
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false" >
                     <button @click.stop="openSol = !openSol" class="nav-link flex items-center gap-1.5 focus:outline-none active cursor-pointer">
                         <span>Soluções</span>
@@ -495,12 +495,12 @@
             </nav>
             </div>
 
-            <!-- Header Actions: Preferências & Acesso -->
+            
             <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
-                <!-- ============================================================================== -->
-<!-- RACHI HEADER PREFERENCES: IDIOMA (🌐 PT ▾) & TEMA CIRCULAR (☼ / ☾)             -->
-<!-- Padrão Apple, Stripe, Linear, Vercel — 100% Nativo no Cabeçalho              -->
-<!-- ============================================================================== -->
+                
+
+
+
 <script>
     if (!window.rachiFloatingDock) {
         window.rachiFloatingDock = function() {
@@ -837,7 +837,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
 <div class="rachi-dock-header flex items-center gap-1.5 sm:gap-2 notranslate" x-data="rachiFloatingDock()" @click.outside="langMenuOpen = false">
 
-    <!-- 1. POPUP DE SELEÇÃO DE IDIOMA (PT / EN / ZH) -->
+    
     <div class="relative">
         <button type="button"
                 id="rachi-lang-header-btn"
@@ -868,7 +868,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 <span class="text-[10px] font-black uppercase tracking-widest text-[#00a3e0]">Idioma / Language / 语言</span>
             </div>
             <div class="rachi-lang-menu-list">
-                <!-- Português -->
+                
                 <button type="button" @click="changeLang('pt')" class="rachi-lang-item" :class="currentLang === 'pt' ? 'active' : ''" data-lang-option="pt">
                     <span class="rachi-lang-flag">🇦🇴</span>
                     <div class="rachi-lang-text">
@@ -878,7 +878,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'pt'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- English -->
+                
                 <button type="button" @click="changeLang('en')" class="rachi-lang-item" :class="currentLang === 'en' ? 'active' : ''" data-lang-option="en">
                     <span class="rachi-lang-flag">🇬🇧</span>
                     <div class="rachi-lang-text">
@@ -888,7 +888,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span x-show="currentLang === 'en'" class="rachi-lang-check">✓</span>
                 </button>
 
-                <!-- Mandarim (中文) -->
+                
                 <button type="button" @click="changeLang('zh-CN')" class="rachi-lang-item" :class="currentLang === 'zh-CN' ? 'active' : ''" data-lang-option="zh-CN">
                     <span class="rachi-lang-flag">🇨🇳</span>
                     <div class="rachi-lang-text">
@@ -901,7 +901,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </div>
 
-    <!-- 2. BOTÃO CIRCULAR DE TEMA (CLARO / ESCURO) COM EFEITO TOGGLE -->
+    
     <button type="button"
         id="rachi-theme-header-btn"
         onclick="if(typeof toggleRachiTheme==='function'){toggleRachiTheme()}else if(typeof window.toggleRachiTheme==='function'){window.toggleRachiTheme()}else{var d=document.documentElement.classList.toggle('dark');localStorage.setItem('rachi_theme',d?'dark':'light');window.dispatchEvent(new CustomEvent('rachi-theme-changed',{detail:{dark:d}}));}"
@@ -909,7 +909,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         aria-label="Alternar entre Modo Claro e Modo Escuro"
         title="Alternar entre Modo Claro e Modo Escuro">
         
-        <!-- MODO CLARO ATIVO -> Exibe Lua (Moon) -->
+        
         <span class="fab-light-content">
             <svg class="w-4 h-4 text-slate-700 group-hover:text-[#0050f0] transition-transform duration-300 group-hover:-rotate-12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -917,7 +917,7 @@ html:not(.dark) .btn-entrar-nav:hover {
             <span class="fab-label sr-only">Modo Escuro</span>
         </span>
 
-        <!-- MODO ESCURO ATIVO -> Exibe Sol (Sun) -->
+        
         <span class="fab-dark-content">
             <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-300 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
@@ -937,7 +937,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     <span>Solicitar Consultoria</span>
                 </a>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#10b981] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -946,9 +946,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown (Floating Overlay) -->
+        
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown absolute top-full left-3 right-3 mt-2 lg:hidden bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl z-50">
-            <!-- Top Bar de Preferências Mobile: Idioma & Tema -->
+            
             <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10 notranslate">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preferências</span>
                 <div class="flex items-center gap-2">
@@ -1001,7 +1001,7 @@ html:not(.dark) .btn-entrar-nav:hover {
         </div>
     </header>
 
-    <!-- Header Scroll Script -->
+    
     <script>
         (function() {
             function updateHeaderScroll() {
@@ -1019,22 +1019,22 @@ html:not(.dark) .btn-entrar-nav:hover {
         })();
     </script>
 
-    <!-- ============================================================ -->
-    <!-- MAIN CONTENT                                                 -->
-    <!-- ============================================================ -->
+    
+    
+    
     <main class="flex-1" style="padding-top: 75px;">
         
-        <!-- ======================================================== -->
-        <!-- 1. HERO BANNER: RACHI Human Capital                      -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="bg-gradient-to-b from-slate-50 via-white to-slate-50/80 dark:from-[#071326] dark:via-[#0c182c] dark:to-[#071326] text-slate-900 dark:text-white pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
-            <!-- Ambient Glow Gradients (Desktop only to prevent Safari WebKit black tile artifact on mobile) -->
+            
             <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(16,185,129,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(16,185,129,0.22),transparent_70%)] pointer-events-none"></div>
             <div class="hidden md:block absolute top-1/3 -right-20 w-96 h-96 bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto relative z-10">
                 
-                <!-- Breadcrumbs -->
+                
                 <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6 font-medium">
                     <a href="/" class="hover:text-slate-900 dark:hover:text-white transition cursor-pointer">Início</a>
                     <span>/</span>
@@ -1044,23 +1044,23 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </nav>
 
                 <div class="max-w-4xl">
-                    <!-- Pill Tag -->
+                    
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/25 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
                         <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
                         Pessoas, Gestão &amp; Apoio Empresarial
                     </div>
 
-                    <!-- Main H1 -->
+                    
                     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
                         RACHI Human Capital
                     </h1>
 
-                    <!-- Main Subtitle requested by user -->
+                    
                     <p class="text-lg sm:text-2xl text-slate-600 dark:text-slate-200 mt-4 leading-relaxed font-normal">
                         Serviços empresariais, recursos humanos, contabilidade e regularização documental.
                     </p>
 
-                    <!-- CTAs -->
+                    
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                         <a href="#solicitar-cotacao" class="btn-cta-emerald text-sm px-6 py-3.5 shadow-lg shadow-emerald-500/20">
                             <i data-lucide="message-square" class="w-4 h-4"></i>
@@ -1073,7 +1073,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
 
-                <!-- 3 Pilares Oficiais: Segurança Garantida, Processo Rápido, Suporte Especializado -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
                     <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 shadow-xs hover:shadow-md transition-shadow">
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -1109,9 +1109,9 @@ html:not(.dark) .btn-entrar-nav:hover {
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 2. OS NOSSOS SERVIÇOS (As 6 Soluções Oficiais)          -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section id="servicos-capital" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -1127,7 +1127,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     Soluções completas e especializadas para apoiar todas as etapas da sua empresa. Selecione qualquer serviço para consultar a página com informações completas, preços e meios de solicitação.
                 </p>
 
-                <!-- Capsule de Garantias Oficiais -->
+                
                 <div class="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs mt-6">
                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-xs font-bold">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
@@ -1144,13 +1144,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
             </div>
 
-            <!-- Grade de 6 Serviços Oficiais Interativos -->
+            
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                <!-- SERVIÇO 1: Cedência temporária de trabalhadores -->
+                
                 <a href="/capital/servicos/cedencia-temporaria" class="service-card card-accent-emerald group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-cedencia-temporaria.jpg" alt="Cedência temporária de trabalhadores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1167,7 +1167,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Disponibilização de trabalhadores qualificados com gestão salarial, fiscal e jurídica assegurada.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-emerald">✓</span>
@@ -1200,10 +1200,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 2: Constituição e legalização de empresas -->
+                
                 <a href="/capital/servicos/constituicao-legalizacao-empresas" class="service-card card-accent-blue group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-constituicao-empresas.jpg" alt="Constituição e legalização de empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1220,7 +1220,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Apoio completo na abertura de sociedades comerciais, registo no GUE e enquadramento fiscal na AGT.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-blue">✓</span>
@@ -1253,10 +1253,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 3: Consultoria em recursos humanos -->
+                
                 <a href="/capital/servicos/consultoria-recursos-humanos" class="service-card card-accent-purple group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-consultoria-rh.jpg" alt="Consultoria em recursos humanos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1273,7 +1273,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Diagnóstico organizacional, planos de carreira (PCR), políticas internas e avaliação de desempenho.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-purple">✓</span>
@@ -1306,10 +1306,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 4: Organização de contabilidade -->
+                
                 <a href="/capital/servicos/organizacao-contabilidade" class="service-card card-accent-amber group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-organizacao-contabilidade.jpg" alt="Organização de contabilidade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1326,7 +1326,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Contabilidade geral e analítica, apuramento mensal de impostos e fecho anual de contas.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-amber">✓</span>
@@ -1359,10 +1359,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 5: Registo no INSS -->
+                
                 <a href="/capital/servicos/registo-inss" class="service-card card-accent-sky group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-registo-inss.jpg" alt="Registo no INSS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1379,7 +1379,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Inscrição de empresas e trabalhadores, submissão de declarações e emissão de guias de pagamento.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-sky">✓</span>
@@ -1412,10 +1412,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </a>
 
-                <!-- SERVIÇO 6: Regularização documental empresarial -->
+                
                 <a href="/capital/servicos/regularizacao-documental" class="service-card card-accent-teal group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
+                        
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="/images/services/service-regularizacao-documental.jpg" alt="Regularização documental empresarial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
@@ -1432,7 +1432,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             Auditoria de licenças, emissão/renovação de Alvará Comercial pelo SILAC e organização documental.
                         </p>
 
-                        <!-- 3 Bullets Oficiais -->
+                        
                         <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
                             <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
                                 <span class="card-bullet bullet-teal">✓</span>
@@ -1469,9 +1469,9 @@ html:not(.dark) .btn-entrar-nav:hover {
 
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 3. CTA SECTION (Contacto & Proposta)                     -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
             <div class="relative rounded-3xl p-10 sm:p-14 bg-gradient-to-br from-[#071326] via-[#0d2238] to-[#071326] border border-emerald-500/30 overflow-hidden shadow-2xl text-center text-white">
                 <div class="hidden md:block absolute -top-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1538,14 +1538,14 @@ html:not(.dark) .btn-entrar-nav:hover {
 </section>
     </main>
 
-    <!-- ============================================================ -->
-    <!-- FOOTER                                                       -->
-    <!-- ============================================================ -->
+    
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-28 sm:pb-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Human Capital -->
+                    
                     <a href="/" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-human-capital.webp" type="image/webp">
@@ -2078,12 +2078,12 @@ html:not(.dark) .btn-entrar-nav:hover {
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2630,7 +2630,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>

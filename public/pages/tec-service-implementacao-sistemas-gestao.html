@@ -10,19 +10,19 @@
     <title>Implementação de sistemas de gestão — RACHI Tec (Sistemas & TI)</title>
     <meta name="description" content="Implementação e configuração de sistemas de gestão adaptados à realidade da sua empresa.">
 
-    <!-- Google Fonts: Inter & Outfit -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    
     <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
-    <!-- Alpine.js -->
+    
     <script defer src="/libs/alpine.js"></script>
-    <!-- Lucide Icons -->
+    
     <script src="/libs/lucide.js"></script>
 
-    <!-- Script de Inicialização Imediata do Tema (Anti-Flash Dark Mode) -->
+    
     <script>
         (function() {
             var theme = localStorage.getItem('rachi_theme');
@@ -367,13 +367,13 @@
 </head>
 <body x-data="rachiServicePage()" class="antialiased">
 
-    <!-- ============================================================ -->
-    <!-- DUAL THEME HEADER (Dark top -> Light scrolled)               -->
-    <!-- ============================================================ -->
+    
+    
+    
     <header id="main-site-header" class="site-header px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
         <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
             
-            <!-- Logo Oficial & Voltar para Unidade -->
+            
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                 <a href="/tec" class="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 hover:text-[#00a3e0] dark:hover:text-[#00a3e0] transition-colors group" title="Voltar para RACHI Tec">
                     <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
@@ -391,13 +391,13 @@
                 </a>
             </div>
 
-            <!-- Main Navigation -->
+            
             <nav class="hidden lg:flex items-center main-nav-capsule">
                 <a href="/" class="nav-link cursor-pointer">
                     <span>Home</span>
                 </a>
                 
-                <!-- Soluções Dropdown -->
+                
                 <div class="relative" x-data="{ openSol: false }" @click.outside="openSol = false" @keydown.escape.window="openSol = false" >
                     <button @click="openSol = !openSol" class="nav-link flex items-center gap-1.5 focus:outline-none active">
                         <span>Soluções</span>
@@ -474,7 +474,7 @@
                 </a>
             </nav>
 
-            <!-- Header Actions -->
+            
             <div class="flex items-center gap-2.5 sm:gap-3">
                 
 
@@ -483,7 +483,7 @@
                     <span>Aderir Agora</span>
                 </a>
 
-                <!-- Mobile Menu Button -->
+                
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#00a3e0] focus:outline-none" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -492,7 +492,7 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
+        
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden absolute top-full left-3 right-3 mt-2 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl z-50">
             <a href="/" class="block font-medium py-1.5 text-slate-700 dark:text-white hover:text-[#00a3e0]">Home</a>
             <div class="border-t border-slate-200 dark:border-white/10 pt-2">
@@ -513,9 +513,9 @@
 
     <main class="pt-28 pb-16">
 
-        <!-- ======================================================== -->
-        <!-- BREADCRUMB                                               -->
-        <!-- ======================================================== -->
+        
+        
+        
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
                 <a href="/" class="hover:text-[#00a3e0] transition">Portal RACHI</a>
@@ -528,9 +528,9 @@
             </nav>
         </div>
 
-        <!-- ======================================================== -->
-        <!-- 1. HERO DO SERVIÇO                                       -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
             <div class="relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-white via-sky-50/40 to-slate-50 border border-slate-200/90 shadow-2xl shadow-sky-950/5 text-slate-900 dark:from-[#071326] dark:via-[#092244] dark:to-[#071326] dark:border-sky-500/25 dark:text-white overflow-hidden transition-colors duration-300">
                 <div class="hidden md:block absolute -top-24 -right-24 w-96 h-96 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -555,7 +555,7 @@
                             Implementamos sistemas de gestão comercial e ERP adaptados às exigências legais e fiscais de Angola. Faturação certificada pela AGT com emissão de QR Code e ficheiro SAF-T, controlo rigoroso de stocks, contas correntes, tesouraria e formação presencial da sua equipa.
                         </p>
 
-                        <!-- Destaques Rápidos: Prazo, Garantia, Preço Base -->
+                        
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 dark:border-white/10">
                             <div class="p-4 rounded-2xl bg-white/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 shadow-xs">
                                 <div class="text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold flex items-center gap-1.5 mb-1">
@@ -585,7 +585,7 @@
                             </div>
                         </div>
 
-                        <!-- Botões de Ação Imediata -->
+                        
                         <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
                             <a href="#solicitar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#00a3e0] to-[#0284c7] hover:from-[#0284c7] hover:to-[#0369a1] text-white font-bold text-sm transition shadow-lg shadow-sky-500/25">
                                 <i data-lucide="send" class="w-4 h-4"></i>
@@ -601,7 +601,7 @@
                         </div>
                     </div>
 
-                    <!-- Imagem Oficial ou Card Visual em Destaque -->
+                    
                                             <div class="lg:col-span-5">
                             <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200/80 dark:border-white/15 bg-white dark:bg-white/5 group">
                                 <img src="/images/services/service-implementacao-sistemas-gestao.jpg" alt="Implementação de sistemas de gestão" class="w-full h-72 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700">
@@ -619,13 +619,13 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 2. O QUE ESTÁ INCLUÍDO & ETAPAS DE EXECUÇÃO               -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
-                <!-- O Que Inclui (7 cols) -->
+                
                 <div class="lg:col-span-7 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-sky-50 text-[#00a3e0] dark:bg-sky-950/60 dark:text-sky-400 flex items-center justify-center border border-sky-200 dark:border-sky-800">
@@ -672,7 +672,7 @@
                     </div>
                 </div>
 
-                <!-- Como Funciona - Processo em 4 Etapas (5 cols) -->
+                
                 <div class="lg:col-span-5 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-indigo-800">
@@ -734,9 +734,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 3. TABELA DE PREÇOS & PACOTES EM KWANZAS                -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800">
@@ -750,7 +750,7 @@
                 </p>
             </div>
 
-            <!-- Grade dos 3 Planos -->
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     <div class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border bg-white dark:bg-[#071326] border-slate-200 dark:border-slate-800 shadow-sm">
                         
@@ -895,7 +895,7 @@
                     </div>
                             </div>
 
-            <!-- Nota de Transparência -->
+            
             <div class="mt-8 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
                 <i data-lucide="info" class="w-4 h-4 text-[#00a3e0] shrink-0 mt-0.5"></i>
                 <div>
@@ -904,9 +904,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 4. MEIOS DE ADERIR & CONTACTAR                          -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section id="solicitar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-20">
             <div class="bg-white dark:bg-[#071326] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-10 lg:p-12">
                 
@@ -924,7 +924,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                     
-                    <!-- Formulário de Solicitação Direta (7 cols) -->
+                    
                     <div class="lg:col-span-7">
                                                                         <form action="/tec/solicitar-proposta" method="POST" class="space-y-4">
                             <input type="hidden" name="_token" value="" autocomplete="off">                            <input type="hidden" name="unidade" value="tec">
@@ -975,7 +975,7 @@
                         </form>
                     </div>
 
-                    <!-- Canais de Atendimento Rápido (5 cols) -->
+                    
                     <div class="lg:col-span-5 space-y-4">
                         <div class="p-6 rounded-3xl bg-slate-50 dark:bg-[#0a1a33]/60 border border-slate-200 dark:border-slate-800 space-y-4">
                             <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -986,7 +986,7 @@
                                 Prefere falar diretamente com um consultor técnico antes de submeter a adesão? Utilize os nossos canais dedicados:
                             </p>
 
-                            <!-- WhatsApp Directo -->
+                            
                             <a href="https://wa.me/244972888585?text=Ol%C3%A1%21+Gostaria+de+solicitar+informa%C3%A7%C3%B5es+sobre+a+Implementa%C3%A7%C3%A3o+de+Sistema+de+Gest%C3%A3o+%2F+Factura%C3%A7%C3%A3o+AGT+com+a+RACHI+Tec." target="_blank" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-slate-700 hover:border-green-500 transition group">
                                 <div class="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
                                     <i data-lucide="message-circle" class="w-5 h-5"></i>
@@ -998,7 +998,7 @@
                                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-green-500 transition"></i>
                             </a>
 
-                            <!-- Telefone Directo -->
+                            
                             <a href="tel:+244972888585" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition group">
                                 <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-[#00a3e0] flex items-center justify-center shrink-0">
                                     <i data-lucide="phone-call" class="w-5 h-5"></i>
@@ -1010,7 +1010,7 @@
                                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-[#00a3e0] transition"></i>
                             </a>
 
-                            <!-- Email Directo -->
+                            
                             <a href="mailto:comercial@rachi.ao?subject=Ades%C3%A3o%3A+Implementa%C3%A7%C3%A3o+de+sistemas+de+gest%C3%A3o" class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition group">
                                 <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
                                     <i data-lucide="mail" class="w-5 h-5"></i>
@@ -1023,7 +1023,7 @@
                             </a>
                         </div>
 
-                        <!-- Card de Garantia de Confidencialidade -->
+                        
                         <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
                             <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                                 <i data-lucide="lock" class="w-3.5 h-3.5 text-[#00a3e0]"></i>
@@ -1040,9 +1040,9 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 5. OUTROS SERVIÇOS DO CATÁLOGO RACHI TEC                 -->
-        <!-- ======================================================== -->
+        
+        
+        
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between mb-8">
                 <div>
@@ -1117,14 +1117,14 @@
 
     </main>
 
-        <!-- ============================================================ -->
-    <!-- FOOTER                                                       -->
-    <!-- ============================================================ -->
+        
+    
+    
     <footer class="bg-slate-100 dark:bg-[#071326] text-slate-700 dark:text-slate-300 pt-16 pb-8 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <!-- Footer Logo Oficial RACHI Tec -->
+                    
                     <a href="/tec" class="inline-flex items-center gap-2.5 mb-4 group text-decoration-none">
                         <picture class="flex items-center">
                             <source srcset="/images/areas/rachi-tec.webp" type="image/webp">
@@ -1177,7 +1177,7 @@
         </div>
     </footer>
 
-    <!-- Inicialização Lucide Icons -->
+    
     <script>
         
         function rachiServicePage() {
@@ -1679,12 +1679,12 @@
     })();
 </script>
 
-<!-- Content Container Oculto do Google Translate (Renderizável fora da tela) -->
+
 <div id="google_translate_element" class="rachi-gt-host notranslate" aria-hidden="true"></div>
 
-<!-- ============================================================================== -->
-<!-- ESTILOS DO FLOATING DOCK, MENU DE IDIOMAS & HIGIENIZAÇÃO DO GOOGLE TRANSLATE   -->
-<!-- ============================================================================== -->
+
+
+
 <style>
 /* 1. CONTAINER DO GOOGLE TRANSLATE (OFF-SCREEN PARA NÃO BLOQUEAR A INICIALIZAÇÃO) */
 .rachi-gt-host,
@@ -2231,7 +2231,7 @@ body {
 }
 </style>
 
-<!-- Assistente IA CRM Chat Widget (GundjaTech) -->
+
 <script src="/ai-chat-widget.js?v=20261201-1" defer></script>
 </body>
 </html>
