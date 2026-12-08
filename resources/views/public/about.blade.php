@@ -182,17 +182,23 @@
             -webkit-backdrop-filter: blur(16px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-        .site-header.header-top-dark .main-nav-capsule .nav-link {
+        .site-header.header-top-dark .main-nav-capsule .nav-link,
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link,
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link span,
+        #main-site-header.header-top-dark .main-nav-capsule button.nav-link {
             position: relative;
             font-size: 0.835rem;
             font-weight: 500;
             letter-spacing: 0.015em;
-            color: rgba(255, 255, 255, 0.82) !important;
+            color: rgba(255, 255, 255, 0.92) !important;
             padding: 0.42rem 0.95rem !important;
             border-radius: 9999px;
             white-space: nowrap;
             text-decoration: none;
             transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link span {
+            padding: 0 !important;
         }
         .site-header.header-top-dark .main-nav-capsule .nav-link:hover,
         .site-header.header-top-dark .main-nav-capsule .nav-link.nav-link-open {
@@ -613,6 +619,9 @@
                     </div>
                 </div>
                 @else
+                <a href="/login" class="btn-entrar-nav hidden sm:inline-flex">
+                    <span>ENTRAR</span>
+                </a>
                 @endauth
 
                 <!-- Mobile Menu Button -->
@@ -685,7 +694,7 @@
 
     <main class="flex-grow">
         <!-- BREADCRUMB & HERO -->
-<div class="bg-[#071326] text-white py-16 px-6 lg:px-12 border-b border-slate-800">
+<div class="bg-[#071326] text-white px-6 lg:px-12 border-b border-slate-800" style="padding-top: 7.5rem; padding-bottom: 4rem;">
     <div class="max-w-7xl mx-auto">
         <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/60">
             Sobre a RACHI
