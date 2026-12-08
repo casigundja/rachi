@@ -2790,7 +2790,6 @@
                 </div>
 
                 <a href="#produtos-graficos" class="nav-link"><span>Serviços</span></a>
-                <a href="#identidade-branding" class="nav-link"><span>Branding</span></a>
                 <a href="#portfolio-print" class="nav-link"><span>Portfólio</span></a>
                 <a href="/loja" class="nav-link"><span>Loja</span></a>
                 <a href="/contacto" class="nav-link"><span>Contacto</span></a>
