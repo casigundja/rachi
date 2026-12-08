@@ -7695,44 +7695,6 @@ function adminApp() {
     ],
     dominios: [
       { id: 1, domain: "rachi.ao", cliente: "RACHI Oficial", registro: "10/01/2024", expiracao: "10/01/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
-      { id: 2, domain: "gundjatech.com", cliente: "GundjaTech", registro: "15/03/2025", expiracao: "15/03/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
-      { id: 3, domain: "cotechcontabilidade.com.br", cliente: "Cotech Contabilidade", registro: "02/06/2025", expiracao: "02/06/2027", status: "Ativo", dns: "Registro.br", auto_renew: true },
-      { id: 4, domain: "laurinita.co.ao", cliente: "Laurinita Distribuidora", registro: "12/12/2025", expiracao: "12/12/2026", status: "Renovando", dns: "DNS.AO", auto_renew: false },
-      { id: 5, domain: "paraisodosaber.ao", cliente: "Instituto Técnico Saber", registro: "25/11/2025", expiracao: "25/11/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true }
-    ],
-    campanhas: [
-      { id: 1, nome: "Black Friday RACHI Print 2026", cliente: "RACHI Print", plataforma: "Meta Ads", invest: "Kz 450.000", cliques: 14200, impressoes: 185000, conv: 342, ctr: "7.67%", cpc: "Kz 31,69", status: "Ativa" },
-      { id: 2, nome: "Geração de Leads B2B TI", cliente: "RACHI Tec", plataforma: "Google Ads", invest: "Kz 850.000", cliques: 9800, impressoes: 120000, conv: 186, ctr: "8.16%", cpc: "Kz 86,73", status: "Ativa" },
-      { id: 3, nome: "Matrículas Cursos Executivos", cliente: "RACHI Academy", plataforma: "LinkedIn Ads", invest: "Kz 620.000", cliques: 5400, impressoes: 74000, conv: 98, ctr: "7.29%", cpc: "Kz 114,81", status: "Ativa" },
-      { id: 4, nome: "Recrutamento Executivo Luanda", cliente: "RACHI Human Capital", plataforma: "Meta Ads", invest: "Kz 320.000", cliques: 8100, impressoes: 92000, conv: 145, ctr: "8.80%", cpc: "Kz 39,50", status: "Pausada" }
-    ],
-    projetos: [
-      { id: 1, nome: "Implantação ERP Corporativo", cliente: "Banco de Fomento Angola", responsavel: "Casimiro Gundja", inicio: "01/10/2026", entrega: "15/12/2026", progresso: 75, tarefas: "18/24", status: "Em Andamento" },
-      { id: 2, nome: "Portal de Autoatendimento Web", cliente: "Cotech Contabilidade", responsavel: "Equipe Web", inicio: "15/10/2026", entrega: "30/11/2026", progresso: 90, tarefas: "19/21", status: "Em Testes" },
-      { id: 3, nome: "Reestruturação de Rede & Servidores", cliente: "Instituto Técnico Saber", responsavel: "Suporte Técnico", inicio: "01/11/2026", entrega: "10/12/2026", progresso: 45, tarefas: "9/20", status: "Em Andamento" },
-      { id: 4, nome: "Campanha Institucional & Catálogo Gráfico", cliente: "Laurinita Distribuidora", responsavel: "Diretoria Criativa", inicio: "20/09/2026", entrega: "15/11/2026", progresso: 100, tarefas: "15/15", status: "Concluído" }
-    ],
-
-    currentPage: 'dashboard',
-        messengerFilter: 'all',
-    messengerChannelFilter: 'all',
-    aiAgent: {
-      globalPilot: true,
-      autoQuote: true,
-      model: 'gemini-2.5-flash',
-      apiKey: '',
-      fallbackEngine: 'Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)',
-      channels: {
-        site: { name: 'Chat do Site - Leads', active: true, desc: 'Captação e qualificação de leads no site' },
-        whatsapp1: { name: 'WhatsApp 1 - Atendimento', active: false, desc: 'Linha comercial principal (+244 923 000 000)' },
-        whatsapp2: { name: 'WhatsApp 2 - Diretor', active: false, desc: 'Linha executiva da diretoria (+244 923 888 777)' }
-      },
-      stats: {
-        activePilot: 1,
-        inQualification: 3,
-        autoQuotesGenerated: 8,
-        handedOffToHuman: 5
-      },
       systemPrompt: `É o Assistente Comercial Sénior da RACHI (empresa de tecnologia e transformação digital em Angola). Converse em português de forma clara, executiva, acolhedora e objetiva (máximo 3 frases por resposta).
 Nossas soluções:
 1. Software & Sistemas sob medida (ERP, CRM, Gestão Escolar e Hospitalar).
@@ -11327,7 +11289,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     productCategoryTab: 'all',
     productSort: 'default',
     productPage: 1,
-    productPerPage: 8,
+    productPerPage: 10,
     get totalProductPages() {
       return Math.max(1, Math.ceil(this.filteredProducts.length / this.productPerPage));
     },
