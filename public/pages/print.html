@@ -1445,30 +1445,30 @@
             justify-content: center;
             padding: 0.42rem 1.15rem;
             border-radius: 9999px;
-            background-color: #f6eefb;
-            color: #d91b7a;
+            background-color: rgba(0, 80, 240, 0.08);
+            color: #0050f0;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 0.01em;
-            border: 1px solid rgba(217, 27, 122, 0.08);
+            border: 1px solid rgba(0, 80, 240, 0.18);
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
         html.dark .rprint-pill {
-            background-color: rgba(217, 27, 122, 0.16) !important;
-            border-color: rgba(244, 114, 182, 0.28) !important;
-            color: #f472b6 !important;
+            background-color: rgba(0, 80, 240, 0.16) !important;
+            border-color: rgba(56, 189, 248, 0.28) !important;
+            color: #38bdf8 !important;
         }
 
         .rprint-gradient-text {
-            background: linear-gradient(90deg, #d91b7a 0%, #ef5b5b 52%, #f5a623 100%);
+            background: linear-gradient(90deg, #0050f0 0%, #00a3e0 65%, #f5a800 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             color: transparent;
         }
         html.dark .rprint-gradient-text {
-            background: linear-gradient(90deg, #f43f8e 0%, #fb7185 50%, #fbbf24 100%);
+            background: linear-gradient(90deg, #38bdf8 0%, #00a3e0 55%, #f5a800 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -1541,7 +1541,7 @@
         .rprint-service-card:hover {
             transform: translateY(-6px);
             background-color: #ffffff;
-            border-color: rgba(217, 27, 122, 0.32);
+            border-color: rgba(0, 80, 240, 0.32);
             box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.10);
         }
         html.dark .rprint-service-card {
@@ -1558,7 +1558,7 @@
         .rprint-service-media {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 4 / 3;
             overflow: hidden;
             background-color: #e2e8f0;
         }
@@ -1593,7 +1593,7 @@
             height: 3rem;
             border-radius: 0.85rem;
             background-color: #f6eaf8;
-            color: #d91b7a;
+            color: #0050f0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1605,8 +1605,8 @@
             background-color: #f2def6;
         }
         html.dark .rprint-service-icon {
-            background-color: rgba(217, 27, 122, 0.16) !important;
-            color: #f472b6 !important;
+            background-color: rgba(0, 80, 240, 0.16) !important;
+            color: #38bdf8 !important;
             border: 1px solid rgba(244, 114, 182, 0.22);
         }
 
@@ -1620,13 +1620,13 @@
             transition: color 0.2s ease;
         }
         .rprint-service-card:hover .rprint-service-title {
-            color: #d91b7a;
+            color: #0050f0;
         }
         html.dark .rprint-service-title {
             color: #ffffff !important;
         }
         html.dark .rprint-service-card:hover .rprint-service-title {
-            color: #f472b6 !important;
+            color: #38bdf8 !important;
         }
 
         .rprint-service-desc {
@@ -1691,14 +1691,14 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.8rem;
             font-weight: 700;
-            color: #d91b7a;
+            color: #0050f0;
             transition: gap 0.2s ease, color 0.2s ease;
         }
         .rprint-service-card:hover .rprint-service-more {
             gap: 0.62rem;
         }
         html.dark .rprint-service-more {
-            color: #f472b6 !important;
+            color: #38bdf8 !important;
         }
 
         /* Branding & Visual Identity Dedicated Section */
@@ -1742,7 +1742,7 @@
         .rprint-branding-visual img {
             width: 100%;
             height: auto;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
             display: block;
             transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1791,14 +1791,14 @@
         }
         .rprint-deliverable-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(217, 27, 122, 0.32);
+            border-color: rgba(0, 80, 240, 0.32);
         }
         html.dark .rprint-deliverable-card {
             background-color: #0e192d !important;
             border-color: rgba(255, 255, 255, 0.09) !important;
         }
         html.dark .rprint-deliverable-card:hover {
-            border-color: rgba(244, 114, 182, 0.38) !important;
+            border-color: rgba(56, 189, 248, 0.38) !important;
         }
 
         .rprint-deliverable-num {
@@ -1807,15 +1807,15 @@
             font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 0.06em;
-            color: #d91b7a;
-            background-color: #f8ecf9;
+            color: #0050f0;
+            background-color: rgba(0, 80, 240, 0.08);
             padding: 0.18rem 0.55rem;
             border-radius: 9999px;
             margin-bottom: 0.5rem;
         }
         html.dark .rprint-deliverable-num {
-            background-color: rgba(217, 27, 122, 0.18) !important;
-            color: #f472b6 !important;
+            background-color: rgba(0, 80, 240, 0.16) !important;
+            color: #38bdf8 !important;
         }
 
         .rprint-deliverable-title {
@@ -2190,20 +2190,20 @@
             padding: 0.9rem 1.85rem;
             border-radius: 9999px;
             border: none;
-            background: linear-gradient(90deg, #e11d74 0%, #f05a4f 52%, #f59e0b 100%);
+            background: linear-gradient(90deg, #0050f0 0%, #00a3e0 100%);
             color: #ffffff !important;
             font-family: 'Inter', sans-serif;
             font-weight: 600;
             font-size: 0.92rem;
             text-decoration: none;
             cursor: pointer;
-            box-shadow: 0 12px 26px -6px rgba(225, 29, 116, 0.45);
+            box-shadow: 0 12px 26px -6px rgba(0, 80, 240, 0.32);
             transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
         }
         .rprint-btn-gradient:hover {
             transform: translateY(-2px);
             filter: brightness(1.04);
-            box-shadow: 0 16px 32px -6px rgba(225, 29, 116, 0.55);
+            box-shadow: 0 16px 32px -6px rgba(0, 80, 240, 0.45);
         }
 
         .rprint-btn-outline {
