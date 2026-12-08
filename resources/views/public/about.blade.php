@@ -678,6 +678,114 @@
         </div>
     </div>
 </section>
+
+<!-- ESPECIALISTAS RACHI -->
+<section id="especialistas" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#f4f6fb] dark:bg-[#071326] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-10 sm:mb-12">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 mb-3">
+                Equipa Multidisciplinar
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family: 'Outfit', sans-serif;">
+                Especialistas RACHI
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Profissionais que unem rigor técnico e visão estratégica na construção e operação do ecossistema RACHI.
+            </p>
+        </div>
+
+        @php
+            $especialistas = [
+                [
+                    'initials' => 'PM',
+                    'name' => 'Pedro Modesto',
+                    'role' => 'Consultoria Financeira & Avaliação de Imóveis',
+                    'badge' => 'Formador',
+                    'bio' => 'Inscrito na Comissão do Mercado de Capitais (CMC) e Contabilista Sénior registado na Ordem. Realiza avaliações de imóveis para processos de hipoteca de crédito bancário e presta consultoria financeira e contabilística a empresas e particulares. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'AP',
+                    'name' => 'Anselmo Pedro',
+                    'role' => 'Produção Gráfica, Marketing & Audiovisual',
+                    'badge' => null,
+                    'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI — da criação à compra e venda — e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'VS',
+                    'name' => 'Especialista RACHI',
+                    'role' => 'Vendas & Gestão de Stock',
+                    'badge' => null,
+                    'bio' => 'Acompanha de perto cada pedido na Loja RACHI, garantindo disponibilidade de produtos e um controlo rigoroso de stock, para que cada cliente receba o que precisa, no prazo certo. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'PS',
+                    'name' => 'Especialista RACHI',
+                    'role' => 'Proteção Social & Segurança Social',
+                    'badge' => null,
+                    'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria, registo de empresas no INSS e acompanhamento completo do processo, com conformidade garantida do início ao fim. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'RL',
+                    'name' => 'Rodrigues Lussiate',
+                    'role' => 'Redes, Infraestrutura & Cibersegurança',
+                    'badge' => 'Formador',
+                    'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com mais de 5 anos de experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA e CyberOps Associate. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'AM',
+                    'name' => 'Adão Marques',
+                    'role' => 'Direito Comercial & Penal',
+                    'badge' => null,
+                    'bio' => 'Advogado especialista em direito comercial e penal, com experiência também na docência jurídica. Garante segurança jurídica em contratos, litígios e conformidade legal. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'TG',
+                    'name' => 'Teresa Gomes',
+                    'role' => 'Recursos Humanos & Administração',
+                    'badge' => null,
+                    'bio' => 'Garante a boa gestão de pessoas e dos processos administrativos da RACHI, apoiando também os clientes na estruturação de políticas de RH e rotinas administrativas mais eficientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'CG',
+                    'name' => 'Casimiro Gundja',
+                    'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
+                    'badge' => null,
+                    'bio' => 'Formado em Engenharia de Software, com especialização em desenvolvimento de aplicações web e mobile, arquitetura de sistemas, integração de APIs, bases de dados e soluções tecnológicas escaláveis. Experiência na criação, evolução e gestão de produtos digitais, transformando ideias em soluções eficientes e inovadoras para empresas. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+            ];
+        @endphp
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            @foreach($especialistas as $esp)
+                <article class="bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-200">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs" style="font-family: 'Outfit', sans-serif;">
+                                {{ $esp['initials'] }}
+                            </div>
+                            @if($esp['badge'])
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30">
+                                    {{ $esp['badge'] }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug" style="font-family: 'Outfit', sans-serif;">
+                            {{ $esp['name'] }}
+                        </h3>
+                        <p class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] mt-1 leading-snug">
+                            {{ $esp['role'] }}
+                        </p>
+
+                        <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {{ $esp['bio'] }}
+                        </p>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
     </main>
 
     <!-- FOOTER -->
