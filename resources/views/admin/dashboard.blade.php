@@ -95,6 +95,10 @@ html.dark {
   --card-shadow: 0 10px 30px -5px rgba(2, 6, 18, 0.7), 0 0 16px -3px rgba(0, 80, 240, 0.08);
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background-color: var(--bg-app);
@@ -429,6 +433,8 @@ html.dark .sidebar-item.active {
 #admin-main {
   margin-left: 270px;
   min-height: 100vh;
+  min-width: 0;
+  overflow-x: hidden;
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 #admin-main.sc { margin-left: 76px; }
@@ -505,6 +511,8 @@ html.dark .at td {
 .at tbody tr { transition: background-color 0.15s ease; }
 .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.035); }
 html.dark .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.08); }
+.at.at-compact th { padding: 10px 12px; font-size: 10.5px; }
+.at.at-compact td { padding: 10px 12px; font-size: 12px; }
 
 .badge2 {
   display: inline-flex;
@@ -3486,44 +3494,44 @@ html.dark .panze-hdr-pill {
       </div>
 
       <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
-      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="sc2 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 min-w-0">
         <!-- ABAS DE CATEGORIA -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-          <button @click="productCategoryTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none min-w-0">
+          <button @click="productCategoryTab = 'all'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="productCategoryTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Todos (<span x-text="sProducts.length"></span>)
           </button>
-          <button @click="productCategoryTab = 'Consumíveis & Escritório'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+          <button @click="productCategoryTab = 'Consumíveis & Escritório'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="productCategoryTab === 'Consumíveis & Escritório' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Consumíveis &amp; Escritório
           </button>
-          <button @click="productCategoryTab = 'Material Promocional'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+          <button @click="productCategoryTab = 'Material Promocional'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="productCategoryTab === 'Material Promocional' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Material Promocional
           </button>
-          <button @click="productCategoryTab = 'Universo Otaku & Geek'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+          <button @click="productCategoryTab = 'Universo Otaku & Geek'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="productCategoryTab === 'Universo Otaku & Geek' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Universo Otaku &amp; Geek
           </button>
         </div>
 
         <!-- SEARCH BAR & ORDENAÇÃO -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full md:w-auto">
-          <div class="relative w-full sm:w-64">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto shrink-0">
+          <div class="relative w-full sm:w-56">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="text" x-model="productSearch" placeholder="Buscar por produto, SKU ou categoria..."
-                   class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            <input type="text" x-model="productSearch" @input="productPage = 1" placeholder="Buscar por produto, SKU ou categoria..."
+                   class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
           </div>
-          <select x-model="productSort" aria-label="Ordenar produtos"
-                  class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] cursor-pointer">
+          <select x-model="productSort" @change="productPage = 1" aria-label="Ordenar produtos"
+                  class="px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] cursor-pointer">
             <option value="default">Ordenar: Padrão</option>
             <option value="recent_edited">Editados recentemente</option>
             <option value="oldest">Mais antigos</option>
@@ -3534,27 +3542,27 @@ html.dark .panze-hdr-pill {
       </div>
 
       <!-- TABELA DE PRODUTOS ELEVADA -->
-      <div class="sc2 p-0 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="at">
+      <div class="sc2 !p-0 overflow-hidden max-w-full">
+        <div class="overflow-x-auto w-full">
+          <table class="at at-compact">
             <thead>
               <tr>
                 <th>Item</th>
-                <th>SKU</th>
-                <th>Categoria</th>
-                <th>Valor Unitário</th>
-                <th>Stock Disponível</th>
-                <th>Saídas</th>
-                <th>Status</th>
-                <th class="text-right">Ações</th>
+                <th class="whitespace-nowrap">SKU</th>
+                <th class="whitespace-nowrap">Categoria</th>
+                <th class="whitespace-nowrap">Valor Unitário</th>
+                <th class="whitespace-nowrap">Stock Disponível</th>
+                <th class="whitespace-nowrap">Saídas</th>
+                <th class="whitespace-nowrap">Status</th>
+                <th class="text-right whitespace-nowrap">Ações</th>
               </tr>
             </thead>
             <tbody>
-              <template x-for="p in filteredProducts" :key="p.id">
+              <template x-for="p in paginatedProducts" :key="p.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
-                  <td>
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 rounded-xl bg-white dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-xs">
+                  <td class="max-w-[260px]">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-xl bg-white dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-xs">
                         <template x-if="p.image">
                           <img :src="p.image" :alt="p.nome" class="w-full h-full object-contain p-0.5">
                         </template>
@@ -3562,49 +3570,49 @@ html.dark .panze-hdr-pill {
                           <i data-lucide="package" class="w-4 h-4"></i>
                         </template>
                       </div>
-                      <div>
-                        <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors flex items-center gap-2">
-                          <span x-text="p.nome"></span>
+                      <div class="min-w-0">
+                        <div class="font-bold text-slate-900 dark:text-white text-xs group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 min-w-0">
+                          <span class="truncate" :title="p.nome" x-text="p.nome"></span>
                           <template x-if="p.badge">
-                            <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="p.badge"></span>
+                            <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40 shrink-0" x-text="p.badge"></span>
                           </template>
                         </div>
-                        <div class="text-[11px] text-slate-400 font-medium" x-text="p.marca || 'RACHI Tec'"></div>
+                        <div class="text-[11px] text-slate-400 font-medium truncate" x-text="p.marca || 'RACHI Tec'"></div>
                       </div>
                     </div>
                   </td>
-                  <td>
-                    <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300" x-text="p.sku"></span>
+                  <td class="whitespace-nowrap">
+                    <span class="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300" x-text="p.sku"></span>
                   </td>
-                  <td>
+                  <td class="whitespace-nowrap">
                     <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="p.cat"></span>
                   </td>
-                  <td>
-                    <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="p.preco"></span>
+                  <td class="whitespace-nowrap">
+                    <span class="font-black text-xs sm:text-sm text-slate-900 dark:text-white whitespace-nowrap" style="font-family:Outfit" x-text="p.preco"></span>
                   </td>
-                  <td>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold"
+                  <td class="whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap"
                           :class="p.est < 10 ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-emerald-700 dark:text-emerald-400'">
-                      <span class="w-1.5 h-1.5 rounded-full" :class="p.est < 10 ? 'bg-[#f5a800]' : 'bg-emerald-500'"></span>
-                      <span x-text="p.est + ' unidades'"></span>
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" :class="p.est < 10 ? 'bg-[#f5a800]' : 'bg-emerald-500'"></span>
+                      <span x-text="p.est + ' un.'"></span>
                     </span>
                   </td>
-                  <td>
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400" x-text="p.vendas + ' un.'"></span>
+                  <td class="whitespace-nowrap">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap" x-text="p.vendas + ' un.'"></span>
                   </td>
-                  <td>
-                    <span class="text-xs font-bold" :class="p.status==='Ativo' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'" x-text="p.status"></span>
+                  <td class="whitespace-nowrap">
+                    <span class="text-xs font-bold whitespace-nowrap" :class="p.status==='Ativo' ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'" x-text="p.status"></span>
                   </td>
                   <td class="text-right whitespace-nowrap">
-                    <div class="inline-flex items-center justify-end gap-1.5">
+                    <div class="inline-flex items-center justify-end gap-1">
                       <button type="button" @click="openEditProductModal(p)"
-                              class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-[#0050f0]/15 dark:hover:bg-[#0050f0]/25 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/70 dark:border-[#0050f0]/30 text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                              class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-[#0050f0]/15 dark:hover:bg-[#0050f0]/25 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/70 dark:border-[#0050f0]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1"
                               title="Editar produto">
                         <i data-lucide="pencil" class="w-3 h-3"></i>
                         <span>Editar</span>
                       </button>
                       <button type="button" @click="toggleProductAvailability(p)" 
-                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer"
+                              class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-[11px] font-bold transition cursor-pointer"
                               :title="p.status==='Ativo'?'Pausar produto':'Ativar produto'">
                         <span x-text="p.status==='Ativo'?'Pausar':'Ativar'"></span>
                       </button>
@@ -3619,6 +3627,29 @@ html.dark .panze-hdr-pill {
               </template>
             </tbody>
           </table>
+        </div>
+
+        <!-- PAGINAÇÃO DO CATÁLOGO -->
+        <div x-show="filteredProducts.length > productPerPage" class="px-4 py-3 border-t border-slate-100 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/60 dark:bg-white/[0.02]">
+          <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            A mostrar <strong class="text-slate-700 dark:text-slate-200" x-text="((productPage - 1) * productPerPage) + 1"></strong>–<strong class="text-slate-700 dark:text-slate-200" x-text="Math.min(productPage * productPerPage, filteredProducts.length)"></strong> de <strong class="text-slate-700 dark:text-slate-200" x-text="filteredProducts.length"></strong> produtos
+          </span>
+          <div class="inline-flex items-center gap-1.5">
+            <button type="button" @click="if (productPage > 1) { productPage--; $nextTick(() => { if (window.lucide) lucide.createIcons(); }); }" :disabled="productPage <= 1"
+                    class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/10 transition">
+              Anterior
+            </button>
+            <template x-for="pg in totalProductPages" :key="pg">
+              <button type="button" @click="productPage = pg; $nextTick(() => { if (window.lucide) lucide.createIcons(); });"
+                      :class="productPage === pg ? 'bg-[#0050f0] text-white border-[#0050f0] font-bold' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 font-semibold'"
+                      class="w-7 h-7 rounded-lg border text-xs transition cursor-pointer flex items-center justify-center" x-text="pg">
+              </button>
+            </template>
+            <button type="button" @click="if (productPage < totalProductPages) { productPage++; $nextTick(() => { if (window.lucide) lucide.createIcons(); }); }" :disabled="productPage >= totalProductPages"
+                    class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/10 transition">
+              Próxima
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -11295,6 +11326,16 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     productSearch: '',
     productCategoryTab: 'all',
     productSort: 'default',
+    productPage: 1,
+    productPerPage: 8,
+    get totalProductPages() {
+      return Math.max(1, Math.ceil(this.filteredProducts.length / this.productPerPage));
+    },
+    get paginatedProducts() {
+      const page = Math.min(Math.max(1, this.productPage), this.totalProductPages);
+      const start = (page - 1) * this.productPerPage;
+      return this.filteredProducts.slice(start, start + this.productPerPage);
+    },
     get filteredProducts() {
       let list = this.sProducts || [];
       if (this.productCategoryTab && this.productCategoryTab !== 'all') {
