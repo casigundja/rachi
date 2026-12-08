@@ -60,20 +60,20 @@ tailwind.config = {
 :root {
   --bg-app: #f4f6fb;
   --bg-sidebar: #ffffff;
-  --border-sidebar: #e5e9f2;
-  --bg-header: rgba(255, 255, 255, 0.94);
-  --border-header: #e5e9f2;
+  --border-sidebar: #e2e8f0;
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --border-header: #e2e8f0;
   --bg-card: #ffffff;
-  --border-card: #e5e9f2;
+  --border-card: rgba(15, 23, 42, 0.08);
   --text-main: #0f172a;
   --text-muted: #64748b;
   --text-sub: #334155;
   --bg-input: #ffffff;
   --border-input: #cbd5e1;
-  --table-th-bg: #f8fafc;
-  --table-border: #f1f5f9;
-  --table-hover: #f8fafc;
-  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  --table-th-bg: #f1f5f9;
+  --table-border: #e2e8f0;
+  --table-hover: #f5f8ff;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
 }
 
 html.dark {
@@ -103,6 +103,45 @@ body {
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(0, 80, 240, 0.045) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 163, 224, 0.035) 0px, transparent 45%);
+  background-attachment: fixed;
+}
+
+html:not(.dark) #admin-sidebar {
+  box-shadow: 4px 0 24px -12px rgba(15, 23, 42, 0.08);
+}
+
+html:not(.dark) #admin-header {
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05), 0 4px 16px -8px rgba(15, 23, 42, 0.05);
+}
+
+html:not(.dark) .sidebar-item.active {
+  background: linear-gradient(90deg, rgba(0, 80, 240, 0.09) 0%, rgba(0, 163, 224, 0.03) 100%);
+  color: #0050f0;
+  border-left: 3px solid #0050f0;
+  font-weight: 700;
+}
+
+html:not(.dark) .adm-card,
+html:not(.dark) .kpi-card {
+  border-color: var(--border-card);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html:not(.dark) .kpi-card:hover {
+  border-color: rgba(0, 80, 240, 0.24);
+  box-shadow: 0 10px 28px -8px rgba(0, 80, 240, 0.10);
+}
+
+html:not(.dark) ::-webkit-scrollbar { width: 6px; height: 6px; }
+html:not(.dark) ::-webkit-scrollbar-track { background: transparent; }
+html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
 html.dark body {
   background-color: var(--bg-app);
