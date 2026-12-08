@@ -1245,7 +1245,8 @@ html.dark .panze-hdr-pill {
 
 
 <div id="admin-main" :class="{'sc': sidebarCollapsed}">
-  <header id="admin-header" class="min-h-[72px] sm:h-[72px] px-4 sm:px-6 py-2 sm:py-0 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap sticky top-0 z-30">
+  <header id="admin-header" class="min-h-[72px] sm:h-[72px] py-2 sm:py-0 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center sticky top-0 z-30">
+    <div class="w-full max-w-[1520px] mx-auto px-4 sm:px-5 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
     
     <div class="flex items-center gap-3 min-w-0">
       <button type="button" @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/70 text-slate-700 dark:text-slate-300 cursor-pointer shrink-0">
@@ -1364,6 +1365,7 @@ html.dark .panze-hdr-pill {
         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         <span class="hidden sm:inline">Site</span>
       </a>
+    </div>
     </div>
   </header>
 
