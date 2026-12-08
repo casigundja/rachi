@@ -1213,8 +1213,22 @@ html.dark .panze-hdr-pill {
   </nav>
 
 
-  <!-- Sidebar Footer: Toggle & Logout -->
+  <!-- Sidebar Footer: Perfil Executivo, Toggle & Logout -->
   <div class="sidebar-footer shrink-0 border-t border-slate-200/80 dark:border-white/5 p-2 bg-slate-50/50 dark:bg-white/[0.02] space-y-1">
+    <!-- Perfil Executivo (acima de Recolher Menu) -->
+    <button type="button" @click="setPage('usuarios')"
+            class="w-full p-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 flex items-center gap-2.5 transition cursor-pointer mb-1"
+            :class="sidebarCollapsed ? 'justify-center px-1.5' : ''"
+            :title="(adminUser.nome || 'Administrador') + ' — ' + (adminUser.email || 'admin@rachi.ao')">
+      <div class="w-7 h-7 rounded-lg bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0" x-text="adminUser.initials || 'SA'">
+        SA
+      </div>
+      <div class="text-left leading-tight min-w-0 flex-1" x-show="!sidebarCollapsed">
+        <div class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="adminUser.nome || 'Administrador'">Administrador</div>
+        <div class="text-[10px] text-[#0050f0] dark:text-[#38bdf8] font-semibold truncate mt-0.5" x-text="adminUser.email || 'admin@rachi.ao'">admin@rachi.ao</div>
+      </div>
+    </button>
+
     <!-- Botão de Expandir / Recolher no Rodapé do Sidebar -->
     <div class="sidebar-item cursor-pointer text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition"
          @click="sidebarCollapsed = !sidebarCollapsed"
@@ -1358,17 +1372,6 @@ html.dark .panze-hdr-pill {
         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         <span class="hidden sm:inline">Site</span>
       </a>
-
-      <!-- Perfil Executivo -->
-      <button type="button" @click="setPage('usuarios')" class="h-9 pl-1.5 pr-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 flex items-center gap-2 transition cursor-pointer" title="Perfil e Equipa">
-        <div class="w-6 h-6 rounded-lg bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0" x-text="adminUser.initials || 'SA'">
-          SA
-        </div>
-        <div class="text-left leading-none hidden md:block">
-          <div class="text-[11px] font-bold text-slate-900 dark:text-white truncate max-w-[140px]" x-text="adminUser.nome || 'Administrador'">Administrador</div>
-          <div class="text-[9.5px] text-[#0050f0] dark:text-[#38bdf8] font-semibold mt-0.5" x-text="adminUser.email || 'admin@rachi.ao'">admin@rachi.ao</div>
-        </div>
-      </button>
     </div>
   </header>
 
