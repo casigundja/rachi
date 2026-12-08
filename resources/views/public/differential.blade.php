@@ -507,12 +507,21 @@
                 @auth
                 <div class="relative" x-data="{ userMenuDropdown: false }" @click.outside="userMenuDropdown = false">
                     <button @click.stop="userMenuDropdown = !userMenuDropdown"
-                        class="flex items-center gap-2 py-1.5 px-3.5 sm:px-4 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 transition cursor-pointer"
+                        class="flex items-center gap-2 py-1 pl-1.5 pr-3 rounded-full bg-white hover:bg-slate-50 dark:bg-[#0c1527] dark:hover:bg-white/10 border border-slate-200/90 dark:border-white/15 hover:border-[#0050f0]/40 shadow-xs transition cursor-pointer"
                         aria-label="Menu do Utilizador">
-                        <span class="text-xs font-bold text-slate-800 dark:text-white max-w-[130px] truncate inline-block">
-                            {{ auth()->user()->name }}
+                        @php
+                            $__uName = trim((string) (auth()->user()->name ?? 'Utilizador'));
+                            $__parts = preg_split('/\s+/', $__uName) ?: ['U'];
+                            $__initials = strtoupper(mb_substr($__parts[0], 0, 1) . (count($__parts) > 1 ? mb_substr(end($__parts), 0, 1) : ''));
+                            $__displayName = str_starts_with($__uName, 'Super Administrador') ? 'Administrador' : $__uName;
+                        @endphp
+                        <span class="w-6 h-6 rounded-full bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0">
+                            {{ $__initials }}
                         </span>
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <span class="text-xs font-bold text-slate-800 dark:text-white max-w-[165px] truncate inline-block">
+                            {{ $__displayName }}
+                        </span>
+                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>

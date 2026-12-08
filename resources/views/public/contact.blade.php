@@ -740,11 +740,14 @@
                     <template x-if="currentUser">
                         <div class="relative" x-data="{ userMenuDropdown: false }" @click.outside="userMenuDropdown = false">
                             <button @click="userMenuDropdown = !userMenuDropdown"
-                                    class="flex items-center gap-2 sm:gap-2.5 py-1.5 px-3.5 sm:px-4 rounded-full bg-white hover:bg-slate-50 dark:bg-[#0c1829] dark:hover:bg-[#112240] border border-slate-200/90 dark:border-white/10 hover:border-[#00a3e0]/50 dark:hover:border-[#00a3e0]/50 text-slate-800 dark:text-white transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#00a3e0]/30"
+                                    class="flex items-center gap-2 py-1 pl-1.5 pr-3 rounded-full bg-white hover:bg-slate-50 dark:bg-[#0c1527] dark:hover:bg-white/10 border border-slate-200/90 dark:border-white/15 hover:border-[#0050f0]/40 text-slate-800 dark:text-white transition-all duration-200 shadow-xs cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#0050f0]/25"
                                     aria-label="Menu do Utilizador"
                                     :aria-expanded="userMenuDropdown">
-                                <span class="text-xs font-bold leading-none max-w-[130px] truncate text-slate-800 dark:text-slate-100 group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors inline-block" x-text="currentUser.nome || currentUser.name || 'Minha Conta'"></span>
-                                <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-transform duration-200 shrink-0" :class="userMenuDropdown ? 'rotate-180 text-[#00a3e0] dark:text-[#00a3e0]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                                <span class="w-6 h-6 rounded-full bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0"
+                                      x-text="(() => { const n = (currentUser.nome || currentUser.name || 'U').trim().split(/\s+/); return ((n[0]?.[0] || '') + (n.length > 1 ? n[n.length - 1][0] : '')).toUpperCase(); })()"></span>
+                                <span class="text-xs font-bold leading-none max-w-[165px] truncate text-slate-800 dark:text-slate-100 group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors inline-block"
+                                      x-text="(() => { const n = (currentUser.nome || currentUser.name || 'Minha Conta').trim(); return n.startsWith('Super Administrador') ? 'Administrador' : n; })()"></span>
+                                <svg class="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white transition-transform duration-200 shrink-0" :class="userMenuDropdown ? 'rotate-180 text-[#0050f0] dark:text-[#38bdf8]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
                             </button>
 
                             <!-- Menu Dropdown com Permissões & Design Premium -->
