@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-AO" :class="{'dark': theme === 'dark'}" :data-bs-theme="theme" class="h-full">
+<html lang="pt-PT" :class="{'dark': theme === 'dark'}" :data-bs-theme="theme" class="h-full">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1191,9 +1191,9 @@ html.dark .panze-hdr-pill {
     </div>
 
     
-    <div @click="setPage('usuarios')" :class="currentPage==='usuarios'?'active':''" class="sidebar-item" data-legend="Equipe e Usuários" title="Equipe e Usuários">
+    <div @click="setPage('usuarios')" :class="currentPage==='usuarios'?'active':''" class="sidebar-item" data-legend="Equipa e Utilizadores" title="Equipa e Utilizadores">
       <i data-lucide="user-check" class="si"></i>
-      <span class="sl">Equipe e Usuários</span>
+      <span class="sl">Equipa e Utilizadores</span>
       <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="users.length || 10"></span>
     </div>
 
@@ -1377,7 +1377,7 @@ html.dark .panze-hdr-pill {
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">
-          Você tem <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.recentRequests">0</strong> nova(s) solicitação(ões) e
+          Tem <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.recentRequests">0</strong> nova(s) solicitação(ões) e
           <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.openChatsCount">0</strong> atendimento(s) aberto(s)
           <span class="mx-1.5 text-slate-300 dark:text-slate-600">&bull;</span>
           <span class="text-slate-500 dark:text-slate-400">Visão Geral Executiva</span>
@@ -1855,7 +1855,7 @@ html.dark .panze-hdr-pill {
             <div class="flex items-center gap-2.5 mt-6">
               <button @click="setPage('agente-ia')" type="button" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer">
                 <i data-lucide="zap" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
-                <span>Gerenciar Agente IA</span>
+                <span>Gerir Agente IA</span>
               </button>
               <a href="https://web.whatsapp.com" target="_blank" rel="noopener" class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
                 <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-500"></i>
@@ -2020,14 +2020,14 @@ html.dark .panze-hdr-pill {
               
               <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
                 <span class="text-slate-400 font-bold shrink-0 text-[10px] uppercase">Rápidas:</span>
-                <button type="button" @click="sendQuickReply('Olá! Como podemos ajudar você hoje?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0050f0] dark:bg-white/5 dark:hover:bg-blue-950/40 dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/5 transition shrink-0 cursor-pointer">
+                <button type="button" @click="sendQuickReply('Olá! Como podemos ajudar hoje?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0050f0] dark:bg-white/5 dark:hover:bg-blue-950/40 dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/5 transition shrink-0 cursor-pointer">
                   👋 Olá! Como podemos ajudar?
                 </button>
                 <button type="button" @click="sendQuickReply('O seu orçamento foi formalizado e enviado por e-mail.')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0050f0] dark:bg-white/5 dark:hover:bg-blue-950/40 dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/5 transition shrink-0 cursor-pointer">
                   📄 Orçamento enviado
                 </button>
                 <button type="button" @click="sendQuickReply('Nossa equipe técnica já está verificando sua solicitação.')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0050f0] dark:bg-white/5 dark:hover:bg-blue-950/40 dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/5 transition shrink-0 cursor-pointer">
-                  ⚙️ Equipe técnica verificando
+                  ⚙️ Equipa técnica a verificar
                 </button>
               </div>
 
@@ -2262,7 +2262,7 @@ html.dark .panze-hdr-pill {
           <div class="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2.5">
             <button @click="saveAiAgentSettings()" :disabled="aiAgent.saving" type="button" class="bap flex-1 cursor-pointer text-xs py-2.5 px-4 justify-center disabled:opacity-60">
               <i data-lucide="check" class="w-3.5 h-3.5"></i>
-              <span x-text="aiAgent.saving ? 'Salvando...' : 'Salvar Diretrizes'">Salvar Diretrizes</span>
+              <span x-text="aiAgent.saving ? 'A guardar...' : 'Guardar Diretrizes'">Guardar Diretrizes</span>
             </button>
             <button @click="aiAgent.testPromptModal = true" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs">
               <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -2326,7 +2326,7 @@ html.dark .panze-hdr-pill {
       
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Equipe, Colaboradores & Usuários</h1>
+          <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Equipa, Colaboradores & Utilizadores</h1>
           <p class="text-slate-500 text-sm mt-0.5">Gestão centralizada de permissões, acessos administrativos e contas de clientes.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -2334,7 +2334,7 @@ html.dark .panze-hdr-pill {
                   type="button"
                   class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-xs transition cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Novo Usuário</span>
+            <span>Novo Utilizador</span>
           </button>
         </div>
       </div>      
@@ -2353,7 +2353,7 @@ html.dark .panze-hdr-pill {
                     type="button"
                     :class="userTab === 'equipe' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
                     class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
-              Equipe (<span x-text="userStatsPrint4.superAdmins + userStatsPrint4.admins + userStatsPrint4.staff"></span>)
+              Equipa (<span x-text="userStatsPrint4.superAdmins + userStatsPrint4.admins + userStatsPrint4.staff"></span>)
             </button>
             <button @click="userTab = 'clientes'" 
                     type="button"
@@ -2379,7 +2379,7 @@ html.dark .panze-hdr-pill {
               <option value="all">Todos os papéis</option>
               <option value="super_admin">Super Admin</option>
               <option value="admin">Administrador</option>
-              <option value="employee">Equipe Operacional</option>
+              <option value="employee">Equipa Operacional</option>
               <option value="customer">Cliente</option>
             </select>
             <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
@@ -2391,11 +2391,11 @@ html.dark .panze-hdr-pill {
           <table class="w-full text-left text-xs">
             <thead>
               <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4 sm:px-6">Usuário</th>
+                <th class="py-3 px-4 sm:px-6">Utilizador</th>
                 <th class="py-3 px-4">Papel / Função</th>
-                <th class="py-3 px-4">Contato / Empresa</th>
+                <th class="py-3 px-4">Contacto / Empresa</th>
                 <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4">Cadastro</th>
+                <th class="py-3 px-4">Registo</th>
                 <th class="py-3 px-4 sm:px-6 text-right">Ações</th>
               </tr>
             </thead>
@@ -2472,7 +2472,7 @@ html.dark .panze-hdr-pill {
                           <button @click="confirmDeleteUser(u)" 
                                   type="button"
                                   class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
-                                  title="Remover Usuário">
+                                  title="Remover Utilizador">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
                         </div>
@@ -2483,7 +2483,7 @@ html.dark .panze-hdr-pill {
               </template>
               <tr x-show="filteredUsersPrint4.length === 0">
                 <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">
-                  Nenhum usuário encontrado com os filtros selecionados.
+                  Nenhum utilizador encontrado com os filtros selecionados.
                 </td>
               </tr>
             </tbody>
@@ -2545,7 +2545,7 @@ html.dark .panze-hdr-pill {
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="border-b border-slate-200/80 dark:border-white/5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 bg-slate-50/60 dark:bg-white/[0.02]">
-                <th class="py-3.5 px-4 font-bold">Empresa / Contato</th>
+                <th class="py-3.5 px-4 font-bold">Empresa / Contacto</th>
                 <th class="py-3.5 px-4 font-bold">Canal / E-mail</th>
                 <th class="py-3.5 px-4 font-bold">Telefone</th>
                 <th class="py-3.5 px-4 font-bold">Categoria</th>
@@ -2563,7 +2563,7 @@ html.dark .panze-hdr-pill {
                       <div class="min-w-0">
                         <div class="font-bold text-slate-900 dark:text-white text-xs truncate max-w-[220px]" x-text="c.nome"></div>
                         <div class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5 truncate max-w-[220px]">
-                          <span>Contato:</span>
+                          <span>Contacto:</span>
                           <span class="text-slate-500 dark:text-slate-400 font-medium" x-text="c.contato || (c.tipo === 'Empresa' ? 'Diretoria / Responsável' : 'Particular')"></span>
                         </div>
                       </div>
@@ -2857,10 +2857,10 @@ html.dark .panze-hdr-pill {
                 
                 <div x-show="reqDetailTab==='anexos'" class="space-y-2.5">
                   <div class="flex items-center justify-between gap-3">
-                    <span class="text-xs font-semibold text-slate-500">Arquivos &amp; Arte Final do Pedido</span>
+                    <span class="text-xs font-semibold text-slate-500">Ficheiros &amp; Arte Final do Pedido</span>
                     <label class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-[11px] font-bold shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
                       <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                      <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Arquivo'"></span>
+                      <span x-text="uploadingRequestFile ? 'A enviar...' : 'Anexar Ficheiro'"></span>
                       <input type="file" class="hidden" :disabled="uploadingRequestFile" @change="uploadRequestFile(selectedRequest, $event)">
                     </label>
                   </div>
@@ -2935,7 +2935,7 @@ html.dark .panze-hdr-pill {
                 <button type="button" @click="applyOperationalStatusUpdate(selectedRequest)"
                         class="w-full py-2.5 px-4 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5 shadow-xs">
                   <span>✓</span>
-                  <span>Salvar Alteração</span>
+                  <span>Guardar Alteração</span>
                 </button>
               </div>
 
@@ -2983,7 +2983,7 @@ html.dark .panze-hdr-pill {
                   <button type="button" @click="deleteAdminRequest(selectedRequest)"
                           class="py-2 px-3 rounded-xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 text-xs font-bold text-rose-600 dark:text-rose-400 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    <span>Excluir</span>
+                    <span>Eliminar</span>
                   </button>
                 </div>
               </div>
@@ -3034,7 +3034,7 @@ html.dark .panze-hdr-pill {
                   <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
                     <th class="py-3 px-4 sm:px-6">Protocolo</th>
                     <th class="py-3 px-4">Demanda / Título</th>
-                    <th class="py-3 px-4">Cliente / Contato</th>
+                    <th class="py-3 px-4">Cliente / Contacto</th>
                     <th class="py-3 px-4">Status</th>
                     <th class="py-3 px-4 sm:px-6 text-right">Ações</th>
                   </tr>
@@ -3071,7 +3071,7 @@ html.dark .panze-hdr-pill {
                           <button @click="openReq(req)" 
                                   type="button"
                                   class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
-                            <span>Gerenciar</span>
+                            <span>Gerir</span>
                             <span class="text-xs">&rarr;</span>
                           </button>
                           <button @click="confirmDeleteReq(req)" 
@@ -3213,7 +3213,7 @@ html.dark .panze-hdr-pill {
                       <button type="button" @click="openDeleteConfirm('course', c)"
                               class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3 h-3"></i>
-                        <span>Excluir</span>
+                        <span>Eliminar</span>
                       </button>
                     </div>
                   </td>
@@ -3379,7 +3379,7 @@ html.dark .panze-hdr-pill {
                       
                       <button type="button" @click="deleteEnrollment(item)"
                         class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
-                        title="Excluir matrícula">
+                        title="Eliminar matrícula">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
                     </div>
@@ -3559,7 +3559,7 @@ html.dark .panze-hdr-pill {
                       </button>
                       <button type="button" @click="openDeleteConfirm('product', p)"
                               class="p-1.5 rounded-lg border border-rose-200/80 dark:border-rose-900/40 bg-rose-50/70 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition cursor-pointer"
-                              title="Excluir produto">
+                              title="Eliminar produto">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
                     </div>
@@ -3682,7 +3682,7 @@ html.dark .panze-hdr-pill {
                     <i data-lucide="file-check" class="w-6 h-6"></i>
                   </div>
                   <h4 class="text-sm font-bold text-slate-900 dark:text-white">Nenhuma solicitação de Human Capital pendente</h4>
-                  <p class="text-xs text-slate-500 mt-1">As propostas e contatos corporativos aparecerão listados aqui.</p>
+                  <p class="text-xs text-slate-500 mt-1">As propostas e contactos corporativos aparecerão listados aqui.</p>
                 </td>
               </tr>
             </tbody>
@@ -3922,7 +3922,7 @@ html.dark .panze-hdr-pill {
                       <button type="button" @click="openDeleteConfirm('print', g)"
                               class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3 h-3"></i>
-                        <span>Excluir</span>
+                        <span>Eliminar</span>
                       </button>
                     </div>
                   </td>
@@ -3940,7 +3940,7 @@ html.dark .panze-hdr-pill {
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Catálogo de Serviços</h1>
-          <p class="text-slate-500 text-sm mt-0.5">Gerenciamento de pacotes, consultorias e serviços oferecidos pela RACHI.</p>
+          <p class="text-slate-500 text-sm mt-0.5">Gestão de pacotes, consultorias e serviços oferecidos pela RACHI.</p>
         </div>
         <div class="flex items-center gap-2">
           <button @click="openNewServiceModal()" 
@@ -5275,7 +5275,7 @@ html.dark .panze-hdr-pill {
                       </button>
                       <button type="button" @click="openDeleteConfirm('request', r)"
                               class="px-2.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
-                              title="Excluir solicitação">
+                              title="Eliminar solicitação">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
                     </div>
@@ -6246,7 +6246,7 @@ html.dark .panze-hdr-pill {
                   <span x-text="tpl.label"></span>
                 </button>
                 <button type="button" @click.stop="startEditCustomTemplate(tpl)" title="Editar modelo" class="px-1.5 py-1.5 text-[11px] opacity-75 hover:opacity-100 cursor-pointer">✏️</button>
-                <button type="button" @click.stop="openDeleteConfirm('template', tpl)" title="Excluir modelo" class="pr-2.5 pl-1 py-1.5 text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">×</button>
+                <button type="button" @click.stop="openDeleteConfirm('template', tpl)" title="Eliminar modelo" class="pr-2.5 pl-1 py-1.5 text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">×</button>
               </div>
             </template>
           </div>
@@ -6520,7 +6520,7 @@ html.dark .panze-hdr-pill {
           </button>
           <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
             <i data-lucide="trash-2" class="w-3.5 h-3.5" x-show="!deleteConfirm.isDeleting"></i>
-            <span x-text="deleteConfirm.isDeleting ? 'A excluir...' : 'Sim, Excluir'"></span>
+            <span x-text="deleteConfirm.isDeleting ? 'A eliminar...' : 'Sim, Eliminar'"></span>
           </button>
         </div>
       </div>
@@ -7090,7 +7090,7 @@ html.dark .panze-hdr-pill {
                   <td class="text-right">
                     <button type="button" @click="showAlert('success', 'Site', 'Painel técnico do site acessado com sucesso!')" 
                             class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
-                      <span>Gerenciar</span>
+                      <span>Gerir</span>
                     </button>
                   </td>
                 </tr>
@@ -7206,7 +7206,7 @@ html.dark .panze-hdr-pill {
                   <td class="text-right">
                     <button type="button" @click="showAlert('info', 'DNS', 'Configurações de DNS para ' + d.domain)" 
                             class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
-                      <span>Gerenciar DNS</span>
+                      <span>Gerir DNS</span>
                     </button>
                   </td>
                 </tr>
@@ -7643,7 +7643,7 @@ function adminApp() {
         autoQuotesGenerated: 8,
         handedOffToHuman: 5
       },
-      systemPrompt: `Você é o Assistente Comercial Sênior da RACHI (empresa de tecnologia e transformação digital em Angola). Converse em português de forma clara, executiva, acolhedora e objetiva (máximo 3 frases por resposta).
+      systemPrompt: `É o Assistente Comercial Sénior da RACHI (empresa de tecnologia e transformação digital em Angola). Converse em português de forma clara, executiva, acolhedora e objetiva (máximo 3 frases por resposta).
 Nossas soluções:
 1. Software & Sistemas sob medida (ERP, CRM, Gestão Escolar e Hospitalar).
 2. Criação de Sites e Lojas Virtuais com Multicaixa Express (a partir de 180.000 Kz).
@@ -7847,7 +7847,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
       } catch (err) {
         if (!silent) {
-          this.showAlert('error', 'Erro ao Salvar', err.message || 'Não foi possível guardar no servidor.');
+          this.showAlert('error', 'Erro ao Guardar', err.message || 'Não foi possível guardar no servidor.');
           if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
         }
       } finally {
@@ -7890,7 +7890,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       conv.messages.push({
         sender: 'system',
-        text: '👤 [Sistema]: Você assumiu este atendimento. A IA foi pausada para esta conversa.',
+        text: '👤 [Sistema]: Assumiu este atendimento. A IA foi pausada para esta conversa.',
         time: time
       });
       const payload = {
@@ -7902,7 +7902,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         this.liveChatChannel.postMessage(payload);
       }
       localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('success', 'Atendimento Assumido', 'Você assumiu a conversa com ' + conv.name + '. A IA está pausada.');
+      this.showAlert('success', 'Atendimento Assumido', 'Assumiu a conversa com ' + conv.name + '. A IA está pausada.');
       this.$nextTick(() => {
         const chatBox = document.getElementById('chatMessagesScroll');
         if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
@@ -8499,7 +8499,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     async deleteEnrollment(item) {
-      if (!confirm(`Deseja realmente excluir a matrícula de ${item.nome}?`)) return;
+      if (!confirm(`Deseja realmente eliminar a matrícula de ${item.nome}?`)) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/admin/academy/enrollments/' + item.id + '/delete', {
@@ -8513,9 +8513,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         if (data.success) {
           this.academyEnrollments = this.academyEnrollments.filter(e => e.id !== item.id);
           if (window.lucide) this.$nextTick(() => lucide.createIcons());
-          this.showAlert('success', 'Matrícula Excluída', data.message || `A matrícula de ${item.nome} foi excluída com sucesso.`);
+          this.showAlert('success', 'Matrícula Eliminada', data.message || `A matrícula de ${item.nome} foi eliminada com sucesso.`);
         } else {
-          this.showAlert('error', 'Falha ao Eliminar', data.message || 'Não foi possível excluir a matrícula.');
+          this.showAlert('error', 'Falha ao Eliminar', data.message || 'Não foi possível eliminar a matrícula.');
         }
       } catch (err) {
         console.error(err);
@@ -8829,12 +8829,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           this.notifs.unshift({
             icon: '🗑️',
             ib: 'bg-rose-50 text-rose-600',
-            titulo: 'Utilizador Excluído',
+            titulo: 'Utilizador Eliminado',
             msg: data.message,
             data: 'Agora mesmo',
             lida: false
           });
-          this.showAlert('success', 'Utilizador Excluído', data.message || `O utilizador ${userName} foi excluído com sucesso!`);
+          this.showAlert('success', 'Utilizador Eliminado', data.message || `O utilizador ${userName} foi eliminado com sucesso!`);
           await this.refreshUsers(false);
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } else {
@@ -8938,7 +8938,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     get pageTitle() {
       const m = {
         'dashboard': 'Visão Geral',
-        'usuarios': 'Equipe, Colaboradores & Usuários',
+        'usuarios': 'Equipa, Colaboradores & Utilizadores',
         'clientes': 'Base de Clientes',
         'solicitacoes': 'Gestão de Solicitações & Pipeline de Entrada',
         'servicos': 'Catálogo de Serviços',
@@ -9097,7 +9097,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.showAlert('success', 'Link Copiado', 'Link de rastreio copiado para a área de transferência.');
     },
     async deleteAdminRequest(req) {
-      if (!req || !confirm('Deseja realmente excluir esta solicitação (' + (req.protocol || req.id) + ')?')) return;
+      if (!req || !confirm('Deseja realmente eliminar esta solicitação (' + (req.protocol || req.id) + ')?')) return;
       try {
         const res = await fetch(`/admin/requests/${req.id}/delete`, {
           method: 'POST',
@@ -9105,15 +9105,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           credentials: 'same-origin'
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) throw new Error(data.message || 'Falha ao excluir.');
+        if (!res.ok || !data.success) throw new Error(data.message || 'Falha ao eliminar.');
         this.allRequests = (this.allRequests || []).filter(r => r.id !== req.id);
         this.tecRequests = (this.tecRequests || []).filter(r => r.id !== req.id);
         this.printRequests = (this.printRequests || []).filter(r => r.id !== req.id);
         this.capitalRequests = (this.capitalRequests || []).filter(r => r.id !== req.id);
         this.selectedRequest = null;
-        this.showAlert('success', 'Solicitação Excluída', 'A solicitação foi removida do banco de dados.');
+        this.showAlert('success', 'Solicitação Eliminada', 'A solicitação foi removida da base de dados.');
       } catch (err) {
-        this.showAlert('error', 'Erro ao Excluir', err.message || 'Não foi possível excluir a solicitação.');
+        this.showAlert('error', 'Erro ao Eliminar', err.message || 'Não foi possível eliminar a solicitação.');
       }
     },
     saveInternalRequestNote(req) {
@@ -9184,7 +9184,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         const data = await res.json();
         if (!res.ok || !data.success || !data.file) {
-          this.showAlert('error', 'Erro no envio', (data && data.message) || 'Não foi possível enviar o arquivo.');
+          this.showAlert('error', 'Erro no envio', (data && data.message) || 'Não foi possível enviar o ficheiro.');
           return;
         }
         const nextFiles = [...(req.files || []), data.file];
@@ -9192,7 +9192,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         if (this.selectedRequest && this.selectedRequest.id === req.id) {
           this.selectedRequest = Object.assign({}, this.selectedRequest, { files: nextFiles });
         }
-        this.showAlert('success', 'Arquivo Anexado', `'${file.name}' foi anexado à solicitação.`);
+        this.showAlert('success', 'Ficheiro Anexado', `'${file.name}' foi anexado à solicitação.`);
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Falha ao enviar o anexo.');
@@ -9712,14 +9712,14 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         protocol: "GNDJ-20261123-N2Z3",
         business_unit_id: 1,
         title: "Realizar Pagamento e gerenciamento d...",
-        titulo: "Realizar Pagamento e gerenciamento de faturas e contratos",
+        titulo: "Realizar Pagamento e gestão de faturas e contratos",
         cliente: "Rachi Tech",
         empresa: "rachitecnologia@gmail.com",
         servico: "RACHI Tec",
         unit: "RACHI Tec",
         unitBadge: "bg-blue-500/15 text-blue-700 border-blue-200",
-        descricao: "Realizar Pagamento e gerenciamento de faturas e contratos.",
-        description: "Realizar Pagamento e gerenciamento de faturas e contratos.",
+        descricao: "Realizar Pagamento e gestão de faturas e contratos.",
+        description: "Realizar Pagamento e gestão de faturas e contratos.",
         data: "23/11/2026 10:00",
         status: "Em Execução",
         statusLabel: "Em Execução",
@@ -9787,14 +9787,14 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         protocol: "GNDJ-20261123-ORC10",
         business_unit_id: 1,
         title: "Site Institucional e Painel de gerenciam...",
-        titulo: "Site Institucional e Painel de gerenciamento administrativo",
+        titulo: "Site Institucional e Painel de gestão administrativo",
         cliente: "INSTITUTO TÉCNICO PRIVADO D...",
         empresa: "eftsparaisodosaber@gmail.com",
         servico: "RACHI Tec",
         unit: "RACHI Tec",
         unitBadge: "bg-blue-500/15 text-blue-700 border-blue-200",
-        descricao: "Site Institucional e Painel de gerenciamento escolar e administrativo.",
-        description: "Site Institucional e Painel de gerenciamento escolar e administrativo.",
+        descricao: "Site Institucional e Painel de gestão escolar e administrativo.",
+        description: "Site Institucional e Painel de gestão escolar e administrativo.",
         data: "23/11/2026 15:45",
         status: "Em Execução",
         statusLabel: "Em Execução",
@@ -9895,7 +9895,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       const idx = this.financialInvoices.findIndex(i => i.id === inv.id);
       if (idx !== -1) {
         this.financialInvoices.splice(idx, 1);
-        this.showAlert('success', 'Registo Excluído', 'Lançamento financeiro removido com sucesso.');
+        this.showAlert('success', 'Registo Eliminado', 'Lançamento financeiro removido com sucesso.');
       }
     },
     downloadReceipt(inv) {
@@ -10011,7 +10011,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           return;
         }
         Object.assign(srv, data.service);
-        this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas no banco de dados.');
+        this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas na base de dados.');
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
@@ -10032,7 +10032,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
         const idx = this.servicesCatalog.findIndex(s => s.id === srv.id);
         if (idx !== -1) this.servicesCatalog.splice(idx, 1);
-        this.showAlert('success', 'Serviço Removido', 'Serviço excluído do catálogo.');
+        this.showAlert('success', 'Serviço Removido', 'Serviço eliminado do catálogo.');
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
@@ -10055,7 +10055,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           return;
         }
         this.servicesCatalog.unshift(data.service);
-        this.showAlert('success', 'Serviço Criado', 'Novo serviço cadastrado no banco de dados.');
+        this.showAlert('success', 'Serviço Criado', 'Novo serviço registado na base de dados.');
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
@@ -10621,8 +10621,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           open: true,
           type: 'product',
           item,
-          title: 'Excluir Produto do Catálogo',
-          message: 'Tem a certeza que deseja excluir este produto? Ele será removido do catálogo administrativo e da loja pública.',
+          title: 'Eliminar Produto do Catálogo',
+          message: 'Tem a certeza que deseja eliminar este produto? Ele será removido do catálogo administrativo e da loja pública.',
           subtitle: `${item.nome}${item.sku ? ' (' + item.sku + ')' : ''}`,
           isDeleting: false
         };
@@ -10631,8 +10631,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           open: true,
           type: 'template',
           item,
-          title: 'Excluir Modelo Personalizado',
-          message: 'Tem a certeza que deseja excluir este modelo rápido da sua lista?',
+          title: 'Eliminar Modelo Personalizado',
+          message: 'Tem a certeza que deseja eliminar este modelo rápido da sua lista?',
           subtitle: item.label || '',
           isDeleting: false
         };
@@ -10641,8 +10641,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           open: true,
           type: 'course',
           item,
-          title: 'Excluir Formação / Curso',
-          message: 'Tem a certeza que deseja excluir este curso da RACHI Academy? Ele será removido do catálogo.',
+          title: 'Eliminar Formação / Curso',
+          message: 'Tem a certeza que deseja eliminar este curso da RACHI Academy? Ele será removido do catálogo.',
           subtitle: `${item.titulo}${item.cat ? ' (' + item.cat + ')' : ''}`,
           isDeleting: false
         };
@@ -10651,8 +10651,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           open: true,
           type: 'print',
           item,
-          title: 'Excluir Item RACHI Print',
-          message: 'Tem a certeza que deseja excluir este item gráfico? Ele será removido do catálogo administrativo e da página pública RACHI Print.',
+          title: 'Eliminar Item RACHI Print',
+          message: 'Tem a certeza que deseja eliminar este item gráfico? Ele será removido do catálogo administrativo e da página pública RACHI Print.',
           subtitle: `${item.nome}${item.mat ? ' (' + item.mat + ')' : ''}`,
           isDeleting: false
         };
@@ -10661,8 +10661,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           open: true,
           type: 'request',
           item,
-          title: 'Excluir Solicitação / Orçamento',
-          message: 'Tem a certeza que deseja excluir esta solicitação? Esta ação remove-a da fila de atendimento.',
+          title: 'Eliminar Solicitação / Orçamento',
+          message: 'Tem a certeza que deseja eliminar esta solicitação? Esta ação remove-a da fila de atendimento.',
           subtitle: `${item.protocol || ''} — ${item.cliente || ''}`,
           isDeleting: false
         };
@@ -10677,7 +10677,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       if (type === 'template') {
         this.deleteCustomProductTemplate(item.id);
         this.deleteConfirm.open = false;
-        this.showAlert('success', 'Modelo Excluído', `O modelo '${item.label}' foi removido.`);
+        this.showAlert('success', 'Modelo Eliminado', `O modelo '${item.label}' foi removido.`);
         return;
       }
 
@@ -10697,15 +10697,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           let data = null;
           try { data = await res.json(); } catch (e) {}
           if (!res.ok || !data || !data.success) {
-            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir o produto (HTTP ' + res.status + ').');
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar o produto (HTTP ' + res.status + ').');
             return;
           }
           this.sProducts = (this.sProducts || []).filter(p => p.id !== item.id);
           this.deleteConfirm.open = false;
-          this.showAlert('success', 'Produto Excluído', data.message || `Produto '${item.nome}' excluído com sucesso.`);
+          this.showAlert('success', 'Produto Eliminado', data.message || `Produto '${item.nome}' eliminado com sucesso.`);
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
-          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o produto.');
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar o produto.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -10727,16 +10727,16 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           let data = null;
           try { data = await res.json(); } catch (e) {}
           if (!res.ok || !data || !data.success) {
-            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir o curso (HTTP ' + res.status + ').');
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar o curso (HTTP ' + res.status + ').');
             return;
           }
           this.aCourses = (this.aCourses || []).filter(c => c.id !== item.id);
           this.coursesList = (this.coursesList || []).filter(c => c.id !== item.id);
           this.deleteConfirm.open = false;
-          this.showAlert('success', 'Curso Excluído', data.message || `Curso '${item.titulo}' excluído com sucesso.`);
+          this.showAlert('success', 'Curso Eliminado', data.message || `Curso '${item.titulo}' eliminado com sucesso.`);
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
-          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o curso.');
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar o curso.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -10758,15 +10758,15 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           let data = null;
           try { data = await res.json(); } catch (e) {}
           if (!res.ok || !data || !data.success) {
-            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir o item gráfico (HTTP ' + res.status + ').');
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar o item gráfico (HTTP ' + res.status + ').');
             return;
           }
           this.gProducts = (this.gProducts || []).filter(g => g.id !== item.id);
           this.deleteConfirm.open = false;
-          this.showAlert('success', 'Item Excluído', data.message || `Item '${item.nome}' excluído com sucesso.`);
+          this.showAlert('success', 'Item Eliminado', data.message || `Item '${item.nome}' eliminado com sucesso.`);
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
-          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir o item gráfico.');
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar o item gráfico.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -10788,7 +10788,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           let data = null;
           try { data = await res.json(); } catch (e) {}
           if (!res.ok || !data || !data.success) {
-            this.showAlert('error', 'Erro ao excluir', (data && data.message) || 'Não foi possível excluir a solicitação (HTTP ' + res.status + ').');
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar a solicitação (HTTP ' + res.status + ').');
             return;
           }
           this.printRequests = (this.printRequests || []).filter(r => r.id !== item.id);
@@ -10797,10 +10797,10 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           this.capitalRequests = (this.capitalRequests || []).filter(r => r.id !== item.id);
           if (this.selectedRequest && this.selectedRequest.id === item.id) this.selectedRequest = null;
           this.deleteConfirm.open = false;
-          this.showAlert('success', 'Solicitação Excluída', data.message || `Solicitação '${item.protocol}' excluída com sucesso.`);
+          this.showAlert('success', 'Solicitação Eliminada', data.message || `Solicitação '${item.protocol}' eliminada com sucesso.`);
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
-          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para excluir a solicitação.');
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar a solicitação.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -10922,7 +10922,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         try { data = await res.json(); } catch(e) {}
 
         if (!res.ok || !data || !data.success || !data.product) {
-          this.showAlert('error', 'Erro ao salvar produto', (data && data.message) || 'Não foi possível guardar o produto no banco de dados (HTTP ' + res.status + ').');
+          this.showAlert('error', 'Erro ao guardar produto', (data && data.message) || 'Não foi possível guardar o produto na base de dados (HTTP ' + res.status + ').');
           return;
         }
 
@@ -10944,7 +10944,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (err) {
-        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para salvar o produto.');
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para guardar o produto.');
       } finally {
         this.newProduct.isSubmitting = false;
       }
