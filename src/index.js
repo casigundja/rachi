@@ -11925,7 +11925,6 @@ function loginPage(register = false) {
             if (oauthErr === 'google' || oauthErr === 'facebook') {
                 var providerLabel = oauthErr === 'google' ? 'Google' : 'Facebook';
                 var friendlyMsg = 'O acesso com ' + providerLabel + ' ainda não está ativado. Inicie sessão com o seu e-mail e palavra-passe.';
-                if (window.RachiToast) RachiToast.info(friendlyMsg);
                 var fb = document.getElementById('login-feedback');
                 if (fb) {
                     fb.className = 'feedback-msg error';
