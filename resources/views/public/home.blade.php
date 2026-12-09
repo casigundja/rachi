@@ -3261,7 +3261,6 @@
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </div>
-                            </div>
                         </div>
 
                         <div class="lg:col-span-6 relative">
