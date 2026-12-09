@@ -8297,7 +8297,7 @@ auth.get("/api/session", async (c) => {
        WHERE cu.user_id=$1 AND c2.deleted_at IS NULL`,
       [u.id]
     );
-  } catch (e) {}
+  } catch (e) { }
   return c.json({ user: { ...publicUser(u), enrollments }, csrf_token: csrf });
 });
 auth.get("/academy/login", async (c, next) => {
@@ -8461,7 +8461,7 @@ auth.post("/login/2fa/verify", async (c) => {
         hashes.splice(idx, 1);
         await db.query("UPDATE users SET two_factor_recovery_codes=$1 WHERE id=$2", [JSON.stringify(hashes), u.id]);
       }
-    } catch {}
+    } catch { }
   }
   if (!verified) return fail(422, setupRequired ? "Código TOTP inválido. Verifique a hora do dispositivo e tente novamente." : "Código 2FA ou código de recuperação inválido.");
   let newRecoveryCodes = null;
@@ -8591,7 +8591,7 @@ auth.post("/auth/claim", async (c) => {
       method: "POST",
       headers: { Authorization: "Bearer " + c.env.RESEND_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ from: c.env.MAIL_FROM || "no-reply@rachi.ao", to: address, subject: "Ative a sua conta RACHI", html: `<p>Olá ${esc(guest.name)}, clique para ativar a sua conta e ver as suas encomendas: <a href="${link}">${link}</a></p>` })
-    }).catch(() => {});
+    }).catch(() => { });
   }
   return c.json({ success: true, message: "Link de ativação emitido para " + address + (c.env.RESEND_API_KEY ? "." : " (envio por e-mail aguarda RESEND_API_KEY).") });
 });
@@ -9594,7 +9594,7 @@ catalog.post("/api/chat", async (c) => {
   try {
     const row = await c.get("db").one("SELECT value FROM worker_settings WHERE key='ai_agent_settings'");
     if (row && row.value) savedSettings = JSON.parse(row.value) || {};
-  } catch (e) {}
+  } catch (e) { }
 
   if (!d.testMode && savedSettings.globalPilot === false) {
     return c.json({
@@ -10430,7 +10430,7 @@ management.get("/admin/ai/settings", async (c) => {
       if (settings && typeof settings === "object") {
         settings = { ...settings, hasApiKey: Boolean(settings.apiKey), apiKey: "" };
       }
-    } catch (e) {}
+    } catch (e) { }
   }
   return c.json({ success: true, settings, updated_at: row?.updated_at || null });
 });
@@ -10441,7 +10441,7 @@ management.post("/admin/ai/settings", async (c) => {
   const existingRow = await db.one("SELECT value FROM worker_settings WHERE key='ai_agent_settings'");
   let existingApiKey = "";
   if (existingRow && existingRow.value) {
-    try { existingApiKey = JSON.parse(existingRow.value)?.apiKey || ""; } catch (e) {}
+    try { existingApiKey = JSON.parse(existingRow.value)?.apiKey || ""; } catch (e) { }
   }
   const incomingKey = text(d, "apiKey", 255, false) || "";
   const payload = {
@@ -11022,10 +11022,10 @@ commerce.post("/api/loja/pedidos", async (c) => {
     const prodId = it.product_id || it.id;
     let prod = null;
     if (prodId) {
-      try { prod = await db.one("SELECT * FROM products WHERE id=$1", [prodId]); } catch(e) {}
+      try { prod = await db.one("SELECT * FROM products WHERE id=$1", [prodId]); } catch (e) { }
     }
     if (!prod && it.slug) {
-      try { prod = await db.one("SELECT * FROM products WHERE slug=$1", [it.slug]); } catch(e) {}
+      try { prod = await db.one("SELECT * FROM products WHERE slug=$1", [it.slug]); } catch (e) { }
     }
 
     const price = prod ? Number(prod.price) : Number(it.priceNum || it.price || 0);
@@ -11037,7 +11037,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
       const newStock = Math.max(0, prevStock - qty);
       try {
         await db.query("UPDATE products SET stock_quantity=$1, updated_at=now() WHERE id=$2", [newStock, prod.id]);
-      } catch(e) {}
+      } catch (e) { }
       updatedStock.push({ id: prod.id, slug: prod.slug, stock_quantity: newStock, status: prod.status });
     }
 
@@ -11064,7 +11064,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
   try {
     const maxRow = await db.one("SELECT COALESCE(MAX(id), 0) + 1 as next_id FROM orders");
     if (maxRow && maxRow.next_id) nextId = maxRow.next_id;
-  } catch(e) {
+  } catch (e) {
     nextId = Math.floor(1000 + Math.random() * 9000);
   }
   const orderNumber = "PED-" + (new Date()).getFullYear() + "-" + String(nextId).padStart(5, "0");
@@ -11098,7 +11098,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
         "INSERT INTO order_items(order_id, product_id, name, sku, quantity, unit_price, total, created_at, updated_at) VALUES($1, $2, $3, $4, $5, $6, $7, now(), now())",
         [orderId, pi.product_id, pi.name, pi.sku, pi.quantity, pi.unit_price, pi.total]
       );
-    } catch(e) {}
+    } catch (e) { }
   }
 
   // Inserir pagamento pendente
@@ -11107,7 +11107,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
       "INSERT INTO payments(order_id, method, amount, status, created_at, updated_at) VALUES($1, $2, $3, 'pending', now(), now())",
       [orderId, paymentMethod, total]
     );
-  } catch(e) {}
+  } catch (e) { }
 
   // Sincronizar com worker_contacts (CRM e notificações do Admin)
   try {
@@ -11115,7 +11115,7 @@ commerce.post("/api/loja/pedidos", async (c) => {
       "INSERT INTO worker_contacts(name, email, phone, subject, message, created_at) VALUES($1, $2, $3, $4, $5, now())",
       [name, email, phone, "[Pedido Loja] " + orderNumber + " - AOA " + total.toLocaleString('pt-AO'), notes]
     );
-  } catch(e) {}
+  } catch (e) { }
 
   const formattedOrder = {
     id: orderId,
@@ -11712,11 +11712,10 @@ function loginPage(register = false) {
                     </button>
                 </div>
 
-                <!-- Logotipo RACHI + Badge -->
+                <!-- Logotipo RACHI -->
                 <div class="flex items-center gap-2 mb-6">
                     <img src="/images/logo-rachi-light.png" alt="RACHI" class="logo-dark-mode h-7 w-auto">
                     <img src="/images/logo-rachi-dark.png" alt="RACHI" class="logo-light-mode h-7 w-auto">
-                    <span class="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-md bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 uppercase">Portal</span>
                 </div>
 
                 <!-- Título e Subtítulo -->
@@ -11852,92 +11851,12 @@ function loginPage(register = false) {
             </div>
 
             <!-- Rodapé esquerdo -->
-            <div class="pt-6 flex items-center justify-between text-xs login-footer-text">
+            <div class="pt-6 flex items-center justify-center text-xs login-footer-text">
                 <span>&copy; 2026 RACHI — Soluções Inteligentes</span>
-                <a href="/" class="login-action-link hover:underline transition font-semibold">Voltar ao site</a>
             </div>
         </section>
 
         <!-- COLUNA DIREITA: CÓSMICA / BRANDING (RÉPLICA OFICIAL DO MODELO ACADEMY) -->
-        <aside class="relative hidden lg:flex flex-col items-center justify-center min-h-screen overflow-hidden bg-slate-950 select-none">
-            <!-- Nebulosa Cósmica -->
-            <div class="absolute inset-[-6%] bg-cover bg-center bg-no-repeat animate-nebula-flow opacity-85 pointer-events-none"
-                 style="background-image: url('/images/bg-login-alura.png');">
-            </div>
-
-            <!-- Estrelas em Movimento Canvas -->
-            <canvas id="cosmicParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
-
-            <div class="relative z-20 flex flex-col items-center justify-center text-center my-auto px-6">
-                <div class="flex flex-col items-center justify-center gap-2">
-                    <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-16 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,163,224,0.65)]">
-                    <span class="text-xs font-heading font-black tracking-[0.3em] uppercase text-cyan-200 border border-[#00a3e0]/40 px-3.5 py-0.5 rounded-full bg-[#00a3e0]/15 shadow-sm shadow-[#00a3e0]/20">
-                        PORTAL ADMINISTRATIVO
-                    </span>
-                </div>
-            </div>
-        </aside>
-    </div>
-
-    <script>
-        function initCosmicParticles() {
-            const canvas = document.getElementById('cosmicParticlesCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            let particles = [];
-
-            function resize() {
-                width = canvas.width = canvas.offsetWidth;
-                height = canvas.height = canvas.offsetHeight;
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            for (let i = 0; i < 55; i++) {
-                particles.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    size: Math.random() * 2 + 0.5,
-                    speedX: (Math.random() - 0.5) * 0.4,
-                    speedY: (Math.random() - 0.5) * 0.4 - 0.1,
-                    alpha: Math.random() * 0.6 + 0.2
-                });
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-                for (let p of particles) {
-                    p.x += p.speedX;
-                    p.y += p.speedY;
-                    if (p.x < 0) p.x = width;
-                    if (p.x > width) p.x = 0;
-                    if (p.y < 0) p.y = height;
-                    if (p.y > height) p.y = 0;
-                    ctx.fillStyle = 'rgba(100, 180, 255, ' + p.alpha + ')';
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        }
-
-        document.addEventListener('DOMContentLoaded', initCosmicParticles);
-
-        function togglePassVisibility(inputId, btn) {
-            var input = document.getElementById(inputId);
-            if (!input) return;
-            var isPass = input.type === 'password';
-            input.type = isPass ? 'text' : 'password';
-            btn.setAttribute('aria-label', isPass ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe');
-            btn.innerHTML = isPass
-                ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
-                : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-        }
-
-        function handleForgotPassword(e) {
             e.preventDefault();
             if (window.RachiToast) {
                 RachiToast.info('Para redefinição de palavra-passe, contacte o suporte: suporte@rachi.ao');
@@ -12189,7 +12108,7 @@ async function handleComplaintStore(c) {
       "INSERT INTO worker_contacts(name,email,phone,subject,message,created_at,updated_at) VALUES($1,$2,$3,$4,$5,now(),now())",
       [isAnonymous ? "Relato Anónimo (Canal de Ética)" : (name || "Utente RACHI"), isAnonymous ? "anonimo@compliance.rachi.ao" : (email || "sem-email@rachi.ao"), phone, `[${typeBadge} #${protocol}] ${subjectRaw}`, `Protocolo: ${protocol}\nUnidade: ${businessUnit}\nCategoria: ${category}\n---\n${description}`]
     );
-  } catch (e) {}
+  } catch (e) { }
   const slaLabel = type === "denuncia" ? "Triagem confidencial pelo Comité de Ética e Compliance em até 48 horas úteis." : "Resposta formal pela equipa de Qualidade e Atendimento em até 5 dias úteis.";
   if (c.req.path.startsWith("/api/") || (c.req.header("accept") || "").includes("application/json")) {
     return c.json({

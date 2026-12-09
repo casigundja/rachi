@@ -208,11 +208,10 @@
                     </button>
                 </div>
 
-                <!-- Logotipo RACHI + Badge -->
+                <!-- Logotipo RACHI -->
                 <div class="flex items-center gap-2 mb-6">
                     <img src="/images/logo-rachi-light.png" alt="RACHI" class="logo-dark-mode h-7 w-auto">
                     <img src="/images/logo-rachi-dark.png" alt="RACHI" class="logo-light-mode h-7 w-auto">
-                    <span class="text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-md bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 uppercase">Portal</span>
                 </div>
 
                 <!-- Título e Subtítulo -->
@@ -301,9 +300,8 @@
             </div>
 
             <!-- Rodapé esquerdo -->
-            <div class="pt-6 flex items-center justify-between text-xs login-footer-text">
+            <div class="pt-6 flex items-center justify-center text-xs login-footer-text">
                 <span>&copy; {{ date('Y') }} RACHI — Soluções Inteligentes</span>
-                <a href="/" class="login-action-link hover:underline transition font-semibold">Voltar ao site</a>
             </div>
         </section>
 
