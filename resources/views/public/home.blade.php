@@ -4343,9 +4343,13 @@
                                 <div class="absolute top-2.5 right-2.5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#FFA525] transition-colors">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </div>
-                                <img src="/images/gundjatech-logo.jpg"
+                                <img src="/images/gundjatech-logo-clean.png"
                                      alt="GundjaTech"
-                                     class="h-24 sm:h-28 w-auto max-w-[85%] rounded-2xl object-contain group-hover:scale-105 transition-transform duration-300"
+                                     class="h-20 sm:h-24 w-auto max-w-[85%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300"
+                                     loading="eager">
+                                <img src="/images/gundjatech-logo-dark.png"
+                                     alt="GundjaTech"
+                                     class="h-20 sm:h-24 w-auto max-w-[85%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300"
                                      loading="eager">
                             </a>
 
