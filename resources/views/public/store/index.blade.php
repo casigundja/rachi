@@ -372,20 +372,20 @@
             color: #cbd5e1 !important;
         }
 
-        /* Category Pill (Golden Glow) */
+        /* Category Pill */
         html.dark .boti-card .boti-cat-badge,
         html.dark .boti-card span.bg-amber-50 {
-            background: rgba(245, 168, 0, 0.15) !important;
+            background: transparent !important;
             color: #fbbf24 !important;
-            border: 1px solid rgba(245, 168, 0, 0.35) !important;
+            border: none !important;
             font-weight: 800 !important;
         }
 
-        /* Rating Badge (Frosted Pod) */
+        /* Rating Badge */
         html.dark .boti-card .boti-rating-badge,
         html.dark .boti-card div.bg-amber-50\/60 {
-            background: rgba(255, 255, 255, 0.08) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            background: transparent !important;
+            border: none !important;
         }
 
         html.dark .boti-card .boti-rating-badge span.text-slate-900,
@@ -436,13 +436,13 @@
             color: #94a3b8 !important;
         }
 
-        /* Stock Status Pill (Neon Emerald Glow) */
+        /* Stock Status */
         html.dark .boti-card .boti-stock-badge,
         html.dark .boti-card div.bg-emerald-50 {
-            background: rgba(16, 185, 129, 0.15) !important;
+            background: transparent !important;
             color: #34d399 !important;
-            border: 1px solid rgba(16, 185, 129, 0.35) !important;
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.15) !important;
+            border: none !important;
+            box-shadow: none !important;
             font-weight: 800 !important;
         }
 
@@ -1753,12 +1753,12 @@
                         <!-- Topo: Foto Studio, Badges e Botão Favorito -->
                         <div class="relative bg-gradient-to-b from-slate-50/80 via-white to-white h-64 p-5 flex items-center justify-center border-b border-slate-100/90 overflow-hidden">
                             
-                            <!-- Badges Elegantes em Pílula (Sem cortes) -->
-                            <div class="absolute top-3.5 left-3.5 flex flex-col items-start gap-1.5 z-10">
+                            <!-- Badges Limpos (Sem caixa nem borda) -->
+                            <div class="absolute top-3.5 left-3.5 flex flex-col items-start gap-1 z-10">
                                 <span x-show="p.discountPercent" x-text="p.discountPercent"
-                                    class="px-2.5 py-0.5 bg-rose-600 text-white font-black text-[10px] rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1"></span>
+                                    class="text-rose-600 dark:text-rose-400 font-black text-[10px] uppercase tracking-wider flex items-center gap-1"></span>
                                 <span x-show="p.badge" x-text="p.badge"
-                                    class="px-2.5 py-0.5 bg-[#071326]/90 backdrop-blur-sm text-[#f5a800] border border-[#f5a800]/30 font-bold text-[9px] rounded-full uppercase tracking-wider shadow-sm"></span>
+                                    class="text-[#071326] dark:text-[#f5a800] font-bold text-[9px] uppercase tracking-wider"></span>
                             </div>
 
                             <!-- Botão Favorito no Canto Superior Direito -->
@@ -1780,8 +1780,8 @@
                             <div>
                                 <!-- Categoria e Avaliação com Estrelas -->
                                 <div class="flex items-center justify-between text-[11px] mb-2.5 gap-2">
-                                    <span class="boti-cat-badge font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60 truncate" x-text="p.category"></span>
-                                    <div class="boti-rating-badge flex items-center gap-1 text-amber-500 font-bold shrink-0 bg-amber-50/60 px-2 py-0.5 rounded-full">
+                                    <span class="boti-cat-badge font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 truncate" x-text="p.category"></span>
+                                    <div class="boti-rating-badge flex items-center gap-1 text-amber-500 font-bold shrink-0">
                                         <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
                                         <span class="text-slate-900 font-black text-xs" x-text="p.rating || '4.9'"></span>
                                         <span class="text-slate-400 font-normal text-[10px]" x-text="'(' + (p.reviews || 12) + ')'"></span>
@@ -1814,13 +1814,13 @@
 
                                 <!-- Status de Stock com badge estilizado -->
                                 <template x-if="!p.isUnavailable && (p.stock_quantity === undefined || p.stock_quantity > 0)">
-                                    <div class="boti-stock-badge flex items-center gap-1.5 text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full w-fit font-bold border border-emerald-200/60 mb-3.5">
+                                    <div class="boti-stock-badge flex items-center gap-1.5 text-[11px] text-emerald-700 dark:text-emerald-400 w-fit font-bold mb-3.5">
                                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                         <span x-text="p.stockText || 'Disponível em Luanda'"></span>
                                     </div>
                                 </template>
                                 <template x-if="p.isUnavailable || (p.stock_quantity !== undefined && p.stock_quantity <= 0)">
-                                    <div class="boti-stock-badge flex items-center gap-1.5 text-[11px] text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full w-fit font-bold border border-rose-200/60 mb-3.5">
+                                    <div class="boti-stock-badge flex items-center gap-1.5 text-[11px] text-rose-700 dark:text-rose-400 w-fit font-bold mb-3.5">
                                         <span class="w-2 h-2 rounded-full bg-rose-500"></span>
                                         <span x-text="p.stockText || 'Esgotado / Indisponível'"></span>
                                     </div>
@@ -1881,12 +1881,12 @@
                     
                     <!-- Lado Esquerdo: Conteúdo e Chamada -->
                     <div class="lg:col-span-7 text-left space-y-4">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-3 py-1 bg-red-500/20 text-red-400 border border-red-500/40 rounded-full font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <span class="text-red-400 font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5">
                                 <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                                 ONE PUNCH MAN • EDIÇÃO ESPECIAL
                             </span>
-                            <span class="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full font-black text-[10px] uppercase tracking-wider shadow-sm">
+                            <span class="text-amber-300 font-black text-[10px] uppercase tracking-wider">
                                 -21% OFF EM LUANDA
                             </span>
                         </div>
@@ -1904,7 +1904,7 @@
                         <div class="pt-2 flex items-baseline gap-3">
                             <span class="text-xs text-slate-400 line-through">De 11.500,00 AOA</span>
                             <span class="text-2xl sm:text-3xl font-black text-amber-400">9.000,00 AOA</span>
-                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Pronta Entrega</span>
+                            <span class="text-xs font-bold text-emerald-400">Pronta Entrega</span>
                         </div>
 
                         <!-- Botões de Ação -->

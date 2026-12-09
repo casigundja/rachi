@@ -5028,10 +5028,10 @@
                                         class="h-52 bg-white dark:bg-slate-950/60 flex items-center justify-center p-4 relative group-hover:bg-slate-50 dark:group-hover:bg-slate-800/40 transition border-b border-slate-100 dark:border-white/10">
                                         <div class="absolute top-3.5 left-3.5 flex flex-col gap-1 items-start z-10">
                                             <span
-                                                class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm"
-                                                :class="p.badgeColor" x-text="p.badge"></span>
+                                                class="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400"
+                                                x-text="p.badge"></span>
                                             <span x-show="p.discountPercent"
-                                                class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500 text-white shadow-sm"
+                                                class="text-[10px] font-black uppercase tracking-wider text-rose-600 dark:text-rose-400"
                                                 x-text="p.discountPercent"></span>
                                         </div>
                                         <img :src="p.image" :alt="p.name"
