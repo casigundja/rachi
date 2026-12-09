@@ -3331,93 +3331,8 @@
         <!-- ============================================================ -->
         <section id="identidade-branding" class="rprint-branding-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="rprint-branding-hero-grid">
-                    <!-- Coluna Visual: Estúdio de Identidade Visual & Brandbook -->
-                    <div class="rprint-branding-visual"
-                         role="button"
-                         tabindex="0"
-                         @click="openModal(@js(asset('images/services/service-print-identidade-branding.jpg')), 'Design de Identidade Visual & Manual de Marca (Brandbook)', 'Concepção estratégica de logótipos com grelha geométrica, definição de paleta cromática Pantone/CMYK/RGB, tipografia institucional, estacionário executivo e activos vectoriais prontos para gráfica e plataformas digitais.', 'Estúdio de Branding RACHI Print', 'design-identidade-visual')"
-                         @keydown.enter="openModal(@js(asset('images/services/service-print-identidade-branding.jpg')), 'Design de Identidade Visual & Manual de Marca (Brandbook)', 'Concepção estratégica de logótipos com grelha geométrica, definição de paleta cromática Pantone/CMYK/RGB, tipografia institucional, estacionário executivo e activos vectoriais prontos para gráfica e plataformas digitais.', 'Estúdio de Branding RACHI Print', 'design-identidade-visual')">
-                        <picture>
-                            <source srcset="{{ asset('images/services/service-print-identidade-branding.webp') }}" type="image/webp">
-                            <img src="{{ asset('images/services/service-print-identidade-branding.jpg') }}"
-                                 alt="Manual de Identidade Visual, Escala Pantone e Estacionário Corporativo — RACHI Print"
-                                 loading="lazy">
-                        </picture>
-                        <div class="rprint-branding-visual-bar">
-                            <div>
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Estúdio Criativo RACHI Print</div>
-                                <div class="text-xs sm:text-sm font-semibold text-white">Manual de Marca • Escalas Pantone &amp; CMYK • Ficheiros Vectoriais</div>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 shrink-0">
-                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                                <span>Ampliar</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Coluna Estratégica: Entregáveis de Identidade Visual & Branding -->
-                    <div>
-                        <span class="rprint-pill">Identidade Visual &amp; Branding</span>
-                        <h2 class="rprint-sec-title" style="text-align: left; margin-top: 0.75rem;">
-                            Construímos marcas <span class="rprint-gradient-text">fortes, coerentes e memoráveis</span>
-                        </h2>
-                        <p class="rprint-sec-sub" style="text-align: left; margin: 0.9rem 0 0 0; max-width: 100%;">
-                            Mais do que imprimir, a RACHI Print cria e estrutura toda a comunicação visual da sua organização. Desenvolvemos marcas de raiz ou conduzimos processos de <strong>rebranding</strong> garantindo unidade absoluta entre o digital, o papel, o fardamento e o espaço físico.
-                        </p>
-
-                        <div class="rprint-deliverables-grid">
-                            <div class="rprint-deliverable-card">
-                                <span class="rprint-deliverable-num">01 • MARCA</span>
-                                <h3 class="rprint-deliverable-title">Criação de Logótipo &amp; Rebranding</h3>
-                                <p class="rprint-deliverable-desc">
-                                    Símbolos exclusivos construídos sobre grelha geométrica, versões horizontais, verticais e monocromáticas para máxima legibilidade.
-                                </p>
-                            </div>
-
-                            <div class="rprint-deliverable-card">
-                                <span class="rprint-deliverable-num">02 • BRANDBOOK</span>
-                                <h3 class="rprint-deliverable-title">Manual de Normas Gráficas</h3>
-                                <p class="rprint-deliverable-desc">
-                                    Documentação oficial com códigos Pantone, CMYK, RGB e HEX, tipografia institucional, margens de segurança e regras de aplicação.
-                                </p>
-                            </div>
-
-                            <div class="rprint-deliverable-card">
-                                <span class="rprint-deliverable-num">03 • PRESENÇA</span>
-                                <h3 class="rprint-deliverable-title">Estacionário &amp; Kit Digital</h3>
-                                <p class="rprint-deliverable-desc">
-                                    Papelaria executiva completa, assinaturas de e-mail, templates editáveis para redes sociais e apresentações corporativas (Pitch Deck).
-                                </p>
-                            </div>
-
-                            <div class="rprint-deliverable-card">
-                                <span class="rprint-deliverable-num">04 • EXECUÇÃO</span>
-                                <h3 class="rprint-deliverable-title">Desdobramento 360º &amp; Produção</h3>
-                                <p class="rprint-deliverable-desc">
-                                    Arte-final fechada e produção directa de embalagens, uniformes, fachadas 3D, viaturas e stands sem perda de fidelidade cromática.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="mt-7 flex flex-wrap items-center gap-3.5">
-                            <button type="button"
-                                    onclick="window.rachiOpenQuoteModal('Projecto de Identidade Visual & Branding', 'Branding & Identidade Visual', 'design-identidade-visual'); return false;"
-                                    class="rprint-btn-gradient">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Pedir Proposta de Branding</span>
-                            </button>
-                            <a href="{{ route('print.service.show', 'design-identidade-visual') }}"
-                               class="rprint-btn-outline">
-                                <span>Ver Pacotes de Identidade Visual</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Vitrine Visual de Aplicações de Marca (6 Pranchas Oficiais) -->
-                <div class="rprint-brand-apps-wrap">
+                <div class="rprint-brand-apps-wrap" style="margin-top: 0;">
                     <div class="rprint-sec-header" style="margin-bottom: 1.5rem;">
                         <span class="rprint-pill"> Universo da Marca na Prática </span>
                         <h3 class="rprint-sec-title" style="font-size: clamp(1.65rem, 2.7vw, 2.35rem);">
@@ -3556,25 +3471,6 @@
                         </div>
                     </div>
 
-                    <!-- Faixa Técnica: Acabamentos Especiais & Tecnologias Gráficas -->
-                    <div class="rprint-finishes-box">
-                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                            <div>
-                                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Acabamentos Nobres &amp; Parque Tecnológico</div>
-                                <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-0.5">Tecnologias de impressão, corte e personalização disponíveis na RACHI Print</div>
-                            </div>
-                        </div>
-                        <div class="rprint-finishes-list">
-                            <span class="rprint-finish-pill"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Laminação Soft-Touch (Toque Aveludado)</span>
-                            <span class="rprint-finish-pill"><i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i> Verniz UV Localizado 3D</span>
-                            <span class="rprint-finish-pill"><i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i> Hot-Stamping Dourado &amp; Prateado</span>
-                            <span class="rprint-finish-pill"><i data-lucide="stamp" class="w-3.5 h-3.5 text-amber-500"></i> Baixo-Relevo &amp; Corte Especial (Troquel)</span>
-                            <span class="rprint-finish-pill"><i data-lucide="cpu" class="w-3.5 h-3.5 text-sky-500"></i> Gravação a Laser de Precisão</span>
-                            <span class="rprint-finish-pill"><i data-lucide="shirt" class="w-3.5 h-3.5 text-sky-500"></i> Bordado Computadorizado &amp; DTF Têxtil</span>
-                            <span class="rprint-finish-pill"><i data-lucide="box" class="w-3.5 h-3.5 text-emerald-500"></i> Recorte CNC, Acrílico &amp; Letras 3D LED</span>
-                            <span class="rprint-finish-pill"><i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-500"></i> Impressão Offset, Digital HD &amp; UV Grande Formato</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
