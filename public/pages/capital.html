@@ -386,7 +386,7 @@
 </style>
     <script src="/capital-requests.js?v=20261011"></script>
 </head>
-<body x-data="{ mobileMenuOpen: false }">
+<body x-data="{ mobileMenuOpen: false, capitalModalOpen: false }">
 
     
     
@@ -962,13 +962,13 @@ html:not(.dark) .btn-entrar-nav:hover {
 </div>
 
                                 
-                <a href="#solicitar-cotacao" class="btn-cta-unit btn-cta-capital hidden sm:inline-flex">
+                <button type="button" @click="capitalModalOpen = true; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" class="btn-cta-unit btn-cta-capital hidden sm:inline-flex cursor-pointer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                     </svg>
                     <span>Solicitar Consultoria</span>
-                </a>
+                </button>
 
                 
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#10b981] focus:outline-none cursor-pointer" aria-label="Menu Principal">
@@ -1639,6 +1639,96 @@ html:not(.dark) .btn-entrar-nav:hover {
             }
         });
     </script>
+    
+    <div x-show="capitalModalOpen" x-cloak
+         @keydown.escape.window="capitalModalOpen = false"
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0">
+        <div @click.away="capitalModalOpen = false"
+             x-data="rachiCapitalForm()"
+             class="bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-left">
+            <button type="button" @click="capitalModalOpen = false" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white transition cursor-pointer" aria-label="Fechar janela">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-5 pr-8">
+                <span class="text-xs uppercase font-extrabold tracking-widest text-[#10b981] block">RACHI Human Capital &bull; Consultoria</span>
+                <h3 class="text-xl sm:text-2xl font-black font-heading text-slate-900 dark:text-white mt-1">
+                    Solicitar Consultoria
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    Selecione o serviço pretendido e deixe os seus dados. A solicitação segue diretamente para o painel administrativo.
+                </p>
+            </div>
+
+            <div x-show="formSubmitted" x-cloak class="p-6 text-center space-y-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/50 rounded-2xl">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white">Solicitação Registada com Sucesso!</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">O seu número de protocolo oficial:</p>
+                <div class="py-2 px-4 rounded-xl bg-white dark:bg-[#071326] border border-emerald-400 font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 select-all" x-text="formProtocol"></div>
+                <button type="button" @click="capitalModalOpen = false; formSubmitted = false; formProtocol = ''" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 text-xs font-bold transition cursor-pointer">Concluir</button>
+            </div>
+
+            <form x-show="!formSubmitted" @submit.prevent="submitForm()" class="space-y-4">
+                <p x-show="formError" x-text="formError" role="alert" class="text-xs text-rose-500 font-semibold"></p>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Serviço Pretendido</label>
+                    <select x-model="capitalServiceSlug" @change="capitalService = $event.target.selectedOptions[0].textContent.trim()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                        <option value="">Consultoria Human Capital (Geral)</option>
+                                                    <option value="cedencia-temporaria">Cedência temporária de trabalhadores</option>
+                                                    <option value="constituicao-legalizacao-empresas">Constituição e legalização de empresas</option>
+                                                    <option value="consultoria-recursos-humanos">Consultoria em recursos humanos</option>
+                                                    <option value="organizacao-contabilidade">Organização de contabilidade</option>
+                                                    <option value="registo-inss">Registo no INSS</option>
+                                                    <option value="regularizacao-documental">Regularização documental empresarial</option>
+                                            </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nome Completo *</label>
+                        <input required maxlength="255" x-model="formData.nome" type="text" autocomplete="name" placeholder="Ex: Dr. António Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Empresa / Organização</label>
+                        <input maxlength="255" x-model="formData.empresa" type="text" autocomplete="organization" placeholder="Ex: Empresa Lda." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Telefone / WhatsApp *</label>
+                        <input required maxlength="40" x-model="formData.telefone" type="tel" autocomplete="tel" placeholder="Ex: +244 9..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">E-mail Corporativo</label>
+                        <input maxlength="255" x-model="formData.email" type="email" autocomplete="email" placeholder="Ex: rh@empresa.ao" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Detalhes da Solicitação</label>
+                    <textarea maxlength="3000" x-model="formData.detalhes" rows="2" placeholder="Descreva brevemente o serviço ou necessidade da sua empresa..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3">
+                    <button type="button" @click="capitalModalOpen = false" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" :disabled="formSubmitting" class="btn-cta-emerald text-xs px-5 py-2.5 cursor-pointer disabled:opacity-50" x-text="formSubmitting ? 'A enviar…' : 'Solicitar Consultoria'"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 <script src="/worker-public.js"></script>    <script>
     (function() {
         // ==============================================================================

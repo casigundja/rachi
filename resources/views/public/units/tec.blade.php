@@ -494,7 +494,7 @@
 </style>
 
 </head>
-<body x-data="{ mobileMenuOpen: false, tecModalOpen: false, tecService: 'Consultoria e Transformação Digital', tecNome: '', tecEmail: '', tecTelefone: '', tecEmpresa: '', tecDetalhes: '', tecSubmitting: false, tecProtocol: '', tecError: '' }">
+<body x-data="{ mobileMenuOpen: false, tecModalOpen: false, tecService: 'Consultoria & Transformação Digital', tecNome: '', tecEmail: '', tecTelefone: '', tecEmpresa: '', tecDetalhes: '', tecSubmitting: false, tecProtocol: '', tecError: '' }">
 
     <!-- ============================================================ -->
     <!-- DUAL THEME HEADER (Dark top -> Light scrolled)               -->
@@ -673,7 +673,7 @@
                 @else
                 @endauth
 
-                <button type="button" @click="openTecQuoteModal('Consultoria & Infraestrutura TI', 'RACHI Tec')" onclick="return window.rachiOpenTecQuoteModal('Consultoria & Infraestrutura TI', 'RACHI Tec')" class="btn-cta-unit btn-cta-tec hidden sm:inline-flex">
+                <button type="button" @click="tecModalOpen = true; tecProtocol = ''; tecError = ''; if (!tecService) tecService = 'Consultoria & Transformação Digital'; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" class="btn-cta-unit btn-cta-tec hidden sm:inline-flex cursor-pointer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="4" width="16" height="16" rx="2"/>
                         <rect x="9" y="9" width="6" height="6"/>
