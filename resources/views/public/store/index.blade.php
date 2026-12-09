@@ -190,7 +190,7 @@
         html.dark section.bg-\[\#f3f4f6\] h1,
         html.dark section.bg-\[\#f3f4f6\] h2 {
             color: #ffffff !important;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+            text-shadow: none !important;
         }
 
         html.dark section.boti-hero-carousel p,
@@ -424,7 +424,7 @@
         /* Price Section */
         html.dark .boti-card strong.text-slate-950 {
             color: #ffffff !important;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45) !important;
+            text-shadow: none !important;
             font-weight: 900 !important;
         }
 
@@ -525,7 +525,7 @@
         html.dark .bg-gradient-to-r.from-amber-50.via-amber-100\/50.to-orange-50 h3 {
             color: #ffffff !important;
             font-weight: 900 !important;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55) !important;
+            text-shadow: none !important;
         }
 
         html.dark .boti-quote-banner p,
@@ -670,7 +670,7 @@
         }
         html.dark .boti-promo-support h3 {
             color: #ffffff !important;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+            text-shadow: none !important;
         }
         html.dark .boti-promo-support .promo-desc {
             color: #cbd5e1 !important;
@@ -699,7 +699,7 @@
         }
         html.dark .boti-promo-web h3 {
             color: #ffffff !important;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+            text-shadow: none !important;
         }
         html.dark .boti-promo-web .promo-desc {
             color: #cbd5e1 !important;

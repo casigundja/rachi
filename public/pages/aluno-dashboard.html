@@ -595,7 +595,7 @@
                                               class="text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs"
                                               x-text="curso.progresso === 100 ? '✓ Concluído' : curso.progresso + '%'"></span>
                                     </div>
-                                    <div class="relative z-20 text-white font-semibold text-xs flex items-center justify-between drop-shadow-md">
+                                    <div class="relative z-20 text-white font-semibold text-xs flex items-center justify-between">
                                         <span class="flex items-center gap-1 font-mono text-[11px]">
                                             <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
                                             <span x-text="curso.duracao"></span>

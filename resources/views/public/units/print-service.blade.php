@@ -778,7 +778,7 @@
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                                     <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#f5a800] text-[#080c16] shadow">Oficial RACHI</span>
-                                        <span class="text-[11px] font-semibold text-white/90 drop-shadow">Qualidade Offset/Digital</span>
+                                        <span class="text-[11px] font-semibold text-white/90">Qualidade Offset/Digital</span>
                                     </div>
                                 </div>
                             @else

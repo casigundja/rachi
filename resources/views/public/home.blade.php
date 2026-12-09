@@ -1783,13 +1783,13 @@
         color: #f5a800 !important;
         -webkit-text-fill-color: #f5a800 !important;
         background: none !important;
-        text-shadow: 0 0 20px rgba(245, 168, 0, 0.4) !important;
+        text-shadow: none !important;
     }
     html.dark .hero-home .hero-highlight--blue {
         color: #00a3e0 !important;
         -webkit-text-fill-color: #00a3e0 !important;
         background: none !important;
-        text-shadow: 0 0 20px rgba(0, 163, 224, 0.4) !important;
+        text-shadow: none !important;
     }
 
     /* Subtitle in Dark Mode */
@@ -2243,7 +2243,7 @@
             color: #ffffff !important;
             font-size: 1.15rem !important;
             font-weight: 900 !important;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            text-shadow: none !important;
         }
 
         /* Comprar Button */
@@ -2398,19 +2398,19 @@
         }
         html.dark #solucoes .grid > div:nth-child(1):hover span.select-none {
             color: rgba(16, 185, 129, 0.45) !important;
-            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important;
+            text-shadow: none !important;
         }
         html.dark #solucoes .grid > div:nth-child(2):hover span.select-none {
             color: rgba(99, 102, 241, 0.45) !important;
-            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5) !important;
+            text-shadow: none !important;
         }
         html.dark #solucoes .grid > div:nth-child(3):hover span.select-none {
             color: rgba(0, 163, 224, 0.45) !important;
-            text-shadow: 0 0 20px rgba(0, 163, 224, 0.5) !important;
+            text-shadow: none !important;
         }
         html.dark #solucoes .grid > div:nth-child(4):hover span.select-none {
             color: rgba(245, 168, 0, 0.45) !important;
-            text-shadow: 0 0 20px rgba(245, 168, 0, 0.5) !important;
+            text-shadow: none !important;
         }
 
         /* Checklist Bullets */
