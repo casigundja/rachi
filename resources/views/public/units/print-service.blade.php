@@ -657,19 +657,7 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-2 sm:gap-2.5">
-                <button type="button"
-                        onclick="toggleRachiTheme()"
-                        class="header-theme-pill"
-                        aria-label="Alternar entre Modo Claro e Modo Escuro"
-                        title="Alternar Modo Claro / Modo Escuro">
-                    <svg class="icon-for-light w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                    </svg>
-                    <svg class="icon-for-dark w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                </button>
+                @include('components.header-preferences')
 
                 <button type="button" @click="openQuoteModal()" class="btn-cta-amber group cursor-pointer hidden sm:inline-flex">
                     <i data-lucide="printer" class="w-4 h-4"></i>

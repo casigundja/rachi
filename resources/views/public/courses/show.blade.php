@@ -174,15 +174,11 @@
 
             <!-- Botões de Ação Header -->
             <div class="flex items-center gap-3">
+                @include('components.header-preferences')
                 <a href="/academy/login" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 transition hidden sm:inline-flex items-center gap-1.5">
                     <i data-lucide="user" class="w-3.5 h-3.5"></i>
                     <span>Portal do Aluno</span>
                 </a>
-                <!-- Toggle Dark Mode -->
-                <button type="button" onclick="toggleRachiTheme()" aria-label="Alternar Tema" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#00a3e0] flex items-center justify-center transition-colors">
-                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
-                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
-                </button>
             </div>
         </div>
     </header>

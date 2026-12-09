@@ -692,7 +692,7 @@
 
                 <!-- Header Actions (Entrar / Perfil de Usuário Conectado) -->
                 <div class="header-col-auth flex-1 flex items-center justify-end min-w-0 gap-2 sm:gap-2.5 z-10">
-                    
+                    @include('components.header-preferences')
 
                     <template x-if="!currentUser">
                         @auth

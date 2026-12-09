@@ -438,6 +438,7 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-2.5 sm:gap-3">
+                @include('components.header-preferences')
                 <button type="button" @click="openProposalModal()" class="btn-cta-emerald group hidden sm:inline-flex cursor-pointer">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>Pedir Proposta</span>

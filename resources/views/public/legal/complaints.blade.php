@@ -241,10 +241,13 @@
                 <img src="/images/logo-rachi-light.png" onerror="this.onerror=null; this.src='/images/logo-rachi.png'" alt="RACHI" class="rc-logo-light h-8 sm:h-9 w-auto object-contain">
             </a>
 
-            <a href="/" class="rc-back text-xs font-semibold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 transition">
-                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                <span>Voltar ao Início</span>
-            </a>
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                @include('components.header-preferences')
+                <a href="/" class="rc-back text-xs font-semibold px-3.5 py-2 rounded-full inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>Voltar ao Início</span>
+                </a>
+            </div>
         </div>
     </header>
 

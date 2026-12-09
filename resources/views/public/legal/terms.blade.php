@@ -264,29 +264,11 @@
             </a>
 
             <div class="flex items-center gap-2.5 sm:gap-3">
+                @include('components.header-preferences')
                 <a href="/" class="legal-back-btn text-xs font-semibold px-3.5 py-2 rounded-full flex items-center gap-1.5 transition">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                     <span>Voltar ao Início</span>
                 </a>
-
-                <button type="button"
-                        onclick="toggleRachiTheme()"
-                        class="legal-theme-btn px-3.5 py-2 rounded-full text-xs font-bold transition cursor-pointer"
-                        aria-label="Alternar entre Modo Claro e Modo Escuro">
-                    <span class="mode-when-light items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                        </svg>
-                        <span>Modo Escuro</span>
-                    </span>
-                    <span class="mode-when-dark items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="4"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                        </svg>
-                        <span>Modo Claro</span>
-                    </span>
-                </button>
             </div>
         </div>
     </header>

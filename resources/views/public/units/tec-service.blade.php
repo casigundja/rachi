@@ -512,7 +512,7 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-2.5 sm:gap-3">
-                
+                @include('components.header-preferences')
 
                 <a href="#solicitar" class="btn-cta-blue group hidden sm:inline-flex">
                     <i data-lucide="cpu" class="w-4 h-4"></i>
