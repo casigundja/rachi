@@ -3255,11 +3255,6 @@
                                     class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-white/20 hover:border-slate-800 dark:hover:border-white text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
                                     <span>Fale com a equipa</span>
                                 </a>
-                                <a href="/sobre#especialistas"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white font-semibold text-sm transition shadow-xs">
-                                    <span>Especialistas RACHI</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
                             </div>
                         </div>
 
