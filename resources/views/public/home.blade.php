@@ -4982,7 +4982,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                         <div class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/80 flex items-start gap-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                                class="text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <i data-lucide="truck" class="w-6 h-6"></i>
                             </div>
                             <div>
@@ -4994,7 +4994,7 @@
 
                         <div class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/80 flex items-start gap-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+                                class="text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <i data-lucide="store" class="w-6 h-6"></i>
                             </div>
                             <div>
@@ -5006,7 +5006,7 @@
 
                         <div class="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900/80 flex items-start gap-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                                class="text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
                                 <i data-lucide="building" class="w-6 h-6"></i>
                             </div>
                             <div>
