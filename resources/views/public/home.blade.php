@@ -4562,7 +4562,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <span
-                                        class="text-[11px] font-black tracking-wider uppercase text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-100 dark:border-emerald-800/60">
+                                        class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-wider uppercase text-emerald-700 dark:text-emerald-300">
                                         Pessoas &amp; Gestão
                                     </span>
                                 </div>
@@ -4628,7 +4628,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <span
-                                        class="text-[11px] font-black tracking-wider uppercase text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1 rounded-full border border-indigo-100 dark:border-indigo-800/60">
+                                        class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-wider uppercase text-indigo-700 dark:text-indigo-300">
                                         Capacitação &amp; Ensino
                                     </span>
                                 </div>
@@ -4694,7 +4694,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <span
-                                        class="text-[11px] font-black tracking-wider uppercase text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 px-3 py-1 rounded-full border border-sky-100 dark:border-sky-800/60">
+                                        class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-wider uppercase text-sky-700 dark:text-sky-300">
                                         Tecnologia &amp; TI
                                     </span>
                                 </div>
@@ -4761,7 +4761,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <span
-                                        class="text-[11px] font-black tracking-wider uppercase text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-800/60">
+                                        class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-wider uppercase text-amber-700 dark:text-amber-300">
                                         Gráfica &amp; Produção
                                     </span>
                                 </div>
