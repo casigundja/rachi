@@ -2161,7 +2161,7 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <template x-for="p in filteredProducts" :key="p.slug">
+                <template x-for="p in paginatedProducts" :key="p.slug">
                     <article class="boti-card bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-amber-400 transition-all duration-300 flex flex-col justify-between relative group overflow-hidden">
                         
                         
@@ -2262,6 +2262,50 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                     </article>
                 </template>
+            </div>
+
+            
+            <div x-show="filteredProducts.length > 0 && totalPages > 1"
+                 class="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    A mostrar
+                    <strong class="text-slate-900 dark:text-white" x-text="((currentPage - 1) * perPage) + 1"></strong>–<strong class="text-slate-900 dark:text-white" x-text="Math.min(currentPage * perPage, filteredProducts.length)"></strong>
+                    de <strong class="text-slate-900 dark:text-white" x-text="filteredProducts.length"></strong> produtos
+                </p>
+
+                <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginação do catálogo">
+                    <button type="button"
+                        @click="goToPage(currentPage - 1)"
+                        :disabled="currentPage <= 1"
+                        :class="currentPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                        class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Anterior</span>
+                    </button>
+
+                    <template x-for="(pg, idx) in paginationRange" :key="idx + '-' + pg">
+                        <button type="button"
+                            @click="goToPage(pg)"
+                            :disabled="pg === '...'"
+                            :class="pg === currentPage
+                                ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                : (pg === '...'
+                                    ? 'border-transparent text-slate-400 cursor-default'
+                                    : 'bg-white dark:bg-[#0c1527] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer')"
+                            class="min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center"
+                            x-text="pg">
+                        </button>
+                    </template>
+
+                    <button type="button"
+                        @click="goToPage(currentPage + 1)"
+                        :disabled="currentPage >= totalPages"
+                        :class="currentPage >= totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                        class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <span>Próximo</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </nav>
             </div>
 
             
@@ -3655,6 +3699,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                 activeCategory: 'todos',
                 sortBy: 'destaque',
                 onlyFavorites: false,
+                currentPage: 1,
+                perPage: 8,
                 couponCode: '',
                 discountPercent: 0,
                 favorites: [],
@@ -4232,6 +4278,49 @@ html:not(.dark) .btn-entrar-nav:hover {
                     return list;
                 },
 
+                get totalPages() {
+                    return Math.max(1, Math.ceil(this.filteredProducts.length / this.perPage));
+                },
+
+                get paginatedProducts() {
+                    const page = Math.min(Math.max(1, this.currentPage), this.totalPages);
+                    const start = (page - 1) * this.perPage;
+                    return this.filteredProducts.slice(start, start + this.perPage);
+                },
+
+                get paginationRange() {
+                    const total = this.totalPages;
+                    const cur = Math.min(Math.max(1, this.currentPage), total);
+                    if (total <= 7) {
+                        return Array.from({ length: total }, (_, i) => i + 1);
+                    }
+                    const pages = [1];
+                    let s = Math.max(2, cur - 1);
+                    let e = Math.min(total - 1, cur + 1);
+                    if (cur <= 3) {
+                        s = 2;
+                        e = 4;
+                    } else if (cur >= total - 2) {
+                        s = total - 3;
+                        e = total - 1;
+                    }
+                    if (s > 2) pages.push('...');
+                    for (let i = s; i <= e; i++) pages.push(i);
+                    if (e < total - 1) pages.push('...');
+                    pages.push(total);
+                    return pages;
+                },
+
+                goToPage(page) {
+                    if (page === '...' || page < 1 || page > this.totalPages) return;
+                    this.currentPage = page;
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                        const el = document.getElementById('catalogo');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                },
+
                 get currentCategoryTitle() {
                     const c = this.categories.find(item => item.id === this.activeCategory);
                     return c ? c.name : 'Todos os Produtos';
@@ -4789,6 +4878,11 @@ html:not(.dark) .btn-entrar-nav:hover {
                 init() {
                     // 1. Inicializar e restaurar sessão sincronizada entre todas as telas
                     this.syncSessionFromStorage();
+
+                    this.$watch('activeCategory', () => { this.currentPage = 1; });
+                    this.$watch('searchQuery', () => { this.currentPage = 1; });
+                    this.$watch('onlyFavorites', () => { this.currentPage = 1; });
+                    this.$watch('sortBy', () => { this.currentPage = 1; });
 
                     // Restaurar sacola partilhada (ex: cliques vindos da Home) e manter sincronizada
                     try {
