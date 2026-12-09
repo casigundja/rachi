@@ -420,7 +420,7 @@
     mobileMenuOpen: false, 
     currentTab: '',
     goToHome() { window.location.href = '/'; },
-    scrollToSection(section) { window.location.href = '/#' + section; },
+    scrollToSection(section) { window.location.href = (section === 'etica' ? '/etica' : '/#' + section); },
     openUnitPage(unit) { window.location.href = '/' + unit; },
     openStore() { window.location.href = '/loja'; },
     openContacto() { window.location.href = '/contacto'; }
