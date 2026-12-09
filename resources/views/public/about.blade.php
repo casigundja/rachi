@@ -111,15 +111,11 @@
         .esp-badge-formador {
             display: inline-flex;
             align-items: center;
-            padding: 0.25rem 0.625rem;
-            border-radius: 9999px;
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            background-color: rgba(245, 168, 0, 0.14);
             color: #b45309;
-            border: 1px solid rgba(245, 168, 0, 0.35);
         }
         html.dark .esp-badge-formador {
             color: #fbbf24;
