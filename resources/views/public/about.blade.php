@@ -52,6 +52,398 @@
             margin: 0;
             padding: 0;
         }
+        #especialistas {
+            scroll-margin-top: 96px;
+            background-color: #f4f6fb;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 4.5rem 1.5rem;
+        }
+        html.dark #especialistas {
+            background-color: #071326;
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+        .esp-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        @media (min-width: 768px) { .esp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1024px) { .esp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (min-width: 1280px) { .esp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .esp-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .esp-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 80, 240, 0.35);
+            box-shadow: 0 12px 26px -8px rgba(0, 80, 240, 0.12);
+        }
+        html.dark .esp-card {
+            background-color: #0c1527;
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.45);
+        }
+        html.dark .esp-card:hover {
+            border-color: rgba(0, 163, 224, 0.4);
+        }
+        .esp-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background-color: #071326;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        html.dark .esp-avatar {
+            background-color: #0050f0;
+        }
+        .esp-badge-formador {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: rgba(245, 168, 0, 0.14);
+            color: #b45309;
+            border: 1px solid rgba(245, 168, 0, 0.35);
+        }
+        html.dark .esp-badge-formador {
+            color: #fbbf24;
+        }
+        /* ============================================================ */
+        /* DUAL THEME HEADER (Dark at top -> Light when scrolled)        */
+        /* Exactly matching https://klasse.ao/                          */
+        /* ============================================================ */
+
+        .site-header {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1030 !important;
+            width: 100% !important;
+            transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                        backdrop-filter 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .brand-logo-img {
+            height: 38px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        @media (min-width: 992px) {
+            .brand-logo-img {
+                height: 42px;
+                max-width: 210px;
+            }
+        }
+
+        /* ------------------------------------------------------------ */
+        /* STATE 1: AT TOP (DARK LUXURY GLASS)                          */
+        /* ------------------------------------------------------------ */
+        .site-header.header-top-dark {
+            background: rgba(7, 19, 38, 0.94) !important;
+            backdrop-filter: blur(24px) saturate(190%) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+        }
+        .site-header.header-top-dark .logo-light { display: block !important; }
+        .site-header.header-top-dark .logo-dark { display: none !important; }
+
+        /* Dark Nav Capsule */
+        .site-header.header-top-dark .main-nav-capsule {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            padding: 0.3rem 0.55rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .site-header.header-top-dark .main-nav-capsule .nav-link,
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link,
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link span,
+        #main-site-header.header-top-dark .main-nav-capsule button.nav-link {
+            position: relative;
+            font-size: 0.835rem;
+            font-weight: 500;
+            letter-spacing: 0.015em;
+            color: rgba(255, 255, 255, 0.92) !important;
+            padding: 0.42rem 0.95rem !important;
+            border-radius: 9999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-site-header.header-top-dark .main-nav-capsule .nav-link span {
+            padding: 0 !important;
+        }
+        .site-header.header-top-dark .main-nav-capsule .nav-link:hover,
+        .site-header.header-top-dark .main-nav-capsule .nav-link.nav-link-open {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .site-header.header-top-dark .main-nav-capsule .nav-link.active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #0077c2 0%, #00a3e0 100%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 14px rgba(0, 163, 224, 0.45);
+            font-weight: 600;
+        }
+
+        .site-header.header-top-dark .btn-entrar-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            height: 38px;
+            padding: 0 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 163, 224, 0.45);
+            background: linear-gradient(135deg, rgba(0, 163, 224, 0.18) 0%, rgba(5, 25, 55, 0.5) 100%);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 163, 224, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        .site-header.header-top-dark .btn-entrar-nav:hover {
+            background: linear-gradient(135deg, #00a3e0 0%, #0077c2 100%);
+            border-color: #00a3e0;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0, 163, 224, 0.45);
+        }
+        .site-header.header-top-dark .mobile-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 0.75rem;
+            color: #ffffff !important;
+            transition: all 0.2s ease;
+        }
+        .site-header.header-top-dark .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(0, 163, 224, 0.5) !important;
+            color: #00a3e0 !important;
+        }
+
+        /* ------------------------------------------------------------ */
+        /* STATE 2: SCROLLED DOWN (LIGHT / WHITE GLASS - KLASSE.AO STYLE)*/
+        /* ------------------------------------------------------------ */
+        .site-header.header-scrolled-light {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+            border-bottom: 1px solid rgba(11, 26, 46, 0.08) !important;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+        }
+        .site-header.header-scrolled-light .logo-light { display: none !important; }
+        .site-header.header-scrolled-light .logo-dark { display: block !important; }
+
+        /* Light Nav Capsule */
+        .site-header.header-scrolled-light .main-nav-capsule {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(11, 26, 46, 0.04);
+            border: 1px solid rgba(11, 26, 46, 0.08);
+            border-radius: 9999px;
+            padding: 0.3rem 0.55rem;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .site-header.header-scrolled-light .main-nav-capsule .nav-link {
+            position: relative;
+            font-size: 0.835rem;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+            color: #0b1a2e !important;
+            padding: 0.42rem 0.95rem !important;
+            border-radius: 9999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .site-header.header-scrolled-light .main-nav-capsule .nav-link:hover,
+        .site-header.header-scrolled-light .main-nav-capsule .nav-link.nav-link-open {
+            color: #0077c2 !important;
+            background: rgba(0, 163, 224, 0.08);
+        }
+        .site-header.header-scrolled-light .main-nav-capsule .nav-link.active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #0077c2 0%, #00a3e0 100%);
+            border: 1px solid rgba(0, 163, 224, 0.3);
+            box-shadow: 0 2px 10px rgba(0, 163, 224, 0.35);
+            font-weight: 700;
+        }
+        .site-header.header-scrolled-light .nav-link svg {
+            color: #475569;
+        }
+
+        /* Light Dropdowns */
+        html:not(.dark) .site-header .header-dropdown,
+        html:not(.dark) .header-dropdown,
+        .site-header.header-scrolled-light .header-dropdown {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border: 1px solid rgba(11, 26, 46, 0.1) !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.06) !important;
+        }
+        html:not(.dark) .site-header .header-dropdown a,
+        html:not(.dark) .header-dropdown a,
+        .site-header.header-scrolled-light .header-dropdown a {
+            color: #334155 !important;
+        }
+        html:not(.dark) .site-header .header-dropdown a:hover,
+        html:not(.dark) .header-dropdown a:hover,
+        .site-header.header-scrolled-light .header-dropdown a:hover {
+            background: #f1f5f9 !important;
+            color: #0077c2 !important;
+        }
+        html:not(.dark) .site-header .header-dropdown .dropdown-title,
+        html:not(.dark) .header-dropdown .dropdown-title,
+        .site-header.header-scrolled-light .header-dropdown .dropdown-title {
+            color: #0f172a !important;
+        }
+        html:not(.dark) .site-header .header-dropdown .dropdown-desc,
+        html:not(.dark) .header-dropdown .dropdown-desc,
+        .site-header.header-scrolled-light .header-dropdown .dropdown-desc {
+            color: #64748b !important;
+        }
+
+        .site-header.header-scrolled-light .btn-entrar-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            height: 38px;
+            padding: 0 1.25rem;
+            border-radius: 9999px;
+            border: 1px solid #00a3e0;
+            background: linear-gradient(135deg, #00a3e0 0%, #0077c2 100%);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 163, 224, 0.35);
+        }
+        .site-header.header-scrolled-light .btn-entrar-nav:hover {
+            background: linear-gradient(135deg, #0092c8 0%, #0065a5 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 163, 224, 0.45);
+        }
+        .site-header.header-scrolled-light .mobile-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(11, 26, 46, 0.05) !important;
+            border: 1px solid rgba(11, 26, 46, 0.1) !important;
+            border-radius: 0.75rem;
+            color: #0b1a2e !important;
+            transition: all 0.2s ease;
+        }
+        .site-header.header-scrolled-light .mobile-menu-btn:hover {
+            background: rgba(0, 163, 224, 0.08) !important;
+            border-color: #00a3e0 !important;
+            color: #0077c2 !important;
+        }
+
+        /* Mobile Header Cohesive System */
+        @media (max-width: 640px) {
+            .site-header {
+                padding: 0.5rem 0.85rem !important;
+                min-height: 56px !important;
+                height: auto !important;
+            }
+            .site-header .site-header-inner,
+            .site-header > div,
+            .site-header .max-w-7xl {
+                min-height: 40px !important;
+                height: auto !important;
+                gap: 0.5rem !important;
+            }
+            .site-header .brand-logo-img {
+                height: 28px !important;
+                max-width: 120px !important;
+                width: auto !important;
+                object-fit: contain !important;
+            }
+            .site-header .btn-entrar-nav {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                height: 34px !important;
+                padding: 0 0.85rem !important;
+                font-size: 0.72rem !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.05em !important;
+                border-radius: 9999px !important;
+                gap: 0.35rem !important;
+                white-space: nowrap !important;
+            }
+            .site-header .btn-entrar-nav svg {
+                width: 13px !important;
+                height: 13px !important;
+            }
+            .site-header .mobile-menu-btn {
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+                min-height: 34px !important;
+                padding: 0 !important;
+                border-radius: 9999px !important;
+                border: 1px solid rgba(255, 255, 255, 0.14) !important;
+                background: rgba(255, 255, 255, 0.08) !important;
+                backdrop-filter: blur(12px) !important;
+                -webkit-backdrop-filter: blur(12px) !important;
+            }
+            html:not(.dark) .site-header .mobile-menu-btn,
+            .site-header.header-scrolled-light .mobile-menu-btn {
+                background: rgba(11, 26, 46, 0.05) !important;
+                border: 1px solid rgba(11, 26, 46, 0.1) !important;
+                color: #0b1a2e !important;
+            }
+            .site-header .mobile-menu-btn svg {
+                width: 18px !important;
+                height: 18px !important;
+            }
+        }
 
 </style>
     <link rel="stylesheet" href="/css/site.css">
@@ -106,6 +498,12 @@
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">Quem somos</span>
                             </a>
+                            <a href="/sobre#especialistas" @click="open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                                <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                </span>
+                                <span class="font-medium text-xs dropdown-title">Especialistas RACHI</span>
+                            </a>
                             <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="layers" class="w-4 h-4"></i>
@@ -117,12 +515,6 @@
                                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">O nosso diferencial</span>
-                            </a>
-                            <a href="/#missao" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
-                                <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
-                                    <i data-lucide="compass" class="w-4 h-4"></i>
-                                </span>
-                                <span class="font-medium text-xs dropdown-title">Missão, visão e valores</span>
                             </a>
 <a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
@@ -373,6 +765,114 @@
                     Focamos em eficiência, qualidade e inovação para apoiar o desenvolvimento contínuo da sua organização.
                 </p>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- ESPECIALISTAS RACHI -->
+<section id="especialistas" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#f4f6fb] dark:bg-[#071326] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto">
+        <div class="max-w-3xl mb-10 sm:mb-12">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 mb-3">
+                Equipa Multidisciplinar
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family: 'Outfit', sans-serif;">
+                Especialistas RACHI
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Profissionais que unem rigor técnico e visão estratégica na construção e operação do ecossistema RACHI.
+            </p>
+        </div>
+
+        @php
+            $especialistas = [
+                [
+                    'initials' => 'PM',
+                    'name' => 'Pedro Modesto',
+                    'role' => 'Consultoria Financeira & Avaliação de Imóveis',
+                    'badge' => 'Formador',
+                    'bio' => 'Inscrito na Comissão do Mercado de Capitais (CMC) e Contabilista Sénior registado na Ordem. Realiza avaliações de imóveis para processos de hipoteca de crédito bancário e presta consultoria financeira e contabilística a empresas e particulares. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'AP',
+                    'name' => 'Anselmo Pedro',
+                    'role' => 'Produção Gráfica, Marketing & Audiovisual',
+                    'badge' => null,
+                    'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI — da criação à compra e venda — e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'VS',
+                    'name' => 'Especialista RACHI',
+                    'role' => 'Vendas & Gestão de Stock',
+                    'badge' => null,
+                    'bio' => 'Acompanha de perto cada pedido na Loja RACHI, garantindo disponibilidade de produtos e um controlo rigoroso de stock, para que cada cliente receba o que precisa, no prazo certo. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'PS',
+                    'name' => 'Especialista RACHI',
+                    'role' => 'Proteção Social & Segurança Social',
+                    'badge' => null,
+                    'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria, registo de empresas no INSS e acompanhamento completo do processo, com conformidade garantida do início ao fim. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'RL',
+                    'name' => 'Rodrigues Lussiate',
+                    'role' => 'Redes, Infraestrutura & Cibersegurança',
+                    'badge' => 'Formador',
+                    'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com mais de 5 anos de experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA e CyberOps Associate. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'AM',
+                    'name' => 'Adão Marques',
+                    'role' => 'Direito Comercial & Penal',
+                    'badge' => null,
+                    'bio' => 'Advogado especialista em direito comercial e penal, com experiência também na docência jurídica. Garante segurança jurídica em contratos, litígios e conformidade legal. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'TG',
+                    'name' => 'Teresa Gomes',
+                    'role' => 'Recursos Humanos & Administração',
+                    'badge' => null,
+                    'bio' => 'Garante a boa gestão de pessoas e dos processos administrativos da RACHI, apoiando também os clientes na estruturação de políticas de RH e rotinas administrativas mais eficientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'CG',
+                    'name' => 'Casimiro Gundja',
+                    'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
+                    'badge' => null,
+                    'bio' => 'Formado em Engenharia de Software, com especialização em desenvolvimento de aplicações web e mobile, arquitetura de sistemas, integração de APIs, bases de dados e soluções tecnológicas escaláveis. Experiência na criação, evolução e gestão de produtos digitais, transformando ideias em soluções eficientes e inovadoras para empresas. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+            ];
+        @endphp
+
+        <div class="esp-grid">
+            @foreach($especialistas as $esp)
+                <article class="esp-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="esp-avatar">
+                                {{ $esp['initials'] }}
+                            </div>
+                            @if($esp['badge'])
+                                <span class="esp-badge-formador">
+                                    {{ $esp['badge'] }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug" style="font-family: 'Outfit', sans-serif;">
+                            {{ $esp['name'] }}
+                        </h3>
+                        <p class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] mt-1 leading-snug">
+                            {{ $esp['role'] }}
+                        </p>
+
+                        <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {{ $esp['bio'] }}
+                        </p>
+                    </div>
+                </article>
+            @endforeach
         </div>
     </div>
 </section>
