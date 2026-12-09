@@ -3369,7 +3369,7 @@
         <section id="identidade-branding" class="rprint-branding-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <!-- Vitrine Visual de Aplicações de Marca (6 Pranchas Oficiais) -->
-                <div class="rprint-brand-apps-wrap" style="margin-top: 0;">
+                <div class="rprint-brand-apps-wrap" x-data="{ brandAppsPage: 1, totalBrandAppsPages: 2 }" style="margin-top: 0;">
                     <div class="rprint-sec-header" style="margin-bottom: 1.5rem;">
                         <span class="rprint-pill"> Universo da Marca na Prática </span>
                         <h3 class="rprint-sec-title" style="font-size: clamp(1.65rem, 2.7vw, 2.35rem);">
@@ -3383,6 +3383,7 @@
                     <div class="rprint-brand-apps-grid">
                         <!-- Prancha 1: Papelaria & Estacionário -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 1"
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/papelaria-corporativa.jpg')), 'Identidade Aplicada em Papelaria & Estacionário', 'Desenvolvimento e produção coordenada de agenda executiva em baixo-relevo, bloco de notas, pasta institucional com bolsa, cartões de visita, envelopes e papel timbrado.', 'Identidade Corporativa', 'design-identidade-visual')"
@@ -3404,6 +3405,7 @@
 
                         <!-- Prancha 2: Sinalética, Fachada & Recepção -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 1"
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/sinaletica-fachada-recepcao.jpg')), 'Branding Ambiental: Fachada, Recepção 3D & Sinalética', 'Projecto completo de arquitectura de marca: placa externa, recepção com logótipo 3D iluminado, sinalética direccional interna, vidro jateado para salas de reunião e wall graphic.', 'Sinalética & Arquitectura', 'sinaletica-comunicacao-visual')"
@@ -3425,6 +3427,7 @@
 
                         <!-- Prancha 3: Aplicações Externas & Frotas -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 1"
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/comunicacao-externa-frotas.jpg')), 'Aplicações Externas: Viaturas, Banners, Outdoors & MUPIs', 'Padronização visual exterior em frotas de viaturas comerciais, lonas de fachada com ilhós, painéis de outdoor e mobiliário urbano (MUPIs).', 'Comunicação Externa', 'sinaletica-comunicacao-visual')"
@@ -3446,6 +3449,7 @@
 
                         <!-- Prancha 4: Ecossistema de Merchandising & Fardamento -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 2" x-cloak
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/kit-merchandising-completo.jpg')), 'Ecossistema Completo de Merchandising & Vestuário', 'Linha coordenada de coletes acolchoados, polos bordados, t-shirts, bonés, tote bag, caneca, cadernos, crachá PVC com fita lanyard e cartões.', 'Merchandising & Têxtil', 'vestuario-bordados-textil')"
@@ -3467,6 +3471,7 @@
 
                         <!-- Prancha 5: Submarcas, Academias & Certificação -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 2" x-cloak
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/kit-formacao-academy.jpg')), 'Identidade para Academias, Formação & Certificados', 'Kit completo para centros de formação e eventos: certificado oficial com selo dourado, crachá personalizado, manual encadernado, sacola, painel fotográfico e roll-up.', 'Submarcas & Formação', 'documentos-institucionais')"
@@ -3488,6 +3493,7 @@
 
                         <!-- Prancha 6: Stands & Feiras -->
                         <div class="rprint-brand-app-card"
+                             x-show="brandAppsPage === 2" x-cloak
                              role="button"
                              tabindex="0"
                              @click="openModal(@js(asset('images/portfolio-print/stands-cenografia-eventos.jpg')), 'Stands Modulares, Expositores & Feiras de Negócios', 'Projecto cenográfico e produção de stands para feiras e exposições, combinando estrutura iluminada, balcão com QR Code e comunicação por unidade de negócio.', 'Feiras & Exposições', 'grafica-eventos')"
@@ -3505,6 +3511,34 @@
                                 <h4 class="rprint-brand-app-title">Stands Corporativos &amp; Cenografia</h4>
                                 <p class="rprint-brand-app-desc">Arquitectura promocional, balcões de atendimento, painéis retroiluminados e expositores portáteis.</p>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Paginação das Aplicações 360º -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80 dark:border-white/10">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            A mostrar <span class="font-bold text-slate-900 dark:text-white" x-text="((brandAppsPage - 1) * 3 + 1) + '–' + (brandAppsPage * 3)"></span> de <span class="font-bold text-slate-900 dark:text-white">6</span> aplicações
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <button type="button"
+                                    @click="if (brandAppsPage > 1) brandAppsPage--"
+                                    :disabled="brandAppsPage === 1"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Anterior
+                            </button>
+                            <template x-for="pageNum in [1, 2]" :key="pageNum">
+                                <button type="button"
+                                        @click="brandAppsPage = pageNum"
+                                        :class="brandAppsPage === pageNum ? 'bg-[#0050f0] text-white shadow-xs border-[#0050f0]' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                                        class="w-9 h-9 rounded-xl text-xs font-bold border transition cursor-pointer"
+                                        x-text="pageNum"></button>
+                            </template>
+                            <button type="button"
+                                    @click="if (brandAppsPage < totalBrandAppsPages) brandAppsPage++"
+                                    :disabled="brandAppsPage === totalBrandAppsPages"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Seguinte
+                            </button>
                         </div>
                     </div>
 
