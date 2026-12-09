@@ -3286,23 +3286,27 @@
                                 comunicação visual, capacitação e recursos humanos para responder com agilidade aos
                                 desafios do mercado angolano.
                             </p>
-                            <div class="pt-4 flex flex-wrap gap-4">
-                                <button @click="openIdentityModal()"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#071326] dark:bg-blue-600 hover:bg-[#0d1f3d] dark:hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
-                                    <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
-                                    <span>Missão, visão e valores</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </button>
-                                <a href="/contacto"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-white/20 hover:border-slate-800 dark:hover:border-white text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
-                                    <span>Fale com a equipa</span>
-                                </a>
-                                <a href="#especialistas"
-                                    @click.prevent="scrollToSection('especialistas')"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white font-semibold text-sm transition shadow-xs">
-                                    <span>Especialistas RACHI</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </a>
+                            <div class="pt-4 space-y-3">
+                                <div class="flex flex-wrap gap-4">
+                                    <button @click="openIdentityModal()"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#071326] dark:bg-blue-600 hover:bg-[#0d1f3d] dark:hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
+                                        <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+                                        <span>Missão, visão e valores</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <a href="/contacto"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-white/20 hover:border-slate-800 dark:hover:border-white text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+                                        <span>Fale com a equipa</span>
+                                    </a>
+                                </div>
+                                <div>
+                                    <a href="#especialistas"
+                                        @click.prevent="scrollToSection('especialistas')"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white font-semibold text-sm transition shadow-xs">
+                                        <span>Especialistas RACHI</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
