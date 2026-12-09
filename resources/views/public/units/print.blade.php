@@ -2935,7 +2935,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     <div class="print-pillar-card flex items-center gap-3.5 p-4 rounded-2xl">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <div class="text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                             <i data-lucide="palette" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -2945,7 +2945,7 @@
                     </div>
 
                     <div class="print-pillar-card flex items-center gap-3.5 p-4 rounded-2xl">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <div class="text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -2955,7 +2955,7 @@
                     </div>
 
                     <div class="print-pillar-card flex items-center gap-3.5 p-4 rounded-2xl">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <div class="text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                             <i data-lucide="gift" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -2965,7 +2965,7 @@
                     </div>
 
                     <div class="print-pillar-card flex items-center gap-3.5 p-4 rounded-2xl">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                        <div class="text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                             <i data-lucide="building-2" class="w-5 h-5"></i>
                         </div>
                         <div>
