@@ -219,23 +219,20 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            border-width: 1px;
             display: inline-flex;
             align-items: center;
         }
-        .badge-cat-sky     { background-color: #f0f9ff; color: #0284c7; border-color: #bae6fd; }
-        .badge-cat-indigo  { background-color: #eef2ff; color: #4f46e5; border-color: #c7d2fe; }
-        .badge-cat-amber   { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
-        .badge-cat-emerald { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-        .badge-cat-cyan    { background-color: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+        .badge-cat-sky     { color: #0284c7; }
+        .badge-cat-indigo  { color: #0050f0; }
+        .badge-cat-amber   { color: #b45309; }
+        .badge-cat-emerald { color: #047857; }
+        .badge-cat-cyan    { color: #0e7490; }
 
-        html.dark .badge-cat-sky     { background-color: rgba(2, 132, 199, 0.4); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
-        html.dark .badge-cat-indigo  { background-color: rgba(79, 70, 229, 0.4); color: #818cf8; border-color: rgba(129, 140, 248, 0.3); }
-        html.dark .badge-cat-amber   { background-color: rgba(180, 83, 9, 0.4); color: #fbbf24; border-color: rgba(251, 191, 36, 0.3); }
-        html.dark .badge-cat-emerald { background-color: rgba(6, 78, 59, 0.4); color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
-        html.dark .badge-cat-cyan    { background-color: rgba(14, 116, 144, 0.4); color: #22d3ee; border-color: rgba(34, 211, 238, 0.3); }
+        html.dark .badge-cat-sky     { color: #38bdf8; }
+        html.dark .badge-cat-indigo  { color: #38bdf8; }
+        html.dark .badge-cat-amber   { color: #fbbf24; }
+        html.dark .badge-cat-emerald { color: #34d399; }
+        html.dark .badge-cat-cyan    { color: #22d3ee; }
 
         /* Bullets */
         .card-bullet {
@@ -962,10 +959,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-consultoria-transformacao-digital.jpg') }}" alt="Consultoria em transformação digital" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-sky absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                01 • Estratégia
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-sky mb-2">
+                            01 • Estratégia
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#00a3e0] transition-colors">
                             Consultoria em transformação digital
@@ -1015,10 +1012,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-criacao-websites.jpg') }}" alt="Criação de websites" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-indigo absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                02 • Presença Online
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-indigo mb-2">
+                            02 • Presença Online
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-indigo-500 transition-colors">
                             Criação de websites
@@ -1068,10 +1065,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-digitalizacao-processos.jpg') }}" alt="Digitalização de processos empresariais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-amber absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                03 • Automação
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-amber mb-2">
+                            03 • Automação
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-amber-500 transition-colors">
                             Digitalização de processos empresariais
@@ -1126,10 +1123,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-implementacao-sistemas-gestao.jpg') }}" alt="Implementação de sistemas de gestão" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-emerald absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                04 • ERP &amp; Gestão
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-emerald mb-2">
+                            04 • ERP &amp; Gestão
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-emerald-500 transition-colors">
                             Implementação de sistemas de gestão
@@ -1179,10 +1176,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-suporte-tecnico-especializado.jpg') }}" alt="Suporte técnico especializado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-cyan absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                05 • Helpdesk &amp; Manutenção
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-cyan mb-2">
+                            05 • Helpdesk &amp; Manutenção
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-cyan-500 transition-colors">
                             Suporte técnico especializado

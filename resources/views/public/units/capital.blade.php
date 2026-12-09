@@ -289,25 +289,22 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            border-width: 1px;
             display: inline-flex;
             align-items: center;
         }
-        .badge-cat-emerald { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-        .badge-cat-blue    { background-color: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-        .badge-cat-purple  { background-color: #faf5ff; color: #7e22ce; border-color: #e9d5ff; }
-        .badge-cat-amber   { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
-        .badge-cat-sky     { background-color: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
-        .badge-cat-teal    { background-color: #f0fdf4; color: #0f766e; border-color: #99f6e4; }
+        .badge-cat-emerald { color: #047857; }
+        .badge-cat-blue    { color: #0050f0; }
+        .badge-cat-purple  { color: #0050f0; }
+        .badge-cat-amber   { color: #b45309; }
+        .badge-cat-sky     { color: #0369a1; }
+        .badge-cat-teal    { color: #0f766e; }
 
-        html.dark .badge-cat-emerald { background-color: rgba(6, 78, 59, 0.4); color: #34d399; border-color: rgba(52, 211, 153, 0.3); }
-        html.dark .badge-cat-blue    { background-color: rgba(30, 58, 138, 0.4); color: #60a5fa; border-color: rgba(96, 165, 250, 0.3); }
-        html.dark .badge-cat-purple  { background-color: rgba(88, 28, 135, 0.4); color: #c084fc; border-color: rgba(192, 132, 252, 0.3); }
-        html.dark .badge-cat-amber   { background-color: rgba(120, 53, 15, 0.4); color: #fbbf24; border-color: rgba(251, 191, 36, 0.3); }
-        html.dark .badge-cat-sky     { background-color: rgba(12, 74, 110, 0.4); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
-        html.dark .badge-cat-teal    { background-color: rgba(19, 78, 74, 0.4); color: #2dd4bf; border-color: rgba(45, 212, 191, 0.3); }
+        html.dark .badge-cat-emerald { color: #34d399; }
+        html.dark .badge-cat-blue    { color: #38bdf8; }
+        html.dark .badge-cat-purple  { color: #38bdf8; }
+        html.dark .badge-cat-amber   { color: #fbbf24; }
+        html.dark .badge-cat-sky     { color: #38bdf8; }
+        html.dark .badge-cat-teal    { color: #2dd4bf; }
 
         /* Bullet Points */
         .card-bullet {
@@ -793,10 +790,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-cedencia-temporaria.jpg') }}" alt="Cedência temporária de trabalhadores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-emerald absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                01 • Gestão de Talentos
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-emerald mb-2">
+                            01 • Gestão de Talentos
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#10b981] transition-colors">
                             Cedência temporária de trabalhadores
@@ -846,10 +843,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-constituicao-empresas.jpg') }}" alt="Constituição e legalização de empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-blue absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                02 • Legalização
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-blue mb-2">
+                            02 • Legalização
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             Constituição e legalização de empresas
@@ -899,10 +896,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-consultoria-rh.jpg') }}" alt="Consultoria em recursos humanos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-purple absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                03 • Estratégia RH
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-purple mb-2">
+                            03 • Estratégia RH
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                             Consultoria em recursos humanos
@@ -952,10 +949,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-organizacao-contabilidade.jpg') }}" alt="Organização de contabilidade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-amber absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                04 • Finanças &amp; Contas
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-amber mb-2">
+                            04 • Finanças &amp; Contas
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                             Organização de contabilidade
@@ -1005,10 +1002,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-registo-inss.jpg') }}" alt="Registo no INSS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-sky absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                05 • Segurança Social
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-sky mb-2">
+                            05 • Segurança Social
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                             Registo no INSS
@@ -1058,10 +1055,10 @@
                         <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
                             <img src="{{ asset('images/services/service-regularizacao-documental.jpg') }}" alt="Regularização documental empresarial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                            <span class="badge-category badge-cat-teal absolute top-3 right-3 shadow-md backdrop-blur-md">
-                                06 • Compliance &amp; Arquivo
-                            </span>
                         </div>
+                        <span class="badge-category badge-cat-teal mb-2">
+                            06 • Compliance &amp; Arquivo
+                        </span>
 
                         <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                             Regularização documental empresarial
