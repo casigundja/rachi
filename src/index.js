@@ -8517,7 +8517,7 @@ async function oauthFinishLogin(c, { provider, email: rawEmail, name }) {
 __name(oauthFinishLogin, "oauthFinishLogin");
 auth.get("/auth/google", async (c) => {
   const clientId = c.env.GOOGLE_CLIENT_ID;
-  if (!clientId) return fail(503, "Login com Google aguarda configuração de GOOGLE_CLIENT_ID.");
+  if (!clientId) return c.redirect("/login?oauth_unavailable=google");
   const state = randomToken();
   setCookie(c, "rachi_oauth_state", state, { httpOnly: true, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 600 });
   const redirectUri = new URL("/auth/google/callback", c.req.url).toString();
@@ -8544,7 +8544,7 @@ auth.get("/auth/google/callback", async (c) => {
 });
 auth.get("/auth/facebook", async (c) => {
   const clientId = c.env.FACEBOOK_CLIENT_ID;
-  if (!clientId) return fail(503, "Login com Facebook aguarda configuração de FACEBOOK_CLIENT_ID.");
+  if (!clientId) return c.redirect("/login?oauth_unavailable=facebook");
   const state = randomToken();
   setCookie(c, "rachi_oauth_state", state, { httpOnly: true, secure: new URL(c.req.url).protocol === "https:", sameSite: "Lax", path: "/", maxAge: 600 });
   const redirectUri = new URL("/auth/facebook/callback", c.req.url).toString();
@@ -11919,7 +11919,24 @@ function loginPage(register = false) {
             animate();
         }
 
-        document.addEventListener('DOMContentLoaded', initCosmicParticles);
+        document.addEventListener('DOMContentLoaded', function() {
+            initCosmicParticles();
+            var oauthErr = new URLSearchParams(window.location.search).get('oauth_unavailable');
+            if (oauthErr === 'google' || oauthErr === 'facebook') {
+                var providerLabel = oauthErr === 'google' ? 'Google' : 'Facebook';
+                var friendlyMsg = 'O acesso com ' + providerLabel + ' ainda não está ativado. Inicie sessão com o seu e-mail e palavra-passe.';
+                if (window.RachiToast) RachiToast.info(friendlyMsg);
+                var fb = document.getElementById('login-feedback');
+                if (fb) {
+                    fb.className = 'feedback-msg error';
+                    fb.textContent = friendlyMsg;
+                    fb.style.display = 'block';
+                }
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            }
+        });
 
         function togglePassVisibility(inputId, btn) {
             var input = document.getElementById(inputId);
