@@ -12008,7 +12008,7 @@ function loginPage(register = false) {
                 var urlParams = new URLSearchParams(window.location.search);
                 var redirectParam = urlParams.get('redirect');
 
-                var safeRedirect = (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') && redirectParam.indexOf('\\') === -1) ? redirectParam : null;
+                var safeRedirect = (redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') && redirectParam.indexOf(String.fromCharCode(92)) === -1) ? redirectParam : null;
                 setTimeout(function() {
                     if (safeRedirect) {
                         window.location.href = safeRedirect;
