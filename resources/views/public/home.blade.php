@@ -3286,7 +3286,7 @@
                                 comunicação visual, capacitação e recursos humanos para responder com agilidade aos
                                 desafios do mercado angolano.
                             </p>
-                            <div class="pt-4 space-y-3">
+                            <div class="pt-4 space-y-5">
                                 <div class="flex flex-wrap gap-4">
                                     <button @click="openIdentityModal()"
                                         class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#071326] dark:bg-blue-600 hover:bg-[#0d1f3d] dark:hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
@@ -3299,13 +3299,136 @@
                                         <span>Fale com a equipa</span>
                                     </a>
                                 </div>
-                                <div>
-                                    <a href="#especialistas"
-                                        @click.prevent="scrollToSection('especialistas')"
-                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white font-semibold text-sm transition shadow-xs">
-                                        <span>Especialistas RACHI</span>
-                                        <span aria-hidden="true">&rarr;</span>
-                                    </a>
+
+                                @php
+                                    $especialistasHome = [
+                                        [
+                                            'initials' => 'PM',
+                                            'name' => 'Pedro Modesto',
+                                            'role' => 'Consultoria Financeira & Avaliação de Imóveis',
+                                            'badge' => 'Formador',
+                                            'bio' => 'Inscrito na CMC e Contabilista Sénior registado na Ordem. Avaliações de imóveis para crédito bancário e consultoria financeira e contabilística.'
+                                        ],
+                                        [
+                                            'initials' => 'AP',
+                                            'name' => 'Anselmo Pedro',
+                                            'role' => 'Produção Gráfica, Marketing & Audiovisual',
+                                            'badge' => null,
+                                            'bio' => 'Responsável pela materialização dos serviços gráficos da RACHI e produção de conteúdos de marketing e audiovisual para clientes.'
+                                        ],
+                                        [
+                                            'initials' => 'VS',
+                                            'name' => 'Especialista RACHI',
+                                            'role' => 'Vendas & Gestão de Stock',
+                                            'badge' => null,
+                                            'bio' => 'Acompanha cada pedido na Loja RACHI, garantindo disponibilidade de produtos e controlo rigoroso de stock no prazo certo.'
+                                        ],
+                                        [
+                                            'initials' => 'PS',
+                                            'name' => 'Especialista RACHI',
+                                            'role' => 'Proteção Social & Segurança Social',
+                                            'badge' => null,
+                                            'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria e registo de empresas no INSS.'
+                                        ],
+                                        [
+                                            'initials' => 'RL',
+                                            'name' => 'Rodrigues Lussiate',
+                                            'role' => 'Redes, Infraestrutura & Cibersegurança',
+                                            'badge' => 'Formador',
+                                            'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança (+5 anos). Certificado CCNA e CyberOps Associate.'
+                                        ],
+                                        [
+                                            'initials' => 'AM',
+                                            'name' => 'Adão Marques',
+                                            'role' => 'Direito Comercial & Penal',
+                                            'badge' => null,
+                                            'bio' => 'Advogado especialista em direito comercial e penal, garantindo segurança jurídica em contratos, litígios e conformidade legal.'
+                                        ],
+                                        [
+                                            'initials' => 'TG',
+                                            'name' => 'Teresa Gomes',
+                                            'role' => 'Recursos Humanos & Administração',
+                                            'badge' => null,
+                                            'bio' => 'Gestão de pessoas e processos administrativos da RACHI, apoiando clientes na estruturação de políticas de RH.'
+                                        ],
+                                        [
+                                            'initials' => 'CG',
+                                            'name' => 'Casimiro Gundja',
+                                            'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
+                                            'badge' => null,
+                                            'bio' => 'Engenheiro de Software especializado em aplicações web e mobile, arquitetura de sistemas, APIs e bases de dados escaláveis.'
+                                        ],
+                                    ];
+                                @endphp
+
+                                <div id="especialistas" class="pt-1">
+                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">
+                                            Especialistas RACHI
+                                        </span>
+                                        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                            Passe o cursor para pausar
+                                        </span>
+                                    </div>
+                                    <div class="esp-marquee-wrap py-1">
+                                        <div class="esp-marquee-track">
+                                            @foreach($especialistasHome as $esp)
+                                                <article class="w-[265px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-4 shadow-xs hover:shadow-md transition-all duration-300">
+                                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                        <div class="flex items-center gap-2.5 min-w-0">
+                                                            <div class="w-9 h-9 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-xs flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
+                                                                {{ $esp['initials'] }}
+                                                            </div>
+                                                            <div class="min-w-0">
+                                                                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate" style="font-family: 'Outfit', sans-serif;">
+                                                                    {{ $esp['name'] }}
+                                                                </h3>
+                                                                <p class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] leading-tight truncate" title="{{ $esp['role'] }}">
+                                                                    {{ $esp['role'] }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        @if($esp['badge'])
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30 shrink-0">
+                                                                {{ $esp['badge'] }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                    <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                                        {{ $esp['bio'] }}
+                                                    </p>
+                                                </article>
+                                            @endforeach
+
+                                            @foreach($especialistasHome as $esp)
+                                                <article aria-hidden="true" class="w-[265px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-4 shadow-xs hover:shadow-md transition-all duration-300">
+                                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                        <div class="flex items-center gap-2.5 min-w-0">
+                                                            <div class="w-9 h-9 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-xs flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
+                                                                {{ $esp['initials'] }}
+                                                            </div>
+                                                            <div class="min-w-0">
+                                                                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate" style="font-family: 'Outfit', sans-serif;">
+                                                                    {{ $esp['name'] }}
+                                                                </h3>
+                                                                <p class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] leading-tight truncate" title="{{ $esp['role'] }}">
+                                                                    {{ $esp['role'] }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        @if($esp['badge'])
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30 shrink-0">
+                                                                {{ $esp['badge'] }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                    <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                                        {{ $esp['bio'] }}
+                                                    </p>
+                                                </article>
+                                            @endforeach
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -3463,148 +3586,6 @@
                                 </p>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- SECTION: ESPECIALISTAS RACHI (ROLAGEM CONTÍNUA)          -->
-            <!-- ========================================================= -->
-            <section id="especialistas" class="py-16 sm:py-20 bg-[#f4f6fb] dark:bg-[#071326] border-t border-slate-200/80 dark:border-white/10 transition-colors overflow-hidden"
-                aria-labelledby="especialistas-title">
-                <div class="max-w-7xl mx-auto px-6 lg:px-12 mb-10">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                        <div class="max-w-2xl">
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 mb-3">
-                                Equipa Multidisciplinar
-                            </span>
-                            <h2 id="especialistas-title" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family: 'Outfit', sans-serif;">
-                                Especialistas RACHI
-                            </h2>
-                            <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Profissionais que unem rigor técnico e visão estratégica na construção e operação do ecossistema RACHI.
-                            </p>
-                        </div>
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                            Passe o cursor para pausar a rolagem
-                        </span>
-                    </div>
-                </div>
-
-                @php
-                    $especialistasHome = [
-                        [
-                            'initials' => 'PM',
-                            'name' => 'Pedro Modesto',
-                            'role' => 'Consultoria Financeira & Avaliação de Imóveis',
-                            'badge' => 'Formador',
-                            'bio' => 'Inscrito na Comissão do Mercado de Capitais (CMC) e Contabilista Sénior registado na Ordem. Realiza avaliações de imóveis para processos de hipoteca de crédito bancário e presta consultoria financeira e contabilística a empresas e particulares.'
-                        ],
-                        [
-                            'initials' => 'AP',
-                            'name' => 'Anselmo Pedro',
-                            'role' => 'Produção Gráfica, Marketing & Audiovisual',
-                            'badge' => null,
-                            'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI — da criação à compra e venda — e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes.'
-                        ],
-                        [
-                            'initials' => 'VS',
-                            'name' => 'Especialista RACHI',
-                            'role' => 'Vendas & Gestão de Stock',
-                            'badge' => null,
-                            'bio' => 'Acompanha de perto cada pedido na Loja RACHI, garantindo disponibilidade de produtos e um controlo rigoroso de stock, para que cada cliente receba o que precisa, no prazo certo.'
-                        ],
-                        [
-                            'initials' => 'PS',
-                            'name' => 'Especialista RACHI',
-                            'role' => 'Proteção Social & Segurança Social',
-                            'badge' => null,
-                            'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria, registo de empresas no INSS e acompanhamento completo do processo, com conformidade garantida do início ao fim.'
-                        ],
-                        [
-                            'initials' => 'RL',
-                            'name' => 'Rodrigues Lussiate',
-                            'role' => 'Redes, Infraestrutura & Cibersegurança',
-                            'badge' => 'Formador',
-                            'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com mais de 5 anos de experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA e CyberOps Associate.'
-                        ],
-                        [
-                            'initials' => 'AM',
-                            'name' => 'Adão Marques',
-                            'role' => 'Direito Comercial & Penal',
-                            'badge' => null,
-                            'bio' => 'Advogado especialista em direito comercial e penal, com experiência também na docência jurídica. Garante segurança jurídica em contratos, litígios e conformidade legal.'
-                        ],
-                        [
-                            'initials' => 'TG',
-                            'name' => 'Teresa Gomes',
-                            'role' => 'Recursos Humanos & Administração',
-                            'badge' => null,
-                            'bio' => 'Garante a boa gestão de pessoas e dos processos administrativos da RACHI, apoiando também os clientes na estruturação de políticas de RH e rotinas administrativas mais eficientes.'
-                        ],
-                        [
-                            'initials' => 'CG',
-                            'name' => 'Casimiro Gundja',
-                            'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
-                            'badge' => null,
-                            'bio' => 'Formado em Engenharia de Software, com especialização em aplicações web e mobile, arquitetura de sistemas, integração de APIs, bases de dados e soluções tecnológicas escaláveis.'
-                        ],
-                    ];
-                @endphp
-
-                <div class="esp-marquee-wrap py-2">
-                    <div class="esp-marquee-track px-6">
-                        @foreach($especialistasHome as $esp)
-                            <article class="w-[310px] sm:w-[340px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-start justify-between gap-3 mb-4">
-                                        <div class="w-12 h-12 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-sm flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
-                                            {{ $esp['initials'] }}
-                                        </div>
-                                        @if($esp['badge'])
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30">
-                                                {{ $esp['badge'] }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug" style="font-family: 'Outfit', sans-serif;">
-                                        {{ $esp['name'] }}
-                                    </h3>
-                                    <p class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] mt-1 leading-snug">
-                                        {{ $esp['role'] }}
-                                    </p>
-                                    <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        {{ $esp['bio'] }}
-                                    </p>
-                                </div>
-                            </article>
-                        @endforeach
-
-                        @foreach($especialistasHome as $esp)
-                            <article aria-hidden="true" class="w-[310px] sm:w-[340px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-6 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-                                <div>
-                                    <div class="flex items-start justify-between gap-3 mb-4">
-                                        <div class="w-12 h-12 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-sm flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
-                                            {{ $esp['initials'] }}
-                                        </div>
-                                        @if($esp['badge'])
-                                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30">
-                                                {{ $esp['badge'] }}
-                                            </span>
-                                        @endif
-                                    </div>
-                                    <h3 class="text-lg font-extrabold text-slate-900 dark:text-white leading-snug" style="font-family: 'Outfit', sans-serif;">
-                                        {{ $esp['name'] }}
-                                    </h3>
-                                    <p class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] mt-1 leading-snug">
-                                        {{ $esp['role'] }}
-                                    </p>
-                                    <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                        {{ $esp['bio'] }}
-                                    </p>
-                                </div>
-                            </article>
-                        @endforeach
                     </div>
                 </div>
             </section>
