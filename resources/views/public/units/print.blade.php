@@ -3830,7 +3830,7 @@
                     </p>
                     <div class="rprint-cta-actions">
                         <button type="button"
-                                onclick="window.rachiOpenQuoteModal('Orçamento Personalizado — RACHI Print', 'RACHI Print', ''); return false;"
+                                onclick="window.rachiOpenQuoteModal('Orçamento Personalizado RACHI Print', 'RACHI Print', ''); return false;"
                                 class="rprint-btn-gradient">
                             <i data-lucide="message-square" class="w-4 h-4"></i>
                             <span>Pedir Orçamento</span>
@@ -3969,14 +3969,31 @@
                             Preencha as informações do solicitante. A sua solicitação será registada no sistema e a equipa comercial responderá com a proforma oficial em até 2 horas úteis.
                         </p>
 
-                        <!-- Item Selecionado -->
+                        <!-- Item / Serviço Selecionado -->
                         <div class="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-bold">
                                 <i data-lucide="package" class="w-4 h-4"></i>
                             </div>
-                            <div class="min-w-0">
-                                <div class="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">Item Selecionado</div>
-                                <div class="text-xs font-bold text-slate-900 dark:text-white truncate" id="modal-quote-product-display" x-text="quoteProduct"></div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 tracking-wider">Serviço / Produto Pretendido</div>
+                                <template x-if="quoteServiceSlug && !quoteProduct.includes('Orçamento Personalizado')">
+                                    <div class="text-xs font-bold text-slate-900 dark:text-white truncate" id="modal-quote-product-display" x-text="quoteProduct"></div>
+                                </template>
+                                <template x-if="!quoteServiceSlug || quoteProduct.includes('Orçamento Personalizado')">
+                                    <select x-model="quoteProduct"
+                                            @change="const opt = $event.target.selectedOptions[0]; quoteCategory = opt?.dataset?.line || 'RACHI Print'; quoteServiceSlug = opt?.dataset?.slug || ''; document.getElementById('modal-quote-product-input').value = quoteProduct; document.getElementById('modal-quote-line-input').value = quoteCategory; document.getElementById('modal-quote-slug-input').value = quoteServiceSlug;"
+                                            class="mt-1 w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-amber-500/30 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+                                        <option value="Orçamento Personalizado RACHI Print" data-line="RACHI Print" data-slug="">Orçamento Personalizado (Geral / Múltiplos Itens)</option>
+                                        <option value="Design de Identidade Visual e Branding" data-line="Branding & Marcas" data-slug="design-identidade-visual">Design de Identidade Visual e Branding</option>
+                                        <option value="Cartões de Visita e Papelaria Corporativa" data-line="Estacionário Executivo" data-slug="producao-grafica-corporativa">Cartões de Visita e Papelaria Corporativa</option>
+                                        <option value="Impressão Institucional, Catálogos e Folhetos" data-line="Editorial & Folhetos" data-slug="documentos-institucionais">Impressão Institucional, Catálogos e Folhetos</option>
+                                        <option value="Embalagens, Cartonagem, Sacolas e Rótulos" data-line="Packaging & Cartonagem" data-slug="embalagens-cartonagem-rotulos">Embalagens, Cartonagem, Sacolas e Rótulos</option>
+                                        <option value="Materiais Promocionais, Brindes e Kits Executivos" data-line="Brindes & Kits VIP" data-slug="materiais-promocionais">Materiais Promocionais, Brindes e Kits Executivos</option>
+                                        <option value="Vestuário Corporativo, Bordados e Estampagem" data-line="Fardamento & Têxtil" data-slug="vestuario-bordados-textil">Vestuário Corporativo, Bordados e Estampagem</option>
+                                        <option value="Sinalética Corporativa, Fachadas, Letras 3D & Frotas" data-line="Sinalética & Letras 3D" data-slug="sinaletica-comunicacao-visual">Sinalética Corporativa, Fachadas, Letras 3D &amp; Frotas</option>
+                                        <option value="Produção Gráfica para Eventos, Feiras e Stands" data-line="Eventos & Stands" data-slug="grafica-eventos">Produção Gráfica para Eventos, Feiras e Stands</option>
+                                    </select>
+                                </template>
                             </div>
                         </div>
                         <input type="hidden" id="modal-quote-product-input" name="produto">
