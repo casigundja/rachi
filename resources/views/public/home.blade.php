@@ -5107,9 +5107,9 @@
                     <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
                     <!-- Close Button -->
-                    <button @click="closeIdentityModal()"
+                    <button type="button" @click.stop="closeIdentityModal()" onclick="if(window.closeIdentityModal) window.closeIdentityModal()"
                         aria-label="Fechar janela"
-                        class="absolute top-5 right-5 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-200 z-10">
+                        class="absolute top-5 right-5 sm:top-6 sm:right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 text-slate-400 hover:text-white flex items-center justify-center transition-all duration-200 z-30 cursor-pointer">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -5200,8 +5200,8 @@
 
                     <!-- Footer Action Button -->
                     <div class="mt-8 pt-2 text-center relative z-10">
-                        <button @click="closeIdentityModal()"
-                            class="px-8 py-3 rounded-full bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-sky-400/50 text-slate-200 hover:text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 shadow-lg hover:shadow-sky-500/20 hover:-translate-y-0.5 inline-flex items-center gap-2">
+                        <button type="button" @click.stop="closeIdentityModal()" onclick="if(window.closeIdentityModal) window.closeIdentityModal()"
+                            class="px-8 py-3 rounded-full bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-sky-400/50 text-slate-200 hover:text-white font-bold text-xs uppercase tracking-widest transition-all duration-200 shadow-lg hover:shadow-sky-500/20 hover:-translate-y-0.5 inline-flex items-center gap-2 cursor-pointer">
                             <span>Fechar Janela</span>
                         </button>
                     </div>
