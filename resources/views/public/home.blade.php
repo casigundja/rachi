@@ -4337,20 +4337,17 @@
                                      loading="eager">
                             </div>
 
-                            <!-- CARD 3: REPALANGA -->
-                            <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-cyan-400/50 dark:hover:border-cyan-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
-                                <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#00a3e0] to-cyan-600 opacity-80"></div>
-                                <img src="/images/repalanga-clean.png"
-                                     onerror="this.onerror=null; this.src='/images/repalanga-tight.png'"
-                                     alt="REPALANGA"
-                                     class="h-11 sm:h-12 w-auto max-w-[85%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300"
+                            <!-- CARD 3: GUNDJATECH (LINK OFICIAL) -->
+                            <a href="https://gundjatech.com/" target="_blank" rel="noopener noreferrer"
+                               class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#FFA525]/50 shadow-xs hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden cursor-pointer">
+                                <div class="absolute top-2.5 right-2.5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#FFA525] transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </div>
+                                <img src="/images/gundjatech-logo.jpg"
+                                     alt="GundjaTech"
+                                     class="h-24 sm:h-28 w-auto max-w-[85%] rounded-2xl object-contain group-hover:scale-105 transition-transform duration-300"
                                      loading="eager">
-                                <img src="/images/repalanga-dark.png"
-                                     onerror="this.onerror=null; this.src='/images/repalanga-clean.png'"
-                                     alt="REPALANGA"
-                                     class="h-11 sm:h-12 w-auto max-w-[85%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300"
-                                     loading="eager">
-                            </div>
+                            </a>
 
                             <!-- CARD 4: REDE DO REINO -->
                             <div class="group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-green-400/50 dark:hover:border-green-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
@@ -4401,17 +4398,20 @@
                                 </div>
                             </a>
 
-                            <!-- CARD 7: GUNDJATECH (LINK OFICIAL) -->
-                            <a href="https://gundjatech.com/" target="_blank" rel="noopener noreferrer"
-                               class="sm:col-span-2 group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#FFA525]/50 shadow-xs hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden cursor-pointer">
-                                <div class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#FFA525] transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                                </div>
-                                <img src="/images/gundjatech-logo.jpg"
-                                     alt="GundjaTech"
-                                     class="h-24 sm:h-28 w-auto max-w-[85%] rounded-2xl object-contain group-hover:scale-105 transition-transform duration-300"
+                            <!-- CARD 7: REPALANGA -->
+                            <div class="sm:col-span-2 group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-white/10 hover:border-cyan-400/50 dark:hover:border-cyan-500/40 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden">
+                                <div class="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#00a3e0] to-cyan-600 opacity-80"></div>
+                                <img src="/images/repalanga-clean.png"
+                                     onerror="this.onerror=null; this.src='/images/repalanga-tight.png'"
+                                     alt="REPALANGA"
+                                     class="h-11 sm:h-12 w-auto max-w-[85%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300"
                                      loading="eager">
-                            </a>
+                                <img src="/images/repalanga-dark.png"
+                                     onerror="this.onerror=null; this.src='/images/repalanga-clean.png'"
+                                     alt="REPALANGA"
+                                     class="h-11 sm:h-12 w-auto max-w-[85%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300"
+                                     loading="eager">
+                            </div>
 
                         </div>
 
