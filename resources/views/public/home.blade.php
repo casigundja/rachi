@@ -4408,21 +4408,15 @@
                                 <div class="absolute top-2.5 right-2.5 text-[#DD8F20] dark:text-[#FFA525] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </div>
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-xl bg-[#0B0B0B] border border-[#FFA525]/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
-                                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                            <path d="M23.5 9.5A9.5 9.5 0 1 0 25.5 16h-8.5" stroke="#DD8F20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                            <circle cx="24" cy="16" r="2.4" fill="#FFA525"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-xl sm:text-2xl font-[900] tracking-tight text-[#0B0B0B] dark:text-white leading-none" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-                                            Gundja<span class="text-[#FFA525]">Tech</span>
-                                        </div>
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#DD8F20] dark:text-[#FFA525] mt-1">
-                                            Tecnologia, Web &amp; Tráfego Pago
-                                        </div>
-                                    </div>
+                                <div class="flex flex-col items-center justify-center gap-2">
+                                    <img src="/images/gundjatech-logo-light.svg"
+                                         alt="GundjaTech"
+                                         class="h-10 sm:h-12 w-auto max-w-[85%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300"
+                                         loading="eager">
+                                    <img src="/images/gundjatech-logo-dark.svg"
+                                         alt="GundjaTech"
+                                         class="h-10 sm:h-12 w-auto max-w-[85%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300"
+                                         loading="eager">
                                 </div>
                             </a>
 
