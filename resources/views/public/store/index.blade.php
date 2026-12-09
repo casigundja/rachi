@@ -3065,9 +3065,9 @@
                         A Loja RACHI Tec é o canal oficial de suprimentos corporativos, equipamentos de informática, cabos, redes e acessórios de tecnologia da RACHI em Angola.
                     </p>
                     <div class="mt-4 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
-                        <p>📍 <strong class="text-slate-800 dark:text-slate-200">Localização:</strong> Rua Ndunduma, Miramar – Luanda (Por detrás do BFA)</p>
-                        <p>📧 <strong class="text-slate-800 dark:text-slate-200">Email de Vendas:</strong> tec@rachi.ao / loja@rachi.ao</p>
-                        <p>🕒 <strong class="text-slate-800 dark:text-slate-200">Atendimento:</strong> Segunda a Sexta, 08h às 17h</p>
+                        <p><strong class="text-slate-800 dark:text-slate-200">Localização:</strong> Rua Ndunduma, Miramar – Luanda (Por detrás do BFA)</p>
+                        <p><strong class="text-slate-800 dark:text-slate-200">Email de Vendas:</strong> tec@rachi.ao / loja@rachi.ao</p>
+                        <p><strong class="text-slate-800 dark:text-slate-200">Atendimento:</strong> Segunda a Sexta, 08h às 17h</p>
                     </div>
                 </div>
 
