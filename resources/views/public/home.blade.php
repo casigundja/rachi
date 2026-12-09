@@ -4403,25 +4403,14 @@
 
                             <!-- CARD 7: GUNDJATECH (LINK OFICIAL) -->
                             <a href="https://gundjatech.com/" target="_blank" rel="noopener noreferrer"
-                               class="sm:col-span-2 group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#FFA525]/50 shadow-xs hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center min-h-[130px] sm:min-h-[145px] overflow-hidden cursor-pointer">
+                               class="sm:col-span-2 group relative bg-white dark:bg-[#0c1829] rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#FFA525]/50 shadow-xs hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center min-h-[140px] sm:min-h-[155px] overflow-hidden cursor-pointer">
                                 <div class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#FFA525] transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </div>
-                                <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-xl bg-white dark:bg-[#0B0B0B] border border-slate-200/90 dark:border-white/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
-                                        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                                            <path d="M22.5 10.5A8.5 8.5 0 1 0 24.5 16h-7.5" stroke="#DD8F20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <div class="text-xl sm:text-2xl font-[900] tracking-tight text-[#071326] dark:text-white leading-none" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-                                            GundjaTech
-                                        </div>
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1">
-                                            Tecnologia, Web &amp; Tráfego Pago
-                                        </div>
-                                    </div>
-                                </div>
+                                <img src="/images/gundjatech-logo.jpg"
+                                     alt="GundjaTech"
+                                     class="h-24 sm:h-28 w-auto max-w-[85%] rounded-2xl object-contain group-hover:scale-105 transition-transform duration-300"
+                                     loading="eager">
                             </a>
 
                         </div>
