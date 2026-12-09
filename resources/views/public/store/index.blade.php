@@ -4376,6 +4376,24 @@
                     // 1. Inicializar e restaurar sessão sincronizada entre todas as telas
                     this.syncSessionFromStorage();
 
+                    // Restaurar sacola partilhada (ex: cliques vindos da Home) e manter sincronizada
+                    try {
+                        const savedCart = JSON.parse(localStorage.getItem('rachi_loja_cart') || '[]');
+                        if (Array.isArray(savedCart) && savedCart.length > 0) {
+                            this.cart = savedCart;
+                        }
+                    } catch (e) {}
+                    this.$watch('cart', (val) => {
+                        try {
+                            localStorage.setItem('rachi_loja_cart', JSON.stringify(val || []));
+                        } catch (e) {}
+                    });
+                    try {
+                        if (new URLSearchParams(window.location.search).get('sacola') === '1') {
+                            this.cartDrawerOpen = true;
+                        }
+                    } catch (e) {}
+
                     // Sincronização em tempo real com stock da base de dados
                     try {
                         const liveList = @json($liveProducts ?? []);

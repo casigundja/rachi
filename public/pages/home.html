@@ -4009,7 +4009,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                  loading="eager">
 
             
-            <img src="/images/banner_modo_claro.png?v=1796845152"
+            <img src="/images/banner_modo_claro.png?v=1796845582"
                  alt="Ecossistema RACHI - Construímos o negócio que ainda não existe"
                  class="solutions-banner-light"
                  loading="eager">
@@ -5783,8 +5783,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796845152" type="image/webp">
-                                        <img src="/images/areas/rachi-human-capital.png?v=1796845152"
+                                        <source srcset="/images/areas/rachi-human-capital.webp?v=1796845582" type="image/webp">
+                                        <img src="/images/areas/rachi-human-capital.png?v=1796845582"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-human-capital.png'"
                                             alt="RACHI Human Capital"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5849,8 +5849,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-academy.webp?v=1796845152" type="image/webp">
-                                        <img src="/images/areas/rachi-academy.png?v=1796845152"
+                                        <source srcset="/images/areas/rachi-academy.webp?v=1796845582" type="image/webp">
+                                        <img src="/images/areas/rachi-academy.png?v=1796845582"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-academy.png'"
                                             alt="RACHI Academy"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5915,8 +5915,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-tec.webp?v=1796845152" type="image/webp">
-                                        <img src="/images/areas/rachi-tec.png?v=1796845152"
+                                        <source srcset="/images/areas/rachi-tec.webp?v=1796845582" type="image/webp">
+                                        <img src="/images/areas/rachi-tec.png?v=1796845582"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-tec.png'"
                                             alt="RACHI Tec"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -5982,8 +5982,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <div
                                     class="h-28 flex items-center justify-center my-3 group-hover:scale-105 transition-transform duration-300">
                                     <picture>
-                                        <source srcset="/images/areas/rachi-print.webp?v=1796845152" type="image/webp">
-                                        <img src="/images/areas/rachi-print.png?v=1796845152"
+                                        <source srcset="/images/areas/rachi-print.webp?v=1796845582" type="image/webp">
+                                        <img src="/images/areas/rachi-print.png?v=1796845582"
                                             onerror="this.onerror=null; this.src='/images/areas/rachi-print.png'"
                                             alt="RACHI Print"
                                             class="max-h-24 max-w-[140px] object-contain drop-shadow-sm">
@@ -7476,16 +7476,26 @@ html:not(.dark) .btn-entrar-nav:hover {
                 },
 
                 addToCartFromFeatured(p) {
-                    this.cart.push({
-                        id: Date.now(),
-                        name: p.name,
-                        category: p.category,
-                        price: p.priceNum,
-                        image: p.image
-                    });
-                    this.cartDrawer = true;
-                    this.cartCheckoutStep = 'cart';
-                    this.$nextTick(() => lucide.createIcons());
+                    try {
+                        const cart = JSON.parse(localStorage.getItem('rachi_loja_cart') || '[]');
+                        const slug = p.slug || String(p.id || p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                        const existing = Array.isArray(cart) ? cart.find(item => item.slug === slug) : null;
+                        if (existing) {
+                            existing.quantity = (existing.quantity || 1) + 1;
+                        } else {
+                            cart.push({
+                                title: p.title || p.name,
+                                category: p.category || 'Loja RACHI',
+                                price: p.price || (Number(p.priceNum || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA'),
+                                priceNum: Number(p.priceNum || 0),
+                                image: p.image || '/images/logo-rachi.png',
+                                slug: slug,
+                                quantity: 1
+                            });
+                        }
+                        localStorage.setItem('rachi_loja_cart', JSON.stringify(cart));
+                    } catch (e) {}
+                    window.location.href = '/loja?sacola=1';
                 },
 
                 scrollToSection(id) {

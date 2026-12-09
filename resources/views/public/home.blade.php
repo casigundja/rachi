@@ -6279,16 +6279,26 @@
                 },
 
                 addToCartFromFeatured(p) {
-                    this.cart.push({
-                        id: Date.now(),
-                        name: p.name,
-                        category: p.category,
-                        price: p.priceNum,
-                        image: p.image
-                    });
-                    this.cartDrawer = true;
-                    this.cartCheckoutStep = 'cart';
-                    this.$nextTick(() => lucide.createIcons());
+                    try {
+                        const cart = JSON.parse(localStorage.getItem('rachi_loja_cart') || '[]');
+                        const slug = p.slug || String(p.id || p.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                        const existing = Array.isArray(cart) ? cart.find(item => item.slug === slug) : null;
+                        if (existing) {
+                            existing.quantity = (existing.quantity || 1) + 1;
+                        } else {
+                            cart.push({
+                                title: p.title || p.name,
+                                category: p.category || 'Loja RACHI',
+                                price: p.price || (Number(p.priceNum || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA'),
+                                priceNum: Number(p.priceNum || 0),
+                                image: p.image || '/images/logo-rachi.png',
+                                slug: slug,
+                                quantity: 1
+                            });
+                        }
+                        localStorage.setItem('rachi_loja_cart', JSON.stringify(cart));
+                    } catch (e) {}
+                    window.location.href = '/loja?sacola=1';
                 },
 
                 scrollToSection(id) {
