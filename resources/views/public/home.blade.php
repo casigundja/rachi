@@ -3286,17 +3286,150 @@
                                 comunicação visual, capacitação e recursos humanos para responder com agilidade aos
                                 desafios do mercado angolano.
                             </p>
-                            <div class="pt-4 flex flex-wrap gap-4">
-                                <button @click="openIdentityModal()"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#071326] dark:bg-blue-600 hover:bg-[#0d1f3d] dark:hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
-                                    <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
-                                    <span>Missão, visão e valores</span>
-                                    <span aria-hidden="true">&rarr;</span>
-                                </button>
-                                <a href="/contacto"
-                                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-white/20 hover:border-slate-800 dark:hover:border-white text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
-                                    <span>Fale com a equipa</span>
-                                </a>
+                            <div class="pt-4 space-y-5">
+                                <div class="flex flex-wrap gap-4">
+                                    <button @click="openIdentityModal()"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#071326] dark:bg-blue-600 hover:bg-[#0d1f3d] dark:hover:bg-blue-700 text-white font-semibold text-sm transition shadow-sm">
+                                        <i data-lucide="compass" class="w-4 h-4 text-amber-400"></i>
+                                        <span>Missão, visão e valores</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </button>
+                                    <a href="/contacto"
+                                        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-300 dark:border-white/20 hover:border-slate-800 dark:hover:border-white text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+                                        <span>Fale com a equipa</span>
+                                    </a>
+                                </div>
+
+                                @php
+                                    $especialistasHome = [
+                                        [
+                                            'initials' => 'PM',
+                                            'name' => 'Pedro Modesto',
+                                            'role' => 'Consultoria Financeira & Avaliação de Imóveis',
+                                            'badge' => 'Formador',
+                                            'bio' => 'Inscrito na CMC e Contabilista Sénior registado na Ordem. Avaliações de imóveis para crédito bancário e consultoria financeira e contabilística.'
+                                        ],
+                                        [
+                                            'initials' => 'AP',
+                                            'name' => 'Anselmo Pedro',
+                                            'role' => 'Produção Gráfica, Marketing & Audiovisual',
+                                            'badge' => null,
+                                            'bio' => 'Responsável pela materialização dos serviços gráficos da RACHI e produção de conteúdos de marketing e audiovisual para clientes.'
+                                        ],
+                                        [
+                                            'initials' => 'VS',
+                                            'name' => 'Especialista RACHI',
+                                            'role' => 'Vendas & Gestão de Stock',
+                                            'badge' => null,
+                                            'bio' => 'Acompanha cada pedido na Loja RACHI, garantindo disponibilidade de produtos e controlo rigoroso de stock no prazo certo.'
+                                        ],
+                                        [
+                                            'initials' => 'PS',
+                                            'name' => 'Especialista RACHI',
+                                            'role' => 'Proteção Social & Segurança Social',
+                                            'badge' => null,
+                                            'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria e registo de empresas no INSS.'
+                                        ],
+                                        [
+                                            'initials' => 'RL',
+                                            'name' => 'Rodrigues Lussiate',
+                                            'role' => 'Redes, Infraestrutura & Cibersegurança',
+                                            'badge' => 'Formador',
+                                            'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança (+5 anos). Certificado CCNA e CyberOps Associate.'
+                                        ],
+                                        [
+                                            'initials' => 'AM',
+                                            'name' => 'Adão Marques',
+                                            'role' => 'Direito Comercial & Penal',
+                                            'badge' => null,
+                                            'bio' => 'Advogado especialista em direito comercial e penal, garantindo segurança jurídica em contratos, litígios e conformidade legal.'
+                                        ],
+                                        [
+                                            'initials' => 'TG',
+                                            'name' => 'Teresa Gomes',
+                                            'role' => 'Recursos Humanos & Administração',
+                                            'badge' => null,
+                                            'bio' => 'Gestão de pessoas e processos administrativos da RACHI, apoiando clientes na estruturação de políticas de RH.'
+                                        ],
+                                        [
+                                            'initials' => 'CG',
+                                            'name' => 'Casimiro Gundja',
+                                            'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
+                                            'badge' => null,
+                                            'bio' => 'Engenheiro de Software especializado em aplicações web e mobile, arquitetura de sistemas, APIs e bases de dados escaláveis.'
+                                        ],
+                                    ];
+                                @endphp
+
+                                <div id="especialistas" class="pt-1">
+                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">
+                                            Especialistas RACHI
+                                        </span>
+                                        <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                                            Passe o cursor para pausar
+                                        </span>
+                                    </div>
+                                    <div class="esp-marquee-wrap py-1">
+                                        <div class="esp-marquee-track">
+                                            @foreach($especialistasHome as $esp)
+                                                <article class="w-[265px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-4 shadow-xs hover:shadow-md transition-all duration-300">
+                                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                        <div class="flex items-center gap-2.5 min-w-0">
+                                                            <div class="w-9 h-9 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-xs flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
+                                                                {{ $esp['initials'] }}
+                                                            </div>
+                                                            <div class="min-w-0">
+                                                                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate" style="font-family: 'Outfit', sans-serif;">
+                                                                    {{ $esp['name'] }}
+                                                                </h3>
+                                                                <p class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] leading-tight truncate" title="{{ $esp['role'] }}">
+                                                                    {{ $esp['role'] }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        @if($esp['badge'])
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30 shrink-0">
+                                                                {{ $esp['badge'] }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                    <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                                        {{ $esp['bio'] }}
+                                                    </p>
+                                                </article>
+                                            @endforeach
+
+                                            @foreach($especialistasHome as $esp)
+                                                <article aria-hidden="true" class="w-[265px] shrink-0 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/40 dark:hover:border-[#00a3e0]/50 p-4 shadow-xs hover:shadow-md transition-all duration-300">
+                                                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                                                        <div class="flex items-center gap-2.5 min-w-0">
+                                                            <div class="w-9 h-9 rounded-xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-xs flex items-center justify-center shrink-0" style="font-family: 'Outfit', sans-serif;">
+                                                                {{ $esp['initials'] }}
+                                                            </div>
+                                                            <div class="min-w-0">
+                                                                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight truncate" style="font-family: 'Outfit', sans-serif;">
+                                                                    {{ $esp['name'] }}
+                                                                </h3>
+                                                                <p class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] leading-tight truncate" title="{{ $esp['role'] }}">
+                                                                    {{ $esp['role'] }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        @if($esp['badge'])
+                                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30 shrink-0">
+                                                                {{ $esp['badge'] }}
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                    <p class="text-[11.5px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                                        {{ $esp['bio'] }}
+                                                    </p>
+                                                </article>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -3451,189 +3584,6 @@
                                     Criamos estratégias e materiais institucionais orientados para a evolução contínua
                                     da marca.
                                 </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ========================================================= -->
-            <!-- SECTION: ESPECIALISTAS RACHI (EDITORIAL SPOTLIGHT)        -->
-            <!-- ========================================================= -->
-            @php
-                $especialistasEditorial = [
-                    [
-                        'initials' => 'PM',
-                        'name' => 'Pedro Modesto',
-                        'area' => 'Finanças & Avaliação',
-                        'role' => 'Consultoria Financeira & Avaliação de Imóveis',
-                        'badge' => 'Formador',
-                        'bio' => 'Inscrito na Comissão do Mercado de Capitais (CMC) e Contabilista Sénior registado na Ordem. Realiza avaliações de imóveis para processos de hipoteca de crédito bancário e presta consultoria financeira e contabilística a empresas e particulares.'
-                    ],
-                    [
-                        'initials' => 'AP',
-                        'name' => 'Anselmo Pedro',
-                        'area' => 'Design & Audiovisual',
-                        'role' => 'Produção Gráfica, Marketing & Audiovisual',
-                        'badge' => null,
-                        'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI — da criação à compra e venda — e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes.'
-                    ],
-                    [
-                        'initials' => 'VS',
-                        'name' => 'Especialista RACHI',
-                        'area' => 'Operações & Loja',
-                        'role' => 'Vendas & Gestão de Stock',
-                        'badge' => null,
-                        'bio' => 'Acompanha de perto cada pedido na Loja RACHI, garantindo disponibilidade de produtos e um controlo rigoroso de stock, para que cada cliente receba o que precisa, no prazo certo.'
-                    ],
-                    [
-                        'initials' => 'PS',
-                        'name' => 'Especialista RACHI',
-                        'area' => 'Proteção Social',
-                        'role' => 'Proteção Social & Segurança Social',
-                        'badge' => null,
-                        'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria, registo de empresas no INSS e acompanhamento completo do processo, com conformidade garantida do início ao fim.'
-                    ],
-                    [
-                        'initials' => 'RL',
-                        'name' => 'Rodrigues Lussiate',
-                        'area' => 'Redes & Segurança',
-                        'role' => 'Redes, Infraestrutura & Cibersegurança',
-                        'badge' => 'Formador',
-                        'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com mais de 5 anos de experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA e CyberOps Associate.'
-                    ],
-                    [
-                        'initials' => 'AM',
-                        'name' => 'Adão Marques',
-                        'area' => 'Assessoria Jurídica',
-                        'role' => 'Direito Comercial & Penal',
-                        'badge' => null,
-                        'bio' => 'Advogado especialista em direito comercial e penal, com experiência também na docência jurídica. Garante segurança jurídica em contratos, litígios e conformidade legal.'
-                    ],
-                    [
-                        'initials' => 'TG',
-                        'name' => 'Teresa Gomes',
-                        'area' => 'Capital Humano',
-                        'role' => 'Recursos Humanos & Administração',
-                        'badge' => null,
-                        'bio' => 'Garante a boa gestão de pessoas e dos processos administrativos da RACHI, apoiando também os clientes na estruturação de políticas de RH e rotinas administrativas mais eficientes.'
-                    ],
-                    [
-                        'initials' => 'CG',
-                        'name' => 'Casimiro Gundja',
-                        'area' => 'Tecnologia & Software',
-                        'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
-                        'badge' => null,
-                        'bio' => 'Formado em Engenharia de Software, com especialização em aplicações web e mobile, arquitetura de sistemas, integração de APIs, bases de dados e soluções tecnológicas escaláveis.'
-                    ],
-                ];
-            @endphp
-            <section id="especialistas"
-                x-data="{
-                    items: @js($especialistasEditorial),
-                    active: 0,
-                    paused: false,
-                    timer: null,
-                    init() {
-                        this.timer = setInterval(() => {
-                            if (!this.paused) this.next();
-                        }, 5500);
-                    },
-                    next() {
-                        this.active = (this.active + 1) % this.items.length;
-                    },
-                    prev() {
-                        this.active = (this.active - 1 + this.items.length) % this.items.length;
-                    },
-                    select(idx) {
-                        this.active = idx;
-                    }
-                }"
-                @mouseenter="paused = true"
-                @mouseleave="paused = false"
-                class="py-16 sm:py-24 bg-[#071326] text-white border-t border-white/10 relative overflow-hidden"
-                aria-labelledby="especialistas-title">
-
-                <!-- Subtle ambient glows aligned to RACHI tokens -->
-                <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#0050f0]/15 blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-[#00a3e0]/10 blur-3xl pointer-events-none"></div>
-
-                <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-                        <!-- COLUNA ESQUERDA: BARRAS DE PROGRESSO + CARTÃO ARQUITETÓNICO (SEM FOTO) -->
-                        <div class="lg:col-span-5 space-y-4">
-                            <!-- Barras de progresso estilo editorial -->
-                            <div class="grid grid-cols-8 gap-1.5" role="tablist" aria-label="Selecionar especialista">
-                                <template x-for="(item, idx) in items" :key="idx">
-                                    <button type="button"
-                                        @click="select(idx)"
-                                        :aria-label="'Ver ' + item.name"
-                                        class="h-1 rounded-full overflow-hidden bg-white/15 cursor-pointer transition-all hover:bg-white/30">
-                                        <span class="block h-full rounded-full transition-all duration-500"
-                                            :class="idx === active ? 'w-full bg-[#f5a800]' : (idx < active ? 'w-full bg-[#00a3e0]/70' : 'w-0 bg-transparent')">
-                                        </span>
-                                    </button>
-                                </template>
-                            </div>
-
-                            <!-- Cartão tipográfico sem foto de personagem -->
-                            <div class="relative rounded-2xl bg-[#0c1527] border border-white/10 p-7 sm:p-8 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between overflow-hidden shadow-2xl">
-                                <div class="absolute inset-0 opacity-20 pointer-events-none"
-                                    style="background-image: radial-gradient(circle at 80% 20%, rgba(0, 163, 224, 0.25), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: auto, 28px 28px, 28px 28px;">
-                                </div>
-
-                                <div class="relative z-10 flex items-center justify-between gap-3">
-                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0050f0]/20 text-[#38bdf8] border border-[#0050f0]/40"
-                                        x-text="items[active].area"></span>
-                                    <template x-if="items[active].badge">
-                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#f5a800]/15 text-[#fbbf24] border border-[#f5a800]/35"
-                                            x-text="items[active].badge"></span>
-                                    </template>
-                                </div>
-
-                                <div class="relative z-10 my-auto py-8 flex flex-col items-center text-center">
-                                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-[#0050f0] to-[#003cb8] border border-white/15 shadow-lg shadow-[#0050f0]/30 flex items-center justify-center mb-5">
-                                        <span class="text-3xl sm:text-4xl font-black tracking-tight text-white" style="font-family: 'Outfit', sans-serif;" x-text="items[active].initials"></span>
-                                    </div>
-                                    <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[#f5a800]"
-                                        x-text="String(active + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0')"></span>
-                                </div>
-
-                                <div class="relative z-10 flex items-center justify-between gap-3 pt-4 border-t border-white/10">
-                                    <span class="text-[11px] text-slate-400 font-medium" x-text="paused ? 'Pausado' : 'Rotação automática'"></span>
-                                    <div class="inline-flex items-center gap-1.5">
-                                        <button type="button" @click="prev()" aria-label="Especialista anterior"
-                                            class="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#0050f0] border border-white/10 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                                        </button>
-                                        <button type="button" @click="next()" aria-label="Próximo especialista"
-                                            class="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#0050f0] border border-white/10 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- COLUNA DIREITA: TÍTULO EDITORIAL + ESPECIALISTA EM DESTAQUE -->
-                        <div class="lg:col-span-7 space-y-6">
-                            <div>
-                                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-[#f5a800] mb-3">
-                                    Equipa Multidisciplinar
-                                </span>
-                                <h2 id="especialistas-title" class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-white leading-[1.15] tracking-tight" style="font-family: 'Outfit', sans-serif;">
-                                    Só paixão não basta, especialistas em
-                                    <span class="italic font-semibold text-[#00a3e0]">tecnologia, gestão e inovação</span>
-                                </h2>
-                            </div>
-
-                            <div class="w-20 h-[2px] bg-[#f5a800]"></div>
-
-                            <div class="space-y-2 min-h-[150px]">
-                                <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wide text-white" style="font-family: 'Outfit', sans-serif;" x-text="items[active].name"></h3>
-                                <p class="text-xs sm:text-sm italic font-semibold text-[#38bdf8]" x-text="items[active].role"></p>
-                                <p class="pt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" x-text="items[active].bio"></p>
                             </div>
                         </div>
                     </div>
