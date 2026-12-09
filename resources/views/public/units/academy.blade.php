@@ -1026,7 +1026,7 @@
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-sm flex items-center justify-center border border-[#0050f0]/20 dark:border-[#00a3e0]/30">01</span>
+                                <span class="text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-lg inline-flex items-center">01</span>
                                 <i data-lucide="book-open" class="w-5 h-5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors"></i>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors mb-2">
@@ -1046,7 +1046,7 @@
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-sm flex items-center justify-center border border-[#0050f0]/20 dark:border-[#00a3e0]/30">02</span>
+                                <span class="text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-lg inline-flex items-center">02</span>
                                 <i data-lucide="alert-triangle" class="w-5 h-5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors"></i>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors mb-2">
@@ -1066,7 +1066,7 @@
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-sm flex items-center justify-center border border-[#0050f0]/20 dark:border-[#00a3e0]/30">03</span>
+                                <span class="text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-lg inline-flex items-center">03</span>
                                 <i data-lucide="building-2" class="w-5 h-5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors"></i>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors mb-2">
@@ -1086,7 +1086,7 @@
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-sm flex items-center justify-center border border-[#0050f0]/20 dark:border-[#00a3e0]/30">04</span>
+                                <span class="text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-lg inline-flex items-center">04</span>
                                 <i data-lucide="shield-check" class="w-5 h-5 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors"></i>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors mb-2">
@@ -1106,8 +1106,8 @@
                     <div class="p-6 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/90 dark:border-white/10 hover:border-[#0050f0]/60 dark:hover:border-[#00a3e0]/60 shadow-sm hover:shadow-lg transition-all duration-300 relative group md:col-span-2 lg:col-span-2 flex flex-col justify-between bg-gradient-to-br from-white via-white to-blue-50/40 dark:from-[#071326] dark:via-[#071326] dark:to-[#0050f0]/10">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#0050f0]/10 dark:bg-[#00a3e0]/15 text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-sm flex items-center justify-center border border-[#0050f0]/20 dark:border-[#00a3e0]/30">05</span>
-                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 uppercase tracking-wider">Prática Vivencial</span>
+                                <span class="text-[#0050f0] dark:text-[#00a3e0] font-mono font-black text-lg inline-flex items-center">05</span>
+                                <span class="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Prática Vivencial</span>
                             </div>
                             <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:group-hover:text-[#00a3e0] transition-colors mb-2">
                                 Simulações Práticas
