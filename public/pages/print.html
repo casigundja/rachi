@@ -1584,25 +1584,17 @@
         }
 
         .rprint-service-icon {
-            width: 3rem;
-            height: 3rem;
-            border-radius: 0.85rem;
-            background-color: #f6eaf8;
             color: #0050f0;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-            transition: transform 0.25s ease, background-color 0.25s ease;
+            margin-bottom: 0.75rem;
+            transition: transform 0.25s ease;
         }
         .rprint-service-card:hover .rprint-service-icon {
             transform: scale(1.06);
-            background-color: #f2def6;
         }
         html.dark .rprint-service-icon {
-            background-color: rgba(0, 80, 240, 0.16) !important;
             color: #38bdf8 !important;
-            border: 1px solid rgba(244, 114, 182, 0.22);
         }
 
         .rprint-service-title {
