@@ -1443,20 +1443,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.42rem 1.15rem;
-            border-radius: 9999px;
-            background-color: rgba(0, 80, 240, 0.08);
             color: #0050f0;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            border: 1px solid rgba(0, 80, 240, 0.18);
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
         }
         html.dark .rprint-pill {
-            background-color: rgba(0, 80, 240, 0.16) !important;
-            border-color: rgba(56, 189, 248, 0.28) !important;
             color: #38bdf8 !important;
         }
 
@@ -1641,28 +1636,23 @@
         }
 
         .rprint-service-badge {
-            position: absolute;
-            top: 0.85rem;
-            left: 0.85rem;
-            z-index: 2;
-            padding: 0.28rem 0.72rem;
-            border-radius: 9999px;
+            display: inline-block;
             font-family: 'Inter', sans-serif;
             font-size: 0.68rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            background: rgba(15, 23, 42, 0.78);
-            color: #ffffff;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #0050f0;
+            margin-bottom: 0.5rem;
+        }
+        html.dark .rprint-service-badge {
+            color: #38bdf8;
         }
 
         .rprint-service-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4rem;
+            gap: 0.4rem 0.85rem;
             margin-top: 1rem;
         }
 
@@ -1670,16 +1660,10 @@
             font-family: 'Inter', sans-serif;
             font-size: 0.72rem;
             font-weight: 600;
-            padding: 0.24rem 0.6rem;
-            border-radius: 0.45rem;
-            background-color: #f1f5f9;
-            color: #334155;
-            border: 1px solid #e2e8f0;
+            color: #475569;
         }
         html.dark .rprint-service-chip {
-            background-color: rgba(255, 255, 255, 0.05) !important;
-            color: #cbd5e1 !important;
-            border-color: rgba(255, 255, 255, 0.10) !important;
+            color: #94a3b8 !important;
         }
 
         .rprint-service-more {
@@ -1808,13 +1792,9 @@
             font-weight: 800;
             letter-spacing: 0.06em;
             color: #0050f0;
-            background-color: rgba(0, 80, 240, 0.08);
-            padding: 0.18rem 0.55rem;
-            border-radius: 9999px;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
         }
         html.dark .rprint-deliverable-num {
-            background-color: rgba(0, 80, 240, 0.16) !important;
             color: #38bdf8 !important;
         }
 
@@ -1975,19 +1955,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            padding: 0.48rem 0.9rem;
-            border-radius: 9999px;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
             font-weight: 600;
-            background-color: #f8fafc;
             color: #1e293b;
-            border: 1px solid #e2e8f0;
         }
         html.dark .rprint-finish-pill {
-            background-color: rgba(255, 255, 255, 0.05) !important;
             color: #e2e8f0 !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
         }
 
         /* Portfolio Section & Grid */
@@ -3032,7 +3006,6 @@
                    href="{{ route('print.service.show', 'design-identidade-visual') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Branding &amp; Marcas</span>
                         <picture>
                             <source srcset="{{ asset('images/services/service-print-identidade-branding.webp') }}" type="image/webp">
                             <img src="{{ asset('images/services/service-print-identidade-branding.jpg') }}"
@@ -3041,6 +3014,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Branding &amp; Marcas</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="palette" class="w-5 h-5"></i>
                         </div>
@@ -3065,7 +3039,6 @@
                    href="{{ route('print.service.show', 'producao-grafica-corporativa') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Estacionário Executivo</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/papelaria-corporativa.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/papelaria-corporativa.jpg') }}"
@@ -3074,6 +3047,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Estacionário Executivo</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="credit-card" class="w-5 h-5"></i>
                         </div>
@@ -3098,12 +3072,12 @@
                    href="{{ route('print.service.show', 'documentos-institucionais') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Editorial &amp; Folhetos</span>
                         <img src="{{ asset('images/services/service-print-documentos-institucionais.jpg') }}"
                              alt="Impressão de Documentos Institucionais e Folhetos"
                              loading="lazy">
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Editorial &amp; Folhetos</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="file-text" class="w-5 h-5"></i>
                         </div>
@@ -3128,7 +3102,6 @@
                    href="{{ route('print.service.show', 'embalagens-cartonagem-rotulos') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Packaging &amp; Cartonagem</span>
                         <picture>
                             <source srcset="{{ asset('images/services/service-print-embalagens-rotulos.webp') }}" type="image/webp">
                             <img src="{{ asset('images/services/service-print-embalagens-rotulos.jpg') }}"
@@ -3137,6 +3110,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Packaging &amp; Cartonagem</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="package" class="w-5 h-5"></i>
                         </div>
@@ -3161,7 +3135,6 @@
                    href="{{ route('print.service.show', 'materiais-promocionais') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Brindes &amp; Kits VIP</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/kit-corporativo-vip.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/kit-corporativo-vip.jpg') }}"
@@ -3170,6 +3143,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Brindes &amp; Kits VIP</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="gift" class="w-5 h-5"></i>
                         </div>
@@ -3194,7 +3168,6 @@
                    href="{{ route('print.service.show', 'vestuario-bordados-textil') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Fardamento &amp; Têxtil</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/vestuario-corporativo.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/vestuario-corporativo.jpg') }}"
@@ -3203,6 +3176,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Fardamento &amp; Têxtil</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="shirt" class="w-5 h-5"></i>
                         </div>
@@ -3227,7 +3201,6 @@
                    href="{{ route('print.service.show', 'sinaletica-comunicacao-visual') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Sinalética &amp; Letras 3D</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/sinaletica-fachada-recepcao.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/sinaletica-fachada-recepcao.jpg') }}"
@@ -3236,6 +3209,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Sinalética &amp; Letras 3D</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="building-2" class="w-5 h-5"></i>
                         </div>
@@ -3260,7 +3234,6 @@
                    href="{{ route('print.service.show', 'sinaletica-comunicacao-visual') }}?produto={{ urlencode('Decoração de Frotas, Outdoors & MUPIs') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Frotas &amp; Mídia Exterior</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/comunicacao-externa-frotas.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/comunicacao-externa-frotas.jpg') }}"
@@ -3269,6 +3242,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Frotas &amp; Mídia Exterior</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="layers" class="w-5 h-5"></i>
                         </div>
@@ -3293,7 +3267,6 @@
                    href="{{ route('print.service.show', 'grafica-eventos') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
-                        <span class="rprint-service-badge">Eventos &amp; Stands</span>
                         <picture>
                             <source srcset="{{ asset('images/portfolio-print/stands-cenografia-eventos.webp') }}" type="image/webp">
                             <img src="{{ asset('images/portfolio-print/stands-cenografia-eventos.jpg') }}"
@@ -3302,6 +3275,7 @@
                         </picture>
                     </div>
                     <div class="rprint-service-body">
+                        <span class="rprint-service-badge">Eventos &amp; Stands</span>
                         <div class="rprint-service-icon">
                             <i data-lucide="calendar-range" class="w-5 h-5"></i>
                         </div>
@@ -3339,7 +3313,7 @@
                     <div class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#0050f0]/40 transition flex flex-col justify-between gap-4">
                         <div>
                             <div class="flex items-start justify-between gap-3 mb-2">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-blue-50 dark:bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/60 dark:border-blue-900/40" x-text="item.short_description || 'RACHI Print'"></span>
+                                <span class="inline-flex items-center text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="item.short_description || 'RACHI Print'"></span>
                                 <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap" x-text="item.estimated_days ? (item.estimated_days + (item.estimated_days == 1 ? ' dia' : ' dias')) : 'Sob consulta'"></span>
                             </div>
                             <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5" style="font-family:Outfit" x-text="item.name"></h3>
