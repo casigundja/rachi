@@ -320,9 +320,6 @@
             <div class="relative z-20 flex flex-col items-center justify-center text-center my-auto px-6">
                 <div class="flex flex-col items-center justify-center gap-2">
                     <img src="/images/logo-rachi-light.png" alt="RACHI" class="h-16 w-auto object-contain drop-shadow-[0_4px_30px_rgba(0,163,224,0.65)]">
-                    <span class="text-xs font-heading font-black tracking-[0.3em] uppercase text-cyan-200 border border-[#00a3e0]/40 px-3.5 py-0.5 rounded-full bg-[#00a3e0]/15 shadow-sm shadow-[#00a3e0]/20">
-                        PORTAL ADMINISTRATIVO
-                    </span>
                 </div>
             </div>
         </aside>
