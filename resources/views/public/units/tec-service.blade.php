@@ -575,10 +575,11 @@
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="{{ !empty($service['image']) ? 'lg:col-span-7' : 'lg:col-span-8' }} space-y-6">
                         <div class="flex flex-wrap items-center gap-3">
-                            <span class="text-xs font-bold uppercase tracking-widest text-[#0077c2] dark:text-[#00a3e0] px-3.5 py-1.5 rounded-full bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/20 dark:border-sky-500/30">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0077c2] dark:text-[#00a3e0]">
                                 {{ $service['tag'] }}
                             </span>
-                            <span class="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/15">
+                            <span class="text-slate-300 dark:text-slate-700">&bull;</span>
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
                                 RACHI Tec • Sistemas &amp; TI
                             </span>
                         </div>
@@ -756,7 +757,7 @@
         <!-- ======================================================== -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
                     Planos e Opções de Adesão
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3 tracking-tight">
@@ -826,7 +827,7 @@
             <div class="bg-white dark:bg-[#071326] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-10 lg:p-12">
                 
                 <div class="max-w-3xl mb-8">
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
                         Como Aderir &amp; Contactar
                     </span>
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mt-3 tracking-tight">

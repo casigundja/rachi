@@ -323,7 +323,7 @@
 
         <article class="legal-card rounded-3xl p-6 sm:p-10 lg:p-12 transition-colors duration-300">
 
-            <div class="legal-badge-blue inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+            <div class="inline-flex items-center gap-2 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-4">
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
                 <span>Conformidade com a Lei n.º 22/11 de Angola</span>
             </div>

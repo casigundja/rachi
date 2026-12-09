@@ -920,7 +920,7 @@
                         <!-- Coluna da Esquerda: Canais Oficiais & Unidades -->
                         <div class="lg:col-span-5 flex flex-col justify-start space-y-5">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-sky-400 bg-blue-50 dark:bg-blue-500/15 px-3.5 py-1 rounded-full border border-blue-100 dark:border-blue-500/30">
+                                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-sky-400">
                                     Canais Oficiais
                                 </span>
                                 <h2 id="contact-title" class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3 uppercase tracking-tight font-heading">
@@ -998,7 +998,7 @@
                             <div>
                                 <!-- Header do Formulário -->
                                 <div class="mb-5 pb-3 border-b border-slate-100 dark:border-slate-800">
-                                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                                    <div class="inline-flex items-center gap-2 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
                                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                         Atendimento Centralizado
                                     </div>
@@ -1137,7 +1137,7 @@
             <section class="py-16 bg-[#f8fafc] dark:bg-[#071326] border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center mb-10">
-                        <span class="text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-sky-400 bg-blue-100/60 dark:bg-blue-500/15 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-500/30">
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-sky-400">
                             Esclarecimento Rápido
                         </span>
                         <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-3 uppercase tracking-tight font-heading">

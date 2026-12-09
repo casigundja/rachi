@@ -225,7 +225,7 @@
                         <i data-lucide="check-circle-2" class="w-8 h-8"></i>
                     </div>
                     <div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold bg-[#00a3e0]/20 text-[#00a3e0] border border-[#00a3e0]/30 mb-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00a3e0] mb-2">
                             Pré-Matrícula Confirmada com Sucesso!
                         </span>
                         <h2 class="text-xl sm:text-2xl font-bold font-heading text-white tracking-tight">
@@ -261,16 +261,16 @@
                 <!-- Coluna Esquerda: Informações Principais -->
                 <div class="lg:col-span-8 space-y-6">
                     <!-- Badges superiores -->
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] border border-[#0050f0]/20 dark:border-[#00a3e0]/30 backdrop-blur-md">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#00a3e0]">
                             ★ Formação Oficial RACHI Academy
                         </span>
                         @if($course->category)
-                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300">
+                        <span class="inline-flex items-center text-xs font-semibold text-slate-600 dark:text-slate-300">
                             {{ $course->category->name }}
                         </span>
                         @endif
-                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             Inscrições Abertas
                         </span>
@@ -601,7 +601,7 @@
 
             <!-- Cabeçalho Modal -->
             <div class="mb-5 pr-8">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0050f0]/10 dark:bg-[#00a3e0]/10 text-[#0050f0] dark:text-[#00a3e0] mb-2">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#0050f0] dark:text-[#00a3e0] mb-2">
                     RACHI Academy Matrícula
                 </span>
                 <h3 class="text-xl font-bold font-heading text-slate-900 dark:text-white leading-tight">

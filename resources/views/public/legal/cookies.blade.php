@@ -336,7 +336,7 @@
 
         <article class="legal-card rounded-3xl p-6 sm:p-10 lg:p-12 transition-colors duration-300">
 
-            <div class="legal-badge-emerald inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+            <div class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
                 <i data-lucide="cookie" class="w-4 h-4"></i>
                 <span>Gestão de Preferências</span>
             </div>

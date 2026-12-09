@@ -690,7 +690,7 @@
         <!-- BREADCRUMB & HERO -->
 <div class="bg-[#071326] text-white px-6 lg:px-12 border-b border-slate-800" style="padding-top: 7.5rem; padding-bottom: 4rem;">
     <div class="max-w-7xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/60">
+        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
             Sobre a RACHI
         </span>
         <h1 class="text-4xl md:text-5xl font-[850] text-white mt-4 uppercase tracking-tight">
@@ -773,7 +773,7 @@
 <section id="especialistas" class="py-16 sm:py-20 px-4 sm:px-6 bg-[#f4f6fb] dark:bg-[#071326] border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300">
     <div class="max-w-7xl mx-auto">
         <div class="max-w-3xl mb-10 sm:mb-12">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 mb-3">
+            <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] mb-3">
                 Equipa Multidisciplinar
             </span>
             <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family: 'Outfit', sans-serif;">

@@ -3225,7 +3225,7 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <div class="lg:col-span-6">
                             <span
-                                class="text-xs font-extrabold uppercase tracking-widest text-[#00a3e0] bg-blue-50 dark:bg-white/10 px-3 py-1 rounded-full border border-transparent dark:border-white/10">
+                                class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#00a3e0]">
                                 Sobre a RACHI
                             </span>
                             <h2 id="about-title"
@@ -3424,7 +3424,7 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                         <div class="lg:col-span-6">
                             <span
-                                class="text-xs font-extrabold uppercase tracking-widest text-[#00a3e0] bg-blue-100/60 dark:bg-white/10 px-3 py-1 rounded-full border border-transparent dark:border-white/10">
+                                class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#00a3e0]">
                                 Capacidades da RACHI
                             </span>
                             <h2 id="what-we-do-title"
@@ -3490,7 +3490,7 @@
 
                         <div class="text-center mb-10 relative z-10">
                             <span
-                                class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100">
+                                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
                                 Visão Integrada
                             </span>
                             <h3 class="text-2xl md:text-3xl font-[850] text-[#071326] mt-2 uppercase tracking-tight">
@@ -4258,7 +4258,7 @@
                         <!-- Left Column: Sticky Editorial Header (lg:col-span-5) -->
                         <div class="lg:col-span-5 lg:sticky lg:top-28">
                             <!-- Eyebrow Badge -->
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00a3e0]/10 border border-[#00a3e0]/20 text-[#00a3e0] text-xs font-black uppercase tracking-wider mb-4 shadow-xs">
+                            <div class="inline-flex items-center gap-2 text-[#00a3e0] text-xs font-black uppercase tracking-wider mb-4">
                                 <span class="w-2 h-2 rounded-full bg-[#00a3e0] animate-pulse"></span>
                                 <span>Parcerias Estratégicas</span>
                             </div>
@@ -4414,7 +4414,7 @@
                 aria-labelledby="testimonials-title">
                 <div class="max-w-7xl mx-auto px-6 lg:px-12">
                     <div class="text-center max-w-3xl mx-auto mb-16">
-                        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-50 dark:bg-white/10 px-3 py-1 rounded-full border border-transparent dark:border-white/10">Confiança
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">Confiança
                             Conquistada</span>
                         <h2 id="testimonials-title"
                             class="text-3xl md:text-4xl font-[850] text-[#071326] dark:text-white mt-4 uppercase">
@@ -4528,7 +4528,7 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div class="text-center max-w-3xl mx-auto mb-16">
                         <span
-                            class="text-xs font-black uppercase tracking-[0.2em] text-[#00a3e0] bg-blue-50 dark:bg-sky-950/60 dark:border-sky-800/60 dark:text-sky-300 px-4 py-1.5 rounded-full border border-blue-100 shadow-sm">
+                            class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#00a3e0] dark:text-sky-300">
                             ECOSSISTEMA RACHI
                         </span>
                         <h2
@@ -4846,7 +4846,7 @@
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                     <div class="max-w-3xl mb-16">
                         <span
-                            class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/60">
+                            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
                             Governação &amp; Integridade
                         </span>
                         <h2 id="ethics-title"
@@ -4941,7 +4941,7 @@
                     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                         <div>
                             <span
-                                class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-50 dark:bg-blue-950/60 dark:border-blue-800/60 dark:text-sky-400 px-3 py-1 rounded-full border border-blue-100 inline-flex items-center gap-1.5 mb-2">
+                                class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] dark:text-sky-400 inline-flex items-center gap-1.5 mb-2">
                                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
                                 Produtos em Destaque &bull; Os Mais Comprados
                             </span>
@@ -5117,8 +5117,8 @@
 
                     <!-- Header -->
                     <div class="relative z-10">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-[11px] font-extrabold uppercase tracking-widest mb-3">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
+                        <div class="inline-flex items-center gap-2 text-amber-400 text-[11px] font-extrabold uppercase tracking-widest mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                             <span>Identidade Corporativa</span>
                         </div>
                         <h3 class="text-2xl sm:text-3xl md:text-4xl font-[900] text-white tracking-tight uppercase leading-tight">
@@ -5280,7 +5280,7 @@
                             Ecossistema integrado de soluções corporativas em Angola: tecnologia, produção gráfica, formação profissional e capital humano.
                         </p>
                         <div class="mt-4 flex items-center gap-3 text-xs text-slate-500">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Luanda · Angola
                             </span>
                         </div>
