@@ -7644,60 +7644,6 @@ function renderCharts(theme) {
           borderWidth: isDark ? 2 : 3,
           borderColor: isDark ? '#131728' : '#ffffff'
         }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: isDark ? '#1e293b' : '#0f172a',
-            titleFont: { family: 'Outfit', weight: '700' },
-            bodyFont: { family: 'Plus Jakarta Sans' },
-            padding: 10,
-            cornerRadius: 10
-          }
-        },
-        cutout: '72%'
-      }
-    });
-  }
-}
-
-function adminApp() {
-  return {
-    syncTimeText: 'Just now •',
-    isSyncing: false,
-    reqFilterStatus: 'all',
-    reqSearch: '',
-    refreshSync() {
-      this.isSyncing = true;
-      setTimeout(() => {
-        this.isSyncing = false;
-        this.syncTimeText = 'Atualizado agora •';
-        this.showAlert('success', 'Sincronização Concluída', 'Todos os dados e métricas foram atualizados com sucesso.', 3000);
-      }, 700);
-    },
-    get paginatedRequests() {
-      let list = this.allRequests || [];
-      if (this.reqFilterStatus && this.reqFilterStatus !== 'all') {
-        list = list.filter(r => r.status === this.reqFilterStatus);
-      }
-      if (this.reqSearch) {
-        const q = this.reqSearch.toLowerCase();
-        list = list.filter(r => (r.protocol || '').toLowerCase().includes(q) || (r.cliente || '').toLowerCase().includes(q) || (r.title || r.servico || '').toLowerCase().includes(q));
-      }
-      return list.slice(0, 7);
-    },
-    sites: [
-      { id: 1, nome: "Portal Corporativo BFA", url: "https://bfa.ao", cliente: "Banco de Fomento Angola", tech: "Laravel + Vue.js", status: "Online", ssl: "Ativo", created_at: "15/01/2026", updated_at: "24/11/2026" },
-      { id: 2, nome: "E-Commerce GundjaTech", url: "https://gundjatech.com", cliente: "GundjaTech", tech: "Next.js + Tailwind", status: "Online", ssl: "Ativo", created_at: "10/02/2026", updated_at: "25/11/2026" },
-      { id: 3, nome: "Plataforma Cotech Contábil", url: "https://cotech.ao", cliente: "Cotech Contabilidade", tech: "WordPress Headless", status: "Online", ssl: "Ativo", created_at: "05/03/2026", updated_at: "20/11/2026" },
-      { id: 4, nome: "Catálogo Digital Laurinita", url: "https://laurinita.co.ao", cliente: "Laurinita Distribuidora", tech: "React + Cloudflare", status: "Em Manutenção", ssl: "Ativo", created_at: "18/04/2026", updated_at: "22/11/2026" },
-      { id: 5, nome: "Portal Acadêmico Instituto Saber", url: "https://paraisodosaber.ao", cliente: "Instituto Técnico Saber", tech: "Laravel + Livewire", status: "Online", ssl: "Ativo", created_at: "20/05/2026", updated_at: "26/11/2026" }
-    ],
-    dominios: [
-      { id: 1, domain: "rachi.ao", cliente: "RACHI Oficial", registro: "10/01/2024", expiracao: "10/01/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
       { id: 2, domain: "gundjatech.com", cliente: "GundjaTech", registro: "15/03/2025", expiracao: "15/03/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
       { id: 3, domain: "cotechcontabilidade.com.br", cliente: "Cotech Contabilidade", registro: "02/06/2025", expiracao: "02/06/2027", status: "Ativo", dns: "Registro.br", auto_renew: true },
       { id: 4, domain: "laurinita.co.ao", cliente: "Laurinita Distribuidora", registro: "12/12/2025", expiracao: "12/12/2026", status: "Renovando", dns: "DNS.AO", auto_renew: false },

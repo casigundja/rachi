@@ -657,4 +657,219 @@ class CloudApiController extends Controller
         };
         return response()->json(['items'=>$items]);
     }
+
+    public function getAiSettings()
+    {
+        $this->admin();
+        $defaults = ['globalPilot' => true, 'autoDraft' => true, 'model' => 'gemini-2.5-flash', 'apiKey' => '', 'hasApiKey' => false, 'systemPrompt' => '', 'channels' => (object) []];
+        $row = \Illuminate\Support\Facades\Schema::hasTable('worker_settings') ? DB::table('worker_settings')->where('key', 'ai_agent_settings')->first() : null;
+        if ($row && $row->value) {
+            $parsed = json_decode($row->value, true);
+            if (is_array($parsed)) {
+                $defaults = array_merge($defaults, $parsed, ['hasApiKey' => !empty($parsed['apiKey']), 'apiKey' => '']);
+            }
+        }
+        return response()->json(['success' => true, 'settings' => $defaults, 'updated_at' => $row->updated_at ?? null]);
+    }
+
+    public function saveAiSettings(Request $request)
+    {
+        $this->admin();
+        if (!\Illuminate\Support\Facades\Schema::hasTable('worker_settings')) {
+            DB::statement('CREATE TABLE IF NOT EXISTS worker_settings (key TEXT PRIMARY KEY, value TEXT, updated_at TEXT)');
+        }
+        $existing = DB::table('worker_settings')->where('key', 'ai_agent_settings')->first();
+        $existingKey = $existing && $existing->value ? (json_decode($existing->value, true)['apiKey'] ?? '') : '';
+        $payload = [
+            'globalPilot' => $request->boolean('globalPilot', true),
+            'autoDraft' => $request->boolean('autoDraft', false),
+            'model' => (string) $request->input('model', 'gemini-2.5-flash'),
+            'apiKey' => ((string) $request->input('apiKey', '')) ?: $existingKey,
+            'systemPrompt' => (string) $request->input('systemPrompt', ''),
+            'channels' => is_array($request->input('channels')) ? $request->input('channels') : [],
+        ];
+        DB::table('worker_settings')->updateOrInsert(
+            ['key' => 'ai_agent_settings'],
+            ['value' => json_encode($payload), 'updated_at' => now()->toDateTimeString()]
+        );
+        return response()->json(['success' => true, 'settings' => array_merge($payload, ['hasApiKey' => !empty($payload['apiKey']), 'apiKey' => ''])]);
+    }
+
+    public function updateCustomerCategory(Request $request, $id)
+    {
+        $this->admin();
+        $customer = Customer::findOrFail($id);
+        $cat = trim((string) $request->input('category', ''));
+        if ($cat !== '' && \Illuminate\Support\Facades\Schema::hasColumn('customers', 'segment')) {
+            $customer->segment = $cat;
+            $customer->save();
+        }
+        return response()->json(['success' => true, 'customer' => $customer]);
+    }
+
+    public function deleteRequest($id)
+    {
+        $this->admin();
+        $req = ServiceRequest::findOrFail($id);
+        $req->delete();
+        return response()->json(['success' => true]);
+    }
+
+    public function updateTecOrderStatus(Request $request, $id)
+    {
+        $this->admin();
+        $order = Order::findOrFail($id);
+        $status = (string) $request->input('status', $order->status);
+        $order->status = $status;
+        if ($request->filled('payment_status')) {
+            $order->payment_status = (string) $request->input('payment_status');
+        }
+        $order->save();
+        return response()->json(['success' => true, 'order' => $order]);
+    }
+
+    public function adminServices()
+    {
+        $this->admin();
+        return response()->json(['success' => true, 'services' => Service::latest('id')->get()]);
+    }
+
+    public function createAdminService(Request $request)
+    {
+        $this->admin();
+        $name = trim((string) $request->input('name', $request->input('nome', '')));
+        abort_if($name === '', 422, 'Nome do serviço é obrigatório.');
+        $service = Service::create([
+            'business_unit_id' => (int) $request->input('business_unit_id', 1),
+            'name' => $name,
+            'slug' => \Illuminate\Support\Str::slug($name) . '-' . random_int(100, 999),
+            'short_description' => $request->input('short_description', $request->input('descricao')),
+            'base_price' => is_numeric($request->input('base_price', $request->input('preco'))) ? (float) $request->input('base_price', $request->input('preco')) : null,
+            'status' => $request->input('status', 'active'),
+        ]);
+        return response()->json(['success' => true, 'service' => $service]);
+    }
+
+    public function updateAdminService(Request $request, $id)
+    {
+        $this->admin();
+        $service = Service::findOrFail($id);
+        $service->fill(array_filter([
+            'name' => $request->input('name', $request->input('nome')),
+            'short_description' => $request->input('short_description', $request->input('descricao')),
+            'base_price' => $request->input('base_price', $request->input('preco')),
+            'status' => $request->input('status'),
+        ], fn ($v) => $v !== null));
+        $service->save();
+        return response()->json(['success' => true, 'service' => $service]);
+    }
+
+    public function toggleAdminServiceStatus($id)
+    {
+        $this->admin();
+        $service = Service::findOrFail($id);
+        $service->status = $service->status === 'active' ? 'inactive' : 'active';
+        $service->save();
+        return response()->json(['success' => true, 'service' => $service]);
+    }
+
+    public function deleteAdminService($id)
+    {
+        $this->admin();
+        Service::findOrFail($id)->delete();
+        return response()->json(['success' => true]);
+    }
+
+    public function updateTecProduct(Request $request, $id)
+    {
+        $this->admin();
+        $product = Product::findOrFail($id);
+        $product->fill(array_filter([
+            'name' => $request->input('name', $request->input('nome')),
+            'sku' => $request->input('sku'),
+            'price' => $request->input('price', $request->input('preco_raw')),
+            'stock_quantity' => $request->input('stock_quantity', $request->input('est')),
+            'minimum_stock' => $request->input('minimum_stock', $request->input('min_est')),
+            'status' => $request->input('status'),
+        ], fn ($v) => $v !== null));
+        $product->save();
+        return response()->json(['success' => true, 'product' => $product]);
+    }
+
+    public function deleteTecProduct($id)
+    {
+        $this->admin();
+        Product::findOrFail($id)->delete();
+        return response()->json(['success' => true]);
+    }
+
+    public function adminCourses()
+    {
+        $this->admin();
+        return response()->json(['success' => true, 'courses' => Course::latest('id')->get()]);
+    }
+
+    public function updateAdminCourse(Request $request, $id)
+    {
+        $this->admin();
+        $course = Course::findOrFail($id);
+        $course->fill(array_filter([
+            'name' => $request->input('name', $request->input('titulo')),
+            'price' => $request->input('price', $request->input('preco_raw')),
+            'duration_hours' => $request->input('duration_hours', $request->input('carga')),
+            'status' => $request->input('status'),
+        ], fn ($v) => $v !== null));
+        $course->save();
+        return response()->json(['success' => true, 'course' => $course]);
+    }
+
+    public function deleteAdminCourse($id)
+    {
+        $this->admin();
+        Course::findOrFail($id)->delete();
+        return response()->json(['success' => true]);
+    }
+
+    public function adminPrintProducts()
+    {
+        $this->admin();
+        $unit = BusinessUnit::where('slug', 'print')->first();
+        $products = $unit ? Product::where('business_unit_id', $unit->id)->latest('id')->get() : collect();
+        return response()->json(['success' => true, 'products' => $products]);
+    }
+
+    public function updatePrintService(Request $request, $id)
+    {
+        $this->admin();
+        $product = Product::find($id);
+        if ($product) {
+            $product->fill(array_filter([
+                'name' => $request->input('name', $request->input('nome')),
+                'price' => $request->input('price', $request->input('preco_raw')),
+                'status' => $request->input('status'),
+            ], fn ($v) => $v !== null));
+            $product->save();
+            return response()->json(['success' => true, 'product' => $product]);
+        }
+        $service = Service::findOrFail($id);
+        $service->fill(array_filter([
+            'name' => $request->input('name', $request->input('nome')),
+            'base_price' => $request->input('base_price', $request->input('preco_raw')),
+            'status' => $request->input('status'),
+        ], fn ($v) => $v !== null));
+        $service->save();
+        return response()->json(['success' => true, 'service' => $service]);
+    }
+
+    public function deletePrintService($id)
+    {
+        $this->admin();
+        $product = Product::find($id);
+        if ($product) {
+            $product->delete();
+        } else {
+            Service::findOrFail($id)->delete();
+        }
+        return response()->json(['success' => true]);
+    }
 }

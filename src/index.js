@@ -8301,7 +8301,7 @@ auth.get("/api/session", async (c) => {
   return c.json({ user: { ...publicUser(u), enrollments }, csrf_token: csrf });
 });
 auth.get("/academy/login", async (c, next) => {
-  if (c.get("user")) return c.redirect("/aluno/dashboard");
+  if (c.get("user")) return c.redirect("/aluno-dashboard");
   await next();
 });
 var TWO_FACTOR_ROLES = ["super_admin", "admin", "manager", "employee", "attendant"];
@@ -8629,6 +8629,10 @@ auth.post("/registro", async (c) => {
 auth.post("/logout", async (c) => {
   await logout(c);
   return done(c, { redirect: "/" }, "/");
+});
+auth.get("/logout", async (c) => {
+  await logout(c);
+  return c.redirect("/");
 });
 auth.post("/api/account/password", async (c) => {
   const u = user(c), d = await body(c);
@@ -9806,6 +9810,10 @@ requests.get('/admin/capital/requests', async (c) => {
   user(c, 'admin');
   return c.json({ requests: await list(c, 'capital') });
 });
+requests.get('/admin/tec/requests', async (c) => {
+  user(c, 'admin');
+  return c.json({ requests: await list(c, 'tec') });
+});
 requests.get("/api/requests/:id", async (c) => {
   const r = await accessible(c, c.req.param("id"));
   const db = c.get("db");
@@ -10449,6 +10457,59 @@ management.post("/admin/ai/settings", async (c) => {
     [JSON.stringify(payload)]
   );
   return done(c, { settings: { ...payload, hasApiKey: Boolean(payload.apiKey), apiKey: "" }, message: "Diretrizes do Agente IA guardadas no banco D1." });
+});
+management.post("/admin/requests/create", async (c) => {
+  const u = user(c, "admin"), d = await body(c), db = c.get("db");
+  const title = text(d, "title", 255);
+  const description = text(d, "description", 3e3, false) || title;
+  const unitId = integer(d.business_unit_id ?? d.unit_id, 1);
+  const priority = choice(d.priority, ["low", "normal", "high", "urgent"], "normal");
+  const clientName = text(d, "customer_name", 255, false);
+  const clientEmail = text(d, "customer_email", 255, false);
+  const clientPhone = text(d, "customer_phone", 40, false);
+  const r = await db.transaction(async () => {
+    let cid = null;
+    if (clientEmail) {
+      let existingUser = await db.one("SELECT id FROM users WHERE LOWER(email)=LOWER($1) AND deleted_at IS NULL", [clientEmail]);
+      if (!existingUser) {
+        const roleRow = await db.one("SELECT id FROM roles WHERE slug='customer' LIMIT 1");
+        const pw = bcrypt.hashSync(crypto.randomUUID(), 10);
+        existingUser = await db.one("INSERT INTO users(name,email,password,phone,role_id,status,created_at,updated_at) VALUES($1,$2,$3,$4,$5,'active',now(),now()) RETURNING id", [clientName || "Cliente " + clientEmail.split("@")[0], clientEmail, pw, clientPhone, roleRow?.id ?? 6]);
+      }
+      let existingCust = await db.one("SELECT id FROM customers WHERE user_id=$1 AND deleted_at IS NULL", [existingUser.id]);
+      if (!existingCust) {
+        existingCust = await db.one("INSERT INTO customers(user_id,type,phone,status,created_at,updated_at) VALUES($1,'individual',$2,'active',now(),now()) RETURNING id", [existingUser.id, clientPhone]);
+      }
+      cid = existingCust.id;
+    } else {
+      const firstCust = await db.one("SELECT id FROM customers WHERE deleted_at IS NULL ORDER BY id ASC LIMIT 1");
+      cid = firstCust?.id ?? null;
+    }
+    const seq = await db.one("SELECT nextval(pg_get_serial_sequence('service_requests','id')) id");
+    const protocol = `SOL-${(/* @__PURE__ */ new Date()).getUTCFullYear()}-${String(seq.id).padStart(6, "0")}`;
+    const r2 = await db.one("INSERT INTO service_requests(id,protocol,customer_id,business_unit_id,title,description,priority,status,requested_date,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,'new',CURRENT_DATE,now(),now()) RETURNING *", [seq.id, protocol, cid, unitId, title, description, priority]);
+    await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,new_status,comment,created_at) VALUES($1,$2,'new','Ordem criada no painel administrativo',now())", [r2.id, u.id]);
+    return r2;
+  });
+  return c.json({ success: true, message: `Ordem ${r.protocol} registada com sucesso!`, request: r });
+});
+management.post("/admin/capital/jobs/create", async (c) => {
+  user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  const cargo = text(d, "cargo", 255);
+  const empresa = text(d, "empresa", 255, false) || "RACHI Human Capital";
+  const local = text(d, "local", 120, false) || "Luanda";
+  const mod = text(d, "mod", 80, false) || "Presencial";
+  const sal = text(d, "sal", 120, false) || "Sob Proposta";
+  const req = text(d, "req", 1e3, false) || "Consultoria & Alocação Especializada";
+  const prazo = text(d, "prazo", 80, false) || "30 dias";
+  const numPrice = Number(String(sal).replace(",", ".").replace(/[^0-9.]/g, ""));
+  const slug = cargo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
+  const s = await db.one("INSERT INTO services(business_unit_id,name,slug,short_description,base_price,estimated_days,status,created_at,updated_at) VALUES(4,$1,$2,$3,$4,30,'active',now(),now()) RETURNING id", [cargo, slug, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : null]);
+  return c.json({
+    success: true,
+    job: { id: s.id, cargo, empresa, local, mod, sal, cands: 0, prazo, req, status: "Aberta" }
+  });
 });
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
@@ -12087,6 +12148,95 @@ app.use("*", async (c, next) => {
     }
   }
 });
+async function handleComplaintStore(c) {
+  const db = c.get("db");
+  await db.query(`CREATE TABLE IF NOT EXISTS complaints_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, protocol TEXT UNIQUE, type TEXT, is_anonymous INTEGER DEFAULT 0, business_unit TEXT, category TEXT, order_or_invoice_ref TEXT, incident_date TEXT, name TEXT, email TEXT, phone TEXT, nif_or_company TEXT, subject TEXT, description TEXT, attachment_id INTEGER, attachment_name TEXT, attachment_mime TEXT, status TEXT DEFAULT 'recebido', response_notes TEXT, responded_at TEXT, created_at TEXT, updated_at TEXT)`);
+  const d = await body(c);
+  const type = choice(d.type, ["reclamacao", "denuncia"], "reclamacao");
+  const isAnonymous = type === "denuncia" && (d.is_anonymous === true || d.is_anonymous === "true" || d.is_anonymous === "1" || d.is_anonymous === 1);
+  const businessUnit = text(d, "business_unit", 80);
+  const category = text(d, "category", 120);
+  const subjectRaw = text(d, "subject", 255, false) || `${category} — ${businessUnit}`;
+  if (subjectRaw.length < 3) return fail(422, "O assunto deve ter pelo menos 3 caracteres.");
+  const description = text(d, "description", 6e3);
+  if (description.length < 10) return fail(422, "A descrição deve ter pelo menos 10 caracteres.");
+  const name = isAnonymous ? null : text(d, "name", 255);
+  const email = isAnonymous ? null : text(d, "email", 255);
+  if (!isAnonymous && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(422, "Introduza um endereço de e-mail válido.");
+  const phone = isAnonymous ? null : text(d, "phone", 40, false);
+  const nifOrCompany = isAnonymous ? null : text(d, "nif_or_company", 160, false);
+  const orderRef = text(d, "order_or_invoice_ref", 80, false);
+  const incidentDate = text(d, "incident_date", 30, false);
+  const prefix = type === "denuncia" ? "DEN" : "REC";
+  const year = (/* @__PURE__ */ new Date()).getUTCFullYear();
+  let protocol = "";
+  for (let i = 0; i < 6; i++) {
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(3))).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 5).toUpperCase();
+    const candidate = `${prefix}-${year}-${code}`;
+    if (!await db.one("SELECT id FROM complaints_reports WHERE protocol=$1", [candidate])) {
+      protocol = candidate;
+      break;
+    }
+  }
+  if (!protocol) protocol = `${prefix}-${year}-${Date.now().toString(36).toUpperCase().slice(-5)}`;
+  await db.query(
+    `INSERT INTO complaints_reports(protocol,type,is_anonymous,business_unit,category,order_or_invoice_ref,incident_date,name,email,phone,nif_or_company,subject,description,status,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,'recebido',now(),now())`,
+    [protocol, type, isAnonymous ? 1 : 0, businessUnit, category, orderRef, incidentDate, name, email, phone, nifOrCompany, subjectRaw, description]
+  );
+  try {
+    const typeBadge = type === "denuncia" ? (isAnonymous ? "DENÚNCIA ANÓNIMA" : "DENÚNCIA CONFIDENCIAL") : "RECLAMAÇÃO";
+    await db.query(
+      "INSERT INTO worker_contacts(name,email,phone,subject,message,created_at,updated_at) VALUES($1,$2,$3,$4,$5,now(),now())",
+      [isAnonymous ? "Relato Anónimo (Canal de Ética)" : (name || "Utente RACHI"), isAnonymous ? "anonimo@compliance.rachi.ao" : (email || "sem-email@rachi.ao"), phone, `[${typeBadge} #${protocol}] ${subjectRaw}`, `Protocolo: ${protocol}\nUnidade: ${businessUnit}\nCategoria: ${category}\n---\n${description}`]
+    );
+  } catch (e) {}
+  const slaLabel = type === "denuncia" ? "Triagem confidencial pelo Comité de Ética e Compliance em até 48 horas úteis." : "Resposta formal pela equipa de Qualidade e Atendimento em até 5 dias úteis.";
+  if (c.req.path.startsWith("/api/") || (c.req.header("accept") || "").includes("application/json")) {
+    return c.json({
+      ok: true,
+      protocol,
+      type,
+      is_anonymous: isAnonymous,
+      business_unit: businessUnit,
+      category,
+      sla_label: slaLabel,
+      message: type === "denuncia" ? "A sua comunicação foi registada com total confidencialidade no Canal de Ética e Denúncia da RACHI." : "A sua reclamação foi registada com sucesso e encaminhada para tratamento prioritário."
+    });
+  }
+  return c.redirect(`/reclamacoes-e-denuncia?protocolo=${encodeURIComponent(protocol)}`);
+}
+app.post("/reclamacoes-e-denuncia", handleComplaintStore);
+app.post("/api/reclamacoes-denuncia", handleComplaintStore);
+app.get("/api/reclamacoes-denuncia/consultar", async (c) => {
+  const db = c.get("db");
+  const protocol = String(c.req.query("protocol") || "").trim().toUpperCase();
+  if (!protocol || protocol.length < 8) return fail(422, "Introduza um número de protocolo válido (ex.: REC-2026-A1B2C ou DEN-2026-A1B2C).");
+  const record = await db.one("SELECT protocol,type,is_anonymous,business_unit,category,subject,status,response_notes,created_at,updated_at FROM complaints_reports WHERE protocol=$1", [protocol]);
+  if (!record) return fail(404, "Não foi encontrado nenhum registo com o protocolo indicado. Verifique o código e tente novamente.");
+  const statusMap = {
+    recebido: "Recebido — Aguarda Triagem Inicial",
+    em_analise: "Em Análise pelo Departamento Responsável",
+    respondido: "Respondido / Parecer Emitido",
+    encerrado: "Concluído e Arquivado"
+  };
+  return c.json({
+    ok: true,
+    record: {
+      protocol: record.protocol,
+      type: record.type,
+      type_label: record.type === "denuncia" ? "Denúncia de Ética & Compliance" : "Reclamação de Cliente / Utente",
+      is_anonymous: Boolean(record.is_anonymous),
+      business_unit: record.business_unit,
+      category: record.category,
+      subject: record.subject,
+      status: record.status,
+      status_label: statusMap[record.status] || record.status,
+      response_notes: record.response_notes,
+      created_at: record.created_at,
+      updated_at: record.updated_at
+    }
+  });
+});
 app.route("/", auth);
 app.route("/", catalog);
 app.route("/", requests);
@@ -12133,7 +12283,7 @@ var pages = {
   "/academy": "academy", "/academy.html": "academy",
   "/capital": "capital", "/capital.html": "capital",
   "/academy/login": "academy-login", "/academy-login": "academy-login", "/academy-login.html": "academy-login", "/academy/matricula": "academy-login",
-  "/aluno-dashboard": "aluno-dashboard", "/aluno-dashboard.html": "aluno-dashboard", "/dashboard-aluno": "aluno-dashboard", "/aluno": "aluno-dashboard", "/academy/dashboard": "aluno-dashboard", "/dashboard": "aluno-dashboard",
+  "/aluno-dashboard": "aluno-dashboard", "/aluno-dashboard.html": "aluno-dashboard", "/dashboard-aluno": "aluno-dashboard", "/alunodashboard": "aluno-dashboard", "/aluno": "aluno-dashboard", "/aluno/dashboard": "aluno-dashboard", "/dashboard/aluno": "aluno-dashboard", "/academy/dashboard": "aluno-dashboard", "/academy-dashboard": "aluno-dashboard", "/dashboard": "aluno-dashboard",
   "/admin-dashboard": "admin-dashboard", "/admin/dashboard": "admin-dashboard", "/admin-dashboard.html": "admin-dashboard",
   "/cliente-dashboard": "cliente-dashboard", "/cliente-dashboard.html": "cliente-dashboard",
   "/cliente/dashboard": "cliente-dashboard", "/cliente": "cliente-dashboard",
@@ -12200,9 +12350,18 @@ var index_default = {
       if (path === "/registro") return html(loginPage(true));
       if (path.startsWith("/loja/")) return Response.redirect(new URL("/loja", url).toString(), 302);
       if (path === "/academy/cursos") return html(catalogPage("courses"));
-      if (path === "/carrinho" || path === "/checkout") return html(cartPage());
+      if (["/carrinho", "/carrinho.html", "/checkout", "/checkout.html"].includes(path)) return html(cartPage());
       if (/^\/(tec|print|capital)\/(servicos|produtos)$/.test(path)) return html(catalogPage(path.endsWith("produtos") ? "products" : "services"));
       if (/^\/solucoes\/(tec|print|academy|capital)$/.test(path)) return Response.redirect(new URL("/" + path.split("/")[2], url).toString(), 302);
+      if (path.startsWith("/servicos/")) {
+        const slug = path.slice(10);
+        const serviceUnits = {
+          "consultoria-transformacao-digital": "tec", "criacao-websites": "tec", "digitalizacao-processos": "tec", "implementacao-sistemas-gestao": "tec", "suporte-tecnico-especializado": "tec",
+          "cedencia-temporaria": "capital", "constituicao-legalizacao-empresas": "capital", "consultoria-recursos-humanos": "capital", "organizacao-contabilidade": "capital", "registo-inss": "capital", "regularizacao-documental": "capital",
+          "design-identidade-visual": "print", "documentos-institucionais": "print", "materiais-promocionais": "print", "producao-grafica-corporativa": "print", "grafica-eventos": "print", "embalagens-cartonagem-rotulos": "print", "vestuario-bordados-textil": "print", "sinaletica-comunicacao-visual": "print"
+        };
+        if (serviceUnits[slug]) return Response.redirect(new URL(`/${serviceUnits[slug]}/servicos/${slug}`, url).toString(), 302);
+      }
       if (["/diferencial", "/o-nosso-diferencial", "/sobre/diferencial"].includes(path)) return Response.redirect(new URL("/#diferencial", url).toString(), 302);
       if (["/missao", "/visao", "/valores", "/identidade", "/missao-visao-valores"].includes(path)) return Response.redirect(new URL("/#missao", url).toString(), 302);
       if (["/formacoes", "/formacao", "/cursos", "/curso"].includes(path)) return Response.redirect(new URL("/academy", url).toString(), 302);

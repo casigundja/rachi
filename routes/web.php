@@ -186,7 +186,6 @@ Route::redirect('/academy.html', '/academy');
 Route::redirect('/capital.html', '/capital');
 Route::redirect('/academy-login.html', '/academy/login');
 Route::redirect('/aluno-dashboard.html', '/aluno-dashboard');
-Route::redirect('/admin-dashboard.html', '/admin-dashboard');
 
 // Services .html redirects
 Route::redirect('/tec-service-consultoria-transformacao-digital.html', '/tec/servicos/consultoria-transformacao-digital');
@@ -350,10 +349,6 @@ if (!function_exists('formatAdminUserRecord')) {
 Route::get('/admin-dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])
     ->middleware(['auth', 'role:admin|super_admin'])
     ->name('admin.dashboard.view');
-
-Route::get('/admin-dashboard.html', function () {
-    return redirect('/admin-dashboard');
-});
 
 // AÇÕES ADMINISTRATIVAS DE CRIAÇÃO (ORDENS, VAGAS, PRODUTOS, IMPRESSÕES)
 Route::post('/admin/requests/create', function (\Illuminate\Http\Request $request) {
@@ -1164,7 +1159,7 @@ Route::prefix('capital')->name('capital.')->group(function () {
 Route::get('/solucoes/{unit}', [BusinessUnitController::class, 'show'])->name('unit.show');
 
 // Solicitações e Atendimentos do Cliente (API Realtime)
-Route::get('/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index'])->name('api.solicitacoes.index');
+Route::get('/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index'])->middleware('auth')->name('api.solicitacoes.index');
 Route::post('/solicitacoes/{id}/mensagem', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'sendMessage'])->name('api.solicitacoes.message');
 Route::post('/solicitacoes/nova', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'storeRequest'])->name('api.solicitacoes.store');
 

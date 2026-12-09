@@ -48,6 +48,10 @@ foreach (['cliente','funcionario'] as $area) {
     Route::get('/'.$area.'/solicitacoes/{id}', fn () => redirect('/cliente/dashboard#solicitacoes'))->middleware('auth');
 }
 Route::get('/cliente/pedidos/{id}', fn () => redirect('/cliente/dashboard#pedidos'))->middleware('auth');
+Route::get('/health/database', function () {
+    \Illuminate\Support\Facades\DB::select('SELECT 1');
+    return response()->json(['status' => 'ok', 'engine' => config('database.default')]);
+});
 Route::get('/api/catalog', [CloudApiController::class,'catalog']);
 Route::get('/api/courses/{slug}', [CloudApiController::class,'course']);
 Route::get('/api/academy/enrollments', [CloudApiController::class,'enrollments'])->middleware(['auth','role:admin|super_admin']);
@@ -83,6 +87,26 @@ Route::middleware('auth')->group(function () {
     Route::match(['post', 'delete'], '/admin/academy/enrollments/{id}/delete', [CloudApiController::class,'deleteEnrollment']);
     Route::get('/admin/data/{entity}', [CloudApiController::class,'adminData']);
 
+    // Paridade de endpoints Admin usados pelo painel (Worker -> Laravel)
+    Route::get('/admin/ai/settings', [CloudApiController::class, 'getAiSettings']);
+    Route::post('/admin/ai/settings', [CloudApiController::class, 'saveAiSettings']);
+    Route::post('/admin/customers/{id}/category', [CloudApiController::class, 'updateCustomerCategory']);
+    Route::post('/admin/requests/{id}/delete', [CloudApiController::class, 'deleteRequest']);
+    Route::post('/admin/tec/orders/{id}/status', [CloudApiController::class, 'updateTecOrderStatus']);
+    Route::get('/admin/services', [CloudApiController::class, 'adminServices']);
+    Route::post('/admin/services/create', [CloudApiController::class, 'createAdminService']);
+    Route::post('/admin/services/{id}/update', [CloudApiController::class, 'updateAdminService']);
+    Route::post('/admin/services/{id}/toggle-status', [CloudApiController::class, 'toggleAdminServiceStatus']);
+    Route::post('/admin/services/{id}/delete', [CloudApiController::class, 'deleteAdminService']);
+    Route::post('/admin/tec/products/{id}/update', [CloudApiController::class, 'updateTecProduct']);
+    Route::post('/admin/tec/products/{id}/delete', [CloudApiController::class, 'deleteTecProduct']);
+    Route::get('/admin/academy/courses', [CloudApiController::class, 'adminCourses']);
+    Route::post('/admin/academy/courses/{id}/update', [CloudApiController::class, 'updateAdminCourse']);
+    Route::post('/admin/academy/courses/{id}/delete', [CloudApiController::class, 'deleteAdminCourse']);
+    Route::get('/admin/print/products', [CloudApiController::class, 'adminPrintProducts']);
+    Route::post('/admin/print/orders/{id}/update', [CloudApiController::class, 'updatePrintService']);
+    Route::post('/admin/print/orders/{id}/delete', [CloudApiController::class, 'deletePrintService']);
+
     // Aliases para mensagens e status de solicitações (paridade com o Worker)
     Route::get('/admin/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index']);
     Route::post('/cliente/solicitacoes/{id}/mensagem', [CloudApiController::class,'message']);
@@ -101,7 +125,7 @@ Route::middleware('auth')->group(function () {
 foreach (Route::getRoutes() as $route) {
     $uri = $route->uri();
     if ($uri === 'admin-dashboard' || str_starts_with($uri,'admin/')) $route->middleware(['auth','role:admin|super_admin']);
-    if (in_array($uri,['dashboard','aluno','academy/dashboard'],true)) {
+    if (in_array($uri,['dashboard','aluno','aluno-dashboard','academy/dashboard'],true)) {
         $route->middleware(['auth', \App\Http\Middleware\RequireAcademyAccess::class]);
     }
 }
