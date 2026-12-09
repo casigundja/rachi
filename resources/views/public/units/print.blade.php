@@ -2980,7 +2980,7 @@
         <!-- ============================================================ -->
         <!-- 2. NOSSOS SERVIÇOS — Branding, Design & Impressão Gráfica    -->
         <!-- ============================================================ -->
-        <section id="produtos-graficos" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="produtos-graficos" x-data="{ servicesPage: 1, totalServicePages: 3 }" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div id="catalogo"></div><div id="servicos-print"></div>
             <div class="rprint-sec-header">
                 <span class="rprint-pill">Nossos Serviços</span>
@@ -2995,6 +2995,7 @@
             <div class="rprint-services-grid">
                 <!-- 1. Design de Identidade Visual e Branding -->
                 <a id="linha-1"
+                   x-show="servicesPage === 1"
                    href="{{ route('print.service.show', 'design-identidade-visual') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3028,6 +3029,7 @@
 
                 <!-- 2. Papelaria Corporativa e Cartões de Visita -->
                 <a id="linha-2"
+                   x-show="servicesPage === 1"
                    href="{{ route('print.service.show', 'producao-grafica-corporativa') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3061,6 +3063,7 @@
 
                 <!-- 3. Impressão Editorial, Institucional e Folhetos -->
                 <a id="linha-3"
+                   x-show="servicesPage === 1"
                    href="{{ route('print.service.show', 'documentos-institucionais') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3091,6 +3094,7 @@
 
                 <!-- 4. Embalagens, Cartonagem, Sacolas e Rótulos -->
                 <a id="linha-4"
+                   x-show="servicesPage === 2" x-cloak
                    href="{{ route('print.service.show', 'embalagens-cartonagem-rotulos') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3124,6 +3128,7 @@
 
                 <!-- 5. Materiais Promocionais, Brindes e Kits VIP -->
                 <a id="linha-5"
+                   x-show="servicesPage === 2" x-cloak
                    href="{{ route('print.service.show', 'materiais-promocionais') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3157,6 +3162,7 @@
 
                 <!-- 6. Vestuário Corporativo, Bordados e Estampagem -->
                 <a id="linha-6"
+                   x-show="servicesPage === 2" x-cloak
                    href="{{ route('print.service.show', 'vestuario-bordados-textil') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3190,6 +3196,7 @@
 
                 <!-- 7. Sinalética Corporativa, Fachadas e Letras 3D -->
                 <a id="linha-7"
+                   x-show="servicesPage === 3" x-cloak
                    href="{{ route('print.service.show', 'sinaletica-comunicacao-visual') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3223,6 +3230,7 @@
 
                 <!-- 8. Comunicação Externa, Frotas, Outdoors e MUPIs -->
                 <a id="linha-8"
+                   x-show="servicesPage === 3" x-cloak
                    href="{{ route('print.service.show', 'sinaletica-comunicacao-visual') }}?produto={{ urlencode('Decoração de Frotas, Outdoors & MUPIs') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3256,6 +3264,7 @@
 
                 <!-- 9. Produção Gráfica para Eventos, Feiras e Stands -->
                 <a id="linha-9"
+                   x-show="servicesPage === 3" x-cloak
                    href="{{ route('print.service.show', 'grafica-eventos') }}"
                    class="rprint-service-card">
                     <div class="rprint-service-media">
@@ -3286,6 +3295,34 @@
                         </span>
                     </div>
                 </a>
+            </div>
+
+            <!-- Paginação dos Serviços -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80 dark:border-white/10">
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    A mostrar <span class="font-bold text-slate-900 dark:text-white" x-text="((servicesPage - 1) * 3 + 1) + '–' + (servicesPage * 3)"></span> de <span class="font-bold text-slate-900 dark:text-white">9</span> serviços
+                </p>
+                <div class="flex items-center gap-2">
+                    <button type="button"
+                            @click="if (servicesPage > 1) servicesPage--"
+                            :disabled="servicesPage === 1"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Anterior
+                    </button>
+                    <template x-for="pageNum in [1, 2, 3]" :key="pageNum">
+                        <button type="button"
+                                @click="servicesPage = pageNum"
+                                :class="servicesPage === pageNum ? 'bg-[#0050f0] text-white shadow-xs border-[#0050f0]' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                                class="w-9 h-9 rounded-xl text-xs font-bold border transition cursor-pointer"
+                                x-text="pageNum"></button>
+                    </template>
+                    <button type="button"
+                            @click="if (servicesPage < totalServicePages) servicesPage++"
+                            :disabled="servicesPage === totalServicePages"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Seguinte
+                    </button>
+                </div>
             </div>
         </section>
 
