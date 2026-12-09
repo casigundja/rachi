@@ -330,7 +330,7 @@
                     <a href="/contacto" class="px-6 py-3 rounded-lg bg-[#071326] hover:bg-slate-800 text-white font-bold text-sm transition">
                         Fale connosco &rarr;
                     </a>
-                    <a href="/o-que-fazemos" class="px-6 py-3 rounded-lg border border-slate-300 hover:border-slate-800 text-slate-700 font-bold text-sm transition">
+                    <a href="/#o-que-fazemos" class="px-6 py-3 rounded-lg border border-slate-300 hover:border-slate-800 text-slate-700 font-bold text-sm transition">
                         O que fazemos
                     </a>
                 </div>

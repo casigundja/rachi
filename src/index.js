@@ -12264,9 +12264,6 @@ app.notFound((c) => c.json({ success: false, message: "P\xE1gina n\xE3o encontra
 var pages = {
   "/": "home", "/home": "home", "/home.html": "home", "/index.html": "home",
   "/sobre": "about", "/sobre.html": "about", "/about": "about", "/about.html": "about", "/sobre-nos": "about", "/sobre-nos.html": "about",
-  "/o-que-fazemos": "what-we-do", "/o-que-fazemos.html": "what-we-do", "/what-we-do": "what-we-do", "/what-we-do.html": "what-we-do",
-  "/parceiros": "partners", "/parceiros.html": "partners", "/partners": "partners", "/partners.html": "partners",
-  "/depoimentos": "testimonials", "/depoimentos.html": "testimonials", "/testimonials": "testimonials", "/testimonials.html": "testimonials",
   "/etica": "ethics", "/etica.html": "ethics", "/ethics": "ethics", "/ethics.html": "ethics",
   "/privacidade": "privacy", "/privacidade.html": "privacy", "/privacy": "privacy",
   "/termos": "terms", "/termos.html": "terms", "/terms": "terms",
@@ -12308,10 +12305,7 @@ var index_default = {
         const clean = path.slice(7).replace(/\.html$/, "");
         if (["home", "index"].includes(clean)) return Response.redirect(new URL("/", url).toString(), 301);
         if (clean === "about") return Response.redirect(new URL("/sobre", url).toString(), 301);
-        if (clean === "what-we-do") return Response.redirect(new URL("/o-que-fazemos", url).toString(), 301);
-        if (clean === "partners") return Response.redirect(new URL("/parceiros", url).toString(), 301);
         if (clean === "ethics") return Response.redirect(new URL("/etica", url).toString(), 301);
-        if (clean === "testimonials") return Response.redirect(new URL("/depoimentos", url).toString(), 301);
         if (["contact", "contacto", "contato"].includes(clean)) return Response.redirect(new URL("/contacto", url).toString(), 301);
         if (clean.startsWith("tec-service-")) return Response.redirect(new URL("/tec/servicos/" + clean.slice(12), url).toString(), 301);
         if (clean.startsWith("capital-service-")) return Response.redirect(new URL("/capital/servicos/" + clean.slice(16), url).toString(), 301);

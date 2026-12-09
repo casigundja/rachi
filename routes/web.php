@@ -27,9 +27,6 @@ Route::get('/visao', fn() => redirect('/#missao'))->name('visao');
 Route::get('/valores', fn() => redirect('/#missao'))->name('valores');
 Route::get('/identidade', fn() => redirect('/#missao'))->name('identidade');
 Route::get('/missao-visao-valores', fn() => redirect('/#missao'))->name('missao.alt');
-Route::get('/o-que-fazemos', [HomeController::class, 'whatWeDo'])->name('what-we-do');
-Route::get('/parceiros', [HomeController::class, 'partners'])->name('partners');
-Route::get('/depoimentos', [HomeController::class, 'testimonials'])->name('testimonials');
 Route::get('/etica', [HomeController::class, 'ethics'])->name('ethics');
 
 // Páginas de Conformidade Legal (Lei 22/11 e Lei 15/03 de Angola)
@@ -166,14 +163,8 @@ Route::redirect('/home.html', '/');
 Route::redirect('/about.html', '/sobre');
 Route::redirect('/sobre.html', '/sobre');
 Route::redirect('/sobre-nos.html', '/sobre');
-Route::redirect('/what-we-do.html', '/o-que-fazemos');
-Route::redirect('/o-que-fazemos.html', '/o-que-fazemos');
-Route::redirect('/partners.html', '/parceiros');
-Route::redirect('/parceiros.html', '/parceiros');
 Route::redirect('/ethics.html', '/etica');
 Route::redirect('/etica.html', '/etica');
-Route::redirect('/testimonials.html', '/depoimentos');
-Route::redirect('/depoimentos.html', '/depoimentos');
 Route::redirect('/contact.html', '/contacto');
 Route::redirect('/contacto.html', '/contacto');
 Route::redirect('/contato.html', '/contacto');
@@ -213,10 +204,7 @@ Route::get('/print-service-{slug}.html', fn(string $slug) => redirect('/print/se
 Route::get('/pages/{file}.html', function (string $file) {
     if (in_array($file, ['home', 'index'])) return redirect('/', 301);
     if ($file === 'about') return redirect('/sobre', 301);
-    if ($file === 'what-we-do') return redirect('/o-que-fazemos', 301);
-    if ($file === 'partners') return redirect('/parceiros', 301);
     if ($file === 'ethics') return redirect('/etica', 301);
-    if ($file === 'testimonials') return redirect('/depoimentos', 301);
     if (in_array($file, ['contact', 'contacto'])) return redirect('/contacto', 301);
     if (str_starts_with($file, 'tec-service-')) return redirect('/tec/servicos/' . substr($file, 12), 301);
     if (str_starts_with($file, 'capital-service-')) return redirect('/capital/servicos/' . substr($file, 16), 301);
