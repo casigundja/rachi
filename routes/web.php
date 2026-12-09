@@ -19,14 +19,6 @@ use App\Http\Controllers\Admin\AdminRequestController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sobre', [HomeController::class, 'about'])->name('about');
 Route::get('/sobre-nos', [HomeController::class, 'about'])->name('about.alt');
-Route::get('/diferencial', fn() => redirect('/#diferencial'))->name('differential');
-Route::get('/o-nosso-diferencial', fn() => redirect('/#diferencial'))->name('differential.alt');
-Route::get('/sobre/diferencial', fn() => redirect('/#diferencial'))->name('differential.sub');
-Route::get('/missao', fn() => redirect('/#missao'))->name('missao');
-Route::get('/visao', fn() => redirect('/#missao'))->name('visao');
-Route::get('/valores', fn() => redirect('/#missao'))->name('valores');
-Route::get('/identidade', fn() => redirect('/#missao'))->name('identidade');
-Route::get('/missao-visao-valores', fn() => redirect('/#missao'))->name('missao.alt');
 Route::get('/etica', [HomeController::class, 'ethics'])->name('ethics');
 
 // Páginas de Conformidade Legal (Lei 22/11 e Lei 15/03 de Angola)

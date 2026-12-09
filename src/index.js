@@ -12276,7 +12276,14 @@ app.onError((error, c) => {
   console.error("Worker request failed", { path: c.req.path, code: code ?? error.name });
   return c.json({ success: false, message: "Servi\xE7o temporariamente indispon\xEDvel." }, 503);
 });
-app.notFound((c) => c.json({ success: false, message: "P\xE1gina n\xE3o encontrada." }, 404));
+app.notFound((c) => {
+  const path = new URL(c.req.url).pathname;
+  const accept = c.req.header("accept") || "";
+  if (path.startsWith("/api/") || accept.includes("application/json")) {
+    return c.json({ success: false, message: "P\xE1gina n\xE3o encontrada." }, 404);
+  }
+  return c.html(`<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P\xE1gina n\xE3o encontrada | RACHI</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#071326;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;padding:24px;text-align:center}.box{max-width:460px;background:#0c1527;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:40px 28px}.code{font-size:56px;font-weight:900;color:#f5a800;line-height:1}h1{font-size:22px;margin:14px 0 8px}p{font-size:14px;color:#94a3b8;line-height:1.6;margin:0 0 24px}a{display:inline-block;background:#0050f0;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:12px 24px;border-radius:12px}</style></head><body><div class="box"><div class="code">404</div><h1>P\xE1gina n\xE3o encontrada</h1><p>O endere\xE7o que tentou aceder n\xE3o existe ou foi removido do portal RACHI.</p><a href="/">Voltar ao In\xEDcio</a></div></body></html>`, 404);
+});
 var pages = {
   "/": "home", "/home": "home", "/home.html": "home", "/index.html": "home",
   "/sobre": "about", "/sobre.html": "about", "/about": "about", "/about.html": "about", "/sobre-nos": "about", "/sobre-nos.html": "about",
@@ -12367,8 +12374,6 @@ var index_default = {
         };
         if (serviceUnits[slug]) return Response.redirect(new URL(`/${serviceUnits[slug]}/servicos/${slug}`, url).toString(), 302);
       }
-      if (["/diferencial", "/o-nosso-diferencial", "/sobre/diferencial"].includes(path)) return Response.redirect(new URL("/#diferencial", url).toString(), 302);
-      if (["/missao", "/visao", "/valores", "/identidade", "/missao-visao-valores"].includes(path)) return Response.redirect(new URL("/#missao", url).toString(), 302);
       if (["/formacoes", "/formacao", "/cursos", "/curso"].includes(path)) return Response.redirect(new URL("/academy", url).toString(), 302);
       if (path === "/reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia", url).toString(), 302);
       if (path === "/livro-de-reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=reclamacao", url).toString(), 302);
