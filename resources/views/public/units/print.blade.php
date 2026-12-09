@@ -3745,7 +3745,13 @@
             }
         @endphp
 
-        <section id="portfolio-print" class="rprint-portfolio-section">
+        @php
+            $totalPortfolioCount = count($portfolioItems);
+            $portfolioPerPage = 6;
+            $totalPortfolioPages = max(1, (int) ceil($totalPortfolioCount / $portfolioPerPage));
+        @endphp
+
+        <section id="portfolio-print" x-data="{ portfolioPage: 1, portfolioPerPage: {{ $portfolioPerPage }}, totalPortfolio: {{ $totalPortfolioCount }}, totalPortfolioPages: {{ $totalPortfolioPages }} }" class="rprint-portfolio-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="rprint-sec-header">
                     <span class="rprint-pill">Portfólio</span>
@@ -3759,8 +3765,10 @@
 
                 <div class="rprint-portfolio-grid">
                     @foreach($portfolioItems as $idx => $item)
+                        @php $itemPage = (int) floor($idx / $portfolioPerPage) + 1; @endphp
                         <div class="rprint-portfolio-item"
-                             @if($idx >= 6) x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms @endif
+                             x-show="portfolioPage === {{ $itemPage }}"
+                             @if($itemPage > 1) x-cloak @endif
                              role="button"
                              tabindex="0"
                              @click="openModal(@js($item['url']), @js($item['title']), @js($item['desc']), @js($item['tag']), @js($item['slug']))"
@@ -3776,16 +3784,32 @@
                     @endforeach
                 </div>
 
-                @if(count($portfolioItems) > 6)
-                    <div class="mt-10 text-center">
-                        <button type="button"
-                                @click="showAllPortfolio = !showAllPortfolio; if (!showAllPortfolio) { document.getElementById('portfolio-print')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })"
-                                class="rprint-btn-outline">
-                            <span x-text="showAllPortfolio ? 'Ocultar trabalhos' : 'Mostrar mais trabalhos ({{ count($portfolioItems) - 6 }} restantes)'">
-                                Mostrar mais trabalhos ({{ count($portfolioItems) - 6 }} restantes)
-                            </span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" :style="showAllPortfolio ? 'transform: rotate(180deg);' : ''"></i>
-                        </button>
+                @if($totalPortfolioPages > 1)
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80 dark:border-white/10">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            A mostrar <span class="font-bold text-slate-900 dark:text-white" x-text="((portfolioPage - 1) * portfolioPerPage + 1) + '–' + Math.min(portfolioPage * portfolioPerPage, totalPortfolio)"></span> de <span class="font-bold text-slate-900 dark:text-white">{{ $totalPortfolioCount }}</span> trabalhos
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <button type="button"
+                                    @click="if (portfolioPage > 1) portfolioPage--"
+                                    :disabled="portfolioPage === 1"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Anterior
+                            </button>
+                            <template x-for="pageNum in Array.from({ length: totalPortfolioPages }, (_, i) => i + 1)" :key="pageNum">
+                                <button type="button"
+                                        @click="portfolioPage = pageNum"
+                                        :class="portfolioPage === pageNum ? 'bg-[#0050f0] text-white shadow-xs border-[#0050f0]' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                                        class="w-9 h-9 rounded-xl text-xs font-bold border transition cursor-pointer"
+                                        x-text="pageNum"></button>
+                            </template>
+                            <button type="button"
+                                    @click="if (portfolioPage < totalPortfolioPages) portfolioPage++"
+                                    :disabled="portfolioPage === totalPortfolioPages"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Seguinte
+                            </button>
+                        </div>
                     </div>
                 @endif
             </div>

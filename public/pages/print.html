@@ -3947,7 +3947,8 @@ html:not(.dark) .btn-entrar-nav:hover {
         
         
         
-        <section id="portfolio-print" class="rprint-portfolio-section">
+        
+        <section id="portfolio-print" x-data="{ portfolioPage: 1, portfolioPerPage: 6, totalPortfolio: 22, totalPortfolioPages: 4 }" class="rprint-portfolio-section">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="rprint-sec-header">
                     <span class="rprint-pill">Portfólio</span>
@@ -3960,7 +3961,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                 </div>
 
                 <div class="rprint-portfolio-grid">
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.36.jpeg?v=1793366635', 'Kits Institucionais \u0026 Brindes Personalizados', 'Garrafas t\u00e9rmicas em inox, canecas sublimadas e sacolas personalizadas produzidas para institui\u00e7\u00f5es p\u00fablicas e empresas parceiras.', 'Brindes \u0026 Institui\u00e7\u00f5es', 'materiais-promocionais')"
@@ -3973,7 +3975,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Kits Institucionais &amp; Brindes Personalizados</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.05.jpeg?v=1793366635', 'Kit Executivo: Agenda, Caneca \u0026 Esferogr\u00e1fica', 'Conjunto institucional personalizado sob medida composto por agenda executiva com grava\u00e7\u00e3o dourada, caneca de cer\u00e2mica e esferogr\u00e1fica.', 'Kits Personalizados', 'materiais-promocionais')"
@@ -3986,7 +3989,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Kit Executivo: Agenda, Caneca &amp; Esferográfica</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.24.jpeg?v=1793366635', 'Crach\u00e1 Executivo Dourado Magn\u00e9tico', 'Crach\u00e1 executivo personalizado com acabamento dourado escovado e fixa\u00e7\u00e3o magn\u00e9tica dupla de alta seguran\u00e7a.', 'Identifica\u00e7\u00e3o Corporativa', 'producao-grafica-corporativa')"
@@ -3999,7 +4003,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Crachá Executivo Dourado Magnético</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.27.jpeg?v=1793366635', 'Pins \u0026 Bottons Corporativos Personalizados', 'Bottons e pins met\u00e1licos personalizados com acabamento brilhante resistente para atendimento ao cliente, eventos e equipas.', 'Eventos \u0026 Identifica\u00e7\u00e3o', 'grafica-eventos')"
@@ -4012,7 +4017,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Pins &amp; Bottons Corporativos Personalizados</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.32.54.jpeg?v=1793366635', 'Agenda em Corti\u00e7a Gravada \u0026 Caneca VIP', 'Caderno ecol\u00f3gico revestido em corti\u00e7a natural personalizado combinando com caneca sublimada de alta resolu\u00e7\u00e3o.', 'Linha Eco \u0026 Executiva', 'materiais-promocionais')"
@@ -4025,7 +4031,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Agenda em Cortiça Gravada &amp; Caneca VIP</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 1"
                                                           role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.34.33.jpeg?v=1793366635', 'Kit Corporativo: Garrafa, Caneca, Sacola \u0026 Caneta', 'Conjunto institucional completo com garrafa t\u00e9rmica branca, caneca corporativa, sacola personalizada e esferogr\u00e1fica.', 'Kit Boas-Vindas', 'materiais-promocionais')"
@@ -4038,8 +4045,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Kit Corporativo: Garrafa, Caneca, Sacola &amp; Caneta</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.02.jpeg?v=1793366635', 'Canecas Institucionais para Campanhas', 'Impress\u00e3o de alta defini\u00e7\u00e3o frente e verso em canecas de porcelana para campanhas institucionais e ac\u00e7\u00f5es sociais.', 'Personaliza\u00e7\u00e3o em Cer\u00e2mica', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.02.jpeg?v=1793366635', 'Canecas Institucionais para Campanhas', 'Impress\u00e3o de alta defini\u00e7\u00e3o frente e verso em canecas de porcelana para campanhas institucionais e ac\u00e7\u00f5es sociais.', 'Personaliza\u00e7\u00e3o em Cer\u00e2mica', 'materiais-promocionais')">
@@ -4051,8 +4059,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Canecas Institucionais para Campanhas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.10.jpeg?v=1793366635', 'Agenda Institucional com Grava\u00e7\u00e3o Dourada', 'Personaliza\u00e7\u00e3o elegante de agendas anuais e cadernos executivos com acabamento dourado para lideran\u00e7as e institui\u00e7\u00f5es.', 'Papelaria \u0026 Agendas', 'documentos-institucionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.10.jpeg?v=1793366635', 'Agenda Institucional com Grava\u00e7\u00e3o Dourada', 'Personaliza\u00e7\u00e3o elegante de agendas anuais e cadernos executivos com acabamento dourado para lideran\u00e7as e institui\u00e7\u00f5es.', 'Papelaria \u0026 Agendas', 'documentos-institucionais')">
@@ -4064,8 +4073,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Agenda Institucional com Gravação Dourada</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.14.jpeg?v=1793366635', 'Estampagem T\u00eaxtil DTF de Alta Defini\u00e7\u00e3o', 'Estampagem t\u00eaxtil colorida de alta durabilidade e cores vibrantes sobre t-shirt preta 100% algod\u00e3o com tecnologia DTF.', 'Vestu\u00e1rio \u0026 DTF', 'vestuario-bordados-textil')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.14.jpeg?v=1793366635', 'Estampagem T\u00eaxtil DTF de Alta Defini\u00e7\u00e3o', 'Estampagem t\u00eaxtil colorida de alta durabilidade e cores vibrantes sobre t-shirt preta 100% algod\u00e3o com tecnologia DTF.', 'Vestu\u00e1rio \u0026 DTF', 'vestuario-bordados-textil')">
@@ -4077,8 +4087,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Estampagem Têxtil DTF de Alta Definição</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.27.jpeg?v=1793366635', 'Linha Corporativa de Garrafas, Canecas \u0026 Sacolas', 'Produ\u00e7\u00e3o em s\u00e9rie de garrafas t\u00e9rmicas inox em diversas cores, canecas corporativas e sacolas institucionais.', 'Brindes Corporativos', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.27.jpeg?v=1793366635', 'Linha Corporativa de Garrafas, Canecas \u0026 Sacolas', 'Produ\u00e7\u00e3o em s\u00e9rie de garrafas t\u00e9rmicas inox em diversas cores, canecas corporativas e sacolas institucionais.', 'Brindes Corporativos', 'materiais-promocionais')">
@@ -4090,8 +4101,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Linha Corporativa de Garrafas, Canecas &amp; Sacolas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.52.jpeg?v=1793366635', 'Canecas Personalizadas para Eventos \u0026 Causas', 'Canecas personalizadas com fidelidade crom\u00e1tica para campanhas de sensibiliza\u00e7\u00e3o, eventos e datas comemorativas.', 'Brindes Promocionais', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.52.jpeg?v=1793366635', 'Canecas Personalizadas para Eventos \u0026 Causas', 'Canecas personalizadas com fidelidade crom\u00e1tica para campanhas de sensibiliza\u00e7\u00e3o, eventos e datas comemorativas.', 'Brindes Promocionais', 'materiais-promocionais')">
@@ -4103,8 +4115,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Canecas Personalizadas para Eventos &amp; Causas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 2"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.58.jpeg?v=1793366635', 'T-Shirt Branca Personalizada em Alta Resolu\u00e7\u00e3o', 'Impress\u00e3o t\u00eaxtil policrom\u00e1tica com contornos precisos e elevada resist\u00eancia \u00e0 lavagem em malha de algod\u00e3o.', 'Estampagem T\u00eaxtil', 'vestuario-bordados-textil')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.58.jpeg?v=1793366635', 'T-Shirt Branca Personalizada em Alta Resolu\u00e7\u00e3o', 'Impress\u00e3o t\u00eaxtil policrom\u00e1tica com contornos precisos e elevada resist\u00eancia \u00e0 lavagem em malha de algod\u00e3o.', 'Estampagem T\u00eaxtil', 'vestuario-bordados-textil')">
@@ -4116,8 +4129,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">T-Shirt Branca Personalizada em Alta Resolução</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.34.06.jpeg?v=1793366635', 'Brindes para Administra\u00e7\u00e3o P\u00fablica \u0026 Empresas', 'Garrafas t\u00e9rmicas met\u00e1licas, canecas institucionais e sacolas personalizadas entregues a entidades p\u00fablicas e privadas.', 'Brindes Institucionais', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.34.06.jpeg?v=1793366635', 'Brindes para Administra\u00e7\u00e3o P\u00fablica \u0026 Empresas', 'Garrafas t\u00e9rmicas met\u00e1licas, canecas institucionais e sacolas personalizadas entregues a entidades p\u00fablicas e privadas.', 'Brindes Institucionais', 'materiais-promocionais')">
@@ -4129,8 +4143,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Brindes para Administração Pública &amp; Empresas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.43.jpeg?v=1793366635', 'Canecas Comemorativas Frente e Verso', 'Canecas brancas de cer\u00e2mica personalizadas frente e verso com emblemas e log\u00f3tipos de programas institucionais.', 'Personaliza\u00e7\u00e3o em Porcelana', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.43.jpeg?v=1793366635', 'Canecas Comemorativas Frente e Verso', 'Canecas brancas de cer\u00e2mica personalizadas frente e verso com emblemas e log\u00f3tipos de programas institucionais.', 'Personaliza\u00e7\u00e3o em Porcelana', 'materiais-promocionais')">
@@ -4142,8 +4157,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Canecas Comemorativas Frente e Verso</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.28.jpeg?v=1793366635', 'T-Shirt Mescla com Estampagem Colorida', 'Aplica\u00e7\u00e3o t\u00e9rmica de alta defini\u00e7\u00e3o sobre tecido cinzento mescla com toque macio e cores intensas.', 'T\u00eaxtil Personalizado', 'vestuario-bordados-textil')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.28.jpeg?v=1793366635', 'T-Shirt Mescla com Estampagem Colorida', 'Aplica\u00e7\u00e3o t\u00e9rmica de alta defini\u00e7\u00e3o sobre tecido cinzento mescla com toque macio e cores intensas.', 'T\u00eaxtil Personalizado', 'vestuario-bordados-textil')">
@@ -4155,8 +4171,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">T-Shirt Mescla com Estampagem Colorida</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.39.jpeg?v=1793366635', 'Conjunto Garrafa T\u00e9rmica \u0026 Caneca Corporativa', 'Dupla executiva de garrafa t\u00e9rmica branca e caneca em cer\u00e2mica com aplica\u00e7\u00e3o n\u00edtida das cores oficiais da marca.', 'Personaliza\u00e7\u00e3o Corporativa', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.39.jpeg?v=1793366635', 'Conjunto Garrafa T\u00e9rmica \u0026 Caneca Corporativa', 'Dupla executiva de garrafa t\u00e9rmica branca e caneca em cer\u00e2mica com aplica\u00e7\u00e3o n\u00edtida das cores oficiais da marca.', 'Personaliza\u00e7\u00e3o Corporativa', 'materiais-promocionais')">
@@ -4168,8 +4185,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Conjunto Garrafa Térmica &amp; Caneca Corporativa</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.07.jpeg?v=1793366635', 'Caneca Institucional de Homenagem', 'Caneca personalizada com dedicat\u00f3ria institucional, bras\u00e3o oficial e acabamento vitrificado de alto brilho.', 'Personaliza\u00e7\u00e3o Institucional', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.39.07.jpeg?v=1793366635', 'Caneca Institucional de Homenagem', 'Caneca personalizada com dedicat\u00f3ria institucional, bras\u00e3o oficial e acabamento vitrificado de alto brilho.', 'Personaliza\u00e7\u00e3o Institucional', 'materiais-promocionais')">
@@ -4181,8 +4199,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Caneca Institucional de Homenagem</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 3"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.16.jpeg?v=1793366635', 'Estampagem Monocrom\u00e1tica de Tra\u00e7o Fino', 'Estampagem t\u00eaxtil de linhas finas de alto contraste em t-shirt de algod\u00e3o cinzenta.', 'Serigrafia \u0026 DTF', 'vestuario-bordados-textil')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.16.jpeg?v=1793366635', 'Estampagem Monocrom\u00e1tica de Tra\u00e7o Fino', 'Estampagem t\u00eaxtil de linhas finas de alto contraste em t-shirt de algod\u00e3o cinzenta.', 'Serigrafia \u0026 DTF', 'vestuario-bordados-textil')">
@@ -4194,8 +4213,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Estampagem Monocromática de Traço Fino</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 4"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.34.19.jpeg?v=1793366635', 'Garrafas T\u00e9rmicas Vermelha e Branca \u0026 Canecas', 'Personaliza\u00e7\u00e3o coordenada em garrafas t\u00e9rmicas met\u00e1licas coloridas, canecas sublimadas e sacolas de apresenta\u00e7\u00e3o.', 'Brindes \u0026 Kits', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.34.19.jpeg?v=1793366635', 'Garrafas T\u00e9rmicas Vermelha e Branca \u0026 Canecas', 'Personaliza\u00e7\u00e3o coordenada em garrafas t\u00e9rmicas met\u00e1licas coloridas, canecas sublimadas e sacolas de apresenta\u00e7\u00e3o.', 'Brindes \u0026 Kits', 'materiais-promocionais')">
@@ -4207,8 +4227,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Garrafas Térmicas Vermelha e Branca &amp; Canecas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 4"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.34.jpeg?v=1793366635', 'Kit Corporativo com Garrafas \u0026 Esferogr\u00e1ficas', 'Lote de kits promocionais compostos por garrafas t\u00e9rmicas personalizadas, sacolas e canetas institucionais.', 'Kits Corporativos', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.38.34.jpeg?v=1793366635', 'Kit Corporativo com Garrafas \u0026 Esferogr\u00e1ficas', 'Lote de kits promocionais compostos por garrafas t\u00e9rmicas personalizadas, sacolas e canetas institucionais.', 'Kits Corporativos', 'materiais-promocionais')">
@@ -4220,8 +4241,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Kit Corporativo com Garrafas &amp; Esferográficas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 4"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.48.jpeg?v=1793366635', 'Garrafas T\u00e9rmicas Personalizadas Multimarcas', 'Acabamento resistente em garrafas t\u00e9rmicas de parede dupla personalizadas para empresas e clientes.', 'Grava\u00e7\u00e3o Dur\u00e1vel', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.36.48.jpeg?v=1793366635', 'Garrafas T\u00e9rmicas Personalizadas Multimarcas', 'Acabamento resistente em garrafas t\u00e9rmicas de parede dupla personalizadas para empresas e clientes.', 'Grava\u00e7\u00e3o Dur\u00e1vel', 'materiais-promocionais')">
@@ -4233,8 +4255,9 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <h3 class="rprint-portfolio-title">Garrafas Térmicas Personalizadas Multimarcas</h3>
                             </div>
                         </div>
-                                            <div class="rprint-portfolio-item"
-                              x-show="showAllPortfolio" x-cloak x-transition.opacity.duration.300ms                              role="button"
+                                                                    <div class="rprint-portfolio-item"
+                             x-show="portfolioPage === 4"
+                              x-cloak                              role="button"
                              tabindex="0"
                              @click="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.45.jpeg?v=1793366635', 'Mostru\u00e1rio de Produ\u00e7\u00e3o de Brindes \u0026 Kits', 'Diversidade de garrafas t\u00e9rmicas, canecas e sacolas produzidas nas oficinas da RACHI Print.', 'Brindes \u0026 Activa\u00e7\u00e3o', 'materiais-promocionais')"
                              @keydown.enter="openModal('\/images\/banner\/trabalho%20realizado\/WhatsApp%20Image%202026-10-14%20at%2012.35.45.jpeg?v=1793366635', 'Mostru\u00e1rio de Produ\u00e7\u00e3o de Brindes \u0026 Kits', 'Diversidade de garrafas t\u00e9rmicas, canecas e sacolas produzidas nas oficinas da RACHI Print.', 'Brindes \u0026 Activa\u00e7\u00e3o', 'materiais-promocionais')">
@@ -4248,15 +4271,31 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                                     </div>
 
-                                    <div class="mt-10 text-center">
-                        <button type="button"
-                                @click="showAllPortfolio = !showAllPortfolio; if (!showAllPortfolio) { document.getElementById('portfolio-print')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })"
-                                class="rprint-btn-outline">
-                            <span x-text="showAllPortfolio ? 'Ocultar trabalhos' : 'Mostrar mais trabalhos (16 restantes)'">
-                                Mostrar mais trabalhos (16 restantes)
-                            </span>
-                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" :style="showAllPortfolio ? 'transform: rotate(180deg);' : ''"></i>
-                        </button>
+                                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80 dark:border-white/10">
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                            A mostrar <span class="font-bold text-slate-900 dark:text-white" x-text="((portfolioPage - 1) * portfolioPerPage + 1) + '–' + Math.min(portfolioPage * portfolioPerPage, totalPortfolio)"></span> de <span class="font-bold text-slate-900 dark:text-white">22</span> trabalhos
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <button type="button"
+                                    @click="if (portfolioPage > 1) portfolioPage--"
+                                    :disabled="portfolioPage === 1"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Anterior
+                            </button>
+                            <template x-for="pageNum in Array.from({ length: totalPortfolioPages }, (_, i) => i + 1)" :key="pageNum">
+                                <button type="button"
+                                        @click="portfolioPage = pageNum"
+                                        :class="portfolioPage === pageNum ? 'bg-[#0050f0] text-white shadow-xs border-[#0050f0]' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                                        class="w-9 h-9 rounded-xl text-xs font-bold border transition cursor-pointer"
+                                        x-text="pageNum"></button>
+                            </template>
+                            <button type="button"
+                                    @click="if (portfolioPage < totalPortfolioPages) portfolioPage++"
+                                    :disabled="portfolioPage === totalPortfolioPages"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                                Seguinte
+                            </button>
+                        </div>
                     </div>
                             </div>
         </section>
