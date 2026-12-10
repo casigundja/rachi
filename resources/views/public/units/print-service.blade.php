@@ -762,16 +762,6 @@
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-8 space-y-6">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <span class="print-service-badge inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
-                                {{ $service['tag'] }}
-                            </span>
-                            <span class="text-slate-600">&bull;</span>
-                            <span class="print-service-brand inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-300">
-                                RACHI Print • Gráfica &amp; Produção
-                            </span>
-                        </div>
-
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
                             {{ $service['title'] }}
                         </h1>
@@ -817,17 +807,9 @@
 
                             <span class="print-service-certification text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Produção Certificada</span>
                             <h3 class="text-xl font-bold text-white mb-3">{{ $service['title'] }}</h3>
-                            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                            <p class="text-xs text-slate-300 leading-relaxed">
                                 Maquinário de ponta, calibração densitométrica e papéis nobres para as principais empresas de Luanda e de Angola.
                             </p>
-
-                            <div class="print-service-guarantee w-full py-3 px-4 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-between text-xs text-slate-200">
-                                <span class="flex items-center gap-1.5 font-semibold">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f5a800]"></i>
-                                    Prova de Cor Gratuita
-                                </span>
-                                <span class="text-[#f5a800] font-bold">100% Garantido</span>
-                            </div>
                         </div>
                     </div>
                 </div>
