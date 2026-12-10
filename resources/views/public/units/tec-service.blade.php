@@ -770,7 +770,13 @@
             <!-- Grade dos 3 Planos -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($service['plans'] as $plan)
-                    <div class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border {{ $plan['popular'] ? 'bg-white dark:bg-[#071326] border-[#00a3e0] shadow-xl shadow-sky-500/10 ring-2 ring-[#00a3e0]' : 'bg-white dark:bg-[#071326] border-slate-200 dark:border-slate-800 shadow-sm' }}">
+                    <div @mouseenter="hoveredPlan = @js($plan['name'])"
+                         @mouseleave="hoveredPlan = null"
+                         @click="selectedPlan = @js($plan['name'])"
+                         :class="(hoveredPlan || selectedPlan) === @js($plan['name'])
+                            ? 'border-[#00a3e0] shadow-xl shadow-sky-500/10 ring-2 ring-[#00a3e0]'
+                            : 'border-slate-200 dark:border-slate-800 shadow-sm'"
+                         class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border bg-white dark:bg-[#071326] cursor-pointer">
                         
                         @if($plan['popular'])
                             <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#00a3e0] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
@@ -800,8 +806,11 @@
 
                         <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
                             <button type="button" 
-                               @click="selectPlan('{{ $plan['name'] }}')"
-                               class="w-full py-3 px-4 rounded-xl font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer {{ $plan['popular'] ? 'bg-[#00a3e0] hover:bg-[#0284c7] text-white shadow-md shadow-sky-500/25' : 'bg-slate-900 hover:bg-[#00a3e0] text-white dark:bg-slate-800 dark:hover:bg-[#00a3e0]' }}">
+                               @click.stop="selectPlan(@js($plan['name']))"
+                               :class="(hoveredPlan || selectedPlan) === @js($plan['name'])
+                                  ? 'bg-[#00a3e0] hover:bg-[#0284c7] text-white shadow-md shadow-sky-500/25'
+                                  : 'bg-slate-900 hover:bg-[#00a3e0] text-white dark:bg-slate-800 dark:hover:bg-[#00a3e0]'"
+                               class="w-full py-3 px-4 rounded-xl font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer">
                                 <span>Aderir a este Plano</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1080,6 +1089,7 @@
             return {
                 mobileMenuOpen: false,
                 openSol: false,
+                hoveredPlan: null,
                 selectedPlan: @json($service['plans'][1]['name'] ?? ($service['plans'][0]['name'] ?? 'Plano Personalizado')),
                 proposalModalOpen: false,
                 tecSubmitting: false,
