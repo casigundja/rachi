@@ -579,8 +579,7 @@ class BusinessUnitController extends Controller
                     'Configuração de domínio próprio (.ao ou .com) e contas de email corporativo',
                     'Otimização avançada para motores de busca (Google SEO) para ser encontrado facilmente',
                     'Integração direta com botão de WhatsApp flutuante e formulários de captura de clientes',
-                    'Painel de gestão intuitivo para editar textos, fotos e serviços sem conhecimentos técnicos',
-                    'Certificado de segurança SSL gratuito e proteção básica contra ataques'
+                    'Painel de gestão intuitivo para editar textos, fotos e serviços sem conhecimentos técnicos'
                 ],
                 'steps' => [
                     ['num' => '01', 'title' => 'Briefing & Conteúdo', 'desc' => 'Definição dos objetivos do site, estrutura de páginas e recolha dos materiais e logótipo.'],

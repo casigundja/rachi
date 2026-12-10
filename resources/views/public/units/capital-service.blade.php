@@ -627,7 +627,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 flex flex-col justify-between gap-5 py-1 relative">
+                    <div class="space-y-4 pt-1 relative">
                         @foreach($service['steps'] as $st)
                             <div class="flex items-start gap-3.5">
                                 <div class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-emerald-500/15 text-[#10b981] font-black text-xs flex items-center justify-center shrink-0 border border-emerald-500/25">

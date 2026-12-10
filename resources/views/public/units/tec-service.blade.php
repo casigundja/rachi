@@ -702,13 +702,6 @@
                             @endforeach
                         </div>
                     </div>
-
-                    <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-900 dark:text-sky-300 flex items-start gap-2.5">
-                        <i data-lucide="shield" class="w-4 h-4 text-[#00a3e0] shrink-0 mt-0.5"></i>
-                        <div>
-                            <strong>Padrão de Excelência RACHI:</strong> Todas as soluções de TI e software são homologadas e implementadas por engenheiros e consultores de sistemas qualificados, com rigor técnico e conformidade com as normas angolanas.
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Como Funciona - Processo em 4 Etapas (5 cols) -->
@@ -723,7 +716,7 @@
                         </div>
                     </div>
 
-                    <div class="flex-1 flex flex-col justify-between gap-5 py-1 relative">
+                    <div class="space-y-4 pt-1 relative">
                         @foreach($service['steps'] as $st)
                             <div class="flex items-start gap-3.5">
                                 <div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-[#0077c2] dark:text-[#00a3e0] font-black text-xs flex items-center justify-center shrink-0 border border-sky-200 dark:border-sky-500/25 shadow-xs">
