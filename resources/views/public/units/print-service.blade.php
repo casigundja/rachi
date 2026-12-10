@@ -454,6 +454,28 @@
                         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     });
                 },
+                othersPage: 1,
+                othersPerPage: 6,
+                othersTotal: {{ count($otherServices ?? []) }},
+                get othersTotalPages() {
+                    return Math.max(1, Math.ceil(this.othersTotal / this.othersPerPage));
+                },
+                get othersPages() {
+                    return Array.from({ length: this.othersTotalPages }, function(_, i) { return i + 1; });
+                },
+                isOtherVisible: function(idx) {
+                    var start = (this.othersPage - 1) * this.othersPerPage;
+                    return idx >= start && idx < start + this.othersPerPage;
+                },
+                goToOthersPage: function(page) {
+                    if (page < 1 || page > this.othersTotalPages) return;
+                    this.othersPage = page;
+                    this.$nextTick(function() {
+                        if (window.lucide) window.lucide.createIcons();
+                        var el = document.getElementById('outros-servicos-print');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                },
                 init: function() {
                     window.rachiPrintServiceInstance = this;
                     var self = this;
@@ -893,6 +915,47 @@
                 @endforeach
             </div>
 
+            <!-- Paginação de Outros Serviços -->
+            <div x-show="othersTotalPages > 1" x-cloak
+                 class="mt-8 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    A mostrar
+                    <strong class="text-slate-900 dark:text-white" x-text="((othersPage - 1) * othersPerPage) + 1"></strong>–<strong class="text-slate-900 dark:text-white" x-text="Math.min(othersPage * othersPerPage, othersTotal)"></strong>
+                    de <strong class="text-slate-900 dark:text-white" x-text="othersTotal"></strong> serviços
+                </p>
+
+                <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginação de outros serviços">
+                    <button type="button"
+                            @click="goToOthersPage(othersPage - 1)"
+                            :disabled="othersPage <= 1"
+                            :class="othersPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Anterior</span>
+                    </button>
+
+                    <template x-for="pg in othersPages" :key="'print-other-pg-' + pg">
+                        <button type="button"
+                                @click="goToOthersPage(pg)"
+                                :class="pg === othersPage
+                                    ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                    : 'bg-white dark:bg-[#0c1527] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                                class="min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center"
+                                x-text="pg">
+                        </button>
+                    </template>
+
+                    <button type="button"
+                            @click="goToOthersPage(othersPage + 1)"
+                            :disabled="othersPage >= othersTotalPages"
+                            :class="othersPage >= othersTotalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <span>Próximo</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </nav>
+            </div>
+
             <!-- Paginação do Catálogo da Linha -->
             <div x-show="catalogTotalPages > 1" x-cloak
                  class="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -939,7 +1002,7 @@
         <!-- ======================================================== -->
         <!-- 5. OUTROS SERVIÇOS DO CATÁLOGO RACHI PRINT               -->
         <!-- ======================================================== -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
+        <section id="outros-servicos-print" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
             <div class="flex items-center justify-between mb-8">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-500">Catálogo Completo</span>
@@ -952,8 +1015,8 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach($otherServices as $other)
-                    <a href="{{ route('print.service.show', $other['slug']) }}" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
+                @foreach($otherServices as $otherIdx => $other)
+                    <a x-show="isOtherVisible({{ $otherIdx }})" href="{{ route('print.service.show', $other['slug']) }}" class="group block overflow-hidden rounded-2xl bg-white dark:bg-[#0c1322] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:shadow-xl transition-all duration-300">
                         @if(!empty($other['image']))
                             <div class="w-full h-48 sm:h-52 relative overflow-hidden bg-slate-900">
                                 <img src="{{ asset($other['image']) }}" alt="{{ $other['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -981,6 +1044,47 @@
                         </div>
                     </a>
                 @endforeach
+            </div>
+
+            <!-- Paginação de Outros Serviços -->
+            <div x-show="othersTotalPages > 1" x-cloak
+                 class="mt-8 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    A mostrar
+                    <strong class="text-slate-900 dark:text-white" x-text="((othersPage - 1) * othersPerPage) + 1"></strong>–<strong class="text-slate-900 dark:text-white" x-text="Math.min(othersPage * othersPerPage, othersTotal)"></strong>
+                    de <strong class="text-slate-900 dark:text-white" x-text="othersTotal"></strong> serviços
+                </p>
+
+                <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginação de outros serviços">
+                    <button type="button"
+                            @click="goToOthersPage(othersPage - 1)"
+                            :disabled="othersPage <= 1"
+                            :class="othersPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Anterior</span>
+                    </button>
+
+                    <template x-for="pg in othersPages" :key="'print-other-pg-' + pg">
+                        <button type="button"
+                                @click="goToOthersPage(pg)"
+                                :class="pg === othersPage
+                                    ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                    : 'bg-white dark:bg-[#0c1527] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                                class="min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center"
+                                x-text="pg">
+                        </button>
+                    </template>
+
+                    <button type="button"
+                            @click="goToOthersPage(othersPage + 1)"
+                            :disabled="othersPage >= othersTotalPages"
+                            :class="othersPage >= othersTotalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <span>Próximo</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </nav>
             </div>
 
             <!-- Paginação do Catálogo da Linha -->
