@@ -433,7 +433,7 @@
                     this.openQuoteModal(prodName);
                 },
                 catalogPage: 1,
-                catalogPerPage: 6,
+                catalogPerPage: 3,
                 catalogTotal: {{ count($service['products'] ?? []) }},
                 get catalogTotalPages() {
                     return Math.max(1, Math.ceil(this.catalogTotal / this.catalogPerPage));
