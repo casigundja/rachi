@@ -420,7 +420,7 @@
     mobileMenuOpen: false, 
     currentTab: '',
     goToHome() { window.location.href = '/'; },
-    scrollToSection(section) { window.location.href = (section === 'etica' ? '/etica' : '/#' + section); },
+    scrollToSection(section) { window.location.href = '/#' + section; },
     openUnitPage(unit) { window.location.href = '/' + unit; },
     openStore() { window.location.href = '/loja'; },
     openContacto() { window.location.href = '/contacto'; }
@@ -728,7 +728,7 @@
                 <h4 class="font-bold text-sm tracking-wider uppercase text-amber-400 mb-3">Links Úteis</h4>
                 <ul class="space-y-2 text-sm text-slate-300">
                     <li><a href="{{ route('store.index') }}" class="hover:text-slate-900 dark:hover:text-white transition">Loja Online</a></li>
-                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
+                    <li><a href="/#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
                     <li><a href="{{ route('contact') }}" class="hover:text-slate-900 dark:hover:text-white transition">Contactos</a></li>
                 </ul>
             </div>

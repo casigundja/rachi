@@ -12287,7 +12287,6 @@ app.notFound((c) => {
 var pages = {
   "/": "home", "/home": "home", "/home.html": "home", "/index.html": "home",
   "/sobre": "about", "/sobre.html": "about", "/about": "about", "/about.html": "about", "/sobre-nos": "about", "/sobre-nos.html": "about",
-  "/etica": "ethics", "/etica.html": "ethics", "/ethics": "ethics", "/ethics.html": "ethics",
   "/privacidade": "privacy", "/privacidade.html": "privacy", "/privacy": "privacy",
   "/termos": "terms", "/termos.html": "terms", "/terms": "terms",
   "/cookies": "cookies", "/cookies.html": "cookies",
@@ -12324,11 +12323,14 @@ var index_default = {
     if (get) {
       if (["/toast.js", "/toast.css"].includes(path)) return env.ASSETS.fetch(request);
       if (path === "/up") return Response.json({ status: "ok", runtime: "cloudflare-worker" });
+      if (["/etica", "/etica.html", "/ethics", "/ethics.html"].includes(path)) {
+        return Response.redirect(new URL("/#etica", url).toString(), 301);
+      }
       if (path.startsWith("/pages/")) {
         const clean = path.slice(7).replace(/\.html$/, "");
         if (["home", "index"].includes(clean)) return Response.redirect(new URL("/", url).toString(), 301);
         if (clean === "about") return Response.redirect(new URL("/sobre", url).toString(), 301);
-        if (clean === "ethics") return Response.redirect(new URL("/etica", url).toString(), 301);
+        if (clean === "ethics") return Response.redirect(new URL("/#etica", url).toString(), 301);
         if (["contact", "contacto", "contato"].includes(clean)) return Response.redirect(new URL("/contacto", url).toString(), 301);
         if (clean.startsWith("tec-service-")) return Response.redirect(new URL("/tec/servicos/" + clean.slice(12), url).toString(), 301);
         if (clean.startsWith("capital-service-")) return Response.redirect(new URL("/capital/servicos/" + clean.slice(16), url).toString(), 301);

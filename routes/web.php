@@ -19,7 +19,7 @@ use App\Http\Controllers\Admin\AdminRequestController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/sobre', [HomeController::class, 'about'])->name('about');
 Route::get('/sobre-nos', [HomeController::class, 'about'])->name('about.alt');
-Route::get('/etica', [HomeController::class, 'ethics'])->name('ethics');
+Route::redirect('/etica', '/#etica', 301);
 
 // Páginas de Conformidade Legal (Lei 22/11 e Lei 15/03 de Angola)
 Route::get('/privacidade', fn() => view('public.legal.privacy'))->name('legal.privacy');
@@ -155,8 +155,8 @@ Route::redirect('/home.html', '/');
 Route::redirect('/about.html', '/sobre');
 Route::redirect('/sobre.html', '/sobre');
 Route::redirect('/sobre-nos.html', '/sobre');
-Route::redirect('/ethics.html', '/etica');
-Route::redirect('/etica.html', '/etica');
+Route::redirect('/ethics.html', '/#etica', 301);
+Route::redirect('/etica.html', '/#etica', 301);
 Route::redirect('/contact.html', '/contacto');
 Route::redirect('/contacto.html', '/contacto');
 Route::redirect('/contato.html', '/contacto');
@@ -196,7 +196,7 @@ Route::get('/print-service-{slug}.html', fn(string $slug) => redirect('/print/se
 Route::get('/pages/{file}.html', function (string $file) {
     if (in_array($file, ['home', 'index'])) return redirect('/', 301);
     if ($file === 'about') return redirect('/sobre', 301);
-    if ($file === 'ethics') return redirect('/etica', 301);
+    if ($file === 'ethics') return redirect('/#etica', 301);
     if (in_array($file, ['contact', 'contacto'])) return redirect('/contacto', 301);
     if (str_starts_with($file, 'tec-service-')) return redirect('/tec/servicos/' . substr($file, 12), 301);
     if (str_starts_with($file, 'capital-service-')) return redirect('/capital/servicos/' . substr($file, 16), 301);

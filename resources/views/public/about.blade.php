@@ -444,7 +444,7 @@
 </style>
     <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2"></head>
-<body x-data="{ currentTab: 'about', mobileMenuOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = (section === 'etica' ? '/etica' : '/#' + section); }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
+<body x-data="{ currentTab: 'about', mobileMenuOpen: false, solutionsOpen: false, goToHome() { location.href = '/'; }, scrollToSection(section) { location.href = '/#' + section; }, openUnitPage(unit) { location.href = '/' + unit; }, openStore() { location.href = '/loja'; }, openContacto() { location.href = '/contacto'; } }" class="min-h-screen flex flex-col justify-between">
     <!-- EXACT NAV BAR -->
     <!-- HEADER DUAL-THEME: ESCURO NO TOPO, CLARO AO ROLAR (ESTILO KLASSE.AO) -->
         <header id="main-site-header" class="site-header header-top-dark px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 transition-all duration-300">
@@ -897,7 +897,7 @@
                 <h4 class="font-bold text-sm tracking-wider uppercase text-[#b45309] dark:text-[#f5a800] mb-3">Links Úteis</h4>
                 <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
                     <li><a href="/loja" class="hover:text-slate-900 dark:hover:text-white transition">Loja Online</a></li>
-                    <li><a href="#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
+                    <li><a href="/#etica" class="hover:text-slate-900 dark:hover:text-white transition">Ética e Compliance</a></li>
                     <li><a href="/contacto" class="hover:text-slate-900 dark:hover:text-white transition">Contactos</a></li>
                 </ul>
             </div>
