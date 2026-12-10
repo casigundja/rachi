@@ -538,12 +538,11 @@
 
                             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
                                 <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="tag" class="w-3.5 h-3.5"></i>
-                                    <span>A Partir de</span>
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                    <span>Modelo de Contratação</span>
                                 </div>
                                 <div class="font-bold text-sm text-white">
-                                    <strong class="text-xl text-[#10b981]">{{ $service['starting_price'] }}</strong> 
-                                    <span class="text-xs text-slate-300 font-normal">{{ $service['price_period'] }}</span>
+                                    <strong class="text-lg text-[#10b981]">Sob Proposta Personalizada</strong>
                                 </div>
                             </div>
                         </div>
@@ -688,8 +687,8 @@
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[34px]">{{ $plan['desc'] }}</p>
 
                             <div class="my-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <div class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{{ $plan['price'] }}</div>
-                                <div class="text-xs text-slate-400 font-medium mt-0.5">{{ $plan['period'] }}</div>
+                                <div class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Sob Proposta</div>
+                                <div class="text-xs text-slate-400 font-medium mt-0.5">Orçamento ajustado à sua empresa</div>
                             </div>
 
                             <div class="space-y-2.5 mb-6">
@@ -841,7 +840,7 @@
                                     {{ $other['num'] }}
                                 </span>
                                 <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
-                                    {{ $other['starting_price'] }}
+                                    Sob Proposta
                                 </span>
                             </div>
 
@@ -985,7 +984,7 @@
                             <select x-model="formData.plano"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
                                 @foreach($service['plans'] as $plan)
-                                    <option value="{{ $plan['name'] }}">{{ $plan['name'] }} ({{ $plan['price'] }})</option>
+                                    <option value="{{ $plan['name'] }}">{{ $plan['name'] }}</option>
                                 @endforeach
                                 <option value="Plano Sob Medida">Plano Sob Medida / Outro</option>
                             </select>

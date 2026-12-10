@@ -612,12 +612,11 @@
 
                             <div class="p-4 rounded-2xl bg-white/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 shadow-xs">
                                 <div class="text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold flex items-center gap-1.5 mb-1">
-                                    <i data-lucide="tag" class="w-3.5 h-3.5"></i>
-                                    <span>Investimento Base</span>
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                    <span>Modelo de Contratação</span>
                                 </div>
                                 <div class="font-bold text-sm text-slate-900 dark:text-white">
-                                    <strong class="text-xl text-[#0077c2] dark:text-[#00a3e0]">{{ $service['starting_price'] }}</strong> 
-                                    <span class="text-xs text-slate-500 dark:text-slate-300 font-normal">{{ $service['price_period'] }}</span>
+                                    <strong class="text-lg text-[#0077c2] dark:text-[#00a3e0]">Sob Proposta Personalizada</strong>
                                 </div>
                             </div>
                         </div>
@@ -784,8 +783,8 @@
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 min-h-[34px]">{{ $plan['desc'] }}</p>
 
                             <div class="my-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <div class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">{{ $plan['price'] }}</div>
-                                <div class="text-xs text-slate-400 font-medium mt-0.5">{{ $plan['period'] }}</div>
+                                <div class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Sob Proposta</div>
+                                <div class="text-xs text-slate-400 font-medium mt-0.5">Orçamento ajustado ao seu projecto</div>
                             </div>
 
                             <div class="space-y-2.5 mb-6">
@@ -996,7 +995,7 @@
                         <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-[#00a3e0] transition line-clamp-1">{{ $other['title'] }}</h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ $other['short_desc'] }}</p>
                         <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-900 dark:text-white">{{ $other['starting_price'] }}</span>
+                            <span class="font-bold text-slate-900 dark:text-white">Sob Proposta</span>
                             <span class="text-[#00a3e0] font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                                 Ver &rarr;
                             </span>

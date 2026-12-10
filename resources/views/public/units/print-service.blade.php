@@ -915,7 +915,7 @@
                             <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-400 transition line-clamp-1">{{ $other['title'] }}</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{{ $other['short_desc'] }}</p>
                             <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                                <span class="font-bold text-slate-900 dark:text-white">{{ $other['starting_price'] }}</span>
+                                <span class="font-bold text-slate-900 dark:text-white">Sob Proposta</span>
                                 <span class="text-amber-500 font-semibold flex items-center gap-0.5 group-hover:translate-x-1 transition-transform">
                                     Ver Detalhes &rarr;
                                 </span>

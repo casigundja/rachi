@@ -3747,8 +3747,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                         </div>
                         <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-white/10">
                             <div>
-                                <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">A partir de</div>
-                                <div class="font-black text-base text-slate-900 dark:text-white" style="font-family:Outfit" x-text="Number(item.base_price || 0) > 0 ? ('AOA ' + Number(item.base_price).toLocaleString('pt-AO', { minimumFractionDigits: 2 })) : 'Sob Orçamento'"></div>
+                                <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Orçamento</div>
+                                <div class="font-bold text-xs text-slate-700 dark:text-slate-200" style="font-family:Outfit">Sob Proposta</div>
                             </div>
                             <button type="button" @click="openQuoteModal(item.name, item.short_description || 'RACHI Print', item.slug)"
                                     class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">

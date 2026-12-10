@@ -821,16 +821,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">85.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">/ mês</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#10b981] group-hover:shadow-lg group-hover:shadow-emerald-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
@@ -874,16 +867,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">185.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">taxa única</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-blue-600 group-hover:shadow-lg group-hover:shadow-blue-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
@@ -927,16 +913,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">150.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">projeto base</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-purple-600 group-hover:shadow-lg group-hover:shadow-purple-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
@@ -980,16 +959,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">95.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">/ mês</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-amber-600 group-hover:shadow-lg group-hover:shadow-amber-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
@@ -1033,16 +1005,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">65.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">taxa única</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-sky-600 group-hover:shadow-lg group-hover:shadow-sky-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
@@ -1086,16 +1051,9 @@
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                        <div class="flex items-baseline justify-between mb-3.5">
-                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">A partir de</span>
-                            <div class="text-right">
-                                <span class="text-xl font-black text-slate-900 dark:text-white">120.000 Kz</span>
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">taxa base</span>
-                            </div>
-                        </div>
 
                         <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-teal-600 group-hover:shadow-lg group-hover:shadow-teal-500/25">
-                            <span>Ver Detalhes &amp; Preços</span>
+                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
                         </div>
                     </div>
