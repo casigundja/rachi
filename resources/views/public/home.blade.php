@@ -3938,9 +3938,11 @@
                     }
                     #diferencial .diff-text-col p {
                         color: #475569;
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                        font-weight: 400;
                     }
                     html.dark #diferencial .diff-text-col p {
-                        color: #cbd5e1 !important;
+                        color: #94a3b8 !important;
                     }
                     #diferencial .diff-text-col strong {
                         color: #0f172a;
@@ -4142,7 +4144,7 @@
                         </div>
 
                         <!-- Right: 3 Text Paragraphs with Bold Emphasis -->
-                        <div class="diff-text-col space-y-6 text-base sm:text-lg leading-relaxed">
+                        <div class="diff-text-col space-y-4 text-sm leading-relaxed">
                             <p>
                                 O diferencial da RACHI está na capacidade de <strong class="font-bold">integrar</strong>, num só ecossistema, <strong class="font-bold">soluções essenciais</strong> para a estruturação, modernização e crescimento das empresas.
                             </p>
