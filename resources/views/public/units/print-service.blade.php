@@ -432,6 +432,28 @@
                 requestProduct: function(prodName) {
                     this.openQuoteModal(prodName);
                 },
+                catalogPage: 1,
+                catalogPerPage: 6,
+                catalogTotal: {{ count($service['products'] ?? []) }},
+                get catalogTotalPages() {
+                    return Math.max(1, Math.ceil(this.catalogTotal / this.catalogPerPage));
+                },
+                get catalogPages() {
+                    return Array.from({ length: this.catalogTotalPages }, function(_, i) { return i + 1; });
+                },
+                isCatalogItemVisible: function(idx) {
+                    var start = (this.catalogPage - 1) * this.catalogPerPage;
+                    return idx >= start && idx < start + this.catalogPerPage;
+                },
+                goToCatalogPage: function(page) {
+                    if (page < 1 || page > this.catalogTotalPages) return;
+                    this.catalogPage = page;
+                    this.$nextTick(function() {
+                        if (window.lucide) window.lucide.createIcons();
+                        var el = document.getElementById('catalogo-produtos');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                },
                 init: function() {
                     window.rachiPrintServiceInstance = this;
                     var self = this;
@@ -809,8 +831,8 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                @foreach($service['products'] as $prod)
-                    <div id="produto-{{ \Illuminate\Support\Str::slug($prod['name']) }}" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                @foreach($service['products'] as $idx => $prod)
+                    <div x-show="isCatalogItemVisible({{ $idx }})" id="produto-{{ \Illuminate\Support\Str::slug($prod['name']) }}" class="scroll-mt-28 group bg-white dark:bg-[#0c1322] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                         <div>
                             <!-- Imagem do Produto com Botão de Zoom -->
                             <div class="relative h-56 sm:h-60 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-slate-900/60 dark:to-slate-950/80 p-5 flex items-center justify-center overflow-hidden cursor-pointer border-b border-slate-100 dark:border-slate-800"
@@ -870,6 +892,47 @@
                     </div>
                 @endforeach
             </div>
+
+            <!-- Paginação do Catálogo da Linha -->
+            <div x-show="catalogTotalPages > 1" x-cloak
+                 class="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    A mostrar
+                    <strong class="text-slate-900 dark:text-white" x-text="((catalogPage - 1) * catalogPerPage) + 1"></strong>–<strong class="text-slate-900 dark:text-white" x-text="Math.min(catalogPage * catalogPerPage, catalogTotal)"></strong>
+                    de <strong class="text-slate-900 dark:text-white" x-text="catalogTotal"></strong> produtos
+                </p>
+
+                <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginação de produtos">
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage - 1)"
+                            :disabled="catalogPage <= 1"
+                            :class="catalogPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Anterior</span>
+                    </button>
+
+                    <template x-for="pg in catalogPages" :key="'print-pg-' + pg">
+                        <button type="button"
+                                @click="goToCatalogPage(pg)"
+                                :class="pg === catalogPage
+                                    ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                    : 'bg-white dark:bg-[#0c1527] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                                class="min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center"
+                                x-text="pg">
+                        </button>
+                    </template>
+
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage + 1)"
+                            :disabled="catalogPage >= catalogTotalPages"
+                            :class="catalogPage >= catalogTotalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <span>Próximo</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </nav>
+            </div>
         </section>
         @endif
 
@@ -918,6 +981,47 @@
                         </div>
                     </a>
                 @endforeach
+            </div>
+
+            <!-- Paginação do Catálogo da Linha -->
+            <div x-show="catalogTotalPages > 1" x-cloak
+                 class="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    A mostrar
+                    <strong class="text-slate-900 dark:text-white" x-text="((catalogPage - 1) * catalogPerPage) + 1"></strong>–<strong class="text-slate-900 dark:text-white" x-text="Math.min(catalogPage * catalogPerPage, catalogTotal)"></strong>
+                    de <strong class="text-slate-900 dark:text-white" x-text="catalogTotal"></strong> produtos
+                </p>
+
+                <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginação de produtos">
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage - 1)"
+                            :disabled="catalogPage <= 1"
+                            :class="catalogPage <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Anterior</span>
+                    </button>
+
+                    <template x-for="pg in catalogPages" :key="'print-pg-' + pg">
+                        <button type="button"
+                                @click="goToCatalogPage(pg)"
+                                :class="pg === catalogPage
+                                    ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                    : 'bg-white dark:bg-[#0c1527] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                                class="min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-bold border transition flex items-center justify-center"
+                                x-text="pg">
+                        </button>
+                    </template>
+
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage + 1)"
+                            :disabled="catalogPage >= catalogTotalPages"
+                            :class="catalogPage >= catalogTotalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer'"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition flex items-center gap-1">
+                        <span>Próximo</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </nav>
             </div>
         </section>
 
