@@ -514,10 +514,10 @@
             <div class="flex items-center gap-2.5 sm:gap-3">
                 @include('components.header-preferences')
 
-                <a href="#solicitar" class="btn-cta-blue group hidden sm:inline-flex">
+                <button type="button" @click="openProposalModal()" class="btn-cta-blue group hidden sm:inline-flex cursor-pointer">
                     <i data-lucide="cpu" class="w-4 h-4"></i>
                     <span>Aderir Agora</span>
-                </a>
+                </button>
 
                 <!-- Mobile Menu Button -->
                 <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#00a3e0] focus:outline-none" aria-label="Menu Principal">
@@ -623,10 +623,10 @@
 
                         <!-- Botões de Ação Imediata -->
                         <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
-                            <a href="#solicitar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#00a3e0] to-[#0284c7] hover:from-[#0284c7] hover:to-[#0369a1] text-white font-bold text-sm transition shadow-lg shadow-sky-500/25">
+                            <button type="button" @click="openProposalModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-[#00a3e0] to-[#0284c7] hover:from-[#0284c7] hover:to-[#0369a1] text-white font-bold text-sm transition shadow-lg shadow-sky-500/25 cursor-pointer">
                                 <i data-lucide="send" class="w-4 h-4"></i>
                                 <span>Aderir / Solicitar Proposta</span>
-                            </a>
+                            </button>
                             <a href="https://wa.me/244972888585?text={{ urlencode($service['whatsapp_msg']) }}" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm transition shadow-lg shadow-green-500/20">
                                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                                 <span>Falar no WhatsApp Directo</span>
@@ -1074,6 +1074,68 @@
             return {
                 mobileMenuOpen: false,
                 openSol: false,
+                selectedPlan: @json($service['plans'][1]['name'] ?? ($service['plans'][0]['name'] ?? 'Plano Personalizado')),
+                proposalModalOpen: false,
+                tecSubmitting: false,
+                tecProtocol: '',
+                tecError: '',
+                tecNome: '',
+                tecEmpresa: '',
+                tecTelefone: '',
+                tecEmail: '',
+                tecDetalhes: '',
+                openProposalModal(planName = null) {
+                    if (planName) this.selectedPlan = planName;
+                    this.tecError = '';
+                    this.proposalModalOpen = true;
+                    this.$nextTick(() => {
+                        if (window.lucide) window.lucide.createIcons();
+                    });
+                },
+                selectPlan(planName) {
+                    this.openProposalModal(planName);
+                },
+                closeProposalModal() {
+                    this.proposalModalOpen = false;
+                },
+                submitProposalModal() {
+                    if (this.tecSubmitting) return;
+                    this.tecError = '';
+                    if (!this.tecNome.trim() || !this.tecTelefone.trim()) {
+                        this.tecError = 'Preencha o nome completo e o telefone/WhatsApp.';
+                        return;
+                    }
+                    this.tecSubmitting = true;
+                    fetch('/api/tec/solicitar-proposta', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            nome: this.tecNome,
+                            telefone: this.tecTelefone,
+                            email: this.tecEmail,
+                            empresa: this.tecEmpresa,
+                            servico: @json($service['title'] ?? 'Serviço RACHI Tec'),
+                            service_slug: @json($service['slug'] ?? ''),
+                            plano: this.selectedPlan,
+                            detalhes: this.tecDetalhes
+                        })
+                    })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success && data.protocol) {
+                            this.tecProtocol = data.protocol;
+                            this.$nextTick(() => { if (window.lucide) window.lucide.createIcons(); });
+                        } else {
+                            this.tecError = data.message || 'Erro ao submeter solicitação.';
+                        }
+                    })
+                    .catch(() => {
+                        this.tecError = 'Erro na comunicação com o servidor.';
+                    })
+                    .finally(() => {
+                        this.tecSubmitting = false;
+                    });
+                },
                 init() {
                     const handleScroll = () => {
                         const nav = document.getElementById('navbar');
@@ -1097,6 +1159,112 @@
             }
         });
     </script>
+
+    <!-- MODAL DE SOLICITAÇÃO DE PROPOSTA RACHI TEC -->
+    <div x-show="proposalModalOpen" x-cloak
+         class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0">
+
+        <div @click.away="closeProposalModal()"
+             class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative text-left"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 scale-95"
+             x-transition:enter-end="opacity-100 scale-100">
+
+            <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                        <span>RACHI Tec</span>
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
+                        Aderir — {{ $service['title'] }}
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        Preencha os seus dados para receber uma proposta oficial em menos de 2 horas úteis.
+                    </p>
+                </div>
+                <button type="button" @click="closeProposalModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div x-show="tecProtocol" x-cloak class="p-6 text-center space-y-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/50 rounded-2xl">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white">Solicitação Registada com Sucesso!</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">O seu número de protocolo oficial:</p>
+                <div class="py-2 px-4 rounded-xl bg-white dark:bg-[#071326] border border-emerald-400 font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 select-all" x-text="tecProtocol"></div>
+                <button type="button" @click="closeProposalModal(); tecProtocol = ''" class="px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer">Concluir</button>
+            </div>
+
+            <form x-show="!tecProtocol" @submit.prevent="submitProposalModal()" class="space-y-4">
+                <p x-show="tecError" x-text="tecError" class="text-xs text-rose-500 font-semibold"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome Completo *</label>
+                        <input type="text" x-model="tecNome" required placeholder="Ex: António Silva"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Empresa / Organização</label>
+                        <input type="text" x-model="tecEmpresa" placeholder="Ex: Empresa Lda"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefone / WhatsApp *</label>
+                        <input type="tel" x-model="tecTelefone" required placeholder="Ex: +244 972 888 585"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail Corporativo</label>
+                        <input type="email" x-model="tecEmail" placeholder="Ex: ti@empresa.ao"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Plano Pretendido</label>
+                    <select x-model="selectedPlan"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none">
+                        @foreach($service['plans'] as $plan)
+                            <option value="{{ $plan['name'] }}">{{ $plan['name'] }}</option>
+                        @endforeach
+                        <option value="Plano Sob Medida">Plano Sob Medida / Outro</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Detalhes da Demanda</label>
+                    <textarea x-model="tecDetalhes" rows="3" placeholder="Descreva brevemente a sua necessidade..."
+                              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#071326] text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" @click="closeProposalModal()"
+                            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold transition cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" :disabled="tecSubmitting"
+                            class="px-6 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition inline-flex items-center gap-2 cursor-pointer disabled:opacity-50">
+                        <span x-text="tecSubmitting ? 'A Enviar...' : 'Solicitar Proposta'">Solicitar Proposta</span>
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     @include('components.theme-toggle-fab')
 </body>
 </html>
