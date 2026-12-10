@@ -4287,7 +4287,7 @@
                                         <div class="text-[11px] text-slate-500 font-medium">Alianças de alto valor corporativo</div>
                                     </div>
                                 </div>
-                                <span class="hidden sm:inline-flex items-center text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                                <span class="hidden sm:inline-flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                                     Ativos
                                 </span>
                             </div>
