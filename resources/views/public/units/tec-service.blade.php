@@ -862,9 +862,15 @@
                             <input type="hidden" name="servico" value="{{ $service['title'] }}">
                             <input type="hidden" name="service_slug" value="{{ $service['slug'] ?? '' }}">
                             
-                            <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-900 dark:text-sky-300 flex items-center justify-between">
-                                <span><strong>Plano Selecionado:</strong> <span x-text="selectedPlan" class="font-bold text-[#00a3e0]"></span></span>
-                                <input type="hidden" name="plano_selecionado" :value="selectedPlan">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">Plano Pretendido</label>
+                                <select name="plano_selecionado" x-model="selectedPlan"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0a1a33] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00a3e0]">
+                                    @foreach($service['plans'] as $plan)
+                                        <option value="{{ $plan['name'] }}">{{ $plan['name'] }}</option>
+                                    @endforeach
+                                    <option value="Plano Sob Medida / Outro">Plano Sob Medida / Outro</option>
+                                </select>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1084,6 +1090,7 @@
                 tecTelefone: '',
                 tecEmail: '',
                 tecDetalhes: '',
+                extraPlans: [],
                 openProposalModal(planName = null) {
                     if (planName) this.selectedPlan = planName;
                     this.tecError = '';
@@ -1106,6 +1113,10 @@
                         return;
                     }
                     this.tecSubmitting = true;
+                    const extrasText = (this.extraPlans && this.extraPlans.length > 0)
+                        ? ('Outros planos selecionados: ' + this.extraPlans.join(', ') + '\n')
+                        : '';
+                    const fullDetails = (extrasText + (this.tecDetalhes || '')).trim();
                     fetch('/api/tec/solicitar-proposta', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1117,7 +1128,7 @@
                             servico: @json($service['title'] ?? 'Serviço RACHI Tec'),
                             service_slug: @json($service['slug'] ?? ''),
                             plano: this.selectedPlan,
-                            detalhes: this.tecDetalhes
+                            detalhes: fullDetails
                         })
                     })
                     .then(r => r.json())
@@ -1242,6 +1253,24 @@
                         @endforeach
                         <option value="Plano Sob Medida">Plano Sob Medida / Outro</option>
                     </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Selecionar outros planos / serviços (opcional)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-28 overflow-y-auto pr-1">
+                        @foreach($service['plans'] as $plan)
+                            <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="{{ $plan['name'] }}" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">{{ $plan['name'] }}</span>
+                            </label>
+                        @endforeach
+                        @foreach($otherServices as $other)
+                            <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="{{ $other['title'] }}" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">{{ $other['title'] }}</span>
+                            </label>
+                        @endforeach
+                    </div>
                 </div>
 
                 <div>

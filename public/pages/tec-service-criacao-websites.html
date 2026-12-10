@@ -1405,9 +1405,15 @@ html:not(.dark) .btn-entrar-nav:hover {
                             <input type="hidden" name="servico" value="Criação de websites">
                             <input type="hidden" name="service_slug" value="criacao-websites">
                             
-                            <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-900 dark:text-sky-300 flex items-center justify-between">
-                                <span><strong>Plano Selecionado:</strong> <span x-text="selectedPlan" class="font-bold text-[#00a3e0]"></span></span>
-                                <input type="hidden" name="plano_selecionado" :value="selectedPlan">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wider">Plano Pretendido</label>
+                                <select name="plano_selecionado" x-model="selectedPlan"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0a1a33] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#00a3e0]">
+                                                                            <option value="Landing Page Comercial">Landing Page Comercial</option>
+                                                                            <option value="Website Institucional Pro">Website Institucional Pro</option>
+                                                                            <option value="Portal Corporativo / E-commerce">Portal Corporativo / E-commerce</option>
+                                                                        <option value="Plano Sob Medida / Outro">Plano Sob Medida / Outro</option>
+                                </select>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1667,6 +1673,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                 tecTelefone: '',
                 tecEmail: '',
                 tecDetalhes: '',
+                extraPlans: [],
                 openProposalModal(planName = null) {
                     if (planName) this.selectedPlan = planName;
                     this.tecError = '';
@@ -1689,6 +1696,10 @@ html:not(.dark) .btn-entrar-nav:hover {
                         return;
                     }
                     this.tecSubmitting = true;
+                    const extrasText = (this.extraPlans && this.extraPlans.length > 0)
+                        ? ('Outros planos selecionados: ' + this.extraPlans.join(', ') + '\n')
+                        : '';
+                    const fullDetails = (extrasText + (this.tecDetalhes || '')).trim();
                     fetch('/api/tec/solicitar-proposta', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -1700,7 +1711,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                             servico: "Cria\u00e7\u00e3o de websites",
                             service_slug: "criacao-websites",
                             plano: this.selectedPlan,
-                            detalhes: this.tecDetalhes
+                            detalhes: fullDetails
                         })
                     })
                     .then(r => r.json())
@@ -1825,6 +1836,40 @@ html:not(.dark) .btn-entrar-nav:hover {
                                                     <option value="Portal Corporativo / E-commerce">Portal Corporativo / E-commerce</option>
                                                 <option value="Plano Sob Medida">Plano Sob Medida / Outro</option>
                     </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Selecionar outros planos / serviços (opcional)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-28 overflow-y-auto pr-1">
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Landing Page Comercial" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Landing Page Comercial</span>
+                            </label>
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Website Institucional Pro" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Website Institucional Pro</span>
+                            </label>
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Portal Corporativo / E-commerce" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Portal Corporativo / E-commerce</span>
+                            </label>
+                                                                            <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Consultoria em transformação digital" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Consultoria em transformação digital</span>
+                            </label>
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Digitalização de processos empresariais" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Digitalização de processos empresariais</span>
+                            </label>
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Implementação de sistemas de gestão" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Implementação de sistemas de gestão</span>
+                            </label>
+                                                    <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer py-1">
+                                <input type="checkbox" value="Suporte técnico especializado" x-model="extraPlans" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+                                <span class="truncate">Suporte técnico especializado</span>
+                            </label>
+                                            </div>
                 </div>
 
                 <div>
