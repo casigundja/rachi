@@ -585,24 +585,26 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
                 <!-- O Que Inclui (7 cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
-                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Escopo Detalhado</span>
-                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">O que está incluído no serviço</h2>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3.5 pt-2">
-                        @foreach($service['includes'] as $inc)
-                            <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0a1a33]/60 border border-slate-100 dark:border-slate-800/80">
-                                <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-xs shrink-0 font-bold mt-0.5">✓</span>
-                                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">{{ $inc }}</span>
+                <div class="lg:col-span-7 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-5">
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                             </div>
-                        @endforeach
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Escopo Detalhado</span>
+                                <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">O que está incluído no serviço</h2>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            @foreach($service['includes'] as $inc)
+                                <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-[#0a1a33]/60 border border-slate-100 dark:border-slate-800/80">
+                                    <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-xs shrink-0 font-bold mt-0.5">✓</span>
+                                    <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">{{ $inc }}</span>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5">
@@ -614,7 +616,7 @@
                 </div>
 
                 <!-- Como Funciona - Processo em 4 Etapas (5 cols) -->
-                <div class="lg:col-span-5 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="lg:col-span-5 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-6">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400 flex items-center justify-center border border-blue-200 dark:border-blue-800">
                             <i data-lucide="layers" class="w-5 h-5"></i>
@@ -625,7 +627,7 @@
                         </div>
                     </div>
 
-                    <div class="space-y-4 pt-2 relative">
+                    <div class="flex-1 flex flex-col justify-between gap-5 py-1 relative">
                         @foreach($service['steps'] as $st)
                             <div class="flex items-start gap-3.5">
                                 <div class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-emerald-500/15 text-[#10b981] font-black text-xs flex items-center justify-center shrink-0 border border-emerald-500/25">
@@ -640,7 +642,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="button" @click="openProposalModal()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-[#10b981] text-white font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                        <button type="button" @click="openProposalModal()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-[#10b981] text-white font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                             <span>Iniciar Solicitação</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
