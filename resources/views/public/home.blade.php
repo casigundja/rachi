@@ -4144,7 +4144,7 @@
                         </div>
 
                         <!-- Right: 3 Text Paragraphs with Bold Emphasis -->
-                        <div class="diff-text-col space-y-4 text-sm leading-relaxed">
+                        <div class="diff-text-col space-y-4 text-base leading-relaxed">
                             <p>
                                 O diferencial da RACHI está na capacidade de <strong class="font-bold">integrar</strong>, num só ecossistema, <strong class="font-bold">soluções essenciais</strong> para a estruturação, modernização e crescimento das empresas.
                             </p>
