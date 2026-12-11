@@ -954,6 +954,21 @@ class CloudApiController extends Controller
         return response()->json(['success' => true]);
     }
 
+    public function adminTecProducts()
+    {
+        $this->admin();
+        $products = Product::with(['category', 'primaryImage'])
+            ->latest('id')
+            ->get()
+            ->map(function ($p) {
+                $arr = $p->toArray();
+                $arr['category_name'] = $p->category?->name;
+                $arr['image'] = $p->primaryImage?->path;
+                return $arr;
+            });
+        return response()->json(['success' => true, 'products' => $products]);
+    }
+
     public function updateTecProduct(Request $request, $id)
     {
         $this->admin();

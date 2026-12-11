@@ -3518,24 +3518,14 @@ html.dark .panze-hdr-pill {
                   class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
             Todos (<span x-text="sProducts.length"></span>)
           </button>
-          <button @click="productCategoryTab = 'Consumíveis & Escritório'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
-                  type="button"
-                  :class="productCategoryTab === 'Consumíveis & Escritório' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            Consumíveis &amp; Escritório
-          </button>
-          <button @click="productCategoryTab = 'Material Promocional'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
-                  type="button"
-                  :class="productCategoryTab === 'Material Promocional' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            Material Promocional
-          </button>
-          <button @click="productCategoryTab = 'Universo Otaku & Geek'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
-                  type="button"
-                  :class="productCategoryTab === 'Universo Otaku & Geek' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-                  class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            Universo Otaku &amp; Geek
-          </button>
+          <template x-for="catName in productCategoryTabs" :key="catName">
+            <button @click="productCategoryTab = catName; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
+                    type="button"
+                    :class="productCategoryTab === catName ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0"
+                    x-text="catName">
+            </button>
+          </template>
         </div>
 
         
@@ -10802,9 +10792,11 @@ function adminApp() {
             this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar o produto (HTTP ' + res.status + ').');
             return;
           }
-          this.sProducts = (this.sProducts || []).filter(p => p.id !== item.id);
+          this.sProducts = (this.sProducts || []).filter(p => Number(p.id) !== Number(item.id));
+          if (this.productPage > this.totalProductPages) this.productPage = this.totalProductPages;
           this.deleteConfirm.open = false;
           this.showAlert('success', 'Produto Eliminado', data.message || `Produto '${item.nome}' eliminado com sucesso.`);
+          await this.refreshAdminProducts();
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
           this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar o produto.');
@@ -10911,15 +10903,22 @@ function adminApp() {
 
     async refreshAdminProducts() {
       try {
-        const res = await fetch('/api/catalog', {
+        let res = await fetch('/admin/tec/products', {
           headers: { 'Accept': 'application/json' },
           cache: 'no-store',
           credentials: 'same-origin'
         });
+        if (!res.ok) {
+          res = await fetch('/api/catalog', {
+            headers: { 'Accept': 'application/json' },
+            cache: 'no-store',
+            credentials: 'same-origin'
+          });
+        }
         if (!res.ok) return;
         const data = await res.json();
-        const dbProds = Array.isArray(data.products) ? data.products : [];
-        if (dbProds.length === 0) return;
+        if (!Array.isArray(data.products)) return;
+        const dbProds = data.products;
 
         const mapped = dbProds.map(p => {
           let parsedSpecs = [];
@@ -10954,13 +10953,10 @@ function adminApp() {
           };
         });
 
-        const merged = [...mapped];
-        for (const existing of (this.sProducts || [])) {
-          if (!merged.some(m => m.id === existing.id || (m.sku && existing.sku && m.sku === existing.sku))) {
-            merged.push(existing);
-          }
-        }
-        this.sProducts = merged;
+        this.sProducts = mapped;
+        if (this.productPage > this.totalProductPages) this.productPage = this.totalProductPages;
+        if (this.stockPage > this.totalStockPages) this.stockPage = this.totalStockPages;
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (e) {}
     },
 
@@ -10969,10 +10965,12 @@ function adminApp() {
         this.showAlert('warning', 'Atenção', 'O nome do produto é obrigatório.');
         return;
       }
-      if (!this.newProduct.preco || Number(this.newProduct.preco) <= 0) {
+      const parsedPrice = Number(String(this.newProduct.preco ?? '').replace(/\s+/g, '').replace(',', '.'));
+      if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
         this.showAlert('warning', 'Atenção', 'Informe um preço válido para o produto.');
         return;
       }
+      const parsedOldPrice = this.newProduct.oldPrice ? Number(String(this.newProduct.oldPrice).replace(/\s+/g, '').replace(',', '.')) : null;
       this.newProduct.isSubmitting = true;
 
       const specsList = (this.newProduct.specsText || '')
@@ -10981,8 +10979,8 @@ function adminApp() {
         .filter(Boolean);
 
       let discount = this.newProduct.discountPercent;
-      if (!discount && this.newProduct.oldPrice && Number(this.newProduct.oldPrice) > Number(this.newProduct.preco)) {
-        const pct = Math.round((1 - (Number(this.newProduct.preco) / Number(this.newProduct.oldPrice))) * 100);
+      if (!discount && parsedOldPrice && parsedOldPrice > parsedPrice) {
+        const pct = Math.round((1 - (parsedPrice / parsedOldPrice)) * 100);
         discount = '-' + pct + '% OFF';
       }
 
@@ -10992,8 +10990,8 @@ function adminApp() {
         marca: this.newProduct.marca || 'RACHI Tec',
         sku: this.newProduct.sku.trim() || ('TEC-' + Math.random().toString(36).substring(2, 8).toUpperCase()),
         cat: resolvedCat,
-        preco: Number(this.newProduct.preco),
-        oldPrice: this.newProduct.oldPrice ? Number(this.newProduct.oldPrice) : null,
+        preco: parsedPrice,
+        oldPrice: (parsedOldPrice && Number.isFinite(parsedOldPrice) && parsedOldPrice > 0) ? parsedOldPrice : null,
         discountPercent: discount || '',
         badge: this.newProduct.badge || 'Novo',
         est: Number(this.newProduct.est) || 10,
@@ -11030,7 +11028,7 @@ function adminApp() {
 
         const product = data.product;
         if (isEditing) {
-          const idx = (this.sProducts || []).findIndex(p => p.id === product.id);
+          const idx = (this.sProducts || []).findIndex(p => Number(p.id) === Number(product.id));
           if (idx !== -1) {
             this.sProducts[idx] = Object.assign({}, this.sProducts[idx], product);
           } else {
@@ -11040,10 +11038,14 @@ function adminApp() {
           this.showCreateProductModal = false;
           this.showAlert('success', 'Produto Atualizado', data.message || 'Produto atualizado com sucesso!');
         } else {
-          this.sProducts = [product, ...(this.sProducts || []).filter(p => p.id !== product.id && p.sku !== product.sku)];
+          this.productCategoryTab = 'all';
+          this.productSearch = '';
+          this.productPage = 1;
+          this.sProducts = [product, ...(this.sProducts || []).filter(p => Number(p.id) !== Number(product.id) && p.sku !== product.sku)];
           this.showCreateProductModal = false;
           this.showAlert('success', 'Produto Adicionado', data.message || 'Produto adicionado com sucesso ao catálogo da RACHI Tec!');
         }
+        await this.refreshAdminProducts();
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (err) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para guardar o produto.');
@@ -11329,7 +11331,19 @@ function adminApp() {
     },
 
     aCourses: [{"id":15,"titulo":"Curso Especializado: Engenharia Social Institucional","slug":"engenharia-social-institucional","cat":"Tecnologia da Informa\u00e7\u00e3o","preco":"AOA 60.000,00","dur":"16h","nivel":"Interm\u00e9dio","status":"Ativo","alunos":18,"taxa":92,"modulos":5,"prof":"Corpo Docente RACHI"}],
-    sProducts: [{"id":7,"nome":"Auriculares sem Fio Bluetooth TWS","marca":"RACHI Tec","sku":"TEC-FONE-TWS","cat":"Consum\u00edveis \u0026 Escrit\u00f3rio","preco":"AOA 15.000,00","preco_raw":15000,"est":25,"min_est":4,"vendas":0,"status":"Ativo"},{"id":8,"nome":"Capa Tem\u00e1tica Naruto para iPhone","marca":"RACHI Tec","sku":"TEC-ACC-NARUTO","cat":"Material Promocional","preco":"AOA 7.000,00","preco_raw":7000,"est":25,"min_est":5,"vendas":0,"status":"Ativo"},{"id":9,"nome":"T-Shirt Naruto Shippuden Modo S\u00e1bio \u0026 Gamakichi","marca":"RACHI Tec","sku":"TEC-OTK-TSH01","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":18,"min_est":4,"vendas":0,"status":"Ativo"},{"id":10,"nome":"T-Shirt Akatsuki Cl\u00e1ssica Nuvens Vermelhas","marca":"RACHI Tec","sku":"TEC-OTK-TSH02","cat":"Universo Otaku \u0026 Geek","preco":"AOA 8.500,00","preco_raw":8500,"est":22,"min_est":5,"vendas":0,"status":"Ativo"},{"id":11,"nome":"T-Shirt Saitama Serious Punch \u2014 One Punch Man","marca":"RACHI Tec","sku":"TEC-OTK-TSH03","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.000,00","preco_raw":9000,"est":15,"min_est":3,"vendas":0,"status":"Ativo"},{"id":12,"nome":"T-Shirt Naruto Shippuden Modo Chakra da Kurama","marca":"RACHI Tec","sku":"TEC-OTK-TSH04","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":16,"min_est":4,"vendas":0,"status":"Ativo"},{"id":13,"nome":"T-Shirt Madara Uchiha \u2014 O Fantasma dos Uchiha","marca":"RACHI Tec","sku":"TEC-OTK-TSH05","cat":"Universo Otaku \u0026 Geek","preco":"AOA 10.000,00","preco_raw":10000,"est":14,"min_est":3,"vendas":0,"status":"Ativo"},{"id":14,"nome":"T-Shirt Minato Namikaze \u0026 Kushina Uzumaki \u2014 Fam\u00edlia","marca":"RACHI Tec","sku":"TEC-OTK-TSH06","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":15,"min_est":4,"vendas":0,"status":"Ativo"},{"id":15,"nome":"T-Shirt Nanadaime Hokage \u2014 Do Balan\u00e7o ao Topo","marca":"RACHI Tec","sku":"TEC-OTK-TSH07","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":17,"min_est":4,"vendas":0,"status":"Ativo"},{"id":16,"nome":"T-Shirt Gaara do Deserto \u2014 Kazekage de Suna","marca":"RACHI Tec","sku":"TEC-OTK-TSH08","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.000,00","preco_raw":9000,"est":12,"min_est":3,"vendas":0,"status":"Ativo"},{"id":17,"nome":"T-Shirt Sukuna \u0026 Kurama \u2014 Lua de Sangue Carmesim","marca":"RACHI Tec","sku":"TEC-OTK-TSH09","cat":"Universo Otaku \u0026 Geek","preco":"AOA 10.000,00","preco_raw":10000,"est":15,"min_est":3,"vendas":0,"status":"Ativo"},{"id":18,"nome":"T-Shirt Monkey D. Luffy \u2014 One Piece Gear","marca":"RACHI Tec","sku":"TEC-OTK-TSH10","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.000,00","preco_raw":9000,"est":19,"min_est":4,"vendas":0,"status":"Ativo"},{"id":19,"nome":"T-Shirt Super Saiyan Goku Neon Splash \u2014 Dragon Ball Z","marca":"RACHI Tec","sku":"TEC-OTK-TSH11","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":20,"min_est":5,"vendas":0,"status":"Ativo"},{"id":20,"nome":"T-Shirt Kid Goku na Nuvem Voadora Kintoun Cl\u00e1ssico","marca":"RACHI Tec","sku":"TEC-OTK-TSH12","cat":"Universo Otaku \u0026 Geek","preco":"AOA 8.500,00","preco_raw":8500,"est":14,"min_est":3,"vendas":0,"status":"Ativo"},{"id":22,"nome":"T-Shirt Naruto Tra\u00e7o Manga Sketch Minimalista","marca":"RACHI Tec","sku":"TEC-OTK-TSH13","cat":"Universo Otaku \u0026 Geek","preco":"AOA 8.500,00","preco_raw":8500,"est":16,"min_est":3,"vendas":0,"status":"Ativo"},{"id":23,"nome":"T-Shirt Itachi Uchiha Chibi \u0026 Akatsuki Back","marca":"RACHI Tec","sku":"TEC-OTK-TSH14","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.000,00","preco_raw":9000,"est":18,"min_est":4,"vendas":0,"status":"Ativo"},{"id":24,"nome":"T-Shirt Naruto na Floresta Verde Oliva \u2014 Vila da Folha","marca":"RACHI Tec","sku":"TEC-OTK-TSH15","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":15,"min_est":3,"vendas":0,"status":"Ativo"},{"id":25,"nome":"T-Shirt Naruto Painel Mang\u00e1 Multi-Cenas Quadros","marca":"RACHI Tec","sku":"TEC-OTK-TSH16","cat":"Universo Otaku \u0026 Geek","preco":"AOA 9.500,00","preco_raw":9500,"est":17,"min_est":4,"vendas":0,"status":"Ativo"},{"id":1,"nome":"HP Elitebook x360 1040 G8 (2-in-1)","marca":"RACHI Tec","sku":"TEC-NB-HP1040","cat":"Inform\u00e1tica e Tecnologia","preco":"AOA 1.489.000,29","preco_raw":1489000.29,"est":7,"min_est":2,"vendas":4,"status":"Ativo"},{"id":2,"nome":"Smartwatch Lige Executivo Pro","marca":"RACHI Tec","sku":"TEC-SW-LIGE01","cat":"Inform\u00e1tica e Tecnologia","preco":"AOA 10.000,00","preco_raw":10000,"est":25,"min_est":5,"vendas":0,"status":"Ativo"},{"id":3,"nome":"TV Box Android MXQ Pro 4K Ultra HD","marca":"RACHI Tec","sku":"TEC-TV-MXQPRO","cat":"Inform\u00e1tica e Tecnologia","preco":"AOA 18.000,00","preco_raw":18000,"est":15,"min_est":3,"vendas":0,"status":"Ativo"},{"id":4,"nome":"Cabo Console RS232\/DB9 para RJ45 1.5M","marca":"RACHI Tec","sku":"TEC-CAB-RS232","cat":"Inform\u00e1tica e Tecnologia","preco":"AOA 16.989,89","preco_raw":16989.89,"est":30,"min_est":5,"vendas":0,"status":"Ativo"},{"id":5,"nome":"Auricular com Fio 3.5mm Alta Fidelidade","marca":"RACHI Tec","sku":"TEC-FONE-FIO","cat":"Consum\u00edveis \u0026 Escrit\u00f3rio","preco":"AOA 3.000,00","preco_raw":3000,"est":50,"min_est":10,"vendas":0,"status":"Ativo"}],
+    sProducts: [],
+    get productCategoryTabs() {
+      const seen = new Set();
+      const out = [];
+      for (const p of (this.sProducts || [])) {
+        const c = (p.cat || '').trim();
+        if (c && !seen.has(c)) {
+          seen.add(c);
+          out.push(c);
+        }
+      }
+      return out;
+    },
     tecOrders: [{"id":3,"numero":"PED-00003","cliente":"gundja","total":"AOA 1.489.000,29","status":"Pending","data":"12\/10\/2026 03:28"},{"id":1,"numero":"PED-00001","cliente":"Empresa Teste Luanda Lda","total":"AOA 2.978.000,58","status":"Pending","data":"12\/10\/2026 03:24"},{"id":2,"numero":"PED-00002","cliente":"Super Administrador RACHI","total":"AOA 1.489.000,29","status":"Pending","data":"12\/10\/2026 03:24"}],
     tecRequests: [{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-indigo-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-indigo-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-rose-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-rose-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]}],
     tecTab: 'pedidos',

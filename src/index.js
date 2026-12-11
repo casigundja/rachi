@@ -10819,6 +10819,17 @@ management.get("/api/stock", async (c) => {
   user(c, "staff");
   return c.json({ products: await c.get("db").query("SELECT id, name, sku, stock_quantity, minimum_stock FROM products WHERE deleted_at IS NULL ORDER BY name") });
 });
+management.get("/admin/tec/products", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.brand,p.badge,p.discount_percent,p.specs,p.rating,p.reviews_count,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
+    c2.name category_name,
+    (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image
+    FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id
+    WHERE p.deleted_at IS NULL
+    ORDER BY p.id DESC`);
+  return c.json({ success: true, products });
+});
 management.post("/admin/tec/products/create", async (c) => {
   const currentUser = user(c, "admin");
   const d = await body(c, 2 * 1024 * 1024), db = c.get("db");

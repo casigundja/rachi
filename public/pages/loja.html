@@ -4969,6 +4969,13 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     disc = '-' + Math.round((1 - (priceNum / oldNum)) * 100) + '% OFF';
                                 }
 
+                                let parsedSpecs = [];
+                                if (Array.isArray(lp.specs)) parsedSpecs = lp.specs;
+                                else if (typeof lp.specs === 'string' && lp.specs.trim()) {
+                                    try { parsedSpecs = JSON.parse(lp.specs); } catch (e) { parsedSpecs = []; }
+                                }
+                                if (!parsedSpecs.length && Array.isArray(found?.specs)) parsedSpecs = found.specs;
+
                                 syncedProducts.push({
                                     id: lp.id,
                                     sku: lp.sku || found?.sku || ('TEC-' + lp.id),
@@ -4979,19 +4986,19 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     price: priceNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA',
                                     priceNum: priceNum,
                                     oldPrice: oldNum ? (oldNum.toLocaleString('pt-AO', { minimumFractionDigits: 2 }) + ' AOA') : null,
-                                    discountPercent: disc,
-                                    badge: lp.featured ? 'Destaque' : (found?.badge && found.badge !== 'Destaque' ? found.badge : 'Novo'),
+                                    discountPercent: lp.discount_percent || disc,
+                                    badge: lp.badge || (lp.featured ? 'Destaque' : (found?.badge && found.badge !== 'Destaque' ? found.badge : 'Novo')),
                                     stock_quantity: stockQty,
                                     status: status,
                                     isUnavailable: status !== 'active' || stockQty <= 0,
                                     stockText: status !== 'active'
                                         ? 'Indisponível'
                                         : (stockQty <= 0 ? 'Esgotado' : `Disponível (${stockQty} unidades)`),
-                                    rating: found?.rating || '5.0',
-                                    reviews: found?.reviews ?? 0,
+                                    rating: lp.rating || found?.rating || '5.0',
+                                    reviews: Number(lp.reviews_count ?? found?.reviews ?? 0),
                                     shortDesc: lp.short_description || lp.description || found?.shortDesc || 'Produto oficial do catálogo RACHI Tec.',
                                     fullDesc: lp.description || lp.short_description || found?.fullDesc || '',
-                                    specs: Array.isArray(found?.specs) ? found.specs : [],
+                                    specs: parsedSpecs,
                                     image: lp.image || found?.image || '/images/hp-elitebook-studio.png',
                                     created_at: lp.created_at || null,
                                     updated_at: lp.updated_at || null
