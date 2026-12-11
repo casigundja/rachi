@@ -7900,6 +7900,396 @@ function adminApp() {
       { id: 1, nome: "Implantação ERP Corporativo", cliente: "Banco de Fomento Angola", responsavel: "Casimiro Gundja", inicio: "01/10/2026", entrega: "15/12/2026", progresso: 75, tarefas: "18/24", status: "Em Andamento" },
       { id: 2, nome: "Portal de Autoatendimento Web", cliente: "Cotech Contabilidade", responsavel: "Equipe Web", inicio: "15/10/2026", entrega: "30/11/2026", progresso: 90, tarefas: "19/21", status: "Em Testes" },
       { id: 3, nome: "Reestruturação de Rede & Servidores", cliente: "Instituto Técnico Saber", responsavel: "Suporte Técnico", inicio: "01/11/2026", entrega: "10/12/2026", progresso: 45, tarefas: "9/20", status: "Em Andamento" },
+      { id: 4, nome: "Campanha Institucional & Catálogo Gráfico", cliente: "Laurinita Distribuidora", responsavel: "Diretoria Criativa", inicio: "20/09/2026", entrega: "15/11/2026", progresso: 100, tarefas: "15/15", status: "Concluído" }
+    ],
+
+    currentPage: 'dashboard',
+        messengerFilter: 'all',
+    messengerChannelFilter: 'all',
+    aiAgent: {
+      globalPilot: true,
+      autoQuote: true,
+      model: 'gemini-2.5-flash',
+      apiKey: '',
+      fallbackEngine: 'Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)',
+      channels: {
+        site: { name: 'Chat do Site - Leads', active: true, desc: 'Captação e qualificação de leads no site' },
+        whatsapp1: { name: 'WhatsApp 1 - Atendimento', active: false, desc: 'Linha comercial principal (+244 923 000 000)' },
+        whatsapp2: { name: 'WhatsApp 2 - Diretor', active: false, desc: 'Linha executiva da diretoria (+244 923 888 777)' }
+      },
+      stats: {
+        activePilot: 1,
+        inQualification: 3,
+        autoQuotesGenerated: 8,
+        handedOffToHuman: 5
+      },
+      systemPrompt: `É o Assistente Comercial Sénior da RACHI (empresa de tecnologia e transformação digital em Angola). Converse em português de forma clara, executiva, acolhedora e objetiva (máximo 3 frases por resposta).
+Nossas soluções:
+1. Software & Sistemas sob medida (ERP, CRM, Gestão Escolar e Hospitalar).
+2. Criação de Sites e Lojas Virtuais com Multicaixa Express (a partir de 180.000 Kz).
+3. Gestão de Cibersegurança, Infraestrutura de Redes e Servidores Cloud.
+4. RACHI Academy (Cursos e Formações Tecnológicas).
+5. Serviços Gráficos & Marketing Digital.
+Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o cliente solicitar reunião com a diretoria ou negociação de descontos, acione o transbordo humano imediatamente.`,
+      pipelineLeads: [],
+      showApiKeyInput: false,
+      testPromptModal: false,
+      testQuestion: '',
+      testAnswer: '',
+      testLoading: false,
+      saving: false
+    },
+    messengerSearch: '',
+    activeChatId: null,
+    chatReplyText: '',
+    messengerStats: { today: 0, whatsapp: 0, livechat: 0, portal: 0 },
+    conversations: [],
+    get waitingHumanCount() {
+      return (this.conversations || []).filter(c => c.aiMode === 'waiting_human').length;
+    },
+    playAdminAudioChime(type = 'incoming') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (type === 'incoming') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'alert') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(880, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        }
+      } catch(e) {}
+    },
+    initLiveChatSync() {
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          this.liveChatChannel = new BroadcastChannel('rachi_live_chat_channel');
+          this.liveChatChannel.onmessage = (event) => {
+            this.handleIncomingLiveChat(event.data);
+          };
+        }
+      } catch(e) {}
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'rachi_live_chat_sync' && event.newValue) {
+          try {
+            const data = JSON.parse(event.newValue);
+            if (data) this.handleIncomingLiveChat(data);
+          } catch(err) {}
+        }
+      });
+    },
+    handleIncomingLiveChat(data) {
+      if (!data) return;
+      const now = new Date();
+      const time = data.time || (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
+
+      if (data.type === 'visitor_message') {
+        let conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
+        if (conv) {
+          conv.messages.push({
+            sender: 'customer',
+            text: data.text,
+            time: time
+          });
+          conv.lastTime = time;
+          if (this.activeChatId !== conv.id) {
+            conv.unread = (conv.unread || 0) + 1;
+          }
+        } else {
+          conv = {
+            id: data.sessionId || ('chat_' + Date.now()),
+            sessionId: data.sessionId,
+            name: data.name || (data.channel === 'portal' ? 'Cliente do Portal' : 'Visitante do Site'),
+            company: data.channel === 'portal' ? 'Portal do Cliente' : (data.channel === 'whatsapp' ? 'WhatsApp Lead' : 'Website Oficial RACHI'),
+            channel: data.channel || 'livechat',
+            aiMode: 'ai_handling',
+            handoffReason: null,
+            phone: data.phone || '+244 972 888 585',
+            avatar: (data.name || 'VS').substring(0, 2).toUpperCase(),
+            avatarBg: data.channel === 'portal' ? 'bg-amber-600' : (data.channel === 'whatsapp' ? 'bg-emerald-600' : 'bg-blue-600'),
+            status: 'online',
+            unread: this.activeChatId === data.sessionId ? 0 : 1,
+            lastTime: time,
+            subject: 'Atendimento em Tempo Real',
+            messages: [
+              { sender: 'customer', text: data.text, time: time }
+            ]
+          };
+          this.conversations.unshift(conv);
+          this.messengerStats.today++;
+          if (data.channel && this.messengerStats[data.channel] !== undefined) {
+            this.messengerStats[data.channel]++;
+          }
+        }
+        this.playAdminAudioChime('incoming');
+        this.$nextTick(() => {
+          const chatBox = document.getElementById('chatMessagesScroll');
+          if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+          if (window.lucide) lucide.createIcons();
+        });
+      } else if (data.type === 'bot_message') {
+        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
+        if (conv) {
+          conv.messages.push({
+            sender: 'bot',
+            text: data.replyText,
+            time: time
+          });
+          conv.lastTime = time;
+          this.$nextTick(() => {
+            const chatBox = document.getElementById('chatMessagesScroll');
+            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+            if (window.lucide) lucide.createIcons();
+          });
+        }
+      } else if (data.type === 'bot_transbordo') {
+        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
+        if (conv) {
+          if (data.replyText) {
+            conv.messages.push({
+              sender: 'bot',
+              text: data.replyText,
+              time: time
+            });
+          }
+          conv.messages.push({
+            sender: 'system',
+            text: '🚨 [Sistema]: Transbordo para Humano acionado. O cliente necessita de atendimento especializado.',
+            time: time
+          });
+          conv.aiMode = 'waiting_human';
+          conv.handoffReason = data.reason || 'Visitante solicitou atendimento humano';
+          conv.lastTime = time;
+          this.playAdminAudioChime('alert');
+          this.showAlert('warning', '🚨 Transbordo Humano Acionado', 'A IA direcionou a conversa com ' + conv.name + ' para um atendente humano.');
+          this.$nextTick(() => {
+            const chatBox = document.getElementById('chatMessagesScroll');
+            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+            if (window.lucide) lucide.createIcons();
+          });
+        }
+      }
+    },
+    async toggleChannel(channelKey) {
+      if (this.aiAgent.channels[channelKey]) {
+        this.aiAgent.channels[channelKey].active = !this.aiAgent.channels[channelKey].active;
+        const msg = this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.');
+        this.showAlert('info', 'Canal Atualizado', msg);
+        if (window.RachiToast) window.RachiToast.info(msg);
+        await this.saveAiAgentSettings(true);
+      }
+    },
+    async saveAiAgentSettings(silent = false) {
+      this.aiAgent.saving = true;
+      const payload = {
+        globalPilot: Boolean(this.aiAgent.globalPilot),
+        autoDraft: Boolean(this.aiAgent.autoDraft),
+        model: this.aiAgent.model || 'gemini-2.5-flash',
+        apiKey: this.aiAgent.apiKey || '',
+        systemPrompt: this.aiAgent.systemPrompt || '',
+        channels: this.aiAgent.channels || {}
+      };
+      try {
+        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(payload));
+      } catch(e) {}
+
+      try {
+        const res = await fetch('/admin/ai/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Erro ao guardar diretrizes no servidor.');
+        }
+        if (!silent) {
+          this.showAlert('success', 'Diretrizes Salvas', 'As diretrizes e configurações do Agente IA foram guardadas no banco D1.');
+          if (window.RachiToast) window.RachiToast.success('Diretrizes do Agente IA salvas com sucesso!');
+        }
+      } catch (err) {
+        if (!silent) {
+          this.showAlert('error', 'Erro ao Guardar', err.message || 'Não foi possível guardar no servidor.');
+          if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
+        }
+      } finally {
+        this.aiAgent.saving = false;
+      }
+    },
+    async runAiAgentTest() {
+      if (!this.aiAgent.testQuestion.trim() || this.aiAgent.testLoading) return;
+      this.aiAgent.testLoading = true;
+      this.aiAgent.testAnswer = '';
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            message: this.aiAgent.testQuestion.trim(),
+            testMode: true,
+            model: this.aiAgent.model || 'gemini-2.5-flash',
+            apiKey: this.aiAgent.apiKey || '',
+            systemPrompt: this.aiAgent.systemPrompt || ''
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Falha ao consultar o motor de IA.');
+        }
+        this.aiAgent.testAnswer = data.reply || 'Sem resposta gerada.';
+      } catch (err) {
+        this.aiAgent.testAnswer = 'Erro ao testar IA: ' + (err.message || 'Verifique a ligação com o servidor.');
+      } finally {
+        this.aiAgent.testLoading = false;
+      }
+    },
+    assumeChat(conv) {
+      if (!conv) return;
+      conv.aiMode = 'human_handling';
+      conv.handoffReason = 'Atendimento assumido pelo consultor';
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      conv.messages.push({
+        sender: 'system',
+        text: '👤 [Sistema]: Assumiu este atendimento. A IA foi pausada para esta conversa.',
+        time: time
+      });
+      const payload = {
+        type: 'agent_takeover',
+        sessionId: conv.sessionId || conv.id,
+        agentName: 'Casimiro Gundja'
+      };
+      if (this.liveChatChannel) {
+        this.liveChatChannel.postMessage(payload);
+      }
+      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+      this.showAlert('success', 'Atendimento Assumido', 'Assumiu a conversa com ' + conv.name + '. A IA está pausada.');
+      this.$nextTick(() => {
+        const chatBox = document.getElementById('chatMessagesScroll');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      });
+    },
+    releaseChatToAi(conv) {
+      if (!conv) return;
+      conv.aiMode = 'ai_handling';
+      conv.handoffReason = null;
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      conv.messages.push({
+        sender: 'system',
+        text: '🤖 [Sistema]: Atendimento devolvido ao assistente virtual de IA da RACHI.',
+        time: time
+      });
+      const payload = {
+        type: 'release_to_ai',
+        sessionId: conv.sessionId || conv.id
+      };
+      if (this.liveChatChannel) {
+        this.liveChatChannel.postMessage(payload);
+      }
+      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+      this.showAlert('info', 'IA Reativada', 'O assistente virtual de IA voltou a responder automaticamente para ' + conv.name + '.');
+      this.$nextTick(() => {
+        const chatBox = document.getElementById('chatMessagesScroll');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      });
+    },
+    get activeConversation() {
+      return this.conversations.find(c => c.id === this.activeChatId) || this.conversations[0];
+    },
+    get filteredConversations() {
+      let list = this.conversations || [];
+      // Filtro por estado superior (Print 1: Todas, Abertas, Aguardando Humano, Encerradas)
+      if (this.messengerFilter === 'open') {
+        list = list.filter(c => c.status !== 'closed');
+      } else if (this.messengerFilter === 'waiting_human') {
+        list = list.filter(c => c.aiMode === 'waiting_human');
+      } else if (this.messengerFilter === 'closed') {
+        list = list.filter(c => c.status === 'closed');
+      }
+
+      // Filtro por canal (WhatsApp, Site, Portal)
+      if (this.messengerChannelFilter && this.messengerChannelFilter !== 'all') {
+        list = list.filter(c => c.channel === this.messengerChannelFilter);
+      }
+      if (this.messengerSearch) {
+        const q = this.messengerSearch.toLowerCase();
+        list = list.filter(c => c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q) || (c.phone || '').includes(q));
+      }
+      return list;
+    },
+    get unreadMessengerCount() {
+      return (this.conversations || []).reduce((acc, c) => acc + (c.unread || 0), 0);
+    },
+    selectConversation(c) {
+      this.activeChatId = c.id;
+      c.unread = 0;
+      this.$nextTick(() => {
+        const chatBox = document.getElementById('chatMessagesScroll');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      });
+    },
+    sendChatMessage(openWa = false) {
+      if (!this.chatReplyText || !this.chatReplyText.trim()) return;
+      const conv = this.activeConversation;
+      if (!conv) return;
+      const msgText = this.chatReplyText.trim();
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      conv.messages.push({
+        sender: 'agent',
+        text: msgText,
+        time: time
+      });
+      conv.lastTime = time;
+      this.chatReplyText = '';
+
+      const payload = {
+        type: 'agent_message',
+        sessionId: conv.sessionId || conv.id,
+        text: msgText,
+        agentName: 'Casimiro Gundja',
+        time: time
+      };
+      if (this.liveChatChannel) {
+        this.liveChatChannel.postMessage(payload);
+      }
+      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+
+      this.$nextTick(() => {
+        const chatBox = document.getElementById('chatMessagesScroll');
+        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      });
+
+      if (openWa && conv.phone) {
+        const cleanPhone = conv.phone.replace(/[^0-9]/g, '');
+        const waUrl = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(msgText);
+        window.open(waUrl, '_blank');
+        this.showAlert('success', 'WhatsApp Aberto', 'Mensagem registrada e transferida para o WhatsApp de ' + conv.name + '.');
+      } else {
         this.showAlert('success', 'Mensagem Enviada', 'Resposta enviada com sucesso para ' + conv.name + ' via ' + (conv.channel === 'whatsapp' ? 'WhatsApp' : 'Live Chat') + '.');
       }
     },
