@@ -142,5 +142,11 @@ final class TwoFactorAdminTest extends TestCase
         $rodrigues->refresh();
         $this->assertNull($rodrigues->two_factor_secret);
         $this->assertNull($rodrigues->two_factor_confirmed_at);
+
+        // 6. Revogação de dispositivos confiáveis (7 dias) regista auditoria e responde 200
+        $this->actingAs($casimiro)->postJson('/api/account/2fa/revoke-devices')
+            ->assertOk()
+            ->assertJsonPath('success', true);
+        $this->assertDatabaseHas('activity_logs', ['action' => '2fa_devices_revoked', 'user_id' => $casimiro->id]);
     }
 }

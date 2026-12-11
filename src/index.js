@@ -8399,26 +8399,88 @@ async function getTwoFactorPending(c) {
   return row ? { token, user: row } : null;
 }
 __name(getTwoFactorPending, "getTwoFactorPending");
+var TWO_FACTOR_TRUST_DAYS = 7;
+async function ensureTrustedDevicesTable(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS user_2fa_trusted_devices (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, user_agent TEXT, ip_address TEXT, expires_at TEXT NOT NULL, created_at TEXT NOT NULL)`);
+}
+__name(ensureTrustedDevicesTable, "ensureTrustedDevicesTable");
+async function hasValidTrustedDevice(c, userId) {
+  const token = getCookie(c, "rachi_2fa_trusted") ?? "";
+  if (!/^[a-f0-9]{64}$/.test(token)) return false;
+  try {
+    const db = c.get("db");
+    await ensureTrustedDevicesTable(db);
+    const row = await db.one(
+      "SELECT token_hash FROM user_2fa_trusted_devices WHERE token_hash=$1 AND user_id=$2 AND expires_at>now()",
+      [await digest("trust:" + token), userId]
+    );
+    return Boolean(row);
+  } catch {
+    return false;
+  }
+}
+__name(hasValidTrustedDevice, "hasValidTrustedDevice");
+async function grantTrustedDevice(c, userId) {
+  const db = c.get("db");
+  await ensureTrustedDevicesTable(db);
+  const prev = getCookie(c, "rachi_2fa_trusted") ?? "";
+  if (/^[a-f0-9]{64}$/.test(prev)) {
+    await db.query("DELETE FROM user_2fa_trusted_devices WHERE token_hash=$1", [await digest("trust:" + prev)]).catch(() => {});
+  }
+  await db.query("DELETE FROM user_2fa_trusted_devices WHERE expires_at<=now()").catch(() => {});
+  const token = randomToken();
+  const ip = String(c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "127.0.0.1").slice(0, 45);
+  const ua = String(c.req.header("user-agent") || "Browser").slice(0, 255);
+  await db.query(
+    `INSERT INTO user_2fa_trusted_devices(token_hash, user_id, user_agent, ip_address, expires_at, created_at)
+     VALUES($1, $2, $3, $4, now()+interval '7 days', now())`,
+    [await digest("trust:" + token), userId, ua, ip]
+  );
+  setCookie(c, "rachi_2fa_trusted", token, {
+    httpOnly: true,
+    secure: new URL(c.req.url).protocol === "https:",
+    sameSite: "Lax",
+    path: "/",
+    maxAge: TWO_FACTOR_TRUST_DAYS * 86400
+  });
+  return token;
+}
+__name(grantTrustedDevice, "grantTrustedDevice");
+async function revokeTrustedDevices(db, userId, c = null) {
+  try {
+    await ensureTrustedDevicesTable(db);
+    await db.query("DELETE FROM user_2fa_trusted_devices WHERE user_id=$1", [userId]);
+  } catch { }
+  if (c) deleteCookie(c, "rachi_2fa_trusted", { path: "/" });
+}
+__name(revokeTrustedDevices, "revokeTrustedDevices");
 
 auth.post("/login", async (c) => {
   await limit(c, "login");
   const d = await body(c), address = email(d), password = text(d, "password", 200);
   const db = c.get("db");
-  const candidate = await db.one(`SELECT u.id, u.password, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.status='active' AND u.deleted_at IS NULL`, [address]);
+  const candidate = await db.one(`SELECT u.id, u.email, u.password, u.two_factor_confirmed_at, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.status='active' AND u.deleted_at IS NULL`, [address]);
   let u = null;
   if (candidate && candidate.password) {
     const cleanHash = String(candidate.password).replace(/^\$2y\$/, '$2a$');
     if (bcrypt.compareSync(password, cleanHash)) {
-      u = { id: candidate.id, role_slug: candidate.role_slug };
+      u = { id: candidate.id, email: candidate.email, role_slug: candidate.role_slug, two_factor_confirmed_at: candidate.two_factor_confirmed_at };
     }
   }
   if (!u) return fail(422, "E-mail ou palavra-passe incorretos.");
+  let trustedBypass = false;
   if (TWO_FACTOR_ROLES.includes(u.role_slug)) {
-    await createTwoFactorPending(c, u.id);
-    return done(c, { requires_2fa: true, redirect: "/login/2fa" }, "/login/2fa");
+    trustedBypass = Boolean(u.two_factor_confirmed_at) && await hasValidTrustedDevice(c, u.id);
+    if (!trustedBypass) {
+      await createTwoFactorPending(c, u.id);
+      return done(c, { requires_2fa: true, redirect: "/login/2fa" }, "/login/2fa");
+    }
   }
   await loginSession(c, u.id);
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [u.id]);
+  if (trustedBypass) {
+    await logActivity(db, u.id, "admin_login_trusted_device", "App\\Models\\User", u.id, `Login administrativo via dispositivo confiável 2FA (${u.email}).`, c.req);
+  }
   const record = await db.one(`SELECT u.id,u.name,u.email,u.phone,u.two_factor_confirmed_at,r.slug role_slug,r.name role_name,
     cu.company_name,
     COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status IN ('active','completed')), false) AS has_active_enrollment
@@ -8480,11 +8542,15 @@ auth.post("/login/2fa/verify", async (c) => {
   }
   await db.query("DELETE FROM worker_sessions WHERE token_hash=$1", [await digest("2fa:" + pending.token)]);
   deleteCookie(c, "rachi_2fa_pending", { path: "/" });
+  const shouldTrust = d.trust_device !== false && d.trust_device !== "false" && d.trust_device !== "0" && d.trust_device !== 0;
+  if (shouldTrust) {
+    await grantTrustedDevice(c, u.id);
+  }
   await loginSession(c, u.id);
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [u.id]);
   const isAdmin = ["admin", "super_admin"].includes(u.role_slug);
   const target2 = isAdmin ? "/admin-dashboard" : "/cliente/dashboard";
-  return done(c, { redirect: target2, recovery_codes: newRecoveryCodes }, target2);
+  return done(c, { redirect: target2, recovery_codes: newRecoveryCodes, trusted_days: shouldTrust ? TWO_FACTOR_TRUST_DAYS : 0 }, target2);
 });
 async function oauthFinishLogin(c, { provider, email: rawEmail, name }) {
   const db = c.get("db");
@@ -8650,6 +8716,7 @@ auth.post("/api/account/password", async (c) => {
   const hashedNext = bcrypt.hashSync(next, 10);
   await c.get("db").query("UPDATE users SET password=$1, updated_at=now() WHERE id=$2", [hashedNext, u.id]);
   await c.get("db").query("DELETE FROM worker_sessions WHERE user_id=$1", [u.id]);
+  await revokeTrustedDevices(c.get("db"), u.id, c);
   await loginSession(c, u.id);
   await logActivity(c.get("db"), u.id, "password_changed", "App\\Models\\User", u.id, `Palavra-passe atualizada pelo próprio utilizador (${u.email}).`, c.req);
   return c.json({ success: true, message: "Palavra-passe atualizada com sucesso!" });
@@ -8658,13 +8725,27 @@ auth.get("/api/account/2fa/status", async (c) => {
   const u = user(c), db = c.get("db");
   const row = await db.one("SELECT id, name, email, two_factor_confirmed_at FROM users WHERE id=$1 AND deleted_at IS NULL", [u.id]);
   if (!row) return fail(404, "Utilizador não encontrado.");
+  let trustedCount = 0;
+  try {
+    await ensureTrustedDevicesTable(db);
+    const tc = await db.one("SELECT count(*) AS total FROM user_2fa_trusted_devices WHERE user_id=$1 AND expires_at>now()", [u.id]);
+    trustedCount = Number(tc?.total || 0);
+  } catch { }
   return c.json({
     success: true,
     enabled: Boolean(row.two_factor_confirmed_at),
     confirmed_at: row.two_factor_confirmed_at || null,
+    trusted_devices_count: trustedCount,
+    trust_days: TWO_FACTOR_TRUST_DAYS,
     email: row.email,
     name: row.name
   });
+});
+auth.post("/api/account/2fa/revoke-devices", async (c) => {
+  const u = user(c), db = c.get("db");
+  await revokeTrustedDevices(db, u.id, c);
+  await logActivity(db, u.id, "2fa_devices_revoked", "App\\Models\\User", u.id, `Dispositivos confiáveis 2FA revogados por ${u.email}.`, c.req);
+  return c.json({ success: true, message: "Todos os dispositivos confiáveis foram revogados! O próximo login exigirá código 2FA." });
 });
 auth.post("/api/account/2fa/setup", async (c) => {
   const u = user(c), d = await body(c), db = c.get("db");
@@ -8715,6 +8796,7 @@ auth.post("/api/account/2fa/confirm", async (c) => {
     [pending.secret, JSON.stringify(hashedCodes), u.id]
   );
   await db.query("DELETE FROM user_2fa_pending WHERE user_id=$1", [u.id]);
+  await revokeTrustedDevices(db, u.id, c);
   const updated = await db.one("SELECT two_factor_confirmed_at FROM users WHERE id=$1", [u.id]);
   await logActivity(db, u.id, "2fa_configured", "App\\Models\\User", u.id, `Autenticação 2FA (TOTP) configurada/reconfigurada para ${u.email}.`, c.req);
   return c.json({
@@ -10160,6 +10242,7 @@ management.post("/admin/users/:id/toggle-status", async (c) => {
   await db.transaction(async () => {
     await db.query("UPDATE users SET status=CASE WHEN status='active' THEN 'blocked' ELSE 'active' END, updated_at=now() WHERE id=$1", [t.id]);
     await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [t.id]);
+    await revokeTrustedDevices(db, t.id);
   });
   const fullRow = await db.one(safeUsers + " AND u.id=$1", [t.id]);
   const formatted = formatUser(fullRow);
@@ -10174,6 +10257,7 @@ management.post("/admin/users/:id/reset-password", async (c) => {
   await db.transaction(async () => {
     await db.query("UPDATE users SET password=$1, updated_at=now() WHERE id=$2", [hashedResetPw, t.id]);
     await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [t.id]);
+    await revokeTrustedDevices(db, t.id);
   });
   await logActivity(db, currentUser.id, "password_reset", "App\\Models\\User", t.id, `Palavra-passe do utilizador ${t.name || "#" + t.id} redefinida pelo administrador.`, c.req);
   return c.json({ success: true, new_password: password, message: "Palavra-passe redefinida com sucesso!" });
@@ -10193,6 +10277,7 @@ management.post("/admin/users/:id/reset-2fa", async (c) => {
       [t.id]
     );
     await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [t.id]);
+    await revokeTrustedDevices(db, t.id);
   });
   const fullRow = await db.one(safeUsers + " AND u.id=$1", [t.id]);
   const formatted = formatUser(fullRow);
@@ -10218,6 +10303,7 @@ management.on(["POST", "DELETE"], "/admin/users/:id/delete", async (c) => {
     await db.query("UPDATE users SET deleted_at=now(), status='blocked', updated_at=now() WHERE id=$1", [u.id]);
     await db.query("UPDATE customers SET deleted_at=now() WHERE user_id=$1", [u.id]);
     await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [u.id]);
+    await revokeTrustedDevices(db, u.id);
   });
   await logActivity(db, currentUser.id, "user_deleted", "App\\Models\\User", u.id, `Utilizador ${u.name || "#" + u.id} (${u.email || ""}) exclu\xEDdo pelo administrador.`, c.req);
   return done(c, { message: `Utilizador ${u.name || ""} exclu\xEDdo com sucesso!` });
@@ -10767,12 +10853,14 @@ management.post("/admin/tec/products/create", async (c) => {
         [cat, catSlug]
       );
     }
-    const existingSku = await db.one("SELECT id FROM products WHERE sku=$1 AND deleted_at IS NULL", [sku]);
-    const finalSku = existingSku ? (sku + "-" + Math.floor(10 + Math.random() * 89)) : sku;
+    const existingSku = await db.one("SELECT id FROM products WHERE sku=$1", [sku]);
+    const finalSku = existingSku ? (sku + "-" + Math.random().toString(36).slice(2, 6).toUpperCase()) : sku;
+    const existingSlug = await db.one("SELECT id FROM products WHERE slug=$1", [prodSlug]);
+    const finalSlug = existingSlug ? (prodSlug + "-" + Math.random().toString(36).slice(2, 6)) : prodSlug;
     const prod = await db.one(
       `INSERT INTO products(business_unit_id, category_id, sku, name, brand, badge, discount_percent, slug, description, short_description, specs, rating, reviews_count, price, cost_price, stock_quantity, minimum_stock, status, featured, created_at, updated_at)
        VALUES(1, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, 'active', $17, now(), now()) RETURNING *`,
-      [catRow.id, finalSku, nome, marca, badge, String(d.discountPercent ?? ""), prodSlug, fullDesc, shortDesc, JSON.stringify(specs), rating, reviews, preco, oldPrice, est, minEst, featured]
+      [catRow.id, finalSku, nome, marca, badge, String(d.discountPercent ?? ""), finalSlug, fullDesc, shortDesc, JSON.stringify(specs), rating, reviews, preco, oldPrice, est, minEst, featured]
     );
     if (image) {
       await db.query(
@@ -10848,7 +10936,7 @@ management.post("/admin/tec/products/:id/update", async (c) => {
         [cat, catSlug]
       );
     }
-    const conflictSku = await db.one("SELECT id FROM products WHERE sku=$1 AND id<>$2 AND deleted_at IS NULL", [sku, productId]);
+    const conflictSku = await db.one("SELECT id FROM products WHERE sku=$1 AND id<>$2", [sku, productId]);
     const finalSku = conflictSku ? existing.sku : sku;
     const prod = await db.one(
       `UPDATE products SET category_id=$1, sku=$2, name=$3, brand=$4, badge=$5, discount_percent=$6, description=$7, short_description=$8, specs=$9, price=$10, cost_price=$11, stock_quantity=$12, minimum_stock=$13, status=$14, featured=$15, updated_at=now()
@@ -11546,6 +11634,10 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
         <input id="code-2fa" type="text" autocomplete="one-time-code" required placeholder="${setupRequired ? "000000" : "000000 ou XXXX-XXXX"}"
           class="w-full h-11 px-4 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
       </div>
+      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 cursor-pointer select-none">
+        <input id="trust-device-2fa" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#0050f0] shrink-0">
+        <span>Confiar neste navegador por <strong>7 dias</strong> (não pedir o código 2FA novamente neste dispositivo)</span>
+      </label>
       <div id="err-2fa" class="hidden text-xs text-[#92400e] bg-[#f5a800]/10 border border-[#f5a800]/40 rounded-xl p-2.5 font-medium"></div>
       <button id="btn-verify-2fa" type="submit" class="w-full h-11 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm transition cursor-pointer">
         ${setupRequired ? "Confirmar e Ativar 2FA" : "Verificar Código"}
@@ -11580,6 +11672,8 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
         var btn = document.getElementById('btn-verify-2fa');
         err.classList.add('hidden');
         var code = document.getElementById('code-2fa').value.trim();
+        var trustEl = document.getElementById('trust-device-2fa');
+        var trustDevice = trustEl ? Boolean(trustEl.checked) : true;
         var csrfCookie = (document.cookie.match(/(?:^|;\\s*)rachi_csrf=([a-f0-9]{64})/) || [])[1];
         var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
         if (csrfCookie) headers['X-CSRF-TOKEN'] = csrfCookie;
@@ -11589,7 +11683,7 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
             method: 'POST',
             credentials: 'same-origin',
             headers: headers,
-            body: JSON.stringify({ code: code })
+            body: JSON.stringify({ code: code, trust_device: trustDevice })
           });
           var data = await res.json().catch(function() { return { success: false, message: 'Erro de comunicação.' }; });
           if (!res.ok || !data.success) {

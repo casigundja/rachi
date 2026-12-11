@@ -155,13 +155,35 @@ class CloudApiController extends Controller
     public function twoFactorStatus(Request $request)
     {
         $u = $request->user();
+        $trustedCount = 0;
+        if (\Illuminate\Support\Facades\Schema::hasTable('user_2fa_trusted_devices')) {
+            $trustedCount = DB::table('user_2fa_trusted_devices')
+                ->where('user_id', $u->id)
+                ->where('expires_at', '>', now())
+                ->count();
+        }
         return response()->json([
             'success' => true,
             'enabled' => !is_null($u->two_factor_confirmed_at),
             'confirmed_at' => $u->two_factor_confirmed_at?->toIso8601String(),
+            'trusted_devices_count' => $trustedCount,
+            'trust_days' => 7,
             'email' => $u->email,
             'name' => $u->name,
         ]);
+    }
+
+    public function twoFactorRevokeDevices(Request $request)
+    {
+        $u = $request->user();
+        if (\Illuminate\Support\Facades\Schema::hasTable('user_2fa_trusted_devices')) {
+            DB::table('user_2fa_trusted_devices')->where('user_id', $u->id)->delete();
+        }
+        $this->logActivity('2fa_devices_revoked', User::class, $u->id, "Dispositivos confiáveis 2FA revogados por {$u->email}.");
+        return response()->json([
+            'success' => true,
+            'message' => 'Todos os dispositivos confiáveis foram revogados! O próximo login exigirá código 2FA.',
+        ])->withCookie(cookie()->forget('rachi_2fa_trusted', '/'));
     }
 
     public function twoFactorSetup(Request $request)

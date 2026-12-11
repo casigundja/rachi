@@ -4605,6 +4605,12 @@ html.dark .panze-hdr-pill {
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                     <span>Alterar Minha Palavra-passe</span>
                   </button>
+                  <button type="button" @click="revokeTrustedDevices()"
+                          class="px-3.5 py-2 rounded-xl bg-[#f5a800]/10 hover:bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                          title="Exigir código 2FA novamente em todos os navegadores/computadores">
+                    <i data-lucide="laptop" class="w-3.5 h-3.5"></i>
+                    <span>Revogar Dispositivos Confiáveis (7d)</span>
+                  </button>
                 </div>
               </div>
 
@@ -8836,6 +8842,28 @@ function adminApp() {
       this.myPassForm = { loading: false, error: '', current_password: '', password: '', password_confirmation: '' };
       this.showChangeMyPassModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async revokeTrustedDevices() {
+      if (!window.confirm('Revogar todos os navegadores confiáveis (7 dias) da sua conta? No próximo login será pedido o código 2FA novamente.')) return;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch('/api/account/2fa/revoke-devices', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (res.ok && data.success) {
+          this.showAlert('success', 'Dispositivos Revogados', data.message || 'Dispositivos confiáveis removidos com sucesso.');
+          await this.refreshAuditLogs(false);
+        } else {
+          this.showAlert('error', 'Falha ao Revogar', data.message || 'Não foi possível revogar os dispositivos confiáveis.');
+        }
+      } catch (err) {
+        this.showAlert('error', 'Erro de Conexão', 'Falha ao contactar o servidor.');
+      }
     },
 
     async submitChangeMyPassword() {

@@ -66,6 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/account/2fa/status', [CloudApiController::class,'twoFactorStatus']);
     Route::post('/api/account/2fa/setup', [CloudApiController::class,'twoFactorSetup']);
     Route::post('/api/account/2fa/confirm', [CloudApiController::class,'twoFactorConfirm']);
+    Route::post('/api/account/2fa/revoke-devices', [CloudApiController::class,'twoFactorRevokeDevices']);
     Route::get('/api/orders', [CloudApiController::class,'orders']);
     Route::post('/checkout', [CloudApiController::class,'checkout']);
     Route::post('/api/orders/{id}/paid', [CloudApiController::class,'paid']);

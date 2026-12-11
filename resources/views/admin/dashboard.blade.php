@@ -20,19 +20,19 @@
 <script src="/auth-session.js"></script>
 <link rel="stylesheet" href="/worker-marketing.css?v=20261204-2">
 
-<!-- Alpine.js & Lucide Icons -->
+
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js" integrity="sha384-X9kJyAubVxnP0hcA+AMMs21U445qsnqhnUF8EBlEpP3a42Kh/JwWjlv2ZcvGfphb" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.475.0/dist/umd/lucide.min.js" integrity="sha384-prOTt12iGU6/k2uoXJ3az4BWS2qoxykgxJb6pjfmRK7MYOMnMe7bWWBMPZqxwVks" crossorigin="anonymous"></script>
 
-<!-- Chart.js para gráficos ilustrativos e interativos -->
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"></script>
 
-<!-- Bootstrap 5 CSS & JS -->
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-<!-- Tailwind CSS -->
+
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -1082,13 +1082,13 @@ html.dark .panze-hdr-pill {
 </head>
 <body x-data="adminApp()">
 
-<!-- SIDEBAR -->
+
 <aside id="admin-sidebar" :class="{'collapsed': sidebarCollapsed, 'mob': mobileMenuOpen}">
-  <!-- Brand -->
+  
   <div class="sidebar-brand-box shrink-0 h-[72px] px-3.5 py-0 border-b border-slate-200/80 dark:border-white/10 flex items-center" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
     <div class="flex items-center min-h-[40px] w-full" :class="{'justify-center': sidebarCollapsed, 'justify-start': !sidebarCollapsed}">
       <a href="/admin-dashboard" class="flex items-center transition group overflow-hidden" title="RACHI - Gestão Inteligente">
-        <!-- Logo Oficial RACHI (Expandido: Dark & Light) -->
+        
         <div class="brand-full flex items-center">
           <img src="/images/logo-rachi-light.png" 
                alt="RACHI" 
@@ -1099,7 +1099,7 @@ html.dark .panze-hdr-pill {
                class="h-8 w-auto max-w-[170px] object-contain block dark:hidden transition duration-200 group-hover:scale-[1.02]"
                onerror="this.onerror=null; this.src='/images/logo-rachi.png'">
         </div>
-        <!-- Emblema Oficial RACHI (Recolhido / Collapsed) -->
+        
         <div class="brand-emblem-collapsed hidden w-9 h-9 rounded-xl items-center justify-center shrink-0 p-1 mx-auto bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 shadow-sm" title="RACHI">
           <img src="/images/rachi-symbol-logo-rachi-light.png" 
                alt="RACHI" 
@@ -1114,20 +1114,18 @@ html.dark .panze-hdr-pill {
     </div>
   </div>
 
-  <!-- NAVIGATION -->
+  
   <nav class="sidebar-nav flex-1 py-3 space-y-1 overflow-y-auto">
     <div class="sg">MENU</div>
-    <!-- Dashboard (Visão Geral - Active Item no Modelo Panze) -->
+    
     <div @click="setPage('dashboard')" :class="currentPage==='dashboard'?'panze-menu-active':'text-slate-600 dark:text-slate-400 hover:text-slate-900'" class="sidebar-item" data-legend="Dashboard" title="Dashboard">
       <i data-lucide="layout-grid" class="si"></i>
       <span class="sl font-bold">Dashboard</span>
     </div>
 
-    <!-- ==========================================
-         UNIDADES OPERACIONAIS RACHI (DEBAIXO DO DASHBOARD)
-         ========================================== -->
+    
     <div class="sg mt-2">UNIDADES RACHI</div>
-    <!-- RACHI Tec -->
+    
     <div>
       <div @click="toggleMenu('loja')" 
         :class="openMenus.loja ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : (currentPage.startsWith('loja') || currentPage==='sites' || currentPage==='dominios' || currentPage==='trafego' ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : '')" 
@@ -1150,7 +1148,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- RACHI Academy -->
+    
     <div>
       <div @click="toggleMenu('academy')" :class="currentPage.startsWith('academy') ? 'text-blue-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Academy">
         <img src="/images/areas/rachi-academy.png" alt="RACHI Academy" class="w-4 h-4 object-contain shrink-0">
@@ -1167,7 +1165,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- RACHI Human Capital -->
+    
     <div>
       <div @click="toggleMenu('rh')" :class="currentPage.startsWith('rh') ? 'text-emerald-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Human Capital">
         <img src="/images/areas/rachi-human-capital.png" alt="RACHI Human Capital" class="w-4 h-4 object-contain shrink-0">
@@ -1184,7 +1182,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- RACHI Print -->
+    
     <div>
       <div @click="toggleMenu('grafica')" :class="currentPage.startsWith('grafica') ? 'text-amber-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Print">
         <img src="/images/areas/rachi-print.png" alt="RACHI Print" class="w-4 h-4 object-contain shrink-0">
@@ -1201,59 +1199,53 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- ==========================================
-         ATENDIMENTO & IA
-         ========================================== -->
+    
     <div class="sg mt-2">ATENDIMENTO &amp; IA</div>
-    <!-- Chat ao Vivo (Central de Atendimento Omnichannel - Print 3) -->
+    
     <div @click="setPage('messenger')" :class="currentPage==='messenger'?'panze-menu-active':'text-slate-600 dark:text-slate-400 hover:text-slate-900'" class="sidebar-item" data-legend="Chat ao Vivo" title="Central de Atendimento & Live Chat">
       <i data-lucide="message-square" class="si"></i>
       <span class="sl font-semibold">Chat ao Vivo</span>
       <span class="sb2 badge bg-blue-100 text-[#0050f0] dark:bg-blue-950/60 dark:text-blue-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-bold" x-text="unreadMessengerCount">3</span>
     </div>
 
-    <!-- Agente IA (CRM & Piloto Automático - Print 3) -->
+    
     <div @click="setPage('agente-ia')" :class="currentPage==='agente-ia'?'panze-menu-active':'text-slate-600 dark:text-slate-400 hover:text-slate-900'" class="sidebar-item" data-legend="Agente IA (CRM)" title="Agente IA (CRM) & Piloto Automático">
       <i data-lucide="zap" class="si text-[#f5a800]"></i>
       <span class="sl font-semibold">Agente IA (CRM)</span>
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse ms-auto" title="Piloto Automático Ativo"></span>
     </div>
 
-    <!-- ==========================================
-         OPERAÇÕES & SERVIÇOS
-         ========================================== -->
+    
     <div class="sg mt-2">OPERAÇÕES &amp; SERVIÇOS</div>
-    <!-- Clientes -->
+    
     <div @click="setPage('clientes')" :class="currentPage==='clientes'?'active':''" class="sidebar-item" data-legend="Clientes" title="Clientes">
       <i data-lucide="users" class="si"></i>
       <span class="sl">Clientes</span>
       <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="totalClientsCount"></span>
     </div>
 
-    <!-- ==========================================
-         ADMINISTRAÇÃO & GESTÃO
-         ========================================== -->
+    
     <div class="sg mt-2">ADMINISTRAÇÃO &amp; GESTÃO</div>
-    <!-- Financeiro -->
+    
     <div @click="setPage('financeiro')" :class="currentPage==='financeiro'?'active':''" class="sidebar-item" data-legend="Financeiro" title="Financeiro">
       <i data-lucide="wallet" class="si"></i>
       <span class="sl">Financeiro</span>
     </div>
 
-    <!-- Relatórios -->
+    
     <div @click="setPage('relatorios')" :class="currentPage==='relatorios'?'active':''" class="sidebar-item" data-legend="Relatórios" title="Relatórios">
       <i data-lucide="bar-chart-2" class="si"></i>
       <span class="sl">Relatórios</span>
     </div>
 
-    <!-- Equipa e Utilizadores -->
+    
     <div @click="setPage('usuarios')" :class="currentPage==='usuarios'?'active':''" class="sidebar-item" data-legend="Equipa e Utilizadores" title="Equipa e Utilizadores">
       <i data-lucide="user-check" class="si"></i>
       <span class="sl">Equipa e Utilizadores</span>
       <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="users.length || 10"></span>
     </div>
 
-    <!-- Configurações -->
+    
     <div @click="setPage('configuracoes')" :class="currentPage==='configuracoes'?'active':''" class="sidebar-item" data-legend="Configurações" title="Configurações">
       <i data-lucide="settings" class="si"></i>
       <span class="sl">Configurações</span>
@@ -1261,9 +1253,9 @@ html.dark .panze-hdr-pill {
   </nav>
 
 
-  <!-- Sidebar Footer: Perfil Executivo, Toggle & Logout -->
+  
   <div class="sidebar-footer shrink-0 border-t border-slate-200/80 dark:border-white/5 p-2 bg-slate-50/50 dark:bg-white/[0.02] space-y-1">
-    <!-- Perfil Executivo (acima de Recolher Menu) -->
+    
     <button type="button" @click="setPage('configuracoes')"
             class="w-full p-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 flex items-center gap-2.5 transition cursor-pointer mb-1"
             :class="sidebarCollapsed ? 'justify-center px-1.5' : ''"
@@ -1277,7 +1269,7 @@ html.dark .panze-hdr-pill {
       </div>
     </button>
 
-    <!-- Botão de Expandir / Recolher no Rodapé do Sidebar -->
+    
     <div class="sidebar-item cursor-pointer text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition"
          @click="sidebarCollapsed = !sidebarCollapsed"
          :data-legend="sidebarCollapsed ? 'Expandir Menu' : 'Recolher Menu'"
@@ -1299,11 +1291,11 @@ html.dark .panze-hdr-pill {
 
 <div x-show="mobileMenuOpen" @click="mobileMenuOpen=false" class="fixed inset-0 bg-black/60 z-[99] md:hidden" x-cloak></div>
 
-<!-- MAIN CONTENT -->
+
 <div id="admin-main" :class="{'sc': sidebarCollapsed}">
   <header id="admin-header" class="min-h-[72px] sm:h-[72px] py-2 sm:py-0 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 flex items-center sticky top-0 z-30">
     <div class="w-full max-w-[1520px] mx-auto px-4 sm:px-5 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-    <!-- ESQUERDA: MENU MOBILE + SAUDAÇÃO -->
+    
     <div class="flex items-center gap-3 min-w-0">
       <button type="button" @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200/70 text-slate-700 dark:text-slate-300 cursor-pointer shrink-0">
         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -1325,9 +1317,9 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- DIREITA: CONTROLES AGRUPADOS + PERFIL -->
+    
     <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-      <!-- Grupo 1: Sincronização + Período -->
+      
       <div class="hidden xl:flex items-center h-9 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 divide-x divide-slate-200/80 dark:divide-white/10">
         <button type="button" @click="refreshSync()" class="h-full px-3 flex items-center gap-2 text-xs hover:bg-slate-100/80 dark:hover:bg-white/5 rounded-l-xl transition cursor-pointer" title="Sincronizar dados agora">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]" :class="isSyncing ? 'animate-spin' : ''"></i>
@@ -1343,7 +1335,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- Grupo 2: Atalhos Rápidos + Tema -->
+      
       <div class="flex items-center h-9 px-1.5 gap-0.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10">
         <button type="button" @click="setPage('relatorios')" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer" title="Relatórios">
           <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
@@ -1360,7 +1352,7 @@ html.dark .panze-hdr-pill {
             <span x-show="(notifs || []).some(n => !n.lida)" class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#f5a800] rounded-full"></span>
           </button>
 
-          <!-- POPOVER DE NOTIFICAÇÕES (SEM SAIR DA PÁGINA) -->
+          
           <div x-show="notifDropdownOpen" x-cloak x-transition.origin.top.right
                class="absolute right-0 mt-2.5 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 shadow-2xl overflow-hidden z-50 text-left">
             <div class="px-4 py-3 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
@@ -1416,7 +1408,7 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- Botão Voltar ao Site -->
+      
       <a href="/" class="h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 hover:bg-blue-50/50 dark:hover:bg-[#0050f0]/10 text-slate-700 dark:text-slate-200 hover:text-[#0050f0] dark:hover:text-[#38bdf8] !no-underline inline-flex items-center gap-1.5 text-xs font-bold transition" title="Voltar ao Site Principal">
         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         <span class="hidden sm:inline">Site</span>
@@ -1427,10 +1419,10 @@ html.dark .panze-hdr-pill {
 
   <main class="p-4 sm:p-5 max-w-[1520px] mx-auto space-y-5">
 
-    <!-- DASHBOARD GERAL / HOME (MODELO FIDEDIGNO REFERENCIA VISUAL) -->
+    
     <section x-show="currentPage==='dashboard'" x-cloak class="space-y-3.5">
 
-      <!-- TOP SUB-HEADER BAR: RESUMO EXECUTIVO + FILTRO DE PERÍODO + EXPORTAR EXCEL -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">
           Tem <strong class="font-extrabold text-[#d97706] dark:text-[#f5a800]" x-text="overviewStats.recentRequests">0</strong> nova(s) solicitação(ões) e
@@ -1457,9 +1449,9 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TOP ROW: 3 CARDS EXECUTIVOS (RECEITA, CLIENTES & LEADS, SOLICITAÇÕES & PROJETOS) -->
+      
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <!-- Card 1: Receita Recebida -->
+        
         <div @click="setPage('financeiro')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
@@ -1476,7 +1468,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- Card 2: Clientes & Leads -->
+        
         <div @click="setPage('clientes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
@@ -1496,7 +1488,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- Card 3: Solicitações & Projetos -->
+        
         <div @click="setPage('solicitacoes')" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
@@ -1517,10 +1509,10 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- MIDDLE ROW: VISÃO GERAL DE RECEITA (12 MESES) + ORÇAMENTOS & PROPOSTAS -->
+      
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
 
-        <!-- ESQUERDA (8 cols): Visão Geral de Receita (12 meses) -->
+        
         <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 flex-wrap">
@@ -1543,7 +1535,7 @@ html.dark .panze-hdr-pill {
           </div>
 
           <div x-show="!collapseRevenue" x-transition class="space-y-2">
-            <!-- Legenda -->
+            
             <div class="flex items-center justify-end gap-4 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#f5a800]"></span>
@@ -1555,7 +1547,7 @@ html.dark .panze-hdr-pill {
               </span>
             </div>
 
-            <!-- Gráfico de Barras 12 Meses -->
+            
             <div class="flex gap-3 items-end pt-1">
               <div class="flex flex-col justify-between h-32 text-[10px] font-semibold text-slate-400 pb-5 shrink-0 select-none">
                 <span x-text="overviewStats.revenueScaleMaxLabel">AOA 100k</span>
@@ -1582,7 +1574,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- DIREITA (4 cols): Orçamentos & Propostas -->
+        
         <div class="lg:col-span-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -1606,7 +1598,7 @@ html.dark .panze-hdr-pill {
                 <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400" x-text="overviewStats.totalQuotes + ' proposta(s)'">0 proposta(s)</div>
               </div>
 
-              <!-- 3 Anéis Concêntricos RACHI -->
+              
               <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
                   <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" class="text-slate-100 dark:text-white/10" stroke-width="8"></circle>
@@ -1622,7 +1614,7 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- Legenda inferior 3 colunas -->
+            
             <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 dark:border-white/10 text-center">
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200">
@@ -1650,10 +1642,10 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- BOTTOM ROW: ÚLTIMAS SOLICITAÇÕES DE CLIENTES + CLIENTES & LEADS RECENTES -->
+      
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
 
-        <!-- Lista Esquerda: Últimas Solicitações de Clientes -->
+        
         <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col">
           <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-white/10">
             <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -1685,7 +1677,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- Lista Direita: Clientes & Leads Recentes -->
+        
         <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col">
           <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 dark:border-white/10">
             <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -1727,11 +1719,9 @@ html.dark .panze-hdr-pill {
 
     </section>
 
-    <!-- =====================================================================
-         MESSENGER: CENTRAL UNIFICADA DE CHAT AO VIVO DO SITE & WHATSAPP (PRINT 1)
-         ===================================================================== -->
+    
     <section x-show="currentPage==='messenger'" x-cloak class="space-y-4">
-      <!-- ABAS SUPERIORES DE ATENDIMENTO & ATALHOS GLOBAIS (PRINT 1) -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3 sm:px-5 shadow-xs">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs scrollbar-none">
           <button @click="messengerFilter = 'all'" :class="messengerFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/5 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
@@ -1764,13 +1754,13 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- MAIN OMNICHANNEL MESSENGER PANEL (2-COLUMN: INBOX LIST + ACTIVE CHAT WINDOW) -->
+      
       <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden flex flex-col md:flex-row h-[calc(100vh-220px)] min-h-[640px]">
         
-        <!-- COLUNA ESQUERDA: LISTA DE CONVERSAS (LARGURA FIXA MODERNA) -->
+        
         <div class="w-full md:w-[350px] lg:w-[380px] shrink-0 border-r border-slate-200/70 dark:border-white/5 flex flex-col bg-slate-50/50 dark:bg-[#071326]/60">
           
-          <!-- CABEÇALHO DO INBOX (PRINT 1) -->
+          
           <div class="p-3.5 border-b border-slate-200/70 dark:border-white/5 flex items-center justify-between gap-2 bg-white/70 dark:bg-[#0c1527]/70 backdrop-blur-xs">
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">INBOX DE ATENDIMENTO</span>
@@ -1782,14 +1772,14 @@ html.dark .panze-hdr-pill {
             </span>
           </div>
 
-          <!-- BUSCA & FILTROS POR CANAL -->
+          
           <div class="p-3 border-b border-slate-200/70 dark:border-white/5 space-y-2 bg-white/50 dark:bg-[#0c1527]/50">
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
               <input type="text" x-model="messengerSearch" placeholder="Buscar cliente, assunto ou canal..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
             </div>
 
-            <!-- FILTROS POR CANAL (SEGMENTED PILLS) -->
+            
             <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px] scrollbar-none">
               <button @click="messengerChannelFilter = 'all'" :class="messengerChannelFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5 hover:bg-slate-100'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 cursor-pointer">
                 Todas
@@ -1809,16 +1799,16 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- LISTA DE CARDS DE CONVERSA -->
+          
           <div class="overflow-y-auto flex-1 divide-y divide-slate-100 dark:divide-white/5">
             <template x-for="c in filteredConversations" :key="c.id">
               <div @click="selectConversation(c)" 
                    :class="activeChatId === c.id ? 'bg-blue-50/70 dark:bg-[#0050f0]/10 border-l-4 border-l-[#0050f0] shadow-xs' : 'hover:bg-slate-100/70 dark:hover:bg-white/[0.03] border-l-4 border-transparent'" 
                    class="p-3.5 cursor-pointer transition-all flex items-start gap-3 relative group">
-                <!-- AVATAR COM CANAL BADGE -->
+                
                 <div class="relative shrink-0">
                   <div class="w-10 h-10 rounded-full text-white font-bold text-xs flex items-center justify-center shadow-xs" :class="c.avatarBg" x-text="c.avatar"></div>
-                  <!-- Ícone do Canal -->
+                  
                   <span x-show="c.channel === 'whatsapp'" class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] shadow-xs" title="WhatsApp Oficial">
                     <i data-lucide="phone" class="w-2.5 h-2.5"></i>
                   </span>
@@ -1830,13 +1820,13 @@ html.dark .panze-hdr-pill {
                   </span>
                 </div>
 
-                <!-- INFO PRINCIPAL -->
+                
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1">
                     <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="c.name"></span>
                     <span class="text-[10px] text-slate-400 shrink-0 font-medium" x-text="c.lastTime"></span>
                   </div>
-                  <!-- Indicador de Status IA vs Humano -->
+                  
                   <div class="flex items-center gap-1.5 mt-1">
                     <template x-if="c.aiMode === 'waiting_human'">
                       <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 flex items-center gap-1 animate-pulse">
@@ -1861,13 +1851,13 @@ html.dark .panze-hdr-pill {
                   <div class="text-[11px] text-slate-600 dark:text-slate-300 truncate mt-1 leading-snug" :class="c.unread > 0 ? 'font-semibold text-slate-900 dark:text-white' : ''" x-text="c.messages[c.messages.length - 1]?.text || 'Sem mensagens'"></div>
                 </div>
 
-                <!-- BADGE NÃO LIDA (RACHI BLUE) -->
+                
                 <div x-show="c.unread > 0" class="shrink-0 pt-0.5">
                   <span class="w-5 h-5 rounded-full bg-[#0050f0] text-white text-[10px] font-bold flex items-center justify-center shadow-xs" x-text="c.unread"></span>
                 </div>
               </div>
             </template>
-            <!-- EMPTY STATE DO INBOX (PRINT 1) -->
+            
             <div x-show="filteredConversations.length === 0" class="p-8 text-center text-slate-400 text-xs">
               <div class="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto mb-2">
                 <i data-lucide="message-square" class="w-5 h-5"></i>
@@ -1878,10 +1868,10 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- COLUNA DIREITA: JANELA DO CHAT ATIVO OU EMPTY STATE OMNICHANNEL (PRINT 1) -->
+        
         <div class="flex-1 flex flex-col min-w-0 bg-white dark:bg-[#0c1527]">
           
-          <!-- ESTADO VAZIO: CENTRAL DE ATENDIMENTO OMNICHANNEL (QUANDO NENHUMA CONVERSA SELECIONADA - PRINT 1) -->
+          
           <div x-show="!activeConversation" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-slate-50/40 dark:bg-[#071326]/40">
             <div class="w-14 h-14 rounded-2xl bg-[#0050f0] text-white flex items-center justify-center shadow-lg shadow-blue-500/20 mb-4">
               <i data-lucide="message-square" class="w-7 h-7"></i>
@@ -1891,7 +1881,7 @@ html.dark .panze-hdr-pill {
               Selecione uma conversa à esquerda para acompanhar em tempo real, assumir um pedido de atendimento humano ou responder direto ao cliente.
             </p>
             
-            <!-- 3 CARDS EXPLICATIVOS DOS CANAIS (PRINT 1) -->
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-6 max-w-2xl w-full text-left">
               <div class="p-4 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs hover:border-[#0050f0]/40 transition">
                 <span class="text-[10px] font-bold text-[#0050f0] uppercase tracking-wider block">CANAL 01 - SITE</span>
@@ -1922,9 +1912,9 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- JANELA DE CONVERSA ATIVA -->
+          
           <div x-show="activeConversation" class="flex-1 flex flex-col min-w-0">
-            <!-- CHAT HEADER COM IDENTIDADE RACHI -->
+            
             <div class="p-4 sm:px-5 border-b border-slate-200/70 dark:border-white/5 flex items-center justify-between gap-3 bg-white/95 dark:bg-[#0c1527]/95 backdrop-blur-xs z-10 shrink-0">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-full text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0" :class="activeConversation?.avatarBg" x-text="activeConversation?.avatar"></div>
@@ -1932,7 +1922,7 @@ html.dark .panze-hdr-pill {
                   <div class="flex items-center gap-2 flex-wrap">
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight truncate" x-text="activeConversation?.name"></h3>
                     
-                    <!-- Badge Canal de Origem -->
+                    
                     <span x-show="activeConversation?.channel === 'whatsapp'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 flex items-center gap-1">
                       <i data-lucide="phone" class="w-3 h-3"></i> WhatsApp
                     </span>
@@ -1943,7 +1933,7 @@ html.dark .panze-hdr-pill {
                       <i data-lucide="user-check" class="w-3 h-3"></i> Portal do Cliente
                     </span>
 
-                    <!-- Badge Estado do Atendimento IA -->
+                    
                     <template x-if="activeConversation?.aiMode === 'waiting_human'">
                       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#f5a800] text-slate-950 shadow-xs flex items-center gap-1 animate-pulse">
                         🚨 TRANSBORDO SOLICITADO
@@ -1972,15 +1962,15 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- AÇÕES DO CHAT & CONTROLO IA / HUMANO -->
+              
               <div class="flex items-center gap-2 flex-wrap shrink-0">
-                <!-- STATUS LIVE SYNC -->
+                
                 <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 hidden xl:inline-flex items-center gap-1.5 shadow-2xs" title="Sincronização em tempo real ativa com o Website, WhatsApp e Portal">
                   <span class="w-2 h-2 rounded-full bg-[#0050f0] animate-ping"></span>
                   <span>Live Sync Ativo</span>
                 </span>
 
-                <!-- BOTÕES DE SIMULAÇÃO DE DEMONSTRAÇÃO AO VIVO -->
+                
                 <button @click="simulateLiveVisitor('livechat')" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 dark:bg-white/5 dark:hover:bg-white/10 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-[11px] font-semibold transition flex items-center gap-1 shadow-2xs cursor-pointer" title="Simular visitante conversando no chat do site até pedir atendente humano">
                   <i data-lucide="play" class="w-3 h-3 text-[#0050f0]"></i>
                   <span class="hidden sm:inline">Simular Site</span>
@@ -1990,7 +1980,7 @@ html.dark .panze-hdr-pill {
                   <span class="hidden sm:inline">Simular WhatsApp</span>
                 </button>
 
-                <!-- BOTÃO ASSUMIR ATENDIMENTO / DEVOLVER PARA A IA -->
+                
                 <template x-if="activeConversation?.aiMode === 'waiting_human' || activeConversation?.aiMode === 'ai_handling'">
                   <button @click="assumeChat(activeConversation)" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-black transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="Pausar a IA e assumir o atendimento ao vivo">
                     <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
@@ -2004,13 +1994,13 @@ html.dark .panze-hdr-pill {
                   </button>
                 </template>
 
-                <!-- GERAR TICKET -->
+                
                 <button @click="convertChatToTicket()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shadow-2xs" title="Transformar atendimento em Ticket">
                   <i data-lucide="ticket" class="w-3.5 h-3.5 text-[#0050f0]"></i>
                   <span class="hidden sm:inline">Ticket</span>
                 </button>
 
-                <!-- LINK WHATSAPP -->
+                
                 <a :href="'https://wa.me/' + (activeConversation?.phone ? activeConversation.phone.replace(/[^0-9]/g,'') : '')" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-2xs" title="Abrir no WhatsApp Oficial">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">WhatsApp</span>
@@ -2018,9 +2008,9 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- STREAM DE MENSAGENS -->
+            
             <div id="chatMessagesScroll" class="flex-1 p-5 overflow-y-auto space-y-3.5 bg-slate-50/50 dark:bg-[#071326]/50">
-              <!-- Evento de Conexão -->
+              
               <div class="text-center my-2">
                 <span class="px-3 py-1 rounded-full text-[10.5px] font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-white/10 inline-flex items-center gap-1.5 shadow-2xs">
                   <i data-lucide="shield-check" class="w-3 h-3 text-[#0050f0]"></i>
@@ -2030,12 +2020,12 @@ html.dark .panze-hdr-pill {
 
               <template x-for="(m, idx) in (activeConversation ? activeConversation.messages : [])" :key="idx">
                 <div>
-                  <!-- MENSAGEM DO SISTEMA -->
+                  
                   <div x-show="m.sender === 'system'" class="text-center my-2">
                     <span class="px-3.5 py-1.5 rounded-full text-[10.5px] font-bold bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/40 inline-flex items-center gap-1.5 shadow-2xs" x-text="m.text"></span>
                   </div>
 
-                  <!-- MENSAGEM DO BOT / IA -->
+                  
                   <div x-show="m.sender === 'bot'" class="flex items-end gap-2 max-w-xl">
                     <div class="w-7 h-7 rounded-full bg-[#0050f0] text-white text-[10px] font-black flex items-center justify-center shrink-0 shadow-2xs">IA</div>
                     <div class="rounded-2xl rounded-bl-xs bg-white dark:bg-[#0c1527] border border-blue-100 dark:border-blue-900/40 p-3.5 shadow-xs text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
@@ -2047,7 +2037,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </div>
 
-                  <!-- MENSAGEM DO CLIENTE -->
+                  
                   <div x-show="m.sender === 'customer'" class="flex items-end gap-2 max-w-xl">
                     <div class="w-7 h-7 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0 shadow-2xs" :class="activeConversation?.avatarBg" x-text="activeConversation?.avatar"></div>
                     <div class="rounded-2xl rounded-bl-xs bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 p-3.5 shadow-xs text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
@@ -2056,7 +2046,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </div>
 
-                  <!-- MENSAGEM DO AGENTE HUMANO -->
+                  
                   <div x-show="m.sender === 'agent'" class="flex items-end justify-end gap-2 max-w-xl ml-auto">
                     <div class="rounded-2xl rounded-br-xs bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white p-3.5 shadow-xs text-xs leading-relaxed">
                       <div class="flex items-center gap-1 text-[9px] font-bold text-blue-100 uppercase tracking-wider mb-1">
@@ -2073,9 +2063,9 @@ html.dark .panze-hdr-pill {
               </template>
             </div>
 
-            <!-- RESPOSTAS RÁPIDAS & INPUT BAR -->
+            
             <div class="p-3.5 border-t border-slate-200/70 dark:border-white/5 bg-white dark:bg-[#0c1527] space-y-2.5 shrink-0">
-              <!-- Pílulas de Resposta Rápida -->
+              
               <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
                 <span class="text-slate-400 font-bold shrink-0 text-[10px] uppercase">Rápidas:</span>
                 <button type="button" @click="sendQuickReply('Olá! Como podemos ajudar hoje?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0050f0] dark:bg-white/5 dark:hover:bg-blue-950/40 dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/5 transition shrink-0 cursor-pointer">
@@ -2089,7 +2079,7 @@ html.dark .panze-hdr-pill {
                 </button>
               </div>
 
-              <!-- Campo de Digitação e Botão de Envio -->
+              
               <form @submit.prevent="sendChatMessage(false)" class="flex items-center gap-2">
                 <input type="text" x-model="chatReplyText" :placeholder="'Responder ' + (activeConversation ? activeConversation.name : 'cliente') + ' via ' + (activeConversation?.channel === 'whatsapp' ? 'WhatsApp...' : 'Chat do Site...')" class="flex-1 px-4 py-2.5 text-xs bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
                 <button type="submit" :disabled="!chatReplyText || !chatReplyText.trim()" class="px-4 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition cursor-pointer" title="Registrar resposta no histórico">
@@ -2110,12 +2100,10 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- =====================================================================
-         AGENTE IA (CRM): CENTRAL DE AUTOMAÇÃO, MOTOR LLM & QUALIFICAÇÃO (PRINT 2)
-         ===================================================================== -->
-    <!-- AGENTE IA / CRM INTELIGENTE -->
+    
+    
     <section x-show="currentPage==='agente-ia'" x-cloak class="space-y-4">
-      <!-- BARRA DE TELEMETRIA DO MOTOR LLM -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3 sm:px-5 shadow-xs">
         <div class="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300 flex-wrap">
           <span class="inline-flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
@@ -2138,7 +2126,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- STATUS DOS CANAIS OMNICHANNEL -->
+      
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:px-4 shadow-xs flex items-center justify-between">
           <div>
@@ -2180,10 +2168,10 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- PAINEL CENTRAL: PIPELINE DE QUALIFICAÇÃO + CONTROLO DO AGENTE IA -->
+      
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         
-        <!-- COLUNA ESQUERDA: PIPELINE DE QUALIFICAÇÃO AUTÔNOMA (PRINT 2) -->
+        
         <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-4">
           <div>
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
@@ -2200,7 +2188,7 @@ html.dark .panze-hdr-pill {
               </button>
             </div>
 
-            <!-- LISTA DE LEADS QUALIFICADOS (DINÂMICA) -->
+            
             <div class="space-y-3 mt-3.5">
               <template x-for="lead in (aiAgent.pipelineLeads || [])" :key="lead.id">
                 <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] flex items-center justify-between gap-3 hover:border-blue-300 dark:hover:border-blue-900/60 transition">
@@ -2228,7 +2216,7 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- ETAPAS DO FUNIL COMERCIAL IA -->
+          
           <div class="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-center gap-3 text-xs text-slate-500 font-medium">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 font-bold">
               <span class="w-4 h-4 rounded-full bg-[#0050f0] text-white flex items-center justify-center text-[10px]">1</span>
@@ -2247,7 +2235,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- COLUNA DIREITA: CONFIGURAÇÕES E DIRETRIZES DA RACHI IA -->
+        
         <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 sm:p-5 shadow-xs flex flex-col justify-between space-y-4">
           <div class="space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
@@ -2266,7 +2254,7 @@ html.dark .panze-hdr-pill {
               </span>
             </div>
 
-            <!-- TOGGLES DE AUTOMAÇÃO -->
+            
             <div class="space-y-3">
               <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
                 <div>
@@ -2291,7 +2279,7 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- MOTOR LLM & CREDENCIAIS -->
+            
             <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02]">
               <div class="flex items-center justify-between">
                 <div>
@@ -2309,7 +2297,7 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- EDITOR DE DIRETRIZES COMERCIAIS & TOM DE VOZ -->
+            
             <div>
               <label class="block text-[10.5px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                 Diretrizes Comerciais &amp; Tom de Voz (Prompt da RACHI)
@@ -2318,7 +2306,7 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- BOTÕES DE AÇÃO DO AGENTE IA -->
+          
           <div class="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2.5">
             <button @click="saveAiAgentSettings()" :disabled="aiAgent.saving" type="button" class="bap flex-1 cursor-pointer text-xs py-2.5 px-4 justify-center disabled:opacity-60">
               <i data-lucide="check" class="w-3.5 h-3.5"></i>
@@ -2333,7 +2321,7 @@ html.dark .panze-hdr-pill {
 
       </div>
 
-      <!-- MODAL SIMULADOR DE ATENDIMENTO IA -->
+      
       <div x-show="aiAgent.testPromptModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
         <div @click.away="aiAgent.testPromptModal = false" class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
@@ -2381,9 +2369,9 @@ html.dark .panze-hdr-pill {
     </section>
 
 
-        <!-- PERFIS / EQUIPE, COLABORADORES & USUÁRIOS (MODELO DO PRINT 4) -->
+        
     <section x-show="currentPage==='usuarios'" x-cloak class="space-y-6">
-      <!-- HEADER -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Equipa, Colaboradores & Utilizadores</h1>
@@ -2397,11 +2385,11 @@ html.dark .panze-hdr-pill {
             <span>Novo Utilizador</span>
           </button>
         </div>
-      </div>      <!-- CARD CONTAINER COM FILTROS E TABELA -->
+      </div>      
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <!-- TOP FILTER BAR -->
+        
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- PILL TABS -->
+          
           <div class="flex items-center gap-1.5 flex-wrap">
             <button @click="userTab = 'todos'" 
                     type="button"
@@ -2429,7 +2417,7 @@ html.dark .panze-hdr-pill {
             </button>
           </div>
 
-          <!-- SEARCH & SELECT -->
+          
           <div class="flex flex-col sm:flex-row items-center gap-2.5">
             <div class="relative w-full sm:w-64">
               <input type="text" x-model="userSearch" placeholder="Buscar por nome, email ou empresa..."
@@ -2446,7 +2434,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- TABELA -->
+        
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead>
@@ -2462,7 +2450,7 @@ html.dark .panze-hdr-pill {
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
               <template x-for="u in filteredUsersPrint4" :key="u.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
-                  <!-- USUÁRIO -->
+                  
                   <td class="py-3.5 px-4 sm:px-6">
                     <div class="flex items-center gap-3">
                       <div class="w-9 h-9 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold flex items-center justify-center text-xs shrink-0 shadow-xs" x-text="u.ini || (u.nome ? u.nome.substring(0,2).toUpperCase() : 'US')"></div>
@@ -2473,7 +2461,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- PAPEL / FUNÇÃO -->
+                  
                   <td class="py-3.5 px-4">
                     <template x-if="u.role_slug === 'super_admin' || (u.tipo && u.tipo.includes('Master')) || u.id === 1 || u.id === 21">
                       <span class="text-xs font-black text-[#0050f0] dark:text-[#38bdf8] uppercase tracking-wider">SUPER ADMIN</span>
@@ -2489,12 +2477,12 @@ html.dark .panze-hdr-pill {
                     </template>
                   </td>
 
-                  <!-- CONTATO / EMPRESA -->
+                  
                   <td class="py-3.5 px-4">
                     <div class="font-medium text-slate-700 dark:text-slate-300 text-xs" x-text="u.empresa || u.contato || u.phone || u.telefone || '—'"></div>
                   </td>
 
-                  <!-- STATUS -->
+                  
                   <td class="py-3.5 px-4">
                     <div class="flex flex-col items-start gap-1">
                       <span class="text-xs font-bold uppercase tracking-wider" 
@@ -2510,10 +2498,10 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- CADASTRO -->
+                  
                   <td class="py-3.5 px-4 text-slate-500 text-xs" x-text="u.created_at || u.data || '20/11/2026'"></td>
 
-                  <!-- AÇÕES -->
+                  
                   <td class="py-3.5 px-4 sm:px-6 text-right">
                     <div class="flex items-center justify-end gap-1.5">
                       <template x-if="(adminUser.id && Number(u.id) === Number(adminUser.id)) || (adminUser.email && u.email && u.email.toLowerCase() === adminUser.email.toLowerCase())">
@@ -2578,9 +2566,9 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- CLIENTES (MODELO ADAPTADO DO PRINT 1 PARA RACHI) -->
+    
     <section x-show="currentPage==='clientes'" x-cloak class="space-y-6">
-      <!-- Cabeçalho Principal (Print 1) -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">Diretório de Clientes & Leads</h1>
@@ -2591,11 +2579,11 @@ html.dark .panze-hdr-pill {
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Novo Cliente</span>
         </button>
-      </div>      <!-- TABELA DE CLIENTES NOVO MODELO (PRINT 1) -->
+      </div>      
       <div class="sc2 p-0 overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs">
-        <!-- Barra de Filtros e Pesquisa -->
+        
         <div class="p-4 border-b border-slate-200/80 dark:border-white/5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <!-- Abas de Filtros Tipo Pílula -->
+          
           <div class="flex items-center gap-1.5 flex-wrap">
             <button @click="clientFilterTab='todos'; $nextTick(() => { if (window.lucide) lucide.createIcons(); });" 
                     :class="clientFilterTab==='todos' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 font-semibold'" 
@@ -2619,7 +2607,7 @@ html.dark .panze-hdr-pill {
             </button>
           </div>
 
-          <!-- Campo de Busca -->
+          
           <div class="relative w-full sm:w-80">
             <input type="text" x-model="clientSearch" placeholder="Filtrar por nome, empresa, e-mail..." 
                    class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#ffa525]/30 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
@@ -2642,7 +2630,7 @@ html.dark .panze-hdr-pill {
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
               <template x-for="c in filteredClients" :key="c.id">
                 <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition">
-                  <!-- EMPRESA / CONTATO -->
+                  
                   <td class="py-3 px-4">
                     <div class="flex items-center gap-3">
                       <div class="w-9 h-9 rounded-xl bg-slate-900 text-white dark:bg-white/10 dark:text-white font-black text-xs flex items-center justify-center shrink-0 border border-slate-800 dark:border-white/10 shadow-2xs" x-text="getClientInitials(c)"></div>
@@ -2656,24 +2644,24 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- CANAL / E-MAIL -->
+                  
                   <td class="py-3 px-4">
                     <span class="font-mono text-xs text-slate-600 dark:text-slate-300 font-medium" x-text="c.email || '—'"></span>
                   </td>
 
-                  <!-- TELEFONE -->
+                  
                   <td class="py-3 px-4">
                     <span class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="c.tel || '—'"></span>
                   </td>
 
-                  <!-- CATEGORIA -->
+                  
                   <td class="py-3 px-4">
                     <span class="text-[11px] font-black uppercase tracking-wider" 
                           :class="c.categoria === 'LEAD' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-emerald-700 dark:text-emerald-400'" 
                           x-text="c.categoria || 'ATIVO'"></span>
                   </td>
 
-                  <!-- PORTAL & ORDENS RACHI -->
+                  
                   <td class="py-3 px-4">
                     <div class="text-xs">
                       <span class="inline-flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400">
@@ -2688,10 +2676,10 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- AÇÕES (PRINT 1) -->
+                  
                   <td class="py-3 px-4 text-center">
                     <div class="flex items-center justify-center gap-1.5 flex-nowrap">
-                      <!-- Enviar Acesso -->
+                      
                       <button @click="openSendAccessModal(c)" 
                               type="button"
                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer shadow-2xs whitespace-nowrap" 
@@ -2700,7 +2688,7 @@ html.dark .panze-hdr-pill {
                         <span class="hidden xl:inline">Enviar Acesso</span>
                       </button>
 
-                      <!-- Mover p/ Lead ou Ativo -->
+                      
                       <button @click="toggleClientCategory(c)" 
                               type="button"
                               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-300 text-xs font-semibold transition cursor-pointer shadow-2xs whitespace-nowrap" 
@@ -2708,7 +2696,7 @@ html.dark .panze-hdr-pill {
                         <span x-text="c.categoria === 'LEAD' ? 'Mover p/ Ativo' : 'Mover p/ Lead'"></span>
                       </button>
 
-                      <!-- Editar -->
+                      
                       <button @click="openEditClientModal(c)" 
                               type="button"
                               class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-blue-50 dark:hover:bg-blue-500/10 text-slate-700 dark:text-slate-200 hover:text-blue-600 transition cursor-pointer shadow-2xs whitespace-nowrap" 
@@ -2717,7 +2705,7 @@ html.dark .panze-hdr-pill {
                         <span class="hidden xl:inline">Editar</span>
                       </button>
 
-                      <!-- Eliminar -->
+                      
                       <button @click="deleteClient(c)" 
                               type="button"
                               class="p-1.5 rounded-lg border border-rose-200 dark:border-rose-500/20 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-500 transition cursor-pointer shadow-2xs" 
@@ -2744,11 +2732,11 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- CENTRAL DE SOLICITAÇÕES DETALHADA -->
+    
     <section x-show="currentPage==='solicitacoes'" x-cloak>
       <template x-if="selectedRequest">
         <div class="space-y-3">
-          <!-- BARRA SUPERIOR: VOLTAR + AÇÕES -->
+          
           <div class="flex items-center justify-between gap-3">
             <button type="button" @click="closeReq()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
@@ -2762,13 +2750,13 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- GRID 2 COLUNAS (8 COLS ESQUERDA + 4 COLS DIREITA) -->
+          
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-            <!-- COLUNA ESQUERDA (8 COLS) -->
+            
             <div class="lg:col-span-8 space-y-3.5">
 
-              <!-- CARD 1: CABEÇALHO, 4 METADADOS E PROGRESSO NO PIPELINE -->
+              
               <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <div class="flex flex-wrap items-center gap-2">
@@ -2781,7 +2769,7 @@ html.dark .panze-hdr-pill {
 
                 <h1 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight leading-snug" style="font-family:Outfit" x-text="selectedRequest.title || selectedRequest.titulo || ('Solicitação #' + selectedRequest.id)"></h1>
 
-                <!-- 4 INFO CARDS -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
                   <div class="p-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 flex items-center gap-2">
                     <div class="w-7 h-7 rounded-lg bg-white dark:bg-white/5 border border-slate-200/70 dark:border-white/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
@@ -2821,7 +2809,7 @@ html.dark .panze-hdr-pill {
                   </div>
                 </div>
 
-                <!-- PROGRESSO NO PIPELINE (6 ETAPAS) -->
+                
                 <div class="pt-2.5 border-t border-slate-100 dark:border-white/10">
                   <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
                     <span>Progresso no Pipeline</span>
@@ -2854,9 +2842,9 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- CARD 2 & 3: DESCRIÇÃO DA DEMANDA + HISTÓRICO LADO A LADO -->
+              
               <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
-                <!-- DESCRIÇÃO ESTRUTURADA -->
+                
                 <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
                   <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Descrição da Demanda</div>
                   <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 mb-2.5 pb-2.5 border-b border-slate-100 dark:border-white/10" x-show="parseRequestMeta(selectedRequest).fields.length > 0">
@@ -2870,7 +2858,7 @@ html.dark .panze-hdr-pill {
                   <div class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed whitespace-pre-line break-words max-h-36 overflow-y-auto pr-1" x-text="parseRequestMeta(selectedRequest).details"></div>
                 </div>
 
-                <!-- HISTÓRICO DE ATIVIDADES -->
+                
                 <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
                   <div class="flex items-center justify-between mb-2.5">
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Histórico de Atividades</span>
@@ -2894,7 +2882,7 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- CARD 4: PAINEL OPERACIONAL EM ABAS (ORÇAMENTO / ANEXOS / CONVERSA) -->
+              
               <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
                 <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-100 dark:border-white/10 pb-2.5">
                   <button type="button" @click="reqDetailTab='orcamento'"
@@ -2919,7 +2907,7 @@ html.dark .panze-hdr-pill {
                   </button>
                 </div>
 
-                <!-- ABA: ORÇAMENTO -->
+                
                 <form x-show="reqDetailTab==='orcamento'" @submit.prevent="submitRequestQuote(selectedRequest)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
                   <div class="sm:col-span-3">
                     <label class="block text-[10.5px] font-bold text-slate-600 dark:text-slate-300 mb-1">Valor Total (AOA) *</label>
@@ -2940,7 +2928,7 @@ html.dark .panze-hdr-pill {
                   </div>
                 </form>
 
-                <!-- ABA: ANEXOS -->
+                
                 <div x-show="reqDetailTab==='anexos'" class="space-y-2.5">
                   <div class="flex items-center justify-between gap-3">
                     <span class="text-xs font-semibold text-slate-500">Ficheiros &amp; Arte Final do Pedido</span>
@@ -2961,7 +2949,7 @@ html.dark .panze-hdr-pill {
                   <p x-show="!selectedRequest.files || selectedRequest.files.length === 0" class="text-xs text-slate-400">Nenhum anexo enviado ainda.</p>
                 </div>
 
-                <!-- ABA: CONVERSA -->
+                
                 <div x-show="reqDetailTab==='conversa'" class="space-y-2.5">
                   <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
                     <template x-for="message in (selectedRequest.messages || [])" :key="message.id">
@@ -2989,7 +2977,7 @@ html.dark .panze-hdr-pill {
 
             </div>
 
-            <!-- COLUNA DIREITA (4 COLS): ATUALIZAR STATUS + AÇÕES RÁPIDAS -->
+            
             <div class="lg:col-span-4 space-y-3 lg:sticky lg:top-4">
               <button type="button" @click="openRequestWhatsApp(selectedRequest)"
                       class="w-full py-2.5 px-4 rounded-xl bg-[#071326] hover:bg-[#0d1f3d] dark:bg-[#0050f0] dark:hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center justify-center gap-2">
@@ -2997,7 +2985,7 @@ html.dark .panze-hdr-pill {
                 <span>Contactar via WhatsApp</span>
               </button>
 
-              <!-- Card: Atualizar Status Operacional -->
+              
               <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-2.5">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atualizar Status Operacional</h3>
@@ -3025,7 +3013,7 @@ html.dark .panze-hdr-pill {
                 </button>
               </div>
 
-              <!-- Card: Ações Rápidas & Gestão -->
+              
               <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-2.5">
                 <div>
                   <h3 class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Ações Rápidas &amp; Gestão</h3>
@@ -3081,7 +3069,7 @@ html.dark .panze-hdr-pill {
 
             <template x-if="!selectedRequest">
         <div class="space-y-6">
-          <!-- HEADER -->
+          
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Gestão de Solicitações & Pipeline de Entrada</h1>
@@ -3094,9 +3082,9 @@ html.dark .panze-hdr-pill {
                 Ver Orçamentos
               </button>
             </div>
-          </div>          <!-- CARD CONTAINER COM FILTROS E TABELA -->
+          </div>          
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-            <!-- TOP FILTER BAR -->
+            
             <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center gap-3">
               <div class="relative flex-1 w-full">
                 <input type="text" x-model="reqFilterSearch" placeholder="Buscar por protocolo, título ou cliente..."
@@ -3113,7 +3101,7 @@ html.dark .panze-hdr-pill {
               <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
             </div>
 
-            <!-- TABELA -->
+            
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs">
                 <thead>
@@ -3128,30 +3116,30 @@ html.dark .panze-hdr-pill {
                 <tbody class="divide-y divide-slate-100 dark:divide-white/5">
                   <template x-for="req in filteredRequests" :key="req.id">
                     <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
-                      <!-- PROTOCOLO -->
+                      
                       <td class="py-3.5 px-4 sm:px-6">
                         <span class="font-mono font-bold text-xs text-[#0050f0] dark:text-[#38bdf8]" x-text="req.protocol || ('GNDJ-20261123-' + req.id)"></span>
                       </td>
 
-                      <!-- DEMANDA / TÍTULO -->
+                      
                       <td class="py-3.5 px-4">
                         <div class="font-bold text-slate-900 dark:text-white text-xs max-w-sm truncate" x-text="req.titulo || req.title"></div>
                       </td>
 
-                      <!-- CLIENTE / CONTATO -->
+                      
                       <td class="py-3.5 px-4">
                         <div class="font-bold text-slate-900 dark:text-white text-xs" x-text="req.cliente"></div>
                         <div class="text-[11px] text-slate-400 truncate" x-text="req.empresa || req.email || '—'"></div>
                       </td>
 
-                      <!-- STATUS -->
+                      
                       <td class="py-3.5 px-4">
                         <span class="text-xs font-black uppercase tracking-wider" 
                               :class="req.status === 'Concluído' || req.status === 'Concluída' ? 'text-emerald-600 dark:text-emerald-400' : (req.status === 'Em Execução' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-800 dark:text-slate-200')" 
                               x-text="req.status.toUpperCase()"></span>
                       </td>
 
-                      <!-- AÇÕES -->
+                      
                       <td class="py-3.5 px-4 sm:px-6 text-right">
                         <div class="flex items-center justify-end gap-2">
                           <button @click="openReq(req)" 
@@ -3183,9 +3171,9 @@ html.dark .panze-hdr-pill {
       </template>
     </section>
 
-    <!-- MÓDULOS DE SUB-PÁGINAS (ACADEMY, LOJA, RH, PRINT, FINANÇAS, CONFIGURAÇÕES) -->
-    <!-- ACADEMY -->
-    <!-- ACADEMY CURSOS -->
+    
+    
+    
     <section x-show="currentPage==='academy-cursos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -3203,9 +3191,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE FILTRO -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="courseCategoryTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -3227,7 +3215,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -3238,7 +3226,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE CURSOS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -3311,7 +3299,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- ACADEMY: ALUNOS MATRICULADOS & RECEBIMENTO DE SOLICITAÇÕES -->
+    
     <section x-show="currentPage==='academy-alunos' || currentPage==='academy-matriculas'" x-cloak class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -3334,7 +3322,7 @@ html.dark .panze-hdr-pill {
             <span>Matricular Aluno</span>
           </button>
         </div>
-      </div>      <!-- Barra de Filtros e Busca -->
+      </div>      
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white dark:bg-[#0d1627] p-3 rounded-2xl border border-slate-200 dark:border-white/10 shadow-xs">
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" @click="enrollmentFilter = 'all'"
@@ -3367,7 +3355,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- Tabela de Solicitações e Alunos -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -3385,10 +3373,10 @@ html.dark .panze-hdr-pill {
             <tbody>
               <template x-for="item in filteredEnrollments" :key="item.id">
                 <tr class="hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors">
-                  <!-- Código -->
+                  
                   <td class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400" x-text="item.codigo"></td>
 
-                  <!-- Aluno / Candidato -->
+                  
                   <td>
                     <div class="flex items-center gap-2.5">
                       <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0050f0] to-[#00a3e0] text-white font-bold text-xs flex items-center justify-center shrink-0"
@@ -3400,7 +3388,7 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- WhatsApp -->
+                  
                   <td>
                     <a :href="'https://wa.me/' + (item.telefone || '').replace(/[^0-9]/g, '')" target="_blank"
                       class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold transition"
@@ -3410,7 +3398,7 @@ html.dark .panze-hdr-pill {
                     </a>
                   </td>
 
-                  <!-- Curso -->
+                  
                   <td>
                     <div class="font-bold text-xs text-slate-900 dark:text-white max-w-[220px] truncate" x-text="item.curso"></div>
                     <a :href="'/academy/cursos/' + item.curso_slug" target="_blank" class="text-[10px] text-[#0050f0] dark:text-[#00a3e0] hover:underline flex items-center gap-0.5">
@@ -3419,10 +3407,10 @@ html.dark .panze-hdr-pill {
                     </a>
                   </td>
 
-                  <!-- Data -->
+                  
                   <td class="text-xs text-slate-500 whitespace-nowrap" x-text="item.data"></td>
 
-                  <!-- Status -->
+                  
                   <td>
                     <span x-show="item.status === 'pending'" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                       <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
@@ -3437,10 +3425,10 @@ html.dark .panze-hdr-pill {
                     </span>
                   </td>
 
-                  <!-- Ações -->
+                  
                   <td class="text-right">
                     <div class="inline-flex items-center gap-1.5 justify-end">
-                      <!-- Se pendente: botão Aprovar -->
+                      
                       <button x-show="item.status === 'pending'" type="button" @click="approveEnrollment(item)"
                         class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1 shadow-sm cursor-pointer"
                         title="Aprovar matrícula e criar acesso do aluno">
@@ -3448,21 +3436,21 @@ html.dark .panze-hdr-pill {
                         <span>Aprovar Matrícula</span>
                       </button>
 
-                      <!-- Se pendente: botão Rejeitar -->
+                      
                       <button x-show="item.status === 'pending'" type="button" @click="rejectEnrollment(item)"
                         class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 dark:bg-white/5 dark:hover:bg-rose-500/20 text-xs font-medium transition cursor-pointer"
                         title="Recusar solicitação">
                         <i data-lucide="x" class="w-3.5 h-3.5"></i>
                       </button>
 
-                      <!-- Se ativo: Ver Acesso / Credenciais -->
+                      
                       <button x-show="item.status === 'active'" type="button" @click="selectedEnrollmentDetail = item"
                         class="px-3 py-1.5 rounded-xl bg-[#0050f0]/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#00a3e0] text-xs font-bold transition flex items-center gap-1 cursor-pointer">
                         <i data-lucide="key" class="w-3.5 h-3.5"></i>
                         <span>Ver Acesso</span>
                       </button>
 
-                      <!-- Excluir Registo de Matrícula -->
+                      
                       <button type="button" @click="deleteEnrollment(item)"
                         class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
                         title="Eliminar matrícula">
@@ -3473,7 +3461,7 @@ html.dark .panze-hdr-pill {
                 </tr>
               </template>
 
-              <!-- Mensagem de Lista Vazia -->
+              
               <tr x-show="filteredEnrollments.length === 0">
                 <td colspan="7" class="text-center py-10 text-slate-400">
                   <div class="flex flex-col items-center justify-center gap-2">
@@ -3485,7 +3473,7 @@ html.dark .panze-hdr-pill {
             </tbody>
           </table>
         </div>
-        <!-- RODAPÉ RESUMO DA TABELA ACADEMY -->
+        
         <div class="px-5 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
           <div class="flex items-center gap-1.5">
             <span>A apresentar</span>
@@ -3502,7 +3490,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- LOJA PRODUTOS -->
+    
     <section x-show="currentPage==='loja-produtos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -3520,9 +3508,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 min-w-0">
-        <!-- ABAS DE CATEGORIA -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none min-w-0">
           <button @click="productCategoryTab = 'all'; productPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -3550,7 +3538,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR & ORDENAÇÃO -->
+        
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto shrink-0">
           <div class="relative w-full sm:w-56">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -3568,7 +3556,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE PRODUTOS ELEVADA -->
+      
       <div class="sc2 !p-0 overflow-hidden max-w-full">
         <div class="overflow-x-auto w-full">
           <table class="at at-compact">
@@ -3656,7 +3644,7 @@ html.dark .panze-hdr-pill {
           </table>
         </div>
 
-        <!-- PAGINAÇÃO DO CATÁLOGO -->
+        
         <div x-show="filteredProducts.length > productPerPage" class="px-4 py-3 border-t border-slate-100 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/60 dark:bg-white/[0.02]">
           <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
             A mostrar <strong class="text-slate-700 dark:text-slate-200" x-text="((productPage - 1) * productPerPage) + 1"></strong>–<strong class="text-slate-700 dark:text-slate-200" x-text="Math.min(productPage * productPerPage, filteredProducts.length)"></strong> de <strong class="text-slate-700 dark:text-slate-200" x-text="filteredProducts.length"></strong> produtos
@@ -3681,8 +3669,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- RH SOLICITAÇÕES -->
-    <!-- RH SOLICITAÇÕES -->
+    
+    
     <section x-show="currentPage==='rh-solicitacoes'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -3700,9 +3688,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="capitalReqStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -3718,7 +3706,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -3729,7 +3717,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto min-h-[280px]">
           <table class="at">
@@ -3800,8 +3788,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- RH VAGAS -->
-    <!-- RH VAGAS -->
+    
+    
     <section x-show="currentPage==='rh-vagas'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -3819,9 +3807,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="jobStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -3843,7 +3831,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -3854,7 +3842,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE VAGAS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -3923,8 +3911,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- GRÁFICA PRODUTOS -->
-    <!-- GRÁFICA PRODUTOS -->
+    
+    
     <section x-show="currentPage==='grafica-produtos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -3942,9 +3930,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE FORMATO -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="printProdTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -3960,7 +3948,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -3971,7 +3959,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE PRODUTOS GRÁFICOS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -4043,9 +4031,9 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-        <!-- CATÁLOGO DE SERVIÇOS (MODELO DO PRINT 3) -->
+        
     <section x-show="currentPage==='servicos'" x-cloak class="space-y-6">
-      <!-- HEADER -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Catálogo de Serviços</h1>
@@ -4059,11 +4047,11 @@ html.dark .panze-hdr-pill {
             <span>Novo Serviço</span>
           </button>
         </div>
-      </div>      <!-- CARD CONTAINER COM FILTROS E TABELA -->
+      </div>      
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <!-- TOP FILTER BAR -->
+        
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <!-- PILL TABS -->
+          
           <div class="flex items-center gap-1.5">
             <button @click="serviceTab = 'todos'" 
                     type="button"
@@ -4085,7 +4073,7 @@ html.dark .panze-hdr-pill {
             </button>
           </div>
 
-          <!-- SEARCH BAR -->
+          
           <div class="flex items-center gap-2.5 w-full sm:w-auto">
             <div class="relative w-full sm:w-72">
               <input type="text" x-model="serviceSearch" placeholder="Buscar serviço por nome, categoria ou código..."
@@ -4095,7 +4083,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- TABELA -->
+        
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead>
@@ -4110,7 +4098,7 @@ html.dark .panze-hdr-pill {
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
               <template x-for="srv in filteredServices" :key="srv.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
-                  <!-- SERVIÇO -->
+                  
                   <td class="py-3.5 px-4 sm:px-6">
                     <div class="flex items-center gap-3">
                       <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
@@ -4123,22 +4111,22 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- CATEGORIA -->
+                  
                   <td class="py-3.5 px-4">
                     <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/10" x-text="srv.categoria"></span>
                   </td>
 
-                  <!-- PREÇO BASE -->
+                  
                   <td class="py-3.5 px-4 font-bold text-xs text-slate-900 dark:text-white" x-text="srv.precoBase"></td>
 
-                  <!-- STATUS -->
+                  
                   <td class="py-3.5 px-4">
                     <span class="text-xs font-bold uppercase tracking-wider" 
                           :class="srv.status === 'Ativo' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'"
                           x-text="srv.status"></span>
                   </td>
 
-                  <!-- AÇÕES -->
+                  
                   <td class="py-3.5 px-4 sm:px-6 text-right">
                     <div class="flex items-center justify-end gap-1.5">
                       <button @click="editService(srv)" 
@@ -4173,9 +4161,9 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- GESTÃO FINANCEIRA & FATURAMENTO (MODELO DO PRINT 2) -->
+    
     <section x-show="currentPage==='financeiro'" x-cloak class="space-y-6">
-      <!-- HEADER -->
+      
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Gestão Financeira & Faturamento</h1>
@@ -4189,11 +4177,11 @@ html.dark .panze-hdr-pill {
             <span>Nova Fatura / Lançamento</span>
           </button>
         </div>
-      </div>      <!-- CARD CONTAINER COM FILTROS E TABELA -->
+      </div>      
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <!-- TOP FILTER BAR -->
+        
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- PILL TABS -->
+          
           <div class="flex items-center gap-1.5 flex-wrap">
             <button @click="finTab = 'todos'" 
                     type="button"
@@ -4221,7 +4209,7 @@ html.dark .panze-hdr-pill {
             </button>
           </div>
 
-          <!-- SEARCH & SELECT -->
+          
           <div class="flex flex-col sm:flex-row items-center gap-2.5">
             <div class="relative w-full sm:w-64">
               <input type="text" x-model="finSearch" placeholder="Buscar descrição, cliente ou NF..."
@@ -4236,7 +4224,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- TABELA -->
+        
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead>
@@ -4252,7 +4240,7 @@ html.dark .panze-hdr-pill {
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
               <template x-for="inv in filteredInvoices" :key="inv.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
-                  <!-- FATURA / DESCRIÇÃO -->
+                  
                   <td class="py-3.5 px-4 sm:px-6">
                     <div class="flex items-center gap-3">
                       <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -4265,21 +4253,21 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
 
-                  <!-- CLIENTE -->
+                  
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white text-xs truncate" x-text="inv.cliente"></div>
                     <div class="text-[11px] text-slate-400 truncate" x-text="inv.email"></div>
                   </td>
 
-                  <!-- VALOR -->
+                  
                   <td class="py-3.5 px-4 font-bold text-xs text-slate-900 dark:text-white">
                     <span x-text="'+ AOA ' + inv.valor.toLocaleString('pt-AO', {minimumFractionDigits: 2})"></span>
                   </td>
 
-                  <!-- VENCIMENTO -->
+                  
                   <td class="py-3.5 px-4 text-slate-500 text-xs" x-text="inv.vencimento"></td>
 
-                  <!-- STATUS -->
+                  
                   <td class="py-3.5 px-4">
                     <template x-if="inv.status === 'A RECEBER'">
                       <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">A RECEBER</span>
@@ -4292,7 +4280,7 @@ html.dark .panze-hdr-pill {
                     </template>
                   </td>
 
-                  <!-- AÇÕES -->
+                  
                   <td class="py-3.5 px-4 sm:px-6 text-right">
                     <div class="flex items-center justify-end gap-1.5">
                       <template x-if="inv.status === 'A RECEBER'">
@@ -4353,8 +4341,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- RELATÓRIOS -->
-    <!-- RELATÓRIOS -->
+    
+    
     <section x-show="currentPage==='relatorios'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -4375,7 +4363,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- KPIs Executivos da Central -->
+      
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between gap-3">
           <div>
@@ -4407,7 +4395,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- Grade de Relatórios -->
+      
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <template x-for="r in liveReports" :key="r.key">
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs transition group flex flex-col justify-between p-4 sm:p-5">
@@ -4449,7 +4437,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- NOTIFICAÇÕES -->
+    
     <section x-show="currentPage==='notificacoes'" x-cloak class="space-y-6">
       <div>
         <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">🔔 Centro de Notificações</h1>
@@ -4476,8 +4464,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- CONFIGURAÇÕES -->
-    <!-- CONFIGURAÇÕES -->
+    
+    
     <section x-show="currentPage==='configuracoes'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -4492,7 +4480,7 @@ html.dark .panze-hdr-pill {
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- DADOS DA ORGANIZAÇÃO -->
+        
         <div class="sc2 space-y-4 p-5">
           <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-white/5">
             <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
@@ -4552,9 +4540,9 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- APARÊNCIA, SEGURANÇA & INFRAESTRUTURA -->
+        
         <div class="sc2 space-y-4 p-5">
-          <!-- APARÊNCIA DO PAINEL -->
+          
           <div class="space-y-3 pb-4 border-b border-slate-100 dark:border-white/5">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
@@ -4579,7 +4567,7 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- SEGURANÇA & CONEXÕES -->
+          
           <div class="space-y-3 pb-4 border-b border-slate-100 dark:border-white/5">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
@@ -4616,6 +4604,12 @@ html.dark .panze-hdr-pill {
                           class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                     <span>Alterar Minha Palavra-passe</span>
+                  </button>
+                  <button type="button" @click="revokeTrustedDevices()"
+                          class="px-3.5 py-2 rounded-xl bg-[#f5a800]/10 hover:bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                          title="Exigir código 2FA novamente em todos os navegadores/computadores">
+                    <i data-lucide="laptop" class="w-3.5 h-3.5"></i>
+                    <span>Revogar Dispositivos Confiáveis (7d)</span>
                   </button>
                 </div>
               </div>
@@ -4669,7 +4663,7 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- INFRAESTRUTURA & NUVEM -->
+          
           <div class="space-y-2">
             <div class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Infraestrutura em Nuvem</div>
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 flex items-center justify-between text-xs">
@@ -4684,8 +4678,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- LOJA PEDIDOS -->
-    <!-- LOJA PEDIDOS -->
+    
+    
     <section x-show="currentPage==='loja-pedidos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -4705,7 +4699,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- ABAS PRINCIPAIS: PEDIDOS DE VENDA vs FORMULÁRIOS /TEC -->
+      
       <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
         <button type="button" @click="tecTab = 'pedidos'"
           class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs transition cursor-pointer"
@@ -4724,9 +4718,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- ABA 1: PEDIDOS DE VENDA DA LOJA -->
+      
       <div x-show="tecTab === 'pedidos'" class="space-y-4">
-        <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+        
         <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button @click="tecOrderStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
@@ -4840,9 +4834,9 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- ABA 2: FORMULÁRIOS & PROPOSTAS /TEC -->
+      
       <div x-show="tecTab === 'propostas'" class="space-y-4">
-        <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL (SEM OS CARDS SUPERIORES) -->
+        
         <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             <button @click="tecReqStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
@@ -4952,8 +4946,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- LOJA ESTOQUE -->
-    <!-- LOJA ESTOQUE -->
+    
+    
     <section x-show="currentPage==='loja-estoque'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -4973,9 +4967,9 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3 sm:p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 min-w-0">
-        <!-- ABAS DE FILTRO POR STATUS DE STOCK -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none min-w-0">
           <button @click="stockFilter = 'all'; stockPage = 1; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -5003,7 +4997,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full lg:w-auto shrink-0">
           <div class="relative w-full sm:w-64">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -5014,7 +5008,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE CONTROLO DE STOCK ELEVADA -->
+      
       <div class="sc2 !p-0 overflow-hidden max-w-full">
         <div class="overflow-x-auto w-full">
           <table class="at at-compact">
@@ -5114,7 +5108,7 @@ html.dark .panze-hdr-pill {
           </table>
         </div>
 
-        <!-- PAGINAÇÃO DO STOCK -->
+        
         <div x-show="filteredStockProducts.length > stockPerPage" class="px-4 py-3 border-t border-slate-100 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/60 dark:bg-white/[0.02]">
           <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
             A mostrar <strong class="text-slate-700 dark:text-slate-200" x-text="((stockPage - 1) * stockPerPage) + 1"></strong>–<strong class="text-slate-700 dark:text-slate-200" x-text="Math.min(stockPage * stockPerPage, filteredStockProducts.length)"></strong> de <strong class="text-slate-700 dark:text-slate-200" x-text="filteredStockProducts.length"></strong> itens
@@ -5139,7 +5133,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- RH CANDIDATOS / BANCO DE TALENTOS -->
+    
     <section x-show="currentPage==='rh-candidatos'" x-cloak class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -5157,7 +5151,7 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- KPIs do Banco de Talentos -->
+      
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex items-center justify-between">
           <div>
@@ -5190,7 +5184,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- Formulário para Adicionar Candidato ao Banco -->
+      
       <form x-show="showAddTalentForm" x-cloak @submit.prevent="addTalentToBank()"
             class="rounded-2xl bg-white dark:bg-[#0c1527] border border-[#0050f0]/30 p-4 sm:p-5 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
@@ -5221,7 +5215,7 @@ html.dark .panze-hdr-pill {
         </div>
       </form>
 
-      <!-- Filtros & Tabela -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="p-3.5 sm:p-4 border-b border-slate-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-1.5 flex-wrap">
@@ -5315,9 +5309,9 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- GRÁFICA ORÇAMENTOS -->
-    <!-- GRÁFICA ORÇAMENTOS -->
-    <!-- GRÁFICA ORÇAMENTOS -->
+    
+    
+    
     <section x-show="currentPage==='grafica-orcamentos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -5331,9 +5325,9 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="printQuoteTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -5385,7 +5379,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -5396,7 +5390,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE ORÇAMENTOS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto min-h-[280px]">
           <table class="at">
@@ -5473,7 +5467,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- MODAL 1: MATRICULAR ALUNO MANUALMENTE -->
+    
     <div x-show="showCreateStudentModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="closeCreateStudentModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left">
@@ -5566,7 +5560,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 2: DETALHES DA MATRÍCULA E CREDENCIAIS DO ALUNO -->
+    
     <div x-show="selectedEnrollmentDetail" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="selectedEnrollmentDetail = null" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -5627,7 +5621,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 3: ADICIONAR NOVO UTILIZADOR -->
+    
     <div x-show="showCreateUserModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateUserModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -5712,7 +5706,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 4: EDITAR UTILIZADOR & ALTERAR PERFIL -->
+    
     <div x-show="showEditUserModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showEditUserModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -5795,7 +5789,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 5: VER PERFIL COMPLETO -->
+    
     <div x-show="showUserProfileModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showUserProfileModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -5870,6 +5864,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
+    
     <div x-show="showTwoFactorModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="closeTwoFactorModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left space-y-4">
@@ -5981,7 +5976,6 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 6: REDEFINIR PALAVRA-PASSE -->
     <div x-show="showResetPassModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showResetPassModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -6047,7 +6041,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 7: CONFIRMAR EXCLUSÃƒO DE UTILIZADOR -->
+    
     <div x-show="showDeleteUserModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showDeleteUserModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -6084,14 +6078,14 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 8: SELEÇÃƒO MODERNA DE PERFIL DE ACESSO -->
+    
     <div x-show="showQuickRoleModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showQuickRoleModal = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-2xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-[#0050f0]/30 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
-        <!-- Barra de destaque degradê -->
+        
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] via-[#0070f3] to-[#00a3e0]"></div>
         
-        <!-- Cabeçalho -->
+        
         <div class="flex items-start justify-between pb-4 mb-4 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 shadow-xs">
@@ -6109,7 +6103,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- Banner com Perfil Atual -->
+        
         <div class="mb-4 px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/5 flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
             <i data-lucide="user-check" class="w-4 h-4 text-blue-500"></i>
@@ -6118,7 +6112,7 @@ html.dark .panze-hdr-pill {
           <span class="text-xs font-bold px-3 py-1 rounded-xl shadow-2xs" :class="quickRoleUser?.tc" x-text="quickRoleUser?.tipo"></span>
         </div>
 
-        <!-- Grid de Cards de Perfis (2 colunas, moderno, espaçoso, sem scrollbar feia) -->
+        
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[62vh] overflow-y-auto pr-1">
           <template x-for="r in rolesList" :key="r.id">
             <button type="button" @click="quickChangeRole(r.id)"
@@ -6159,7 +6153,7 @@ html.dark .panze-hdr-pill {
           </template>
         </div>
 
-        <!-- Rodapé do Modal -->
+        
         <div class="pt-4 mt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
           <p class="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blue-500"></i>
@@ -6172,7 +6166,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 9: NOVA ORDEM DE SERVIÇO / SOLICITAÇÃƒO -->
+    
     <div x-show="showCreateOrderModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateOrderModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
@@ -6250,7 +6244,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 10: PUBLICAR VAGA CORPORATIVA (HUMAN CAPITAL) -->
+    
     <div x-show="showCreateJobModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateJobModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
@@ -6322,7 +6316,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL: CANDIDATOS & TRIAGEM DA VAGA (RACHI HUMAN CAPITAL) -->
+    
     <div x-show="showJobCandidatesModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true">
       <div @click="showJobCandidatesModal = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-3xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden z-10 text-left max-h-[90vh] flex flex-col">
@@ -6344,7 +6338,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- Barra de filtros + Adicionar Candidato -->
+        
         <div class="py-3 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 dark:border-white/10 shrink-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <template x-for="st in ['Todos', 'Inscrito', 'Triagem', 'Entrevista', 'Selecionado', 'Arquivado']" :key="st">
@@ -6373,7 +6367,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- Formulário rápido para adicionar candidato -->
+        
         <form x-show="showAddJobCandidateForm" @submit.prevent="addJobCandidate()" class="mt-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 space-y-2.5 shrink-0">
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
             <input type="text" x-model="newJobCandidate.nome" placeholder="Nome completo *" class="ia text-xs" required>
@@ -6387,7 +6381,7 @@ html.dark .panze-hdr-pill {
           </div>
         </form>
 
-        <!-- Lista de candidatos da vaga -->
+        
         <div class="flex-1 overflow-y-auto py-3 space-y-2">
           <template x-for="cand in filteredJobCandidates" :key="cand.id">
             <div class="p-3 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-[#0050f0]/40 transition">
@@ -6453,14 +6447,14 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 11: ADICIONAR PRODUTO TEC (ESTÚDIO COM LIVE STORE PREVIEW & PRESETS 1-CLIQUE) -->
+    
     <div x-show="showCreateProductModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 lg:p-6" role="dialog" aria-modal="true">
       <div @click="showCreateProductModal = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-5xl xl:max-w-6xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-7 shadow-2xl overflow-hidden z-10 text-left max-h-[94vh] flex flex-col">
-        <!-- Accent gradient topo -->
+        
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
         
-        <!-- HEADER DO MODAL -->
+        
         <div class="flex items-center justify-between pb-4 mb-3 border-b border-slate-100 dark:border-white/10 shrink-0">
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center border border-blue-100 dark:border-blue-900/30 shrink-0 shadow-2xs">
@@ -6479,7 +6473,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- FAIXA DE MODELOS E TEMPLATES PRÉ-CONFIGURADOS (1 CLIQUE - RESPONSIVO SEM CORTE) -->
+        
         <div class="mb-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 shrink-0">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
@@ -6548,14 +6542,14 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- FORMULÁRIO COM GRID SPLIT (COLUNA ESQUERDA FORMULÁRIO + COLUNA DIREITA LIVE STORE PREVIEW) -->
+        
         <form @submit.prevent="submitCreateProduct()" class="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
             
-            <!-- COLUNA ESQUERDA: CAMPOS DO PRODUTO (SCROLLÁVEL) -->
+            
             <div class="lg:col-span-7 flex flex-col min-h-0 lg:h-full lg:overflow-y-auto pr-1 sm:pr-2 pb-4 space-y-3.5 scrollbar-thin">
               
-              <!-- GRUPO 1: IDENTIFICAÇÃO BÁSICA -->
+              
               <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -6600,7 +6594,7 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- GRUPO 2: IMAGEM & MÍDIA -->
+              
               <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -6610,7 +6604,7 @@ html.dark .panze-hdr-pill {
                   <span class="text-[11px] text-slate-500 font-medium">1-Clique nas fotos oficiais:</span>
                 </div>
 
-                <!-- MINIATURAS DOS PRODUTOS REAIS EXISTENTES -->
+                
                 <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
                   <template x-for="(item, idx) in productImagePresets.slice(0, 11)" :key="idx">
                     <button type="button" @click="newProduct.image = item.url" :title="item.label" :class="newProduct.image === item.url ? 'ring-2 ring-[#0050f0] border-transparent bg-blue-50/50 dark:bg-blue-950/40' : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900 hover:border-[#0050f0]'" class="h-14 rounded-xl border p-1 flex flex-col items-center justify-center transition cursor-pointer relative group">
@@ -6620,7 +6614,7 @@ html.dark .panze-hdr-pill {
                   </template>
                 </div>
 
-                <!-- UPLOAD LOCAL E URL PERSONALIZADA -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1 border-t border-slate-100 dark:border-white/5 items-center">
                   <div class="sm:col-span-5">
                     <label class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
@@ -6635,7 +6629,7 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- GRUPO 3: PREÇO & STOCK -->
+              
               <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -6686,7 +6680,7 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- GRUPO 4: DESCRIÇÃO & ESPECIFICAÇÕES TÉCNICAS -->
+              
               <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -6706,10 +6700,10 @@ html.dark .panze-hdr-pill {
 
             </div>
 
-            <!-- COLUNA DIREITA: LIVE STORE PREVIEW (CARD DA LOJA AO VIVO) -->
+            
             <div class="lg:col-span-5 bg-gradient-to-b from-slate-50 via-slate-50 to-blue-50/30 dark:from-[#0c1527] dark:via-[#0c1527] dark:to-[#071326] p-4 sm:p-5 rounded-3xl border border-slate-200/80 dark:border-white/10 flex flex-col justify-between min-h-0 lg:h-full lg:overflow-y-auto scrollbar-thin">
               <div>
-                <!-- CABEÇALHO DO PREVIEW -->
+                
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/80 dark:border-white/10">
                   <div class="flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -6718,9 +6712,9 @@ html.dark .panze-hdr-pill {
                   <span class="text-[10px] text-slate-400 font-medium">Prévia em tempo real</span>
                 </div>
 
-                <!-- CARD DA LOJA (ESTILO OFICIAL LOJA.HTML) -->
+                
                 <div class="w-full max-w-sm mx-auto bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 rounded-2xl p-4 shadow-md space-y-3 transition-all duration-300 hover:shadow-lg">
-                  <!-- BADGE E AVALIAÇÃO -->
+                  
                   <div class="flex items-center justify-between">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0050f0] text-white shadow-xs" x-text="newProduct.badge || 'Destaque'"></span>
                     <div class="flex items-center gap-1 text-[11px] font-bold text-amber-500">
@@ -6730,26 +6724,26 @@ html.dark .panze-hdr-pill {
                     </div>
                   </div>
 
-                  <!-- IMAGEM COM CONTAINER LIMPO -->
+                  
                   <div class="w-full h-44 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center p-3 overflow-hidden relative group">
                     <img :src="newProduct.image || '/images/hp-elitebook-studio.png'" :alt="newProduct.nome || 'Produto RACHI'" class="w-full h-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105">
                   </div>
 
-                  <!-- CATEGORIA & TÍTULO -->
+                  
                   <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]" x-text="newProduct.cat === '__custom__' ? (newProduct.customCat || 'Nova Categoria') : (newProduct.cat || 'Equipamentos TI')"></span>
                     <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-0.5 line-clamp-2" style="font-family:Outfit" x-text="newProduct.nome || 'Nome Oficial do Produto'"></h4>
                     <p class="text-[11px] text-slate-500 line-clamp-2 mt-1" x-text="newProduct.shortDesc || 'Descrição comercial e benefícios de alta conversão do produto.'"></p>
                   </div>
 
-                  <!-- ESPECIFICAÇÕES RÁPIDAS (PILLS) -->
+                  
                   <div class="flex flex-wrap gap-1 pt-1" x-show="newProduct.specsText">
                     <template x-for="(spec, i) in (newProduct.specsText || '').split('\n').filter(Boolean).slice(0, 2)" :key="i">
                       <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-[10px] font-medium text-slate-600 dark:text-slate-300 truncate max-w-full" x-text="spec"></span>
                     </template>
                   </div>
 
-                  <!-- PREÇO & DESCONTO -->
+                  
                   <div class="pt-2 border-t border-slate-100 dark:border-white/5 flex items-baseline justify-between">
                     <div>
                       <div class="text-[11px] text-slate-400 line-through" x-show="newProduct.oldPrice" x-text="'AOA ' + Number(newProduct.oldPrice || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2 })"></div>
@@ -6758,7 +6752,7 @@ html.dark .panze-hdr-pill {
                     <span x-show="newProduct.discountPercent" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-900/40" x-text="newProduct.discountPercent"></span>
                   </div>
 
-                  <!-- BOTÃO DE AÇÃO NA LOJA -->
+                  
                   <button type="button" class="w-full py-2.5 rounded-xl bg-[#0050f0] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-default">
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                     <span>Adicionar ao Carrinho</span>
@@ -6766,7 +6760,7 @@ html.dark .panze-hdr-pill {
                 </div>
               </div>
 
-              <!-- NOTA EXECUTIVA DE SINCRONIZAÇÃO -->
+              
               <div class="mt-4 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40 flex items-center gap-2.5">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0050f0] shrink-0"></i>
                 <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
@@ -6777,7 +6771,7 @@ html.dark .panze-hdr-pill {
 
           </div>
 
-          <!-- FOOTER DE AÇÕES -->
+          
           <div class="flex items-center justify-between pt-3.5 mt-2 border-t border-slate-100 dark:border-white/10 shrink-0">
             <span class="text-[11px] text-slate-400 hidden sm:inline">RACHI Tec Management Suite</span>
 
@@ -6795,7 +6789,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (PRODUTO OU MODELO) -->
+    
     <div x-show="deleteConfirm.open" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div @click="if(!deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
@@ -6822,7 +6816,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL: AJUSTE DE STOCK RACHI TEC (showStockModal) -->
+    
     <div x-show="showStockModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showStockModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
@@ -6897,7 +6891,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 12: NOVO PEDIDO GRÁFICO (PRINT) -->
+    
     <div x-show="showCreatePrintModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreatePrintModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
@@ -6974,7 +6968,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 13: CRIAR NOVO CURSO / FORMAÇÃƒO (ACADEMY) -->
+    
     <div x-show="showCreateCourseModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateCourseModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
@@ -7061,13 +7055,13 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- MODAL 14: GESTÃO DE PEDIDO DE VENDA (RACHI TEC) -->
+    
     <div x-show="selectedOrderModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="selectedOrderModal = null" class="fixed inset-0 bg-[#071326]/75 backdrop-blur-sm transition-opacity"></div>
       <div class="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden z-10 text-left">
         <div class="h-1.5 w-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] shrink-0"></div>
 
-        <!-- HEADER EXECUTIVO -->
+        
         <div class="px-5 py-4 bg-slate-50/80 dark:bg-[#071326]/60 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-4 shrink-0">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-11 h-11 rounded-2xl bg-[#071326] dark:bg-[#0050f0] text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs" style="font-family:Outfit">
@@ -7094,11 +7088,11 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- CORPO EM 2 COLUNAS -->
+        
         <div class="p-5 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- COLUNA ESQUERDA: ITENS + FLUXO DE ENTREGA -->
+          
           <div class="lg:col-span-7 space-y-4">
-            <!-- ITENS DO PEDIDO -->
+            
             <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-white/[0.02] overflow-hidden">
               <div class="px-4 py-2.5 bg-slate-50/80 dark:bg-white/[0.03] border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -7126,7 +7120,7 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <!-- ETAPAS DE ENTREGA (STEPPER EXECUTIVO) -->
+            
             <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-white/[0.02] p-4 space-y-3.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -7161,9 +7155,9 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
-          <!-- COLUNA DIREITA: FINANCEIRO + CLIENTE -->
+          
           <div class="lg:col-span-5 space-y-4">
-            <!-- RESUMO FINANCEIRO -->
+            
             <div class="rounded-2xl bg-[#071326] text-white p-4 sm:p-5 relative overflow-hidden shadow-lg">
               <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-[#0050f0]/25 blur-xl pointer-events-none"></div>
               <div class="flex items-center justify-between mb-1.5">
@@ -7181,7 +7175,7 @@ html.dark .panze-hdr-pill {
               </button>
             </div>
 
-            <!-- DADOS DO CLIENTE & CONTACTO -->
+            
             <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] p-4 space-y-2.5">
               <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">Cliente &amp; Contacto</div>
               <div class="space-y-1.5 text-xs">
@@ -7211,7 +7205,7 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
 
-        <!-- RODAPÉ -->
+        
         <div class="px-5 py-3 bg-slate-50/80 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between shrink-0">
           <span class="text-[11px] text-slate-400 font-medium">Cancelamentos repõem automaticamente o stock na loja.</span>
           <button type="button" @click="selectedOrderModal = null" class="px-4 py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
@@ -7221,7 +7215,7 @@ html.dark .panze-hdr-pill {
       </div>
     </div>
 
-    <!-- TOAST ALERTS FLUTUANTES (FEEDBACK VISUAL PARA TODAS AS AÇÕES) -->
+    
     <div class="fixed top-5 right-5 z-[999999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0" x-cloak>
       <template x-for="al in alerts" :key="al.id">
         <div class="pointer-events-auto w-full rounded-2xl p-4 shadow-2xl border backdrop-blur-xl transition-all duration-300 transform translate-y-0 relative overflow-hidden"
@@ -7231,7 +7225,7 @@ html.dark .panze-hdr-pill {
                'bg-white dark:bg-[#0c1527] border-amber-500/40 text-slate-800 dark:text-white shadow-amber-500/10': al.type === 'warning',
                'bg-white dark:bg-[#0c1527] border-blue-500/40 text-slate-800 dark:text-white shadow-blue-500/10': al.type === 'info'
              }">
-          <!-- Barra decorativa no topo -->
+          
           <div class="absolute top-0 left-0 right-0 h-1"
                :class="{
                  'bg-gradient-to-r from-emerald-500 to-teal-400': al.type === 'success',
@@ -7241,7 +7235,7 @@ html.dark .panze-hdr-pill {
                }"></div>
 
           <div class="flex items-start gap-3">
-            <!-- Ícone dinâmico -->
+            
             <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                  :class="{
                    'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400': al.type === 'success',
@@ -7263,13 +7257,13 @@ html.dark .panze-hdr-pill {
               </template>
             </div>
 
-            <!-- Conteúdo do Alerta -->
+            
             <div class="flex-1 min-w-0 pr-2">
               <h4 class="text-xs font-black tracking-tight" style="font-family:Outfit" x-text="al.title"></h4>
               <p class="text-[11px] text-slate-500 dark:text-slate-300 mt-0.5 leading-snug break-words" x-text="al.message"></p>
             </div>
 
-            <!-- Botão Fechar -->
+            
             <button type="button" @click="closeAlert(al.id)" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition shrink-0 cursor-pointer">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
@@ -7279,10 +7273,8 @@ html.dark .panze-hdr-pill {
     </div>
 
 
-    <!-- =====================================================================
-         MÓDULO 1: SITES (SOLICITADO NO ITEM 8 DO BRIEFING)
-         ===================================================================== -->
-    <!-- SITES -->
+    
+    
     <section x-show="currentPage==='sites'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -7300,9 +7292,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="siteStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -7324,7 +7316,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -7335,7 +7327,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE SITES ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -7399,10 +7391,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- =====================================================================
-         MÓDULO 2: DOMÍNIOS (SOLICITADO NO ITEM 8 DO BRIEFING)
-         ===================================================================== -->
-    <!-- DOMÍNIOS -->
+    
+    
     <section x-show="currentPage==='dominios'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -7420,9 +7410,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="domainStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -7444,7 +7434,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -7455,7 +7445,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE DOMÍNIOS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -7517,10 +7507,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- =====================================================================
-         MÓDULO 3: TRÁFEGO PAGO (SOLICITADO NO ITEM 8 DO BRIEFING)
-         ===================================================================== -->
-    <!-- TRÁFEGO PAGO -->
+    
+    
     <section x-show="currentPage==='trafego'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -7538,9 +7526,9 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="campaignStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
@@ -7562,7 +7550,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
 
-        <!-- SEARCH BAR -->
+        
         <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
@@ -7573,7 +7561,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <!-- TABELA DE CAMPANHAS ELEVADA -->
+      
       <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
           <table class="at">
@@ -7635,10 +7623,8 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <!-- =====================================================================
-         MÓDULO 4: PROJETOS (SOLICITADO NO ITEM 8 DO BRIEFING)
-         ===================================================================== -->
-    <!-- PROJETOS -->
+    
+    
     <section x-show="currentPage==='projetos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -7656,352 +7642,274 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <!-- BARRA DE FILTROS & BUSCA EM TEMPO REAL -->
+      
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- ABAS DE STATUS -->
+        
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           <button @click="projectStatusTab = 'all'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
                   type="button"
                   :class="projectStatusTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        const now = ctx.currentTime;
-        if (type === 'incoming') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now);
-          osc.stop(now + 0.22);
-        } else if (type === 'alert') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(440, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          osc.frequency.setValueAtTime(880, now + 0.16);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        }
-      } catch(e) {}
-    },
-    initLiveChatSync() {
-      try {
-        if (typeof BroadcastChannel !== 'undefined') {
-          this.liveChatChannel = new BroadcastChannel('rachi_live_chat_channel');
-          this.liveChatChannel.onmessage = (event) => {
-            this.handleIncomingLiveChat(event.data);
-          };
-        }
-      } catch(e) {}
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Todos (<span x-text="projetos.length"></span>)
+          </button>
+          <button @click="projectStatusTab = 'Em Andamento'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="projectStatusTab === 'Em Andamento' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Em Andamento
+          </button>
+          <button @click="projectStatusTab = 'Em Testes'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="projectStatusTab === 'Em Testes' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Em Testes
+          </button>
+          <button @click="projectStatusTab = 'Concluído'; $nextTick(() => { if (window.lucide) lucide.createIcons(); })" 
+                  type="button"
+                  :class="projectStatusTab === 'Concluído' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Concluídos
+          </button>
+        </div>
 
-      window.addEventListener('storage', (event) => {
-        if (event.key === 'rachi_live_chat_sync' && event.newValue) {
-          try {
-            const data = JSON.parse(event.newValue);
-            if (data) this.handleIncomingLiveChat(data);
-          } catch(err) {}
-        }
-      });
-    },
-    handleIncomingLiveChat(data) {
-      if (!data) return;
-      const now = new Date();
-      const time = data.time || (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
+        
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="projectSearch" placeholder="Buscar por projeto, cliente ou líder técnico..."
+                   class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="filteredProjects.length + ' projetos'"></span>
+        </div>
+      </div>
 
-      if (data.type === 'visitor_message') {
-        let conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          conv.messages.push({
-            sender: 'customer',
-            text: data.text,
-            time: time
-          });
-          conv.lastTime = time;
-          if (this.activeChatId !== conv.id) {
-            conv.unread = (conv.unread || 0) + 1;
+      
+      <div class="sc2 p-0 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="at">
+            <thead>
+              <tr>
+                <th>Nome do Projeto</th>
+                <th>Cliente Contratante</th>
+                <th>Líder do Projeto</th>
+                <th>Início</th>
+                <th>Previsão Entrega</th>
+                <th>Progresso Geral</th>
+                <th class="text-center">Status</th>
+                <th class="text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="p in filteredProjects" :key="p.id">
+                <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30">
+                        <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="p.nome"></div>
+                        <div class="text-[11px] text-slate-400 font-mono" x-text="'ID: #' + p.id"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="font-bold text-xs text-slate-800 dark:text-slate-200" x-text="p.cliente"></span>
+                  </td>
+                  <td>
+                    <span class="text-xs font-semibold text-slate-700 dark:text-slate-300" x-text="p.responsavel"></span>
+                  </td>
+                  <td>
+                    <span class="text-xs text-slate-500 font-medium" x-text="p.inicio"></span>
+                  </td>
+                  <td>
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200" x-text="p.entrega"></span>
+                  </td>
+                  <td class="w-36">
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 h-2 bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] rounded-full" :style="'width: ' + p.progresso + '%'"></div>
+                      </div>
+                      <span class="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300" x-text="p.progresso + '%'"></span>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge2" :class="p.status==='Concluído'?'s-ativo':(p.status==='Em Testes'?'s-analise':'s-novo')" x-text="p.status"></span>
+                  </td>
+                  <td class="text-right">
+                    <button type="button" @click="showAlert('info', 'Projeto', 'Quadro Kanban do projeto ' + p.nome)" 
+                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 text-xs font-bold transition cursor-pointer">
+                      <span>Kanban</span>
+                    </button>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </main>
+</div>
+
+
+<script>
+let revChartInstance = null;
+let distChartInstance = null;
+
+function renderCharts(theme) {
+  const isDark = theme === 'dark';
+  const textColor = isDark ? '#94a3b8' : '#64748b';
+  const gridColor = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)';
+
+  // 1. Gráfico de Facturação (Área)
+  const ctxRev = document.getElementById('revenueChart');
+  if (ctxRev) {
+    if (revChartInstance) revChartInstance.destroy();
+    revChartInstance = new Chart(ctxRev, {
+      type: 'line',
+      data: {
+        labels: ['Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set'],
+        datasets: [
+          {
+            label: 'Receita 2026 (Milhões AOA)',
+            data: [28.4, 32.1, 35.8, 38.2, 40.8, 45.89],
+            borderColor: '#0050f0',
+            backgroundColor: isDark ? 'rgba(0, 80, 240, 0.25)' : 'rgba(0, 80, 240, 0.12)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3,
+            pointBackgroundColor: '#00a3e0',
+            pointBorderColor: '#ffffff',
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Meta Prevista (Milhões AOA)',
+            data: [25.0, 30.0, 33.0, 36.0, 39.0, 42.0],
+            borderColor: isDark ? '#475569' : '#cbd5e1',
+            borderDash: [5, 5],
+            fill: false,
+            tension: 0.4,
+            borderWidth: 2,
+            pointRadius: 0
           }
-        } else {
-          conv = {
-            id: data.sessionId || ('chat_' + Date.now()),
-            sessionId: data.sessionId,
-            name: data.name || (data.channel === 'portal' ? 'Cliente do Portal' : 'Visitante do Site'),
-            company: data.channel === 'portal' ? 'Portal do Cliente' : (data.channel === 'whatsapp' ? 'WhatsApp Lead' : 'Website Oficial RACHI'),
-            channel: data.channel || 'livechat',
-            aiMode: 'ai_handling',
-            handoffReason: null,
-            phone: data.phone || '+244 972 888 585',
-            avatar: (data.name || 'VS').substring(0, 2).toUpperCase(),
-            avatarBg: data.channel === 'portal' ? 'bg-amber-600' : (data.channel === 'whatsapp' ? 'bg-emerald-600' : 'bg-blue-600'),
-            status: 'online',
-            unread: this.activeChatId === data.sessionId ? 0 : 1,
-            lastTime: time,
-            subject: 'Atendimento em Tempo Real',
-            messages: [
-              { sender: 'customer', text: data.text, time: time }
-            ]
-          };
-          this.conversations.unshift(conv);
-          this.messengerStats.today++;
-          if (data.channel && this.messengerStats[data.channel] !== undefined) {
-            this.messengerStats[data.channel]++;
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { color: textColor, font: { family: 'Plus Jakarta Sans', weight: '600', size: 11 } }
+          },
+          tooltip: {
+            backgroundColor: isDark ? '#1e293b' : '#0f172a',
+            titleFont: { family: 'Outfit', weight: '700' },
+            bodyFont: { family: 'Plus Jakarta Sans' },
+            padding: 12,
+            cornerRadius: 12
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: textColor, font: { family: 'Plus Jakarta Sans', weight: '600' } }
+          },
+          y: {
+            grid: { color: gridColor },
+            ticks: { color: textColor, font: { family: 'Plus Jakarta Sans' }, callback: val => 'AOA ' + val + 'M' }
           }
         }
-        this.playAdminAudioChime('incoming');
-        this.$nextTick(() => {
-          const chatBox = document.getElementById('chatMessagesScroll');
-          if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-          if (window.lucide) lucide.createIcons();
-        });
-      } else if (data.type === 'bot_message') {
-        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          conv.messages.push({
-            sender: 'bot',
-            text: data.replyText,
-            time: time
-          });
-          conv.lastTime = time;
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }
-      } else if (data.type === 'bot_transbordo') {
-        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          if (data.replyText) {
-            conv.messages.push({
-              sender: 'bot',
-              text: data.replyText,
-              time: time
-            });
+      }
+    });
+  }
+
+  // 2. Gráfico de Pizza / Donut (Distribuição)
+  const ctxDist = document.getElementById('distributionChart');
+  if (ctxDist) {
+    if (distChartInstance) distChartInstance.destroy();
+    distChartInstance = new Chart(ctxDist, {
+      type: 'doughnut',
+      data: {
+        labels: ['Academy', 'Loja/Tec', 'Human Capital', 'Print'],
+        datasets: [{
+          data: [8, 14, 6, 12],
+          backgroundColor: ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b'],
+          borderWidth: isDark ? 2 : 3,
+          borderColor: isDark ? '#131728' : '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: isDark ? '#1e293b' : '#0f172a',
+            titleFont: { family: 'Outfit', weight: '700' },
+            bodyFont: { family: 'Plus Jakarta Sans' },
+            padding: 10,
+            cornerRadius: 10
           }
-          conv.messages.push({
-            sender: 'system',
-            text: '🚨 [Sistema]: Transbordo para Humano acionado. O cliente necessita de atendimento especializado.',
-            time: time
-          });
-          conv.aiMode = 'waiting_human';
-          conv.handoffReason = data.reason || 'Visitante solicitou atendimento humano';
-          conv.lastTime = time;
-          this.playAdminAudioChime('alert');
-          this.showAlert('warning', '🚨 Transbordo Humano Acionado', 'A IA direcionou a conversa com ' + conv.name + ' para um atendente humano.');
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }
+        },
+        cutout: '72%'
       }
-    },
-    async toggleChannel(channelKey) {
-      if (this.aiAgent.channels[channelKey]) {
-        this.aiAgent.channels[channelKey].active = !this.aiAgent.channels[channelKey].active;
-        const msg = this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.');
-        this.showAlert('info', 'Canal Atualizado', msg);
-        if (window.RachiToast) window.RachiToast.info(msg);
-        await this.saveAiAgentSettings(true);
-      }
-    },
-    async saveAiAgentSettings(silent = false) {
-      this.aiAgent.saving = true;
-      const payload = {
-        globalPilot: Boolean(this.aiAgent.globalPilot),
-        autoDraft: Boolean(this.aiAgent.autoDraft),
-        model: this.aiAgent.model || 'gemini-2.5-flash',
-        apiKey: this.aiAgent.apiKey || '',
-        systemPrompt: this.aiAgent.systemPrompt || '',
-        channels: this.aiAgent.channels || {}
-      };
-      try {
-        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(payload));
-      } catch(e) {}
+    });
+  }
+}
 
-      try {
-        const res = await fetch('/admin/ai/settings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Erro ao guardar diretrizes no servidor.');
-        }
-        if (!silent) {
-          this.showAlert('success', 'Diretrizes Salvas', 'As diretrizes e configurações do Agente IA foram guardadas no banco D1.');
-          if (window.RachiToast) window.RachiToast.success('Diretrizes do Agente IA salvas com sucesso!');
-        }
-      } catch (err) {
-        if (!silent) {
-          this.showAlert('error', 'Erro ao Guardar', err.message || 'Não foi possível guardar no servidor.');
-          if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
-        }
-      } finally {
-        this.aiAgent.saving = false;
-      }
+function adminApp() {
+  return {
+    syncTimeText: 'Just now •',
+    isSyncing: false,
+    reqFilterStatus: 'all',
+    reqSearch: '',
+    refreshSync() {
+      this.isSyncing = true;
+      setTimeout(() => {
+        this.isSyncing = false;
+        this.syncTimeText = 'Atualizado agora •';
+        this.showAlert('success', 'Sincronização Concluída', 'Todos os dados e métricas foram atualizados com sucesso.', 3000);
+      }, 700);
     },
-    async runAiAgentTest() {
-      if (!this.aiAgent.testQuestion.trim() || this.aiAgent.testLoading) return;
-      this.aiAgent.testLoading = true;
-      this.aiAgent.testAnswer = '';
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({
-            message: this.aiAgent.testQuestion.trim(),
-            testMode: true,
-            model: this.aiAgent.model || 'gemini-2.5-flash',
-            apiKey: this.aiAgent.apiKey || '',
-            systemPrompt: this.aiAgent.systemPrompt || ''
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Falha ao consultar o motor de IA.');
-        }
-        this.aiAgent.testAnswer = data.reply || 'Sem resposta gerada.';
-      } catch (err) {
-        this.aiAgent.testAnswer = 'Erro ao testar IA: ' + (err.message || 'Verifique a ligação com o servidor.');
-      } finally {
-        this.aiAgent.testLoading = false;
+    get paginatedRequests() {
+      let list = this.allRequests || [];
+      if (this.reqFilterStatus && this.reqFilterStatus !== 'all') {
+        list = list.filter(r => r.status === this.reqFilterStatus);
       }
-    },
-    assumeChat(conv) {
-      if (!conv) return;
-      conv.aiMode = 'human_handling';
-      conv.handoffReason = 'Atendimento assumido pelo consultor';
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '👤 [Sistema]: Assumiu este atendimento. A IA foi pausada para esta conversa.',
-        time: time
-      });
-      const payload = {
-        type: 'agent_takeover',
-        sessionId: conv.sessionId || conv.id,
-        agentName: 'Casimiro Gundja'
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
+      if (this.reqSearch) {
+        const q = this.reqSearch.toLowerCase();
+        list = list.filter(r => (r.protocol || '').toLowerCase().includes(q) || (r.cliente || '').toLowerCase().includes(q) || (r.title || r.servico || '').toLowerCase().includes(q));
       }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('success', 'Atendimento Assumido', 'Assumiu a conversa com ' + conv.name + '. A IA está pausada.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
+      return list.slice(0, 7);
     },
-    releaseChatToAi(conv) {
-      if (!conv) return;
-      conv.aiMode = 'ai_handling';
-      conv.handoffReason = null;
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '🤖 [Sistema]: Atendimento devolvido ao assistente virtual de IA da RACHI.',
-        time: time
-      });
-      const payload = {
-        type: 'release_to_ai',
-        sessionId: conv.sessionId || conv.id
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('info', 'IA Reativada', 'O assistente virtual de IA voltou a responder automaticamente para ' + conv.name + '.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    get activeConversation() {
-      return this.conversations.find(c => c.id === this.activeChatId) || this.conversations[0];
-    },
-    get filteredConversations() {
-      let list = this.conversations || [];
-      // Filtro por estado superior (Print 1: Todas, Abertas, Aguardando Humano, Encerradas)
-      if (this.messengerFilter === 'open') {
-        list = list.filter(c => c.status !== 'closed');
-      } else if (this.messengerFilter === 'waiting_human') {
-        list = list.filter(c => c.aiMode === 'waiting_human');
-      } else if (this.messengerFilter === 'closed') {
-        list = list.filter(c => c.status === 'closed');
-      }
-
-      // Filtro por canal (WhatsApp, Site, Portal)
-      if (this.messengerChannelFilter && this.messengerChannelFilter !== 'all') {
-        list = list.filter(c => c.channel === this.messengerChannelFilter);
-      }
-      if (this.messengerSearch) {
-        const q = this.messengerSearch.toLowerCase();
-        list = list.filter(c => c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q) || (c.phone || '').includes(q));
-      }
-      return list;
-    },
-    get unreadMessengerCount() {
-      return (this.conversations || []).reduce((acc, c) => acc + (c.unread || 0), 0);
-    },
-    selectConversation(c) {
-      this.activeChatId = c.id;
-      c.unread = 0;
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    sendChatMessage(openWa = false) {
-      if (!this.chatReplyText || !this.chatReplyText.trim()) return;
-      const conv = this.activeConversation;
-      if (!conv) return;
-      const msgText = this.chatReplyText.trim();
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'agent',
-        text: msgText,
-        time: time
-      });
-      conv.lastTime = time;
-      this.chatReplyText = '';
-
-      const payload = {
-        type: 'agent_message',
-        sessionId: conv.sessionId || conv.id,
-        text: msgText,
-        agentName: 'Casimiro Gundja',
-        time: time
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-
-      if (openWa && conv.phone) {
-        const cleanPhone = conv.phone.replace(/[^0-9]/g, '');
-        const waUrl = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(msgText);
-        window.open(waUrl, '_blank');
-        this.showAlert('success', 'WhatsApp Aberto', 'Mensagem registrada e transferida para o WhatsApp de ' + conv.name + '.');
-      } else {
+    sites: [
+      { id: 1, nome: "Portal Corporativo BFA", url: "https://bfa.ao", cliente: "Banco de Fomento Angola", tech: "Laravel + Vue.js", status: "Online", ssl: "Ativo", created_at: "15/01/2026", updated_at: "24/11/2026" },
+      { id: 2, nome: "E-Commerce GundjaTech", url: "https://gundjatech.com", cliente: "GundjaTech", tech: "Next.js + Tailwind", status: "Online", ssl: "Ativo", created_at: "10/02/2026", updated_at: "25/11/2026" },
+      { id: 3, nome: "Plataforma Cotech Contábil", url: "https://cotech.ao", cliente: "Cotech Contabilidade", tech: "WordPress Headless", status: "Online", ssl: "Ativo", created_at: "05/03/2026", updated_at: "20/11/2026" },
+      { id: 4, nome: "Catálogo Digital Laurinita", url: "https://laurinita.co.ao", cliente: "Laurinita Distribuidora", tech: "React + Cloudflare", status: "Em Manutenção", ssl: "Ativo", created_at: "18/04/2026", updated_at: "22/11/2026" },
+      { id: 5, nome: "Portal Acadêmico Instituto Saber", url: "https://paraisodosaber.ao", cliente: "Instituto Técnico Saber", tech: "Laravel + Livewire", status: "Online", ssl: "Ativo", created_at: "20/05/2026", updated_at: "26/11/2026" }
+    ],
+    dominios: [
+      { id: 1, domain: "rachi.ao", cliente: "RACHI Oficial", registro: "10/01/2024", expiracao: "10/01/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
+      { id: 2, domain: "gundjatech.com", cliente: "GundjaTech", registro: "15/03/2025", expiracao: "15/03/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true },
+      { id: 3, domain: "cotechcontabilidade.com.br", cliente: "Cotech Contabilidade", registro: "02/06/2025", expiracao: "02/06/2027", status: "Ativo", dns: "Registro.br", auto_renew: true },
+      { id: 4, domain: "laurinita.co.ao", cliente: "Laurinita Distribuidora", registro: "12/12/2025", expiracao: "12/12/2026", status: "Renovando", dns: "DNS.AO", auto_renew: false },
+      { id: 5, domain: "paraisodosaber.ao", cliente: "Instituto Técnico Saber", registro: "25/11/2025", expiracao: "25/11/2027", status: "Ativo", dns: "Cloudflare", auto_renew: true }
+    ],
+    campanhas: [
+      { id: 1, nome: "Black Friday RACHI Print 2026", cliente: "RACHI Print", plataforma: "Meta Ads", invest: "Kz 450.000", cliques: 14200, impressoes: 185000, conv: 342, ctr: "7.67%", cpc: "Kz 31,69", status: "Ativa" },
+      { id: 2, nome: "Geração de Leads B2B TI", cliente: "RACHI Tec", plataforma: "Google Ads", invest: "Kz 850.000", cliques: 9800, impressoes: 120000, conv: 186, ctr: "8.16%", cpc: "Kz 86,73", status: "Ativa" },
+      { id: 3, nome: "Matrículas Cursos Executivos", cliente: "RACHI Academy", plataforma: "LinkedIn Ads", invest: "Kz 620.000", cliques: 5400, impressoes: 74000, conv: 98, ctr: "7.29%", cpc: "Kz 114,81", status: "Ativa" },
+      { id: 4, nome: "Recrutamento Executivo Luanda", cliente: "RACHI Human Capital", plataforma: "Meta Ads", invest: "Kz 320.000", cliques: 8100, impressoes: 92000, conv: 145, ctr: "8.80%", cpc: "Kz 39,50", status: "Pausada" }
+    ],
+    projetos: [
+      { id: 1, nome: "Implantação ERP Corporativo", cliente: "Banco de Fomento Angola", responsavel: "Casimiro Gundja", inicio: "01/10/2026", entrega: "15/12/2026", progresso: 75, tarefas: "18/24", status: "Em Andamento" },
+      { id: 2, nome: "Portal de Autoatendimento Web", cliente: "Cotech Contabilidade", responsavel: "Equipe Web", inicio: "15/10/2026", entrega: "30/11/2026", progresso: 90, tarefas: "19/21", status: "Em Testes" },
+      { id: 3, nome: "Reestruturação de Rede & Servidores", cliente: "Instituto Técnico Saber", responsavel: "Suporte Técnico", inicio: "01/11/2026", entrega: "10/12/2026", progresso: 45, tarefas: "9/20", status: "Em Andamento" },
         this.showAlert('success', 'Mensagem Enviada', 'Resposta enviada com sucesso para ' + conv.name + ' via ' + (conv.channel === 'whatsapp' ? 'WhatsApp' : 'Live Chat') + '.');
       }
     },
@@ -8934,6 +8842,28 @@ html.dark .panze-hdr-pill {
       this.myPassForm = { loading: false, error: '', current_password: '', password: '', password_confirmation: '' };
       this.showChangeMyPassModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async revokeTrustedDevices() {
+      if (!window.confirm('Revogar todos os navegadores confiáveis (7 dias) da sua conta? No próximo login será pedido o código 2FA novamente.')) return;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch('/api/account/2fa/revoke-devices', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (res.ok && data.success) {
+          this.showAlert('success', 'Dispositivos Revogados', data.message || 'Dispositivos confiáveis removidos com sucesso.');
+          await this.refreshAuditLogs(false);
+        } else {
+          this.showAlert('error', 'Falha ao Revogar', data.message || 'Não foi possível revogar os dispositivos confiáveis.');
+        }
+      } catch (err) {
+        this.showAlert('error', 'Erro de Conexão', 'Falha ao contactar o servidor.');
+      }
     },
 
     async submitChangeMyPassword() {
