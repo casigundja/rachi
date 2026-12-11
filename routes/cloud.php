@@ -63,6 +63,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/lessons/{id}', [CloudApiController::class,'lesson']);
     Route::post('/api/lessons/{id}/progress', [CloudApiController::class,'progress']);
     Route::post('/api/account/password', [CloudApiController::class,'password']);
+    Route::get('/api/account/2fa/status', [CloudApiController::class,'twoFactorStatus']);
+    Route::post('/api/account/2fa/setup', [CloudApiController::class,'twoFactorSetup']);
+    Route::post('/api/account/2fa/confirm', [CloudApiController::class,'twoFactorConfirm']);
     Route::get('/api/orders', [CloudApiController::class,'orders']);
     Route::post('/checkout', [CloudApiController::class,'checkout']);
     Route::post('/api/orders/{id}/paid', [CloudApiController::class,'paid']);
@@ -80,6 +83,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/users/{id}/update', [CloudApiController::class,'updateUser']);
     Route::post('/admin/users/{id}/toggle-status', [CloudApiController::class,'toggleStatusUser']);
     Route::post('/admin/users/{id}/reset-password', [CloudApiController::class,'resetPasswordUser']);
+    Route::post('/admin/users/{id}/reset-2fa', [CloudApiController::class,'resetTwoFactorUser']);
     Route::match(['post', 'delete'], '/admin/users/{id}/delete', [CloudApiController::class,'deleteUser']);
     Route::get('/admin/academy/enrollments', [CloudApiController::class,'adminEnrollments']);
     Route::post('/admin/academy/enrollments/create', [CloudApiController::class,'createEnrollment']);

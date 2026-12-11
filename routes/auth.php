@@ -67,6 +67,8 @@ if (!function_exists('formatPublicUser')) {
             'can_admin' => $isAdm,
             'can_aluno' => $canAluno,
             'can_customer' => true,
+            'two_factor_enabled' => !is_null($user->two_factor_confirmed_at),
+            'two_factor_confirmed_at' => $user->two_factor_confirmed_at?->toIso8601String(),
         ];
     }
 }

@@ -47,6 +47,8 @@ if (!function_exists('formatPublicUser')) {
             'can_admin' => $isAdm,
             'can_aluno' => $canAluno,
             'can_customer' => true,
+            'two_factor_enabled' => !is_null($user->two_factor_confirmed_at),
+            'two_factor_confirmed_at' => $user->two_factor_confirmed_at?->toIso8601String(),
         ];
     }
 }
@@ -166,6 +168,9 @@ if (!function_exists('formatAdminUserRecord')) {
             'mod' => $cfg['mod'],
             'av' => $isDeleted ? 'bg-gradient-to-br from-slate-400 to-slate-500' : $cfg['av'],
             'ini' => $ini ?: 'US',
+            'two_factor_enabled' => !is_null($u->two_factor_confirmed_at),
+            'two_factor_confirmed_at' => $u->two_factor_confirmed_at?->toIso8601String(),
+            'requires_2fa' => in_array($roleSlug, ['super_admin', 'admin', 'manager', 'employee', 'attendant'], true),
             'created_at' => $u->created_at ? $u->created_at->format('d/m/Y') : 'Recente',
             'data' => $u->created_at ? $u->created_at->format('d/m/Y') : 'Recente'
         ];

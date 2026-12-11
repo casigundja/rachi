@@ -97,10 +97,134 @@ class CloudApiController extends Controller
     {
         $data = $request->validate(['current_password'=>'required|current_password','password'=>'required|string|min:10|confirmed']);
         $request->user()->update(['password'=>Hash::make($data['password'])]);
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return response()->json(['success'=>true,'message'=>'Palavra-passe alterada. Inicie sessão novamente.']);
+        $this->logActivity('password_changed', User::class, $request->user()->id, "Palavra-passe alterada pelo próprio utilizador ({$request->user()->email}).");
+        return response()->json(['success'=>true,'message'=>'Palavra-passe atualizada com sucesso!']);
+    }
+
+    private function generateTotpSecret(int $bytesLen = 20): string
+    {
+        $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+        $bytes = random_bytes($bytesLen);
+        $bits = 0; $value = 0; $out = '';
+        for ($i = 0; $i < strlen($bytes); $i++) {
+            $value = ($value << 8) | ord($bytes[$i]);
+            $bits += 8;
+            while ($bits >= 5) {
+                $out .= $alphabet[($value >> ($bits - 5)) & 31];
+                $bits -= 5;
+            }
+        }
+        if ($bits > 0) $out .= $alphabet[($value << (5 - $bits)) & 31];
+        return $out;
+    }
+
+    private function verifyTotpCode(string $secret, string $code): bool
+    {
+        $clean = preg_replace('/\s+/', '', trim($code));
+        if (!preg_match('/^\d{6}$/', $clean) || $secret === '') return false;
+        $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+        $s = preg_replace('/[^A-Z2-7]/', '', strtoupper($secret));
+        $bits = 0; $value = 0; $key = '';
+        for ($i = 0; $i < strlen($s); $i++) {
+            $idx = strpos($alphabet, $s[$i]);
+            if ($idx === false) continue;
+            $value = ($value << 5) | $idx;
+            $bits += 5;
+            if ($bits >= 8) {
+                $key .= chr(($value >> ($bits - 8)) & 255);
+                $bits -= 8;
+            }
+        }
+        $step = (int) floor(time() / 30);
+        for ($offset = -1; $offset <= 1; $offset++) {
+            $counter = $step + $offset;
+            $msg = pack('N*', 0, $counter);
+            $sig = hash_hmac('sha1', $msg, $key, true);
+            $pos = ord(substr($sig, -1)) & 15;
+            $bin = ((ord($sig[$pos]) & 127) << 24)
+                 | ((ord($sig[$pos + 1]) & 255) << 16)
+                 | ((ord($sig[$pos + 2]) & 255) << 8)
+                 | (ord($sig[$pos + 3]) & 255);
+            if (str_pad((string) ($bin % 1000000), 6, '0', STR_PAD_LEFT) === $clean) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public function twoFactorStatus(Request $request)
+    {
+        $u = $request->user();
+        return response()->json([
+            'success' => true,
+            'enabled' => !is_null($u->two_factor_confirmed_at),
+            'confirmed_at' => $u->two_factor_confirmed_at?->toIso8601String(),
+            'email' => $u->email,
+            'name' => $u->name,
+        ]);
+    }
+
+    public function twoFactorSetup(Request $request)
+    {
+        $u = $request->user();
+        $raw = json_decode($request->getContent(), true);
+        $data = is_array($raw) ? array_merge($request->all(), $raw) : $request->all();
+        if (!is_null($u->two_factor_confirmed_at)) {
+            $current = (string) ($data['current_password'] ?? '');
+            if (!password_verify($current, $u->getAuthPassword())) {
+                return response()->json(['success' => false, 'message' => 'Palavra-passe atual incorreta.'], 422);
+            }
+        }
+        $secret = $this->generateTotpSecret();
+        $request->session()->put('rachi_2fa_pending_secret', $secret);
+        $uri = 'otpauth://totp/RACHI:' . rawurlencode($u->email) . '?secret=' . $secret . '&issuer=RACHI';
+        return response()->json([
+            'success' => true,
+            'secret' => $secret,
+            'otpauth_uri' => $uri,
+            'email' => $u->email,
+            'name' => $u->name,
+            'reconfiguring' => !is_null($u->two_factor_confirmed_at),
+        ]);
+    }
+
+    public function twoFactorConfirm(Request $request)
+    {
+        $u = $request->user();
+        $raw = json_decode($request->getContent(), true);
+        $data = is_array($raw) ? array_merge($request->all(), $raw) : $request->all();
+        $code = (string) ($data['code'] ?? '');
+        $secret = (string) $request->session()->get('rachi_2fa_pending_secret', '');
+        if ($secret === '') {
+            return response()->json(['success' => false, 'message' => 'Sessão de configuração 2FA expirada. Gere um novo QR Code.'], 400);
+        }
+        if (!$this->verifyTotpCode($secret, $code)) {
+            return response()->json(['success' => false, 'message' => 'Código de 6 dígitos inválido.'], 422);
+        }
+        $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        $codes = []; $hashes = [];
+        for ($i = 0; $i < 8; $i++) {
+            $b = random_bytes(8); $rc = '';
+            for ($j = 0; $j < 8; $j++) {
+                if ($j === 4) $rc .= '-';
+                $rc .= $chars[ord($b[$j]) % strlen($chars)];
+            }
+            $codes[] = $rc;
+            $hashes[] = hash('sha256', 'rc:' . $rc);
+        }
+        $u->forceFill([
+            'two_factor_secret' => $secret,
+            'two_factor_recovery_codes' => json_encode($hashes),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+        $request->session()->forget('rachi_2fa_pending_secret');
+        $this->logActivity('2fa_configured', User::class, $u->id, "Autenticação 2FA (TOTP) configurada para {$u->email}.");
+        return response()->json([
+            'success' => true,
+            'recovery_codes' => $codes,
+            'confirmed_at' => $u->two_factor_confirmed_at?->toIso8601String(),
+            'message' => 'Autenticação 2FA configurada com sucesso para a sua conta!',
+        ]);
     }
 
     public function orders()
@@ -448,6 +572,34 @@ class CloudApiController extends Controller
         ]);
     }
 
+    public function resetTwoFactorUser($id)
+    {
+        $this->admin();
+        $currentUser = Auth::user();
+        if ($currentUser->role?->slug !== 'super_admin') {
+            return response()->json(['success' => false, 'message' => 'Apenas um Super Administrador pode redefinir o 2FA de outro utilizador.'], 403);
+        }
+        $user = User::findOrFail($id);
+        if ($user->id === $currentUser->id) {
+            return response()->json(['success' => false, 'message' => 'Para reconfigurar o seu próprio 2FA, utilize Configurações → Segurança & Conexões.'], 422);
+        }
+        $user->forceFill([
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
+        ])->save();
+        try {
+            DB::table('worker_sessions')->where('user_id', $user->id)->delete();
+        } catch (\Throwable $e) {}
+        $user->load(['role', 'customer', 'employee']);
+        $this->logActivity('2fa_reset', User::class, $user->id, "2FA de {$user->name} ({$user->email}) limpo por {$currentUser->email}.");
+        return response()->json([
+            'success' => true,
+            'user' => formatAdminUserRecord($user),
+            'message' => "2FA de {$user->name} redefinido! No próximo login será exibido um novo QR Code exclusivo.",
+        ]);
+    }
+
     public function deleteUser($id)
     {
         $this->admin();
@@ -651,7 +803,7 @@ class CloudApiController extends Controller
             'services' => Service::all(['id','name','base_price','status']),
             'courses', 'catalogcourses' => Course::all(['id','name','slug','price','status','duration_hours']),
             'contacts' => DB::table('worker_contacts')->latest('id')->limit(200)->get(),
-            'audit' => DB::table('activity_logs as a')->leftJoin('users as u','u.id','=','a.user_id')->latest('a.id')->limit(100)->get(['a.id','a.action','a.description','a.created_at as data','u.name as autor','a.ip_address']),
+            'audit' => DB::table('activity_logs as a')->leftJoin('users as u','u.id','=','a.user_id')->latest('a.id')->limit(100)->get(['a.id','a.action','a.description','a.created_at as data','u.name as autor','u.email as autor_email','a.ip_address']),
             'reports' => [['users'=>User::count(),'requests'=>ServiceRequest::count(),'enrollments'=>CourseEnrollment::count(),'revenue'=>Order::where('payment_status','paid')->sum('total')]],
             default => abort(404),
         };

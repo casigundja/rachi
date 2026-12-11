@@ -8213,7 +8213,7 @@ async function authenticate(c) {
   c.set("token", token);
   c.set("user", null);
   if (!/^[a-f0-9]{64}$/.test(token)) return;
-  const u = await c.get("db").one(`SELECT u.id,u.name,u.email,u.phone,u.status,u.role_id,r.slug role_slug,r.name role_name,
+  const u = await c.get("db").one(`SELECT u.id,u.name,u.email,u.phone,u.status,u.role_id,u.two_factor_confirmed_at,r.slug role_slug,r.name role_name,
     cu.id customer_id,cu.company_name,e.id employee_id,e.business_unit_id employee_unit,
     COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status IN ('active','completed')), false) AS has_active_enrollment
     FROM worker_sessions s JOIN users u ON u.id=s.user_id LEFT JOIN roles r ON r.id=u.role_id
@@ -8263,7 +8263,9 @@ function publicUser(u) {
     has_active_enrollment: hasActive,
     can_admin: isAdm,
     can_aluno: canAluno,
-    can_customer: true
+    can_customer: true,
+    two_factor_enabled: Boolean(u.two_factor_confirmed_at),
+    two_factor_confirmed_at: u.two_factor_confirmed_at || null
   };
 }
 __name(publicUser, "publicUser");
@@ -8417,7 +8419,7 @@ auth.post("/login", async (c) => {
   }
   await loginSession(c, u.id);
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [u.id]);
-  const record = await db.one(`SELECT u.id,u.name,u.email,u.phone,r.slug role_slug,r.name role_name,
+  const record = await db.one(`SELECT u.id,u.name,u.email,u.phone,u.two_factor_confirmed_at,r.slug role_slug,r.name role_name,
     cu.company_name,
     COALESCE(EXISTS (SELECT 1 FROM course_enrollments ce WHERE ce.customer_id=cu.id AND ce.status IN ('active','completed')), false) AS has_active_enrollment
     FROM users u LEFT JOIN roles r ON r.id=u.role_id
@@ -8470,9 +8472,11 @@ auth.post("/login/2fa/verify", async (c) => {
     const hashedCodes = [];
     for (const rc of newRecoveryCodes) hashedCodes.push(await digest("rc:" + rc));
     await db.query("UPDATE users SET two_factor_recovery_codes=$1, two_factor_confirmed_at=now() WHERE id=$2", [JSON.stringify(hashedCodes), u.id]);
-    await logActivity(db, u.id, "2fa_enabled", "App\\Models\\User", u.id, "Autenticação de dois fatores (TOTP) ativada.", c.req);
+    await logActivity(db, u.id, "2fa_enabled", "App\\Models\\User", u.id, `Autenticação de dois fatores (TOTP) ativada para ${u.email}.`, c.req);
   } else if (consumedRecovery) {
-    await logActivity(db, u.id, "2fa_recovery_used", "App\\Models\\User", u.id, "Código de recuperação 2FA utilizado no login.", c.req);
+    await logActivity(db, u.id, "2fa_recovery_used", "App\\Models\\User", u.id, `Código de recuperação 2FA utilizado no login por ${u.email}.`, c.req);
+  } else {
+    await logActivity(db, u.id, "admin_login_2fa", "App\\Models\\User", u.id, `Login administrativo verificado com 2FA (TOTP) por ${u.email}.`, c.req);
   }
   await db.query("DELETE FROM worker_sessions WHERE token_hash=$1", [await digest("2fa:" + pending.token)]);
   deleteCookie(c, "rachi_2fa_pending", { path: "/" });
@@ -8647,7 +8651,78 @@ auth.post("/api/account/password", async (c) => {
   await c.get("db").query("UPDATE users SET password=$1, updated_at=now() WHERE id=$2", [hashedNext, u.id]);
   await c.get("db").query("DELETE FROM worker_sessions WHERE user_id=$1", [u.id]);
   await loginSession(c, u.id);
-  return c.json({ success: true });
+  await logActivity(c.get("db"), u.id, "password_changed", "App\\Models\\User", u.id, `Palavra-passe atualizada pelo próprio utilizador (${u.email}).`, c.req);
+  return c.json({ success: true, message: "Palavra-passe atualizada com sucesso!" });
+});
+auth.get("/api/account/2fa/status", async (c) => {
+  const u = user(c), db = c.get("db");
+  const row = await db.one("SELECT id, name, email, two_factor_confirmed_at FROM users WHERE id=$1 AND deleted_at IS NULL", [u.id]);
+  if (!row) return fail(404, "Utilizador não encontrado.");
+  return c.json({
+    success: true,
+    enabled: Boolean(row.two_factor_confirmed_at),
+    confirmed_at: row.two_factor_confirmed_at || null,
+    email: row.email,
+    name: row.name
+  });
+});
+auth.post("/api/account/2fa/setup", async (c) => {
+  const u = user(c), d = await body(c), db = c.get("db");
+  await limit(c, "2fa_setup", 10);
+  const row = await db.one("SELECT id, name, email, password, two_factor_confirmed_at FROM users WHERE id=$1 AND deleted_at IS NULL", [u.id]);
+  if (!row) return fail(404, "Utilizador não encontrado.");
+  if (row.two_factor_confirmed_at) {
+    const current = text(d, "current_password", 200);
+    if (!row.password || !bcrypt.compareSync(current, String(row.password).replace(/^\$2y\$/, "$2a$"))) {
+      return fail(422, "Palavra-passe atual incorreta. Confirme a sua palavra-passe para gerar um novo QR Code 2FA.");
+    }
+  }
+  await db.query("CREATE TABLE IF NOT EXISTS user_2fa_pending (user_id INTEGER PRIMARY KEY, secret TEXT NOT NULL, expires_at TEXT NOT NULL)");
+  const secret = generateTotpSecret();
+  await db.query(
+    `INSERT INTO user_2fa_pending(user_id, secret, expires_at) VALUES($1, $2, now()+interval '10 minutes')
+     ON CONFLICT(user_id) DO UPDATE SET secret=EXCLUDED.secret, expires_at=EXCLUDED.expires_at`,
+    [u.id, secret]
+  );
+  const otpauthUri = `otpauth://totp/RACHI:${encodeURIComponent(row.email)}?secret=${secret}&issuer=RACHI`;
+  return c.json({
+    success: true,
+    secret,
+    otpauth_uri: otpauthUri,
+    email: row.email,
+    name: row.name,
+    reconfiguring: Boolean(row.two_factor_confirmed_at)
+  });
+});
+auth.post("/api/account/2fa/confirm", async (c) => {
+  const u = user(c), d = await body(c), db = c.get("db");
+  await limit(c, "2fa_confirm", 10);
+  const rawCode = String(d.code ?? "").trim().replace(/\s+/g, "");
+  await db.query("CREATE TABLE IF NOT EXISTS user_2fa_pending (user_id INTEGER PRIMARY KEY, secret TEXT NOT NULL, expires_at TEXT NOT NULL)");
+  const pending = await db.one("SELECT secret FROM user_2fa_pending WHERE user_id=$1 AND expires_at>now()", [u.id]);
+  if (!pending || !pending.secret) {
+    return fail(400, "Sessão de configuração 2FA expirada. Gere um novo QR Code e tente novamente.");
+  }
+  const verified = await verifyTotp(pending.secret, rawCode);
+  if (!verified) {
+    return fail(422, "Código de 6 dígitos inválido. Verifique o Google Authenticator e a hora do telemóvel.");
+  }
+  const newRecoveryCodes = generateRecoveryCodes(8);
+  const hashedCodes = [];
+  for (const rc of newRecoveryCodes) hashedCodes.push(await digest("rc:" + rc));
+  await db.query(
+    "UPDATE users SET two_factor_secret=$1, two_factor_recovery_codes=$2, two_factor_confirmed_at=now(), updated_at=now() WHERE id=$3",
+    [pending.secret, JSON.stringify(hashedCodes), u.id]
+  );
+  await db.query("DELETE FROM user_2fa_pending WHERE user_id=$1", [u.id]);
+  const updated = await db.one("SELECT two_factor_confirmed_at FROM users WHERE id=$1", [u.id]);
+  await logActivity(db, u.id, "2fa_configured", "App\\Models\\User", u.id, `Autenticação 2FA (TOTP) configurada/reconfigurada para ${u.email}.`, c.req);
+  return c.json({
+    success: true,
+    recovery_codes: newRecoveryCodes,
+    confirmed_at: updated?.two_factor_confirmed_at || new Date().toISOString(),
+    message: "Autenticação 2FA configurada com sucesso para a sua conta!"
+  });
 });
 
 // worker/course-show.ts
@@ -9893,7 +9968,7 @@ management.use("/admin/*", async (c, next) => {
   user(c, "admin");
   await next();
 });
-var safeUsers = `SELECT u.id, u.name, u.name nome, u.email, u.phone, u.phone telefone, u.status, u.role_id, u.created_at, u.deleted_at, r.name role, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE u.deleted_at IS NULL`;
+var safeUsers = `SELECT u.id, u.name, u.name nome, u.email, u.phone, u.phone telefone, u.status, u.role_id, u.two_factor_confirmed_at, u.last_login_at, u.created_at, u.deleted_at, r.name role, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE u.deleted_at IS NULL`;
 function formatUser(row) {
   const name = row.name || row.nome || "Utilizador";
   const roleSlug = row.role_slug || "customer";
@@ -9908,13 +9983,13 @@ function formatUser(row) {
       tipo: "Admin Master",
       tc: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
       mod: ["Todos os M\xF3dulos"],
-      av: "bg-gradient-to-br from-blue-600 to-indigo-700"
+      av: "bg-gradient-to-br from-[#071326] to-[#0050f0]"
     },
     admin: {
       tipo: "Administrador",
-      tc: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
+      tc: "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
       mod: ["Gest\xE3o Geral", "Relat\xF3rios", "Utilizadores"],
-      av: "bg-gradient-to-br from-indigo-600 to-purple-700"
+      av: "bg-gradient-to-br from-[#0050f0] to-[#00a3e0]"
     },
     customer: {
       tipo: "Cliente",
@@ -9967,7 +10042,10 @@ function formatUser(row) {
     sk,
     is_deleted: isDeleted,
     deleted_at: row.deleted_at ? String(row.deleted_at).slice(0, 10) : null,
-    ua: "Hoje",
+    two_factor_enabled: Boolean(row.two_factor_confirmed_at),
+    two_factor_confirmed_at: row.two_factor_confirmed_at || null,
+    requires_2fa: TWO_FACTOR_ROLES.includes(roleSlug),
+    ua: row.last_login_at ? String(row.last_login_at).slice(0, 16) : "—",
     created_at: formattedDate
   };
 }
@@ -10017,6 +10095,8 @@ management.post("/admin/users", async (c) => {
   const roleSlug = roleRow?.slug || "customer";
   const uName = text({ ...d, name: d.name ?? d.nome }, "name");
   const uEmail = email(d);
+  const dupEmail = await db.one("SELECT id FROM users WHERE lower(email)=$1", [uEmail]);
+  if (dupEmail) return fail(409, "Já existe um utilizador registado com este e-mail.");
   const uPhone = text({ ...d, phone: d.phone ?? d.telefone }, "phone", 30, false);
   const uStatus = choice(d.status, ["active", "inactive", "blocked"], "active");
   const currentUser = user(c);
@@ -10097,6 +10177,27 @@ management.post("/admin/users/:id/reset-password", async (c) => {
   });
   await logActivity(db, currentUser.id, "password_reset", "App\\Models\\User", t.id, `Palavra-passe do utilizador ${t.name || "#" + t.id} redefinida pelo administrador.`, c.req);
   return c.json({ success: true, new_password: password, message: "Palavra-passe redefinida com sucesso!" });
+});
+management.post("/admin/users/:id/reset-2fa", async (c) => {
+  const currentUser = user(c, "admin");
+  if (currentUser.role_slug !== "super_admin") {
+    return fail(403, "Apenas um Super Administrador pode redefinir o 2FA de outro utilizador.");
+  }
+  const t = await target(c), db = c.get("db");
+  if (t.id === currentUser.id) {
+    return fail(422, "Para reconfigurar o seu próprio 2FA, utilize Configurações → Segurança & Conexões.");
+  }
+  await db.transaction(async () => {
+    await db.query(
+      "UPDATE users SET two_factor_secret=NULL, two_factor_recovery_codes=NULL, two_factor_confirmed_at=NULL, updated_at=now() WHERE id=$1",
+      [t.id]
+    );
+    await db.query("DELETE FROM worker_sessions WHERE user_id=$1", [t.id]);
+  });
+  const fullRow = await db.one(safeUsers + " AND u.id=$1", [t.id]);
+  const formatted = formatUser(fullRow);
+  await logActivity(db, currentUser.id, "2fa_reset", "App\\Models\\User", t.id, `2FA de ${t.name || "#" + t.id} (${t.email}) limpo por ${currentUser.email}. Próximo login exigirá novo QR Code.`, c.req);
+  return done(c, { user: formatted, message: `2FA de ${formatted.nome} redefinido! No próximo login será exibido um novo QR Code exclusivo.` });
 });
 management.on(["POST", "DELETE"], "/admin/users/:id/delete", async (c) => {
   const id = integer(c.req.param("id"));
@@ -10519,7 +10620,7 @@ management.get("/admin/data/:entity", async (c) => {
     services: "SELECT id, name, base_price, status FROM services WHERE deleted_at IS NULL",
     courses: "SELECT id, name, slug, price, status, duration_hours FROM courses WHERE deleted_at IS NULL",
     contacts: "SELECT id, name, email, phone, subject, message, created_at FROM worker_contacts ORDER BY id DESC LIMIT 200",
-    audit: "SELECT a.id, a.action, a.description, a.created_at data, COALESCE(u.name, 'Sistema') autor, a.ip_address FROM activity_logs a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.id DESC LIMIT 100",
+    audit: "SELECT a.id, a.action, a.description, a.created_at data, COALESCE(u.name, 'Sistema') autor, COALESCE(u.email, '') autor_email, a.ip_address FROM activity_logs a LEFT JOIN users u ON u.id=a.user_id ORDER BY a.id DESC LIMIT 100",
     reports: "SELECT (SELECT count(*) FROM users WHERE deleted_at IS NULL) users, (SELECT count(*) FROM service_requests WHERE deleted_at IS NULL) requests, (SELECT count(*) FROM course_enrollments) enrollments, (SELECT COALESCE(sum(total),0) FROM orders WHERE payment_status='paid') revenue"
   };
   const query = sql[c.req.param("entity")];
@@ -11445,55 +11546,77 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
         <input id="code-2fa" type="text" autocomplete="one-time-code" required placeholder="${setupRequired ? "000000" : "000000 ou XXXX-XXXX"}"
           class="w-full h-11 px-4 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
       </div>
-      <div id="err-2fa" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
-      <button type="submit" class="w-full h-11 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm transition cursor-pointer">
+      <div id="err-2fa" class="hidden text-xs text-[#92400e] bg-[#f5a800]/10 border border-[#f5a800]/40 rounded-xl p-2.5 font-medium"></div>
+      <button id="btn-verify-2fa" type="submit" class="w-full h-11 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm transition cursor-pointer">
         ${setupRequired ? "Confirmar e Ativar 2FA" : "Verificar Código"}
       </button>
     </form>
-    <div id="recovery-box" class="hidden space-y-3 bg-amber-50 border border-[#f5a800]/40 rounded-xl p-4">
-      <h2 class="text-sm font-extrabold text-slate-900">Guarde os seus códigos de recuperação</h2>
-      <p class="text-xs text-slate-700">Estes 8 códigos são de uso único e só são mostrados uma vez:</p>
-      <div id="recovery-list" class="grid grid-cols-2 gap-1.5 font-mono text-xs font-bold text-slate-900"></div>
-      <button id="btn-continue" type="button" class="w-full h-10 rounded-xl bg-[#0050f0] text-white font-bold text-xs cursor-pointer">Continuar para o Painel</button>
+    <div id="recovery-box" class="hidden space-y-3 bg-[#f5a800]/10 border border-[#f5a800]/40 rounded-xl p-4">
+      <h2 class="text-sm font-extrabold text-[#071326]">Guarde os seus códigos de recuperação</h2>
+      <p class="text-xs text-slate-700">Estes 8 códigos pertencem exclusivamente à conta <strong>${safeEmail}</strong>, são de uso único e só são mostrados uma vez:</p>
+      <div id="recovery-list" class="grid grid-cols-2 gap-1.5 font-mono text-xs font-bold text-[#071326]"></div>
+      <button id="btn-copy-recovery" type="button" class="w-full h-9 rounded-xl bg-white hover:bg-slate-50 border border-[#f5a800]/50 text-[#071326] font-bold text-xs cursor-pointer transition">Copiar Códigos de Recuperação</button>
+      <button id="btn-continue" type="button" class="w-full h-10 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer transition">Continuar para o Painel</button>
     </div>
     <div class="text-center"><a href="/login" class="text-xs text-slate-500 hover:text-[#0050f0]">Voltar ao login</a></div>
   </div>
   <script>
     (function() {
       var uri = ${JSON.stringify(otpauthUri || "")};
-      if (uri && window.qrcode) {
-        var qr = window.qrcode(0, 'M');
-        qr.addData(uri);
-        qr.make();
-        document.getElementById('qr-container').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+      var qrBox = document.getElementById('qr-container');
+      if (uri && qrBox) {
+        if (window.qrcode) {
+          var qr = window.qrcode(0, 'M');
+          qr.addData(uri);
+          qr.make();
+          qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+        } else {
+          qrBox.innerHTML = '<div class="text-[11px] text-slate-600 p-2">Não foi possível desenhar o QR Code. No Google Authenticator, escolha <strong>Introduzir chave de configuração</strong> e cole a chave manual abaixo.</div>';
+        }
       }
       document.getElementById('form-2fa').addEventListener('submit', async function(e) {
         e.preventDefault();
         var err = document.getElementById('err-2fa');
+        var btn = document.getElementById('btn-verify-2fa');
         err.classList.add('hidden');
         var code = document.getElementById('code-2fa').value.trim();
-        var res = await fetch('/login/2fa/verify', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ code: code })
-        });
-        var data = await res.json().catch(function() { return { success: false, message: 'Erro de comunicação.' }; });
-        if (!res.ok || !data.success) {
-          err.textContent = data.message || 'Código inválido.';
-          err.classList.remove('hidden');
-          return;
+        var csrfCookie = (document.cookie.match(/(?:^|;\\s*)rachi_csrf=([a-f0-9]{64})/) || [])[1];
+        var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        if (csrfCookie) headers['X-CSRF-TOKEN'] = csrfCookie;
+        if (btn) btn.disabled = true;
+        try {
+          var res = await fetch('/login/2fa/verify', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: headers,
+            body: JSON.stringify({ code: code })
+          });
+          var data = await res.json().catch(function() { return { success: false, message: 'Erro de comunicação.' }; });
+          if (!res.ok || !data.success) {
+            err.textContent = data.message || 'Código inválido.';
+            err.classList.remove('hidden');
+            return;
+          }
+          if (Array.isArray(data.recovery_codes) && data.recovery_codes.length) {
+            document.getElementById('form-2fa').classList.add('hidden');
+            document.getElementById('recovery-list').innerHTML = data.recovery_codes.map(function(c) {
+              return '<div class="bg-white border border-[#f5a800]/40 rounded-lg px-2 py-1 text-center">' + c + '</div>';
+            }).join('');
+            document.getElementById('recovery-box').classList.remove('hidden');
+            var copyBtn = document.getElementById('btn-copy-recovery');
+            if (copyBtn) {
+              copyBtn.onclick = function() {
+                var txt = 'RACHI 2FA — Códigos de recuperação (${safeEmail})\\n' + data.recovery_codes.join('\\n');
+                if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function() { copyBtn.textContent = 'Códigos Copiados!'; });
+              };
+            }
+            document.getElementById('btn-continue').onclick = function() { window.location.href = data.redirect || '/admin-dashboard'; };
+            return;
+          }
+          window.location.href = data.redirect || '/admin-dashboard';
+        } finally {
+          if (btn) btn.disabled = false;
         }
-        if (Array.isArray(data.recovery_codes) && data.recovery_codes.length) {
-          document.getElementById('form-2fa').classList.add('hidden');
-          document.getElementById('recovery-list').innerHTML = data.recovery_codes.map(function(c) {
-            return '<div class="bg-white border border-amber-200 rounded-lg px-2 py-1 text-center">' + c + '</div>';
-          }).join('');
-          document.getElementById('recovery-box').classList.remove('hidden');
-          document.getElementById('btn-continue').onclick = function() { window.location.href = data.redirect || '/admin-dashboard'; };
-          return;
-        }
-        window.location.href = data.redirect || '/admin-dashboard';
       });
     })();
   <\/script>

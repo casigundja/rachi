@@ -26,6 +26,7 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"></script>
 
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -1255,16 +1256,16 @@ html.dark .panze-hdr-pill {
   
   <div class="sidebar-footer shrink-0 border-t border-slate-200/80 dark:border-white/5 p-2 bg-slate-50/50 dark:bg-white/[0.02] space-y-1">
     
-    <button type="button" @click="setPage('usuarios')"
+    <button type="button" @click="setPage('configuracoes')"
             class="w-full p-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 flex items-center gap-2.5 transition cursor-pointer mb-1"
             :class="sidebarCollapsed ? 'justify-center px-1.5' : ''"
-            :title="(adminUser.nome || 'Administrador') + ' — ' + (adminUser.email || 'admin@rachi.ao')">
-      <div class="w-7 h-7 rounded-lg bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0" x-text="adminUser.initials || 'SA'">
-        SA
+            :title="(adminUser.nome || 'Administrador') + ' — ' + (adminUser.email || '')">
+      <div class="w-7 h-7 rounded-lg bg-[#071326] dark:bg-[#0050f0] text-white font-black text-[10px] flex items-center justify-center shrink-0" x-text="adminUser.initials || 'AD'">
+        AD
       </div>
       <div class="text-left leading-tight min-w-0 flex-1" x-show="!sidebarCollapsed">
         <div class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="adminUser.nome || 'Administrador'">Administrador</div>
-        <div class="text-[10px] text-[#0050f0] dark:text-[#38bdf8] font-semibold truncate mt-0.5" x-text="adminUser.email || 'admin@rachi.ao'">admin@rachi.ao</div>
+        <div class="text-[10px] text-[#0050f0] dark:text-[#38bdf8] font-semibold truncate mt-0.5" x-text="adminUser.email || ''"></div>
       </div>
     </button>
 
@@ -2483,9 +2484,18 @@ html.dark .panze-hdr-pill {
 
                   
                   <td class="py-3.5 px-4">
-                    <span class="text-xs font-bold uppercase tracking-wider" 
-                          :class="u.status === 'Ativo' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'"
-                          x-text="u.status"></span>
+                    <div class="flex flex-col items-start gap-1">
+                      <span class="text-xs font-bold uppercase tracking-wider" 
+                            :class="u.status === 'Ativo' ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#d97706] dark:text-[#fbbf24]'"
+                            x-text="u.status"></span>
+                      <template x-if="u.requires_2fa || ['super_admin', 'admin', 'manager', 'employee', 'attendant'].includes(u.role_slug)">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold"
+                              :class="u.two_factor_enabled ? 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20' : 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30'">
+                          <i :data-lucide="u.two_factor_enabled ? 'shield-check' : 'shield-alert'" class="w-3 h-3"></i>
+                          <span x-text="u.two_factor_enabled ? '2FA Ativo' : '2FA Pendente'"></span>
+                        </span>
+                      </template>
+                    </div>
                   </td>
 
                   
@@ -2494,11 +2504,19 @@ html.dark .panze-hdr-pill {
                   
                   <td class="py-3.5 px-4 sm:px-6 text-right">
                     <div class="flex items-center justify-end gap-1.5">
-                      <template x-if="u.id === 1 || u.email === 'admin@rachi.ao'">
-                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-xs font-semibold text-slate-500 dark:text-slate-400">Minha Conta</span>
+                      <template x-if="(adminUser.id && Number(u.id) === Number(adminUser.id)) || (adminUser.email && u.email && u.email.toLowerCase() === adminUser.email.toLowerCase())">
+                        <div class="flex items-center gap-1.5">
+                          <span class="px-3 py-1.5 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 text-xs font-bold">Minha Conta</span>
+                          <button @click="setPage('configuracoes'); openTwoFactorModal()"
+                                  type="button"
+                                  class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1 transition cursor-pointer">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                            <span>Meu 2FA</span>
+                          </button>
+                        </div>
                       </template>
-                      <template x-if="u.id !== 1 && u.email !== 'admin@rachi.ao'">
-                        <div class="flex items-center gap-1">
+                      <template x-if="!((adminUser.id && Number(u.id) === Number(adminUser.id)) || (adminUser.email && u.email && u.email.toLowerCase() === adminUser.email.toLowerCase()))">
+                        <div class="flex items-center gap-1 flex-wrap justify-end">
                           <button @click="openEditUserModal(u)" 
                                   type="button"
                                   class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1 transition cursor-pointer">
@@ -2511,6 +2529,15 @@ html.dark .panze-hdr-pill {
                             <i data-lucide="key" class="w-3.5 h-3.5"></i>
                             <span>Acesso</span>
                           </button>
+                          <template x-if="adminUser.role_slug === 'super_admin' && (u.requires_2fa || ['super_admin', 'admin', 'manager', 'employee', 'attendant'].includes(u.role_slug))">
+                            <button @click="resetUserTwoFactor(u)"
+                                    type="button"
+                                    class="px-2.5 py-1.5 rounded-lg border border-[#f5a800]/30 bg-[#f5a800]/10 hover:bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] text-xs font-semibold flex items-center gap-1 transition cursor-pointer"
+                                    title="Limpar 2FA para gerar novo QR Code no próximo login">
+                              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                              <span>Reset 2FA</span>
+                            </button>
+                          </template>
                           <button @click="toggleUserStatus(u)" 
                                   type="button"
                                   class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-medium text-slate-700 dark:text-slate-200 transition cursor-pointer"
@@ -2518,7 +2545,7 @@ html.dark .panze-hdr-pill {
                           </button>
                           <button @click="confirmDeleteUser(u)" 
                                   type="button"
-                                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                                  class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10 transition cursor-pointer"
                                   title="Remover Utilizador">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
@@ -4552,16 +4579,69 @@ html.dark .panze-hdr-pill {
               </div>
             </div>
 
-            <div class="space-y-2">
+            <div class="space-y-2.5">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071326]/70 border border-slate-200/80 dark:border-white/10 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                      <span>Autenticação em Dois Fatores (2FA) — Minha Conta</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold"
+                            :class="adminUser.two_factor_enabled ? 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20' : 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30'"
+                            x-text="adminUser.two_factor_enabled ? '2FA Ativo' : '2FA Pendente'"></span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                      Conta autenticada: <strong class="text-slate-700 dark:text-slate-200" x-text="adminUser.nome"></strong> (<span x-text="adminUser.email"></span>). Segredo exclusivo por utilizador.
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" @click="openTwoFactorModal()"
+                          class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                    <span x-text="adminUser.two_factor_enabled ? 'Reconfigurar 2FA (Novo QR Code)' : 'Ativar 2FA (QR Code)'"></span>
+                  </button>
+                  <button type="button" @click="openChangeMyPassModal()"
+                          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Alterar Minha Palavra-passe</span>
+                  </button>
+                </div>
+              </div>
+
               <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
                 <div>
                   <div class="text-xs font-bold text-slate-900 dark:text-white">Registo de Auditoria</div>
-                  <div class="text-[11px] text-slate-500">Registar todas as ações e alterações com timestamp</div>
+                  <div class="text-[11px] text-slate-500">Todas as ações ficam associadas ao utilizador autenticado</div>
                 </div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" checked class="sr-only peer">
-                  <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0050f0]"></div>
-                </label>
+                <button type="button" @click="refreshAuditLogs(true)"
+                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-[11px] font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span>Atualizar Logs</span>
+                </button>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/10 overflow-hidden">
+                <div class="px-3.5 py-2 border-b border-slate-200/60 dark:border-white/5 flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-400">
+                  <span>Últimas Ações Auditadas</span>
+                  <span x-text="(auditLogs || []).length + ' registos'"></span>
+                </div>
+                <div class="max-h-56 overflow-y-auto divide-y divide-slate-200/60 dark:divide-white/5">
+                  <template x-for="log in (auditLogs || []).slice(0, 12)" :key="log.id">
+                    <div class="px-3.5 py-2.5 text-[11px] flex flex-col gap-0.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-slate-900 dark:text-white truncate">
+                          <span x-text="log.autor || 'Sistema'"></span>
+                          <span x-show="log.autor_email" class="font-normal text-[#0050f0] dark:text-[#38bdf8]" x-text="' (' + log.autor_email + ')'"></span>
+                        </span>
+                        <span class="font-mono text-[10px] text-slate-400 shrink-0" x-text="(log.data || '').slice(0, 16)"></span>
+                      </div>
+                      <div class="text-slate-600 dark:text-slate-300 leading-snug" x-text="log.description || log.action"></div>
+                    </div>
+                  </template>
+                  <div x-show="!auditLogs || auditLogs.length === 0" class="px-3.5 py-4 text-center text-[11px] text-slate-400">
+                    Nenhum registo de auditoria disponível ainda.
+                  </div>
+                </div>
               </div>
 
               <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5">
@@ -5779,6 +5859,117 @@ html.dark .panze-hdr-pill {
     </div>
 
     
+    <div x-show="showTwoFactorModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
+      <div @click="closeTwoFactorModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left space-y-4">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
+          <div>
+            <h3 class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit">Autenticação 2FA (Minha Conta)</h3>
+            <p class="text-xs text-slate-500" x-text="adminUser.email"></p>
+          </div>
+          <button type="button" @click="closeTwoFactorModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div x-show="twoFactorSetup.error" class="p-3 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/40 text-xs font-semibold text-[#92400e] dark:text-[#fbbf24]" x-text="twoFactorSetup.error"></div>
+
+        <div x-show="!twoFactorSetup.otpauth_uri && twoFactorSetup.recovery_codes.length === 0" class="space-y-3">
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Gere um <strong>QR Code exclusivo</strong> para a sua conta (<span class="font-semibold" x-text="adminUser.email"></span>) ler no Google Authenticator do seu telemóvel.
+          </p>
+          <div x-show="adminUser.two_factor_enabled">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Palavra-passe atual (obrigatória para reconfigurar)</label>
+            <input type="password" x-model="twoFactorSetup.current_password" placeholder="Introduza a sua palavra-passe atual"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <button type="button" @click="startTwoFactorSetup()" :disabled="twoFactorSetup.loading"
+                  class="w-full py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition cursor-pointer disabled:opacity-60">
+            <span x-text="twoFactorSetup.loading ? 'A gerar QR Code...' : 'Gerar QR Code Exclusivo'"></span>
+          </button>
+        </div>
+
+        <div x-show="twoFactorSetup.otpauth_uri && twoFactorSetup.recovery_codes.length === 0" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-center space-y-2.5">
+            <p class="text-xs text-slate-600 dark:text-slate-300">Abra o <strong>Google Authenticator</strong> no seu telemóvel, toque em <strong>+ → Ler um código QR</strong>:</p>
+            <div id="admin-2fa-qr" class="inline-block bg-white p-3 rounded-xl border border-slate-200"></div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">
+              Chave manual: <code class="font-mono font-bold text-slate-800 dark:text-white select-all" x-text="twoFactorSetup.secret"></code>
+            </div>
+          </div>
+          <form @submit.prevent="confirmTwoFactorSetup()" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">Código de 6 dígitos do Google Authenticator</label>
+              <input type="text" x-model="twoFactorSetup.code" inputmode="numeric" maxlength="6" placeholder="000000" required
+                     class="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-300 dark:border-white/15 text-center font-mono text-lg tracking-widest text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            </div>
+            <button type="submit" :disabled="twoFactorSetup.loading"
+                    class="w-full py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition cursor-pointer disabled:opacity-60">
+              <span x-text="twoFactorSetup.loading ? 'A validar...' : 'Confirmar e Ativar 2FA'"></span>
+            </button>
+          </form>
+        </div>
+
+        <div x-show="twoFactorSetup.recovery_codes.length > 0" class="space-y-3 p-4 rounded-2xl bg-[#f5a800]/10 border border-[#f5a800]/40">
+          <div class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Códigos de Recuperação Exclusivos</div>
+          <p class="text-xs text-slate-700 dark:text-slate-300">Guarde estes 8 códigos em local seguro. Cada código só pode ser usado uma vez na conta <strong x-text="adminUser.email"></strong>:</p>
+          <div class="grid grid-cols-2 gap-1.5 font-mono text-xs font-bold text-slate-900 dark:text-white">
+            <template x-for="rc in twoFactorSetup.recovery_codes" :key="rc">
+              <div class="bg-white dark:bg-[#071326] border border-[#f5a800]/40 rounded-lg px-2 py-1 text-center" x-text="rc"></div>
+            </template>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" @click="copyTwoFactorRecoveryCodes()"
+                    class="flex-1 py-2 rounded-xl bg-white dark:bg-[#071326] border border-[#f5a800]/50 text-slate-900 dark:text-white font-bold text-xs cursor-pointer transition">
+              <span x-text="twoFactorSetup.copied ? 'Copiados!' : 'Copiar Códigos'"></span>
+            </button>
+            <button type="button" @click="closeTwoFactorModal()"
+                    class="flex-1 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer transition">
+              Concluir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div x-show="showChangeMyPassModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
+      <div @click="showChangeMyPassModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left space-y-4">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
+          <div>
+            <h3 class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit">Alterar Minha Palavra-passe</h3>
+            <p class="text-xs text-slate-500" x-text="adminUser.email"></p>
+          </div>
+          <button type="button" @click="showChangeMyPassModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div x-show="myPassForm.error" class="p-3 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/40 text-xs font-semibold text-[#92400e] dark:text-[#fbbf24]" x-text="myPassForm.error"></div>
+        <form @submit.prevent="submitChangeMyPassword()" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Palavra-passe atual</label>
+            <input type="password" x-model="myPassForm.current_password" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Nova palavra-passe (mín. 10 caracteres)</label>
+            <input type="password" x-model="myPassForm.password" minlength="10" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">Confirmar nova palavra-passe</label>
+            <input type="password" x-model="myPassForm.password_confirmation" minlength="10" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" @click="showChangeMyPassModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold cursor-pointer">Cancelar</button>
+            <button type="submit" :disabled="myPassForm.loading" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-60">
+              <span x-text="myPassForm.loading ? 'A guardar...' : 'Guardar Palavra-passe'"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <div x-show="showResetPassModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showResetPassModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
@@ -7713,396 +7904,6 @@ function adminApp() {
       { id: 1, nome: "Implantação ERP Corporativo", cliente: "Banco de Fomento Angola", responsavel: "Casimiro Gundja", inicio: "01/10/2026", entrega: "15/12/2026", progresso: 75, tarefas: "18/24", status: "Em Andamento" },
       { id: 2, nome: "Portal de Autoatendimento Web", cliente: "Cotech Contabilidade", responsavel: "Equipe Web", inicio: "15/10/2026", entrega: "30/11/2026", progresso: 90, tarefas: "19/21", status: "Em Testes" },
       { id: 3, nome: "Reestruturação de Rede & Servidores", cliente: "Instituto Técnico Saber", responsavel: "Suporte Técnico", inicio: "01/11/2026", entrega: "10/12/2026", progresso: 45, tarefas: "9/20", status: "Em Andamento" },
-      { id: 4, nome: "Campanha Institucional & Catálogo Gráfico", cliente: "Laurinita Distribuidora", responsavel: "Diretoria Criativa", inicio: "20/09/2026", entrega: "15/11/2026", progresso: 100, tarefas: "15/15", status: "Concluído" }
-    ],
-
-    currentPage: 'dashboard',
-        messengerFilter: 'all',
-    messengerChannelFilter: 'all',
-    aiAgent: {
-      globalPilot: true,
-      autoQuote: true,
-      model: 'gemini-2.5-flash',
-      apiKey: '',
-      fallbackEngine: 'Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)',
-      channels: {
-        site: { name: 'Chat do Site - Leads', active: true, desc: 'Captação e qualificação de leads no site' },
-        whatsapp1: { name: 'WhatsApp 1 - Atendimento', active: false, desc: 'Linha comercial principal (+244 923 000 000)' },
-        whatsapp2: { name: 'WhatsApp 2 - Diretor', active: false, desc: 'Linha executiva da diretoria (+244 923 888 777)' }
-      },
-      stats: {
-        activePilot: 1,
-        inQualification: 3,
-        autoQuotesGenerated: 8,
-        handedOffToHuman: 5
-      },
-      systemPrompt: `É o Assistente Comercial Sénior da RACHI (empresa de tecnologia e transformação digital em Angola). Converse em português de forma clara, executiva, acolhedora e objetiva (máximo 3 frases por resposta).
-Nossas soluções:
-1. Software & Sistemas sob medida (ERP, CRM, Gestão Escolar e Hospitalar).
-2. Criação de Sites e Lojas Virtuais com Multicaixa Express (a partir de 180.000 Kz).
-3. Gestão de Cibersegurança, Infraestrutura de Redes e Servidores Cloud.
-4. RACHI Academy (Cursos e Formações Tecnológicas).
-5. Serviços Gráficos & Marketing Digital.
-Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o cliente solicitar reunião com a diretoria ou negociação de descontos, acione o transbordo humano imediatamente.`,
-      pipelineLeads: [],
-      showApiKeyInput: false,
-      testPromptModal: false,
-      testQuestion: '',
-      testAnswer: '',
-      testLoading: false,
-      saving: false
-    },
-    messengerSearch: '',
-    activeChatId: null,
-    chatReplyText: '',
-    messengerStats: { today: 0, whatsapp: 0, livechat: 0, portal: 0 },
-    conversations: [],
-    get waitingHumanCount() {
-      return (this.conversations || []).filter(c => c.aiMode === 'waiting_human').length;
-    },
-    playAdminAudioChime(type = 'incoming') {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === 'suspended') ctx.resume();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        const now = ctx.currentTime;
-        if (type === 'incoming') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12); // G5
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now);
-          osc.stop(now + 0.22);
-        } else if (type === 'alert') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(440, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.08);
-          osc.frequency.setValueAtTime(880, now + 0.16);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.35);
-        }
-      } catch(e) {}
-    },
-    initLiveChatSync() {
-      try {
-        if (typeof BroadcastChannel !== 'undefined') {
-          this.liveChatChannel = new BroadcastChannel('rachi_live_chat_channel');
-          this.liveChatChannel.onmessage = (event) => {
-            this.handleIncomingLiveChat(event.data);
-          };
-        }
-      } catch(e) {}
-
-      window.addEventListener('storage', (event) => {
-        if (event.key === 'rachi_live_chat_sync' && event.newValue) {
-          try {
-            const data = JSON.parse(event.newValue);
-            if (data) this.handleIncomingLiveChat(data);
-          } catch(err) {}
-        }
-      });
-    },
-    handleIncomingLiveChat(data) {
-      if (!data) return;
-      const now = new Date();
-      const time = data.time || (String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'));
-
-      if (data.type === 'visitor_message') {
-        let conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          conv.messages.push({
-            sender: 'customer',
-            text: data.text,
-            time: time
-          });
-          conv.lastTime = time;
-          if (this.activeChatId !== conv.id) {
-            conv.unread = (conv.unread || 0) + 1;
-          }
-        } else {
-          conv = {
-            id: data.sessionId || ('chat_' + Date.now()),
-            sessionId: data.sessionId,
-            name: data.name || (data.channel === 'portal' ? 'Cliente do Portal' : 'Visitante do Site'),
-            company: data.channel === 'portal' ? 'Portal do Cliente' : (data.channel === 'whatsapp' ? 'WhatsApp Lead' : 'Website Oficial RACHI'),
-            channel: data.channel || 'livechat',
-            aiMode: 'ai_handling',
-            handoffReason: null,
-            phone: data.phone || '+244 972 888 585',
-            avatar: (data.name || 'VS').substring(0, 2).toUpperCase(),
-            avatarBg: data.channel === 'portal' ? 'bg-amber-600' : (data.channel === 'whatsapp' ? 'bg-emerald-600' : 'bg-blue-600'),
-            status: 'online',
-            unread: this.activeChatId === data.sessionId ? 0 : 1,
-            lastTime: time,
-            subject: 'Atendimento em Tempo Real',
-            messages: [
-              { sender: 'customer', text: data.text, time: time }
-            ]
-          };
-          this.conversations.unshift(conv);
-          this.messengerStats.today++;
-          if (data.channel && this.messengerStats[data.channel] !== undefined) {
-            this.messengerStats[data.channel]++;
-          }
-        }
-        this.playAdminAudioChime('incoming');
-        this.$nextTick(() => {
-          const chatBox = document.getElementById('chatMessagesScroll');
-          if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-          if (window.lucide) lucide.createIcons();
-        });
-      } else if (data.type === 'bot_message') {
-        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          conv.messages.push({
-            sender: 'bot',
-            text: data.replyText,
-            time: time
-          });
-          conv.lastTime = time;
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }
-      } else if (data.type === 'bot_transbordo') {
-        const conv = (this.conversations || []).find(c => c.id === data.sessionId || c.sessionId === data.sessionId);
-        if (conv) {
-          if (data.replyText) {
-            conv.messages.push({
-              sender: 'bot',
-              text: data.replyText,
-              time: time
-            });
-          }
-          conv.messages.push({
-            sender: 'system',
-            text: '🚨 [Sistema]: Transbordo para Humano acionado. O cliente necessita de atendimento especializado.',
-            time: time
-          });
-          conv.aiMode = 'waiting_human';
-          conv.handoffReason = data.reason || 'Visitante solicitou atendimento humano';
-          conv.lastTime = time;
-          this.playAdminAudioChime('alert');
-          this.showAlert('warning', '🚨 Transbordo Humano Acionado', 'A IA direcionou a conversa com ' + conv.name + ' para um atendente humano.');
-          this.$nextTick(() => {
-            const chatBox = document.getElementById('chatMessagesScroll');
-            if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-          });
-        }
-      }
-    },
-    async toggleChannel(channelKey) {
-      if (this.aiAgent.channels[channelKey]) {
-        this.aiAgent.channels[channelKey].active = !this.aiAgent.channels[channelKey].active;
-        const msg = this.aiAgent.channels[channelKey].name + (this.aiAgent.channels[channelKey].active ? ' ativado com sucesso.' : ' pausado.');
-        this.showAlert('info', 'Canal Atualizado', msg);
-        if (window.RachiToast) window.RachiToast.info(msg);
-        await this.saveAiAgentSettings(true);
-      }
-    },
-    async saveAiAgentSettings(silent = false) {
-      this.aiAgent.saving = true;
-      const payload = {
-        globalPilot: Boolean(this.aiAgent.globalPilot),
-        autoDraft: Boolean(this.aiAgent.autoDraft),
-        model: this.aiAgent.model || 'gemini-2.5-flash',
-        apiKey: this.aiAgent.apiKey || '',
-        systemPrompt: this.aiAgent.systemPrompt || '',
-        channels: this.aiAgent.channels || {}
-      };
-      try {
-        localStorage.setItem('rachi_ai_agent_settings', JSON.stringify(payload));
-      } catch(e) {}
-
-      try {
-        const res = await fetch('/admin/ai/settings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Erro ao guardar diretrizes no servidor.');
-        }
-        if (!silent) {
-          this.showAlert('success', 'Diretrizes Salvas', 'As diretrizes e configurações do Agente IA foram guardadas no banco D1.');
-          if (window.RachiToast) window.RachiToast.success('Diretrizes do Agente IA salvas com sucesso!');
-        }
-      } catch (err) {
-        if (!silent) {
-          this.showAlert('error', 'Erro ao Guardar', err.message || 'Não foi possível guardar no servidor.');
-          if (window.RachiToast) window.RachiToast.error(err.message || 'Falha ao guardar diretrizes.');
-        }
-      } finally {
-        this.aiAgent.saving = false;
-      }
-    },
-    async runAiAgentTest() {
-      if (!this.aiAgent.testQuestion.trim() || this.aiAgent.testLoading) return;
-      this.aiAgent.testLoading = true;
-      this.aiAgent.testAnswer = '';
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          credentials: 'same-origin',
-          body: JSON.stringify({
-            message: this.aiAgent.testQuestion.trim(),
-            testMode: true,
-            model: this.aiAgent.model || 'gemini-2.5-flash',
-            apiKey: this.aiAgent.apiKey || '',
-            systemPrompt: this.aiAgent.systemPrompt || ''
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Falha ao consultar o motor de IA.');
-        }
-        this.aiAgent.testAnswer = data.reply || 'Sem resposta gerada.';
-      } catch (err) {
-        this.aiAgent.testAnswer = 'Erro ao testar IA: ' + (err.message || 'Verifique a ligação com o servidor.');
-      } finally {
-        this.aiAgent.testLoading = false;
-      }
-    },
-    assumeChat(conv) {
-      if (!conv) return;
-      conv.aiMode = 'human_handling';
-      conv.handoffReason = 'Atendimento assumido pelo consultor';
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '👤 [Sistema]: Assumiu este atendimento. A IA foi pausada para esta conversa.',
-        time: time
-      });
-      const payload = {
-        type: 'agent_takeover',
-        sessionId: conv.sessionId || conv.id,
-        agentName: 'Casimiro Gundja'
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('success', 'Atendimento Assumido', 'Assumiu a conversa com ' + conv.name + '. A IA está pausada.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    releaseChatToAi(conv) {
-      if (!conv) return;
-      conv.aiMode = 'ai_handling';
-      conv.handoffReason = null;
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'system',
-        text: '🤖 [Sistema]: Atendimento devolvido ao assistente virtual de IA da RACHI.',
-        time: time
-      });
-      const payload = {
-        type: 'release_to_ai',
-        sessionId: conv.sessionId || conv.id
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-      this.showAlert('info', 'IA Reativada', 'O assistente virtual de IA voltou a responder automaticamente para ' + conv.name + '.');
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    get activeConversation() {
-      return this.conversations.find(c => c.id === this.activeChatId) || this.conversations[0];
-    },
-    get filteredConversations() {
-      let list = this.conversations || [];
-      // Filtro por estado superior (Print 1: Todas, Abertas, Aguardando Humano, Encerradas)
-      if (this.messengerFilter === 'open') {
-        list = list.filter(c => c.status !== 'closed');
-      } else if (this.messengerFilter === 'waiting_human') {
-        list = list.filter(c => c.aiMode === 'waiting_human');
-      } else if (this.messengerFilter === 'closed') {
-        list = list.filter(c => c.status === 'closed');
-      }
-
-      // Filtro por canal (WhatsApp, Site, Portal)
-      if (this.messengerChannelFilter && this.messengerChannelFilter !== 'all') {
-        list = list.filter(c => c.channel === this.messengerChannelFilter);
-      }
-      if (this.messengerSearch) {
-        const q = this.messengerSearch.toLowerCase();
-        list = list.filter(c => c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q) || (c.phone || '').includes(q));
-      }
-      return list;
-    },
-    get unreadMessengerCount() {
-      return (this.conversations || []).reduce((acc, c) => acc + (c.unread || 0), 0);
-    },
-    selectConversation(c) {
-      this.activeChatId = c.id;
-      c.unread = 0;
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-    },
-    sendChatMessage(openWa = false) {
-      if (!this.chatReplyText || !this.chatReplyText.trim()) return;
-      const conv = this.activeConversation;
-      if (!conv) return;
-      const msgText = this.chatReplyText.trim();
-      const now = new Date();
-      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      conv.messages.push({
-        sender: 'agent',
-        text: msgText,
-        time: time
-      });
-      conv.lastTime = time;
-      this.chatReplyText = '';
-
-      const payload = {
-        type: 'agent_message',
-        sessionId: conv.sessionId || conv.id,
-        text: msgText,
-        agentName: 'Casimiro Gundja',
-        time: time
-      };
-      if (this.liveChatChannel) {
-        this.liveChatChannel.postMessage(payload);
-      }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
-
-      this.$nextTick(() => {
-        const chatBox = document.getElementById('chatMessagesScroll');
-        if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
-        if (window.lucide) lucide.createIcons();
-      });
-
-      if (openWa && conv.phone) {
-        const cleanPhone = conv.phone.replace(/[^0-9]/g, '');
-        const waUrl = 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(msgText);
-        window.open(waUrl, '_blank');
-        this.showAlert('success', 'WhatsApp Aberto', 'Mensagem registrada e transferida para o WhatsApp de ' + conv.name + '.');
-      } else {
         this.showAlert('success', 'Mensagem Enviada', 'Resposta enviada com sucesso para ' + conv.name + ' via ' + (conv.channel === 'whatsapp' ? 'WhatsApp' : 'Live Chat') + '.');
       }
     },
@@ -8165,10 +7966,19 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     theme: localStorage.getItem('rachi_admin_theme') || 'light',
     openMenus: { academy: false, loja: false, rh: false, grafica: false },
     adminUser: {
-      nome: "Super Administrador RACHI",
-      email: "admin@rachi.ao",
-      initials: 'SA'
+      id: null,
+      nome: "Administrador RACHI",
+      email: "",
+      role_slug: "",
+      initials: 'AD',
+      two_factor_enabled: false,
+      two_factor_confirmed_at: null
     },
+    auditLogs: [],
+    showTwoFactorModal: false,
+    twoFactorSetup: { loading: false, error: '', current_password: '', secret: '', otpauth_uri: '', code: '', recovery_codes: [], copied: false },
+    showChangeMyPassModal: false,
+    myPassForm: { loading: false, error: '', current_password: '', password: '', password_confirmation: '' },
     academyEnrollments: [],
     coursesList: [],
     users: [],
@@ -8892,13 +8702,218 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     confirmDeleteUser(u) {
-      if (u.id === 1 || u.email === 'admin@rachi.ao' || u.email === 'casimirogundja@outlook.com') {
-        this.showAlert('warning', 'Ação Bloqueada', 'Não é permitido eliminar o Administrador Master do sistema.');
+      if ((this.adminUser.id && Number(u.id) === Number(this.adminUser.id)) || u.role_slug === 'super_admin') {
+        this.showAlert('warning', 'Ação Bloqueada', 'Não é permitido eliminar a própria conta nem um Super Administrador do sistema.');
         return;
       }
       this.userToDelete = u;
       this.showDeleteUserModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async resetUserTwoFactor(u) {
+      if (!u || !u.id) return;
+      if (!window.confirm(`Limpar o 2FA de ${u.nome} (${u.email})? A sessão atual dele será encerrada e no próximo login terá de ler um novo QR Code.`)) return;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch(`/admin/users/${u.id}/reset-2fa`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (res.ok && data.success) {
+          this.showAlert('success', '2FA Redefinido', data.message || `2FA de ${u.nome} limpo com sucesso!`);
+          await this.refreshUsers(false);
+          await this.refreshAuditLogs(false);
+        } else {
+          this.showAlert('error', 'Falha ao Redefinir 2FA', data.message || 'Não foi possível redefinir o 2FA.');
+        }
+      } catch (err) {
+        console.error(err);
+        this.showAlert('error', 'Erro de Conexão', 'Falha ao contactar o servidor para redefinir o 2FA.');
+      }
+    },
+
+    openTwoFactorModal() {
+      this.twoFactorSetup = { loading: false, error: '', current_password: '', secret: '', otpauth_uri: '', code: '', recovery_codes: [], copied: false };
+      this.showTwoFactorModal = true;
+      this.$nextTick(() => {
+        if (window.lucide) lucide.createIcons();
+        if (!this.adminUser.two_factor_enabled) {
+          this.startTwoFactorSetup();
+        }
+      });
+    },
+
+    closeTwoFactorModal() {
+      this.showTwoFactorModal = false;
+      this.twoFactorSetup = { loading: false, error: '', current_password: '', secret: '', otpauth_uri: '', code: '', recovery_codes: [], copied: false };
+    },
+
+    async startTwoFactorSetup() {
+      this.twoFactorSetup.error = '';
+      if (this.adminUser.two_factor_enabled && !this.twoFactorSetup.current_password) {
+        this.twoFactorSetup.error = 'Introduza a sua palavra-passe atual para gerar um novo QR Code.';
+        return;
+      }
+      this.twoFactorSetup.loading = true;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch('/api/account/2fa/setup', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({ current_password: this.twoFactorSetup.current_password })
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (!res.ok || !data.success) {
+          this.twoFactorSetup.error = data.message || 'Não foi possível iniciar a configuração 2FA.';
+          return;
+        }
+        this.twoFactorSetup.secret = data.secret || '';
+        this.twoFactorSetup.otpauth_uri = data.otpauth_uri || '';
+        this.$nextTick(() => {
+          const qrBox = document.getElementById('admin-2fa-qr');
+          if (qrBox && this.twoFactorSetup.otpauth_uri) {
+            if (window.qrcode) {
+              const qr = window.qrcode(0, 'M');
+              qr.addData(this.twoFactorSetup.otpauth_uri);
+              qr.make();
+              qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+            } else {
+              qrBox.innerHTML = '<div class="text-[11px] text-slate-600 p-2">Use a chave manual abaixo no Google Authenticator.</div>';
+            }
+          }
+        });
+      } catch (err) {
+        this.twoFactorSetup.error = 'Erro de comunicação ao gerar QR Code.';
+      } finally {
+        this.twoFactorSetup.loading = false;
+      }
+    },
+
+    async confirmTwoFactorSetup() {
+      this.twoFactorSetup.error = '';
+      this.twoFactorSetup.loading = true;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch('/api/account/2fa/confirm', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({ code: this.twoFactorSetup.code })
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (!res.ok || !data.success) {
+          this.twoFactorSetup.error = data.message || 'Código inválido.';
+          return;
+        }
+        this.twoFactorSetup.recovery_codes = Array.isArray(data.recovery_codes) ? data.recovery_codes : [];
+        this.adminUser.two_factor_enabled = true;
+        this.adminUser.two_factor_confirmed_at = data.confirmed_at || new Date().toISOString();
+        this.showAlert('success', '2FA Ativado', data.message || 'Autenticação 2FA configurada com sucesso!');
+        await this.refreshUsers(false);
+        await this.refreshAuditLogs(false);
+      } catch (err) {
+        this.twoFactorSetup.error = 'Erro de comunicação ao confirmar código 2FA.';
+      } finally {
+        this.twoFactorSetup.loading = false;
+      }
+    },
+
+    copyTwoFactorRecoveryCodes() {
+      const codes = this.twoFactorSetup.recovery_codes || [];
+      if (!codes.length) return;
+      const txt = `RACHI 2FA — Códigos de recuperação (${this.adminUser.email})\n` + codes.join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => { this.twoFactorSetup.copied = true; });
+      }
+    },
+
+    openChangeMyPassModal() {
+      this.myPassForm = { loading: false, error: '', current_password: '', password: '', password_confirmation: '' };
+      this.showChangeMyPassModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async submitChangeMyPassword() {
+      this.myPassForm.error = '';
+      if (this.myPassForm.password !== this.myPassForm.password_confirmation) {
+        this.myPassForm.error = 'A confirmação da nova palavra-passe não coincide.';
+        return;
+      }
+      this.myPassForm.loading = true;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch('/api/account/password', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token || '' },
+          body: JSON.stringify({
+            current_password: this.myPassForm.current_password,
+            password: this.myPassForm.password,
+            password_confirmation: this.myPassForm.password_confirmation
+          })
+        });
+        const data = await res.json().catch(() => ({ success: false, message: 'Resposta inválida.' }));
+        if (!res.ok || !data.success) {
+          this.myPassForm.error = data.message || 'Não foi possível atualizar a palavra-passe.';
+          return;
+        }
+        this.showChangeMyPassModal = false;
+        this.showAlert('success', 'Palavra-passe Atualizada', data.message || 'A sua palavra-passe foi alterada com sucesso!');
+        await this.refreshAuditLogs(false);
+      } catch (err) {
+        this.myPassForm.error = 'Erro de comunicação ao alterar palavra-passe.';
+      } finally {
+        this.myPassForm.loading = false;
+      }
+    },
+
+    async refreshCurrentSession() {
+      try {
+        const res = await fetch('/api/session', { credentials: 'same-origin', cache: 'no-store', headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.csrf_token) {
+          const meta = document.querySelector('meta[name="csrf-token"]');
+          if (meta) meta.setAttribute('content', data.csrf_token);
+        }
+        if (data.user) {
+          const u = data.user;
+          const displayName = u.nome || u.name || 'Administrador RACHI';
+          this.adminUser = {
+            id: u.id || null,
+            nome: displayName,
+            email: u.email || '',
+            role_slug: u.role_slug || '',
+            initials: displayName.split(' ').filter(Boolean).slice(0, 2).map(n => n[0]).join('').toUpperCase() || 'AD',
+            two_factor_enabled: Boolean(u.two_factor_enabled),
+            two_factor_confirmed_at: u.two_factor_confirmed_at || null
+          };
+          try {
+            localStorage.setItem('rachi_user_session', JSON.stringify({ ...u, nome: displayName, loggedIn: true }));
+          } catch (_) {}
+        }
+      } catch (e) {
+        console.warn('Falha ao carregar sessão autenticada:', e);
+      }
+    },
+
+    async refreshAuditLogs(notify = false) {
+      try {
+        const res = await fetch('/admin/data/audit', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.items)) {
+          this.auditLogs = data.items;
+          if (notify) this.showAlert('info', 'Auditoria Atualizada', 'Registos de auditoria sincronizados.');
+        }
+      } catch (e) {
+        console.warn('Falha ao carregar logs de auditoria:', e);
+      }
     },
 
     async executeDeleteUser() {
@@ -9717,43 +9732,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         }
       });
 
-      // Inicializa sessão de admin com utilizador autenticado
-      const authUserObj = null;
-
-      if (authUserObj) {
-        localStorage.setItem('rachi_user_session', JSON.stringify(authUserObj));
-        localStorage.setItem('rachi_academy_auth', 'true');
-        this.adminUser = {
-          nome: authUserObj.nome,
-          email: authUserObj.email,
-          initials: (authUserObj.nome || 'SA').split(' ').filter(Boolean).slice(0, 2).map(n => n[0]).join('').toUpperCase()
-        };
-      } else {
-        let sess = localStorage.getItem('rachi_user_session');
-        if (!sess) {
-          const defaultAdmin = {
-            id: 1,
-            nome: 'Super Administrador RACHI',
-            email: 'admin@rachi.ao',
-            tipo: 'admin',
-            loggedIn: true
-          };
-          localStorage.setItem('rachi_user_session', JSON.stringify(defaultAdmin));
-          localStorage.setItem('rachi_academy_auth', 'true');
-          sess = JSON.stringify(defaultAdmin);
-        }
-
-        try {
-          const u = JSON.parse(sess);
-          this.adminUser = {
-            nome: u.nome || 'Super Administrador RACHI',
-            email: u.email || 'admin@rachi.ao',
-            initials: (u.nome || 'SA').split(' ').filter(Boolean).slice(0, 2).map(n => n[0]).join('').toUpperCase()
-          };
-        } catch (e) {
-          this.adminUser = { nome: 'Super Administrador RACHI', initials: 'SA' };
-        }
-      }
+      // Inicializa sessão de admin com utilizador autenticado real do servidor (/api/session)
+      this.refreshCurrentSession();
+      this.refreshAuditLogs(false);
 
       this.$nextTick(() => {
         if (this.kpis && this.kpis.length >= 4) {
