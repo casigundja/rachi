@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -612,7 +612,7 @@
     <main class="flex-grow">
         <div class="bg-[#071326] text-white py-16 px-6 lg:px-12 border-b border-slate-800">
     <div class="max-w-7xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/60">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
             Reconhecimento
         </span>
         <h1 class="text-4xl md:text-5xl font-[850] text-white mt-4 uppercase tracking-tight">

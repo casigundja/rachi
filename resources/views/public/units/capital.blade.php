@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt" class="scroll-smooth">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -765,7 +765,7 @@
                             <img src="{{ asset('images/services/service-cedencia-temporaria.jpg') }}" alt="Cedência temporária de trabalhadores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">01 • Gestão de Talentos</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">01 • Gestão de Talentos</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Cedência temporária de trabalhadores</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Disponibilização de trabalhadores qualificados com gestão salarial, fiscal e jurídica assegurada.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -783,7 +783,7 @@
                             <img src="{{ asset('images/services/service-constituicao-empresas.jpg') }}" alt="Constituição e legalização de empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">02 • Legalização</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">02 • Legalização</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Constituição e legalização de empresas</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Apoio completo na abertura de sociedades comerciais, registo no GUE e enquadramento fiscal na AGT.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -801,7 +801,7 @@
                             <img src="{{ asset('images/services/service-consultoria-rh.jpg') }}" alt="Consultoria em recursos humanos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">03 • Estratégia RH</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">03 • Estratégia RH</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Consultoria em recursos humanos</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Diagnóstico organizacional, planos de carreira (PCR), políticas internas e avaliação de desempenho.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -819,7 +819,7 @@
                             <img src="{{ asset('images/services/service-organizacao-contabilidade.jpg') }}" alt="Organização de contabilidade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">04 • Finanças &amp; Contas</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">04 • Finanças &amp; Contas</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Organização de contabilidade</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Contabilidade geral e analítica, apuramento mensal de impostos e fecho anual de contas.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -837,7 +837,7 @@
                             <img src="{{ asset('images/services/service-registo-inss.jpg') }}" alt="Registo no INSS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">05 • Segurança Social</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">05 • Segurança Social</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Registo no INSS</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Inscrição de empresas e trabalhadores, submissão de declarações e emissão de guias de pagamento.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -855,7 +855,7 @@
                             <img src="{{ asset('images/services/service-regularizacao-documental.jpg') }}" alt="Regularização documental empresarial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">06 • Compliance &amp; Arquivo</span>
+                        <span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">06 • Compliance &amp; Arquivo</span>
                         <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Regularização documental empresarial</h3>
                         <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Auditoria de licenças, emissão/renovação de Alvará Comercial pelo SILAC e organização documental.</p>
                         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
@@ -881,22 +881,22 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
-                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#f5a800]/10 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 text-[11px] font-extrabold">Até Dia 10</span>
+                        <span class="inline-flex text-[#b45309] dark:text-[#fbbf24] text-[11px] font-extrabold uppercase tracking-wider">Até Dia 10</span>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Segurança Social (INSS)</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Submissão da folha de remunerações, emissão de guias (8% + 3%) e Certidão de Não Devedor.</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
-                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold">Mensal • AGT</span>
+                        <span class="inline-flex text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider">Mensal • AGT</span>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Impostos IVA &amp; IRT</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Apuramento mensal, declarações fiscais no Portal do Contribuinte e balancetes certificados.</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
-                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#00a3e0]/10 text-[#00a3e0] dark:text-[#38bdf8] text-[11px] font-extrabold">GUE &amp; SILAC</span>
+                        <span class="inline-flex text-[#00a3e0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider">GUE &amp; SILAC</span>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Alvará &amp; Licenciamento</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Constituição de sociedades, alterações societárias e renovação de Alvará Comercial sem burocracia.</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
-                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold">Digital 24/7</span>
+                        <span class="inline-flex text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider">Digital 24/7</span>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Portal do Cliente</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Acompanhe cada protocolo em tempo real e faça download de faturas, guias e certidões oficiais.</p>
                     </div>

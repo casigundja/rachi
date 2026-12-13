@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -1143,7 +1143,7 @@
         <!-- ========================================================= -->
         <section class="py-16 sm:py-20 bg-gradient-to-br from-[#071326] via-[#0a1f3d] to-[#071326] text-white text-center">
             <div class="max-w-4xl mx-auto px-6">
-                <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3.5 py-1 rounded-full border border-blue-800/60 inline-block mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] inline-block mb-4">
                     Ecossistema Completo
                 </span>
                 <h2 class="text-3xl md:text-4xl font-[850] uppercase tracking-tight mb-4">

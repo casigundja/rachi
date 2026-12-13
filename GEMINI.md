@@ -49,6 +49,8 @@
    - **Cliente**: `bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100`.
 7. **Paginação Obrigatória em Listas e Tabelas**:
    - Toda tabela ou listagem no Painel Admin e no Portal do Cliente que possa crescer (> 10 registos) **DEVE incluir barra de paginação padronizada RACHI** no rodapé do card da tabela (`10 itens por página` por padrão, contador `"A mostrar X–Y de Z registos"`, botões `Anterior` / `Página X de Y` / `Seguinte` usando `#0050f0` para estado ativo e neutros `slate` para botões secundários, com ajuste automático de página ao aplicar filtros ou busca).
+8. **Rótulos de Secção e Categoria (Eyebrow Labels) sem Fundo nem Borda**:
+   - Sobretítulos de secção e rótulos de categoria acima de títulos (ex.: `"PESSOAS, GESTÃO & APOIO EMPRESARIAL"`, `"01 • GESTÃO DE TALENTOS"`) **DEVEM ser exibidos como texto limpo**, sem fundo, sem borda e sem sombreamento (`text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]`), podendo ter apenas um ponto ou ícone discreto antes do texto. Não envolver em pílulas (`bg-... border-... rounded-full shadow-...`).
 
 ---
 

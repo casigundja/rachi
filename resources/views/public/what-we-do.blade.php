@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -612,7 +612,7 @@
     <main class="flex-grow">
         <div class="bg-[#071326] text-white py-16 px-6 lg:px-12 border-b border-slate-800">
     <div class="max-w-7xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/60">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0]">
             Capacidades da Empresa
         </span>
         <h1 class="text-4xl md:text-5xl font-[850] text-white mt-4 uppercase tracking-tight">
@@ -661,7 +661,7 @@
                         <div class="hidden md:block absolute -bottom-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
                         <div class="text-center mb-10 relative z-10">
-                            <span class="text-xs font-bold uppercase tracking-widest text-[#00a3e0] bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100">
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">
                                 Vis�o Integrada
                             </span>
                             <h3 class="text-2xl md:text-3xl font-[850] text-[#071326] mt-2 uppercase tracking-tight">

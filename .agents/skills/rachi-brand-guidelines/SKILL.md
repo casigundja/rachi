@@ -150,6 +150,9 @@ Quando um card, item de lista ou menu estiver selecionado/ativo:
   - Direita: botões `Anterior`, indicador `Página X de Y` (`bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] font-bold rounded-lg px-2.5 py-1`) e `Seguinte` (botões secundários neutros `slate`, desativados com `opacity-40 cursor-not-allowed` nos extremos).
   - Ajuste automático de página quando filtros ou buscas reduzirem o total de páginas.
 
+### 5.6 Rótulos de Secção e Categoria (Eyebrow Labels) Limpos
+- Sobretítulos de secção e rótulos de categoria acima de títulos (ex.: `"PESSOAS, GESTÃO & APOIO EMPRESARIAL"`, `"01 • GESTÃO DE TALENTOS"`) **DEVEM ser texto normal/limpo**, sem fundo, sem borda e sem sombreamento (`text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]`), podendo ter apenas um ponto ou ícone discreto antes do texto. Não usar pílulas com `bg-... border-... rounded-full shadow-...` nestes rótulos.
+
 ---
 
 ## 6. Procedimento Mandatório de Engenharia para o Painel Admin
