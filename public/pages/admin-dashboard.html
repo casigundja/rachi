@@ -1128,7 +1128,7 @@ html.dark .panze-hdr-pill {
     
     <div>
       <div @click="toggleMenu('loja')" 
-        :class="openMenus.loja ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : (currentPage.startsWith('loja') || currentPage==='sites' || currentPage==='dominios' || currentPage==='trafego' ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : '')" 
+        :class="openMenus.loja || currentPage.startsWith('loja') || ['sites','dominios','trafego','projetos'].includes(currentPage) ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" 
         class="sidebar-item" 
         data-legend="RACHI Tec">
         <img src="/images/areas/rachi-tec.png" alt="RACHI Tec" class="w-4 h-4 object-contain shrink-0" onerror="this.onerror=null; this.src='/images/rachi-symbol.svg'">
@@ -1140,17 +1140,29 @@ html.dark .panze-hdr-pill {
           <span class="sidebar-sub-dot"></span><span class="sl">Catálogo &amp; Produtos</span>
         </div>
         <div @click="setPage('loja-pedidos')" :class="currentPage==='loja-pedidos'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Pedidos de Venda</span>
+          <span class="sidebar-sub-dot"></span><span class="sl">Pedidos &amp; Propostas TI</span>
         </div>
         <div @click="setPage('loja-estoque')" :class="currentPage==='loja-estoque'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Controlo de Stock</span>
+        </div>
+        <div @click="setPage('projetos')" :class="currentPage==='projetos'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Projetos TI</span>
+        </div>
+        <div @click="setPage('sites')" :class="currentPage==='sites'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Sites</span>
+        </div>
+        <div @click="setPage('dominios')" :class="currentPage==='dominios'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Domínios</span>
+        </div>
+        <div @click="setPage('trafego')" :class="currentPage==='trafego'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Tráfego</span>
         </div>
       </div>
     </div>
 
     
     <div>
-      <div @click="toggleMenu('academy')" :class="currentPage.startsWith('academy') ? 'text-blue-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Academy">
+      <div @click="toggleMenu('academy')" :class="openMenus.academy || currentPage.startsWith('academy') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Academy">
         <img src="/images/areas/rachi-academy.png" alt="RACHI Academy" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Academy</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.academy?'open':''"></i>
@@ -1167,7 +1179,7 @@ html.dark .panze-hdr-pill {
 
     
     <div>
-      <div @click="toggleMenu('rh')" :class="currentPage.startsWith('rh') ? 'text-emerald-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Human Capital">
+      <div @click="toggleMenu('rh')" :class="openMenus.rh || currentPage.startsWith('rh') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Human Capital">
         <img src="/images/areas/rachi-human-capital.png" alt="RACHI Human Capital" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Human Capital</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.rh?'open':''"></i>
@@ -1179,12 +1191,15 @@ html.dark .panze-hdr-pill {
         <div @click="setPage('rh-vagas')" :class="currentPage==='rh-vagas'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Vagas</span>
         </div>
+        <div @click="setPage('rh-candidatos')" :class="currentPage==='rh-candidatos'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Banco de Talentos</span>
+        </div>
       </div>
     </div>
 
     
     <div>
-      <div @click="toggleMenu('grafica')" :class="currentPage.startsWith('grafica') ? 'text-amber-600 font-bold' : ''" class="sidebar-item" data-legend="RACHI Print">
+      <div @click="toggleMenu('grafica')" :class="openMenus.grafica || currentPage.startsWith('grafica') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Print">
         <img src="/images/areas/rachi-print.png" alt="RACHI Print" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Print</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.grafica?'open':''"></i>
@@ -1218,10 +1233,28 @@ html.dark .panze-hdr-pill {
     
     <div class="sg mt-2">OPERAÇÕES &amp; SERVIÇOS</div>
     
+    <div @click="setPage('servicos')" :class="currentPage==='servicos'?'active':''" class="sidebar-item" data-legend="Catálogo de Serviços" title="Catálogo de Serviços das 4 Unidades">
+      <i data-lucide="layers" class="si"></i>
+      <span class="sl">Catálogo de Serviços</span>
+      <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="(servicesCatalog || []).length"></span>
+    </div>
+
+    <div @click="setPage('solicitacoes')" :class="currentPage==='solicitacoes'?'active':''" class="sidebar-item" data-legend="Solicitações" title="Central de Solicitações">
+      <i data-lucide="inbox" class="si"></i>
+      <span class="sl">Solicitações</span>
+      <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="(allRequests || []).length"></span>
+    </div>
+
     <div @click="setPage('clientes')" :class="currentPage==='clientes'?'active':''" class="sidebar-item" data-legend="Clientes" title="Clientes">
       <i data-lucide="users" class="si"></i>
       <span class="sl">Clientes</span>
       <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="totalClientsCount"></span>
+    </div>
+
+    <div @click="setPage('ouvidoria')" :class="currentPage==='ouvidoria'?'active':''" class="sidebar-item" data-legend="Ouvidoria" title="Canal de Reclamações e Denúncias (Compliance)">
+      <i data-lucide="shield-alert" class="si"></i>
+      <span class="sl">Ouvidoria &amp; Ética</span>
+      <span x-show="pendingComplaintsCount > 0" class="sb2 badge bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 text-[10px] px-2 py-0.5 rounded-full ms-auto font-bold" x-text="pendingComplaintsCount"></span>
     </div>
 
     
@@ -1279,12 +1312,12 @@ html.dark .panze-hdr-pill {
       <span class="sl" x-text="sidebarCollapsed ? 'Expandir Menu' : 'Recolher Menu'">Recolher Menu</span>
     </div>
 
-    <div class="sidebar-item hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 group transition-colors cursor-pointer" 
+    <div class="sidebar-item hover:bg-amber-50 dark:hover:bg-amber-500/10 text-amber-600 dark:text-amber-400 group transition-colors cursor-pointer" 
          @click="logout()" 
          data-legend="Encerrar Sessão"
          title="Encerrar Sessão">
-      <i data-lucide="log-out" class="si text-rose-500 group-hover:scale-110 transition-transform"></i>
-      <span class="sl text-rose-600 dark:text-rose-400 text-xs font-bold">Encerrar Sessão</span>
+      <i data-lucide="log-out" class="si text-amber-500 group-hover:scale-110 transition-transform"></i>
+      <span class="sl text-amber-600 dark:text-amber-400 text-xs font-bold">Encerrar Sessão</span>
     </div>
   </div>
 </aside>
@@ -2708,7 +2741,7 @@ html.dark .panze-hdr-pill {
                       
                       <button @click="deleteClient(c)" 
                               type="button"
-                              class="p-1.5 rounded-lg border border-rose-200 dark:border-rose-500/20 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-500 transition cursor-pointer shadow-2xs" 
+                              class="p-1.5 rounded-lg border border-amber-200 dark:border-amber-500/20 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-amber-500 transition cursor-pointer shadow-2xs" 
                               title="Eliminar Cliente">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
@@ -3050,12 +3083,12 @@ html.dark .panze-hdr-pill {
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                  <button type="button" @click="updReqStatus(selectedRequest, wfStatuses.find(w => w.key === 'cancelado') || { key: 'cancelado', label: 'Cancelada', sc: 's-cancel', dot: 'bg-rose-500' })"
+                  <button type="button" @click="updReqStatus(selectedRequest, wfStatuses.find(w => w.key === 'cancelado') || { key: 'cancelado', label: 'Cancelada', sc: 's-cancel', dot: 'bg-amber-500' })"
                           class="py-2 px-3 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">
                     Cancelar
                   </button>
                   <button type="button" @click="deleteAdminRequest(selectedRequest)"
-                          class="py-2 px-3 rounded-xl border border-rose-200 dark:border-rose-900/40 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 text-xs font-bold text-rose-600 dark:text-rose-400 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
+                          class="py-2 px-3 rounded-xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 text-xs font-bold text-amber-600 dark:text-amber-400 transition cursor-pointer inline-flex items-center justify-center gap-1.5">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     <span>Eliminar</span>
                   </button>
@@ -3150,7 +3183,7 @@ html.dark .panze-hdr-pill {
                           </button>
                           <button @click="confirmDeleteReq(req)" 
                                   type="button"
-                                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                                  class="p-1.5 rounded-lg text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                                   title="Remover solicitação">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
@@ -3285,7 +3318,7 @@ html.dark .panze-hdr-pill {
                         <span>Editar</span>
                       </button>
                       <button type="button" @click="openDeleteConfirm('course', c)"
-                              class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                              class="px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 hover:bg-amber-600 text-amber-600 hover:text-white dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3 h-3"></i>
                         <span>Eliminar</span>
                       </button>
@@ -3342,7 +3375,7 @@ html.dark .panze-hdr-pill {
             Aprovados / Ativos (<span x-text="activeEnrollmentsCount"></span>)
           </button>
           <button type="button" @click="enrollmentFilter = 'cancelled'"
-            :class="enrollmentFilter === 'cancelled' ? 'bg-rose-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'"
+            :class="enrollmentFilter === 'cancelled' ? 'bg-amber-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'"
             class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
             Cancelados
           </button>
@@ -3420,7 +3453,7 @@ html.dark .panze-hdr-pill {
                       <i data-lucide="check" class="w-3 h-3"></i>
                       Aluno Ativo
                     </span>
-                    <span x-show="item.status === 'cancelled'" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-400">
+                    <span x-show="item.status === 'cancelled'" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                       Cancelado
                     </span>
                   </td>
@@ -3438,7 +3471,7 @@ html.dark .panze-hdr-pill {
 
                       
                       <button x-show="item.status === 'pending'" type="button" @click="rejectEnrollment(item)"
-                        class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 dark:bg-white/5 dark:hover:bg-rose-500/20 text-xs font-medium transition cursor-pointer"
+                        class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-500 hover:text-amber-600 dark:bg-white/5 dark:hover:bg-amber-500/20 text-xs font-medium transition cursor-pointer"
                         title="Recusar solicitação">
                         <i data-lucide="x" class="w-3.5 h-3.5"></i>
                       </button>
@@ -3452,7 +3485,7 @@ html.dark .panze-hdr-pill {
 
                       
                       <button type="button" @click="deleteEnrollment(item)"
-                        class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                        class="p-1.5 rounded-xl text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                         title="Eliminar matrícula">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
@@ -3622,7 +3655,7 @@ html.dark .panze-hdr-pill {
                         <span x-text="p.status==='Ativo'?'Pausar':'Ativar'"></span>
                       </button>
                       <button type="button" @click="openDeleteConfirm('product', p)"
-                              class="p-1.5 rounded-lg border border-rose-200/80 dark:border-rose-900/40 bg-rose-50/70 hover:bg-rose-100 dark:bg-rose-950/30 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition cursor-pointer"
+                              class="p-1.5 rounded-lg border border-amber-200/80 dark:border-amber-900/40 bg-amber-50/70 hover:bg-amber-100 dark:bg-amber-950/30 dark:hover:bg-amber-900/50 text-amber-600 dark:text-amber-400 transition cursor-pointer"
                               title="Eliminar produto">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
@@ -3887,11 +3920,24 @@ html.dark .panze-hdr-pill {
                     <span class="badge2" :class="v.status==='Aberta'?'s-ativo':'s-inativo'" x-text="v.status"></span>
                   </td>
                   <td class="text-right">
-                    <button type="button" @click="openJobCandidatesModal(v)" 
-                            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 hover:border-[#0050f0]/40 text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5">
-                      <i data-lucide="users" class="w-3.5 h-3.5"></i>
-                      <span>Candidatos</span>
-                    </button>
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openJobCandidatesModal(v)" 
+                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 hover:border-[#0050f0]/40 text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                        <span>Candidatos</span>
+                      </button>
+                      <button type="button" @click="openEditJobModal(v)"
+                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1"
+                              title="Editar vaga">
+                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                        <span>Editar</span>
+                      </button>
+                      <button type="button" @click="deleteJob(v)"
+                              class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 hover:border-[#f5a800]/30 transition cursor-pointer"
+                              title="Excluir vaga">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               </template>
@@ -4007,7 +4053,7 @@ html.dark .panze-hdr-pill {
                         <span>Editar</span>
                       </button>
                       <button type="button" @click="openDeleteConfirm('print', g)"
-                              class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                              class="px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 hover:bg-amber-600 text-amber-600 hover:text-white dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="trash-2" class="w-3 h-3"></i>
                         <span>Eliminar</span>
                       </button>
@@ -4029,7 +4075,14 @@ html.dark .panze-hdr-pill {
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Catálogo de Serviços</h1>
           <p class="text-slate-500 text-sm mt-0.5">Gestão de pacotes, consultorias e serviços oferecidos pela RACHI.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button @click="syncOfficialServices()"
+                  type="button"
+                  :disabled="syncingOfficialServices"
+                  class="bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" :class="syncingOfficialServices ? 'animate-spin' : ''"></i>
+            <span x-text="syncingOfficialServices ? 'A sincronizar...' : 'Sincronizar 19 Serviços do Site'"></span>
+          </button>
           <button @click="openNewServiceModal()" 
                   type="button"
                   class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-xs transition cursor-pointer">
@@ -4132,8 +4185,8 @@ html.dark .panze-hdr-pill {
                       </button>
                       <button @click="deleteService(srv)" 
                               type="button"
-                              class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
-                              title="Remover serviço">
+                              class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 hover:border-[#f5a800]/30 transition cursor-pointer"
+                              title="Excluir serviço">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                       </button>
                     </div>
@@ -4266,7 +4319,7 @@ html.dark .panze-hdr-pill {
                       <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">RECEBIDO</span>
                     </template>
                     <template x-if="inv.status === 'CANCELADO'">
-                      <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">CANCELADO</span>
+                      <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">CANCELADO</span>
                     </template>
                   </td>
 
@@ -4287,7 +4340,7 @@ html.dark .panze-hdr-pill {
                           </button>
                           <button @click="deleteInvoice(inv)" 
                                   type="button"
-                                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                                  class="p-1.5 rounded-lg text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                                   title="Remover lançamento">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
@@ -4302,7 +4355,7 @@ html.dark .panze-hdr-pill {
                           </button>
                           <button @click="deleteInvoice(inv)" 
                                   type="button"
-                                  class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                                  class="p-1.5 rounded-lg text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                                   title="Remover lançamento">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
@@ -4311,7 +4364,7 @@ html.dark .panze-hdr-pill {
                       <template x-if="inv.status === 'CANCELADO'">
                         <button @click="deleteInvoice(inv)" 
                                 type="button"
-                                class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer"
+                                class="p-1.5 rounded-lg text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                                 title="Remover lançamento">
                           <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
@@ -4595,12 +4648,18 @@ html.dark .panze-hdr-pill {
                     <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                     <span>Alterar Minha Palavra-passe</span>
                   </button>
-                  <button type="button" @click="revokeTrustedDevices()"
+                  <button x-show="adminUser.role_slug !== 'super_admin'" type="button" @click="revokeTrustedDevices()"
                           class="px-3.5 py-2 rounded-xl bg-[#f5a800]/10 hover:bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer"
                           title="Exigir código 2FA novamente em todos os navegadores/computadores">
                     <i data-lucide="laptop" class="w-3.5 h-3.5"></i>
-                    <span>Revogar Dispositivos Confiáveis (7d)</span>
+                    <span>Revogar Dispositivos Confiáveis (3d)</span>
                   </button>
+                  <span x-show="adminUser.role_slug === 'super_admin'"
+                        class="px-3 py-2 rounded-xl bg-[#f5a800]/10 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 font-semibold text-[11px] inline-flex items-center gap-1.5"
+                        title="O perfil Super Admin exige verificação 2FA instantânea em cada login">
+                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                    <span>Super Admin: 2FA instantâneo (sem dispositivo confiável)</span>
+                  </span>
                 </div>
               </div>
 
@@ -4792,7 +4851,7 @@ html.dark .panze-hdr-pill {
                     <td>
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="text-xs font-bold inline-flex items-center gap-1"
-                              :class="(o.status_key==='delivered' || o.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (o.status_key==='cancelled' ? 'text-rose-600 dark:text-rose-400' : (o.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))"
+                              :class="(o.status_key==='delivered' || o.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (o.status_key==='cancelled' ? 'text-amber-600 dark:text-amber-400' : (o.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))"
                               x-text="o.status"></span>
                         <span class="text-slate-300 dark:text-slate-600">&bull;</span>
                         <span class="text-[11px] font-semibold"
@@ -5033,7 +5092,7 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td>
                     <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 p-1 rounded-xl border border-slate-200/60 dark:border-white/5">
-                      <button type="button" @click="quickStockStep(p, -1)" class="w-6 h-6 rounded-lg bg-white dark:bg-white/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-slate-700 dark:text-slate-300 hover:text-rose-600 font-black text-xs flex items-center justify-center transition cursor-pointer shadow-xs" title="Retirar 1 un.">-</button>
+                      <button type="button" @click="quickStockStep(p, -1)" class="w-6 h-6 rounded-lg bg-white dark:bg-white/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-slate-700 dark:text-slate-300 hover:text-amber-600 font-black text-xs flex items-center justify-center transition cursor-pointer shadow-xs" title="Retirar 1 un.">-</button>
                       <span class="font-black text-xs sm:text-sm min-w-[52px] text-center" style="font-family:Outfit" :class="p.est <= (p.min_est || 5) ? 'text-[#f5a800]' : 'text-slate-900 dark:text-white'" x-text="p.est + ' un.'"></span>
                       <button type="button" @click="quickStockStep(p, 1)" class="w-6 h-6 rounded-lg bg-white dark:bg-white/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-slate-700 dark:text-slate-300 hover:text-emerald-600 font-black text-xs flex items-center justify-center transition cursor-pointer shadow-xs" title="Adicionar 1 un.">+</button>
                     </div>
@@ -5277,7 +5336,7 @@ html.dark .panze-hdr-pill {
                         <span>WhatsApp</span>
                       </button>
                       <button type="button" @click="removeTalentFromBank(t.id)"
-                              class="p-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition cursor-pointer" title="Remover do Banco">
+                              class="p-1.5 rounded-xl border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer" title="Remover do Banco">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
                     </div>
@@ -5430,8 +5489,8 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td>
                     <span class="text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
-                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'text-emerald-700 dark:text-emerald-400' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'text-[#d97706] dark:text-[#fbbf24]' : (r.status==='Cancelada' ? 'text-rose-600 dark:text-rose-400' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
-                      <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-rose-500' : 'bg-[#0050f0]'))"></span>
+                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'text-emerald-700 dark:text-emerald-400' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'text-[#d97706] dark:text-[#fbbf24]' : (r.status==='Cancelada' ? 'text-amber-600 dark:text-amber-400' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
+                      <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-amber-500' : 'bg-[#0050f0]'))"></span>
                       <span x-text="r.status || 'Novo'"></span>
                     </span>
                   </td>
@@ -5443,7 +5502,7 @@ html.dark .panze-hdr-pill {
                         <span>Visualizar</span>
                       </button>
                       <button type="button" @click="openDeleteConfirm('request', r)"
-                              class="px-2.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/70 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                              class="px-2.5 py-1.5 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/70 hover:bg-amber-600 text-amber-600 hover:text-white dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-600 dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
                               title="Eliminar solicitação">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
@@ -5783,7 +5842,7 @@ html.dark .panze-hdr-pill {
     <div x-show="showUserProfileModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showUserProfileModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-purple-600"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-blue-600"></div>
         
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
@@ -5813,8 +5872,8 @@ html.dark .panze-hdr-pill {
           <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/5 flex items-center justify-between">
             <span class="text-slate-500 font-semibold">Estado do Acesso:</span>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-black"
-              :class="selectedUser?.status === 'Ativo' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'">
-              <span class="w-1.5 h-1.5 rounded-full" :class="selectedUser?.status === 'Ativo' ? 'bg-emerald-500' : 'bg-rose-500'"></span>
+              :class="selectedUser?.status === 'Ativo' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'">
+              <span class="w-1.5 h-1.5 rounded-full" :class="selectedUser?.status === 'Ativo' ? 'bg-emerald-500' : 'bg-amber-500'"></span>
               <span x-text="selectedUser?.status"></span>
             </span>
           </div>
@@ -5842,7 +5901,7 @@ html.dark .panze-hdr-pill {
               <span>Editar</span>
             </button>
             <button @click="showUserProfileModal = false; openResetPasswordModal(selectedUser)"
-              class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
+              class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer">
               <i data-lucide="key" class="w-3.5 h-3.5"></i>
               <span>Nova Palavra-passe</span>
             </button>
@@ -5969,7 +6028,7 @@ html.dark .panze-hdr-pill {
     <div x-show="showResetPassModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showResetPassModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 to-blue-600"></div>
         
         <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-white/10">
           <div>
@@ -6035,10 +6094,10 @@ html.dark .panze-hdr-pill {
     <div x-show="showDeleteUserModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showDeleteUserModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 to-red-600"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 to-red-600"></div>
         
         <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-6 h-6"></i>
           </div>
           <div>
@@ -6060,7 +6119,7 @@ html.dark .panze-hdr-pill {
             Cancelar
           </button>
           <button type="button" @click="executeDeleteUser()"
-            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+            class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
             <span>Sim, Eliminar Utilizador</span>
           </button>
@@ -6160,7 +6219,7 @@ html.dark .panze-hdr-pill {
     <div x-show="showCreateOrderModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateOrderModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-500"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -6238,14 +6297,14 @@ html.dark .panze-hdr-pill {
     <div x-show="showCreateJobModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateJobModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
               <i data-lucide="briefcase" class="w-5 h-5"></i>
             </div>
             <div>
-              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit">Publicar Vaga Corporativa</h3>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="editingJobId ? 'Editar Vaga Corporativa' : 'Publicar Vaga Corporativa'"></h3>
               <p class="text-xs text-slate-500 mt-0.5">RACHI Human Capital — Gestão de Oportunidades & Recrutamento.</p>
             </div>
           </div>
@@ -6290,6 +6349,14 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
+          <div x-show="editingJobId">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estado da Vaga</label>
+            <select x-model="newJob.status" class="ia w-full">
+              <option value="Aberta">Aberta</option>
+              <option value="Encerrada">Encerrada</option>
+            </select>
+          </div>
+
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Requisitos & Perfil Desejado</label>
             <textarea x-model="newJob.req" rows="3" placeholder="Requisitos, qualificações e competências exigidas..." class="ia w-full"></textarea>
@@ -6299,7 +6366,78 @@ html.dark .panze-hdr-pill {
             <button type="button" @click="showCreateJobModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
             <button type="submit" :disabled="newJob.isSubmitting" class="bap px-5 py-2 cursor-pointer flex items-center gap-1.5">
               <i data-lucide="check" class="w-4 h-4" x-show="!newJob.isSubmitting"></i>
-              <span x-text="newJob.isSubmitting ? 'A publicar...' : 'Publicar Vaga'"></span>
+              <span x-text="newJob.isSubmitting ? 'A guardar...' : (editingJobId ? 'Guardar Alterações' : 'Publicar Vaga')"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div x-show="showServiceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+      <div @click="showServiceModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="editingServiceId ? 'Editar Serviço' : 'Novo Serviço no Catálogo'"></h3>
+              <p class="text-xs text-slate-500 mt-0.5">Gestão de serviços das 4 Unidades RACHI (Criar, Editar e Excluir).</p>
+            </div>
+          </div>
+          <button type="button" @click="showServiceModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form @submit.prevent="submitServiceForm()" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nome do Serviço *</label>
+            <input type="text" x-model="serviceForm.nome" placeholder="Ex: Consultoria em Transformação Digital" class="ia w-full" required>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Unidade RACHI *</label>
+              <select x-model="serviceForm.business_unit_id" class="ia w-full">
+                <option value="1">RACHI Tec</option>
+                <option value="2">RACHI Print</option>
+                <option value="3">RACHI Academy</option>
+                <option value="4">RACHI Human Capital</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Preço Base (AOA)</label>
+              <input type="text" x-model="serviceForm.precoBase" placeholder="Ex: AOA 150.000,00" class="ia w-full">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Prazo Estimado (dias)</label>
+              <input type="number" min="0" x-model="serviceForm.estimated_days" placeholder="Ex: 5" class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estado</label>
+              <select x-model="serviceForm.status" class="ia w-full">
+                <option value="active">Ativo</option>
+                <option value="inactive">Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Descrição do Serviço</label>
+            <textarea x-model="serviceForm.descricao" rows="3" placeholder="Resumo do serviço, entregáveis e escopo..." class="ia w-full"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-white/10">
+            <button type="button" @click="showServiceModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" :disabled="serviceForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4" x-show="!serviceForm.isSubmitting"></i>
+              <span x-text="serviceForm.isSubmitting ? 'A guardar...' : (editingServiceId ? 'Guardar Alterações' : 'Criar Serviço')"></span>
             </button>
           </div>
         </form>
@@ -6406,7 +6544,7 @@ html.dark .panze-hdr-pill {
                   <span>WhatsApp</span>
                 </button>
                 <button type="button" @click="unlinkTalentFromJob(cand.id)"
-                        class="p-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-400 hover:text-rose-600 hover:border-rose-200 transition cursor-pointer"
+                        class="p-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-400 hover:text-amber-600 hover:border-amber-200 transition cursor-pointer"
                         title="Desvincular da vaga">
                   <i data-lucide="unlink" class="w-3.5 h-3.5"></i>
                 </button>
@@ -6475,7 +6613,7 @@ html.dark .panze-hdr-pill {
                 <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
                 <span>Adicionar Novo Modelo</span>
               </button>
-              <button type="button" @click="applyProductTemplate('clear')" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 transition cursor-pointer flex items-center gap-1">
+              <button type="button" @click="applyProductTemplate('clear')" class="text-[11px] font-bold text-slate-500 hover:text-amber-600 transition cursor-pointer flex items-center gap-1">
                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
                 <span>Limpar Campos</span>
               </button>
@@ -6783,9 +6921,9 @@ html.dark .panze-hdr-pill {
     <div x-show="deleteConfirm.open" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div @click="if(!deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 via-[#f5a800] to-rose-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-[#f5a800] to-amber-500"></div>
         <div class="flex items-start gap-3.5 mt-1">
-          <div class="w-11 h-11 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
           </div>
           <div class="flex-1 min-w-0">
@@ -6798,7 +6936,7 @@ html.dark .panze-hdr-pill {
           <button type="button" :disabled="deleteConfirm.isDeleting" @click="deleteConfirm.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white text-xs font-bold cursor-pointer transition">
             Cancelar
           </button>
-          <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
             <i data-lucide="trash-2" class="w-3.5 h-3.5" x-show="!deleteConfirm.isDeleting"></i>
             <span x-text="deleteConfirm.isDeleting ? 'A eliminar...' : 'Sim, Eliminar'"></span>
           </button>
@@ -6965,7 +7103,7 @@ html.dark .panze-hdr-pill {
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <i data-lucide="graduation-cap" class="w-5 h-5"></i>
             </div>
             <div>
@@ -7061,8 +7199,8 @@ html.dark .panze-hdr-pill {
               <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
                 <span class="font-mono font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="selectedOrderModal?.numero"></span>
                 <span class="font-bold inline-flex items-center gap-1"
-                      :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (selectedOrderModal?.status_key==='cancelled' ? 'text-rose-600 dark:text-rose-400' : (selectedOrderModal?.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
-                  <span class="w-1.5 h-1.5 rounded-full" :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'bg-emerald-500' : (selectedOrderModal?.status_key==='cancelled' ? 'bg-rose-500' : (selectedOrderModal?.status_key==='pending' ? 'bg-[#f5a800]' : 'bg-[#0050f0]'))"></span>
+                      :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'text-emerald-700 dark:text-emerald-400' : (selectedOrderModal?.status_key==='cancelled' ? 'text-amber-600 dark:text-amber-400' : (selectedOrderModal?.status_key==='pending' ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
+                  <span class="w-1.5 h-1.5 rounded-full" :class="(selectedOrderModal?.status_key==='delivered' || selectedOrderModal?.status_key==='confirmed') ? 'bg-emerald-500' : (selectedOrderModal?.status_key==='cancelled' ? 'bg-amber-500' : (selectedOrderModal?.status_key==='pending' ? 'bg-[#f5a800]' : 'bg-[#0050f0]'))"></span>
                   <span x-text="selectedOrderModal?.status"></span>
                 </span>
                 <span class="text-slate-400 font-medium inline-flex items-center gap-1 whitespace-nowrap">
@@ -7119,7 +7257,7 @@ html.dark .panze-hdr-pill {
                 </div>
                 <button type="button" :disabled="updatingOrderStatus || selectedOrderModal?.status_key==='cancelled'"
                         @click="updateOrderStatus(selectedOrderModal, { status: 'cancelled' })"
-                        class="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline disabled:opacity-40 cursor-pointer">
+                        class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline disabled:opacity-40 cursor-pointer">
                   Cancelar Pedido
                 </button>
               </div>
@@ -7211,7 +7349,7 @@ html.dark .panze-hdr-pill {
         <div class="pointer-events-auto w-full rounded-2xl p-4 shadow-2xl border backdrop-blur-xl transition-all duration-300 transform translate-y-0 relative overflow-hidden"
              :class="{
                'bg-white dark:bg-[#0c1527] border-emerald-500/40 text-slate-800 dark:text-white shadow-emerald-500/10': al.type === 'success',
-               'bg-white dark:bg-[#0c1527] border-rose-500/40 text-slate-800 dark:text-white shadow-rose-500/10': al.type === 'error' || al.type === 'danger',
+               'bg-white dark:bg-[#0c1527] border-amber-500/40 text-slate-800 dark:text-white shadow-rose-500/10': al.type === 'error' || al.type === 'danger',
                'bg-white dark:bg-[#0c1527] border-amber-500/40 text-slate-800 dark:text-white shadow-amber-500/10': al.type === 'warning',
                'bg-white dark:bg-[#0c1527] border-blue-500/40 text-slate-800 dark:text-white shadow-blue-500/10': al.type === 'info'
              }">
@@ -7219,7 +7357,7 @@ html.dark .panze-hdr-pill {
           <div class="absolute top-0 left-0 right-0 h-1"
                :class="{
                  'bg-gradient-to-r from-emerald-500 to-teal-400': al.type === 'success',
-                 'bg-gradient-to-r from-rose-500 to-red-600': al.type === 'error' || al.type === 'danger',
+                 'bg-gradient-to-r from-amber-500 to-red-600': al.type === 'error' || al.type === 'danger',
                  'bg-gradient-to-r from-amber-500 to-yellow-400': al.type === 'warning',
                  'bg-gradient-to-r from-blue-500 to-cyan-400': al.type === 'info'
                }"></div>
@@ -7229,7 +7367,7 @@ html.dark .panze-hdr-pill {
             <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
                  :class="{
                    'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400': al.type === 'success',
-                   'bg-rose-500/15 text-rose-600 dark:text-rose-400': al.type === 'error' || al.type === 'danger',
+                   'bg-amber-500/15 text-amber-600 dark:text-amber-400': al.type === 'error' || al.type === 'danger',
                    'bg-amber-500/15 text-amber-600 dark:text-amber-400': al.type === 'warning',
                    'bg-blue-500/15 text-blue-600 dark:text-blue-400': al.type === 'info'
                  }">
@@ -7615,6 +7753,174 @@ html.dark .panze-hdr-pill {
 
     
     
+    <section x-show="currentPage==='ouvidoria'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Ouvidoria — Reclamações &amp; Denúncias</h1>
+          <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Gestão confidencial dos protocolos recebidos pelo Canal Legal de Reclamações e Ética.</p>
+        </div>
+        <button type="button" @click="loadComplaints(true)"
+                class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Atualizar Protocolos</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Total de Registos</div>
+          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1" style="font-family:Outfit" x-text="(complaintsList || []).length"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pendentes / Recebidos</div>
+          <div class="text-2xl font-black text-[#d97706] dark:text-[#fbbf24] mt-1" style="font-family:Outfit" x-text="pendingComplaintsCount"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Denúncias Ética</div>
+          <div class="text-2xl font-black text-[#0050f0] dark:text-[#38bdf8] mt-1" style="font-family:Outfit" x-text="(complaintsList || []).filter(c => c.type === 'denuncia').length"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Resolvidos</div>
+          <div class="text-2xl font-black text-slate-900 dark:text-white mt-1" style="font-family:Outfit" x-text="(complaintsList || []).filter(c => ['respondido','resolvido'].includes(c.status)).length"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            <button type="button" @click="complaintFilter = 'all'"
+                    :class="complaintFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
+            <button type="button" @click="complaintFilter = 'reclamacao'"
+                    :class="complaintFilter === 'reclamacao' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Reclamações</button>
+            <button type="button" @click="complaintFilter = 'denuncia'"
+                    :class="complaintFilter === 'denuncia' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Denúncias</button>
+            <button type="button" @click="complaintFilter = 'recebido'"
+                    :class="complaintFilter === 'recebido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Pendentes</button>
+            <button type="button" @click="complaintFilter = 'resolvido'"
+                    :class="complaintFilter === 'resolvido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Resolvidos</button>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="complaintSearch" placeholder="Buscar por protocolo, assunto ou unidade..."
+                   class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
+                <th class="py-3 px-4">Protocolo</th>
+                <th class="py-3 px-4">Tipo &amp; Unidade</th>
+                <th class="py-3 px-4">Assunto &amp; Relator</th>
+                <th class="py-3 px-4">Estado</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="item in filteredComplaints" :key="item.id">
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
+                  <td class="py-3.5 px-4 font-mono font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="item.protocol"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col gap-1">
+                      <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full text-[10px] font-bold"
+                            :class="item.type === 'denuncia' ? 'bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20'"
+                            x-text="item.type === 'denuncia' ? (item.is_anonymous ? 'Denúncia Anónima' : 'Denúncia') : 'Reclamação'"></span>
+                      <span class="text-[11px] text-slate-500 font-medium" x-text="item.business_unit || 'RACHI Geral'"></span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white truncate max-w-xs" x-text="item.subject"></div>
+                    <div class="text-[11px] text-slate-500 truncate max-w-xs" x-text="item.is_anonymous ? 'Identidade protegida (Anónimo)' : ((item.name || 'Utente') + (item.email ? ' • ' + item.email : ''))"></div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase"
+                          :class="['recebido','em_analise'].includes(item.status) ? 'bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20'"
+                          x-text="formatComplaintStatus(item.status)"></span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openComplaintModal(item)"
+                              class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                        <span>Tratar</span>
+                      </button>
+                      <button type="button" @click="deleteComplaint(item)"
+                              class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 hover:border-[#f5a800]/30 transition cursor-pointer"
+                              title="Excluir registo">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="filteredComplaints.length === 0">
+                <td colspan="5" class="text-center py-10 text-slate-400 text-xs italic">
+                  Nenhum registo de reclamação ou denúncia encontrado.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div x-show="showComplaintModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+      <div @click="showComplaintModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left max-h-[90vh] overflow-y-auto">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-white/10">
+          <div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="'Protocolo ' + (selectedComplaint?.protocol || '')"></h3>
+            <p class="text-xs text-slate-500 mt-0.5" x-text="(selectedComplaint?.business_unit || 'RACHI') + ' • ' + (selectedComplaint?.category || '')"></p>
+          </div>
+          <button type="button" @click="showComplaintModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 space-y-2 text-xs">
+            <div class="font-bold text-slate-900 dark:text-white" x-text="selectedComplaint?.subject"></div>
+            <div class="text-slate-600 dark:text-slate-300 whitespace-pre-line leading-relaxed" x-text="selectedComplaint?.description"></div>
+            <div class="pt-2 border-t border-slate-200/60 dark:border-white/10 text-[11px] text-slate-500 flex flex-wrap gap-3">
+              <span x-text="selectedComplaint?.is_anonymous ? 'Relato Anónimo' : ('Relator: ' + (selectedComplaint?.name || '—'))"></span>
+              <span x-show="!selectedComplaint?.is_anonymous && selectedComplaint?.email" x-text="'Email: ' + selectedComplaint?.email"></span>
+              <span x-show="!selectedComplaint?.is_anonymous && selectedComplaint?.phone" x-text="'Tel: ' + selectedComplaint?.phone"></span>
+            </div>
+          </div>
+
+          <form @submit.prevent="saveComplaintUpdate()" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estado do Tratamento</label>
+              <select x-model="complaintForm.status" class="ia w-full">
+                <option value="recebido">Recebido</option>
+                <option value="em_analise">Em Análise</option>
+                <option value="respondido">Respondido</option>
+                <option value="resolvido">Resolvido</option>
+                <option value="arquivado">Arquivado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Parecer / Resposta Oficial (visível na consulta de protocolo)</label>
+              <textarea x-model="complaintForm.response_notes" rows="4" placeholder="Registe o parecer ou resposta formal da Ouvidoria/Compliance..." class="ia w-full"></textarea>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/10">
+              <button type="button" @click="showComplaintModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Fechar</button>
+              <button type="submit" :disabled="complaintForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
+                <span x-text="complaintForm.isSubmitting ? 'A guardar...' : 'Guardar Resposta'"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <section x-show="currentPage==='projetos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -8395,7 +8701,18 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showCreateOrderModal: false,
     newOrder: { business_unit_id: 1, title: '', customer_name: '', customer_email: '', customer_phone: '', priority: 'normal', description: '', isSubmitting: false },
     showCreateJobModal: false,
-    newJob: { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false },
+    editingJobId: null,
+    newJob: { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', status: 'Aberta', isSubmitting: false },
+    showServiceModal: false,
+    editingServiceId: null,
+    syncingOfficialServices: false,
+    serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', status: 'active', isSubmitting: false },
+    complaintsList: [],
+    complaintFilter: 'all',
+    complaintSearch: '',
+    showComplaintModal: false,
+    selectedComplaint: null,
+    complaintForm: { status: 'em_analise', response_notes: '', isSubmitting: false },
     showJobCandidatesModal: false,
     selectedJobForCandidates: null,
     jobCandidateStageFilter: 'Todos',
@@ -8498,11 +8815,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         1: { name: 'Super Admin', dot: 'bg-amber-500' },
         2: { name: 'Admin', dot: 'bg-blue-500' },
         3: { name: 'Gestor', dot: 'bg-cyan-500' },
-        4: { name: 'Funcionário', dot: 'bg-purple-500' },
+        4: { name: 'Funcionário', dot: 'bg-blue-500' },
         5: { name: 'Atendente', dot: 'bg-emerald-500' },
         6: { name: 'Cliente', dot: 'bg-slate-400' },
         7: { name: 'Aluno', dot: 'bg-sky-500' },
-        8: { name: 'Instrutor', dot: 'bg-indigo-500' },
+        8: { name: 'Instrutor', dot: 'bg-blue-500' },
         9: { name: 'Especialista RH', dot: 'bg-orange-500' }
       };
       return map[id] || { name: 'Utilizador', dot: 'bg-blue-500' };
@@ -9022,7 +9339,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           u.raw_status = data.user.raw_status;
           this.notifs.unshift({
             icon: u.status === 'Ativo' ? '🔓' : '🔒',
-            ib: u.status === 'Ativo' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600',
+            ib: u.status === 'Ativo' ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600',
             titulo: 'Estado de Acesso Alterado',
             msg: data.message,
             data: 'Agora mesmo',
@@ -9225,7 +9542,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     async revokeTrustedDevices() {
-      if (!window.confirm('Revogar todos os navegadores confiáveis (7 dias) da sua conta? No próximo login será pedido o código 2FA novamente.')) return;
+      if (this.adminUser && this.adminUser.role_slug === 'super_admin') {
+        this.showAlert('info', '2FA Instantâneo', 'O perfil Super Admin não utiliza dispositivos confiáveis e solicita 2FA a cada login.');
+        return;
+      }
+      if (!window.confirm('Revogar todos os navegadores confiáveis (3 dias) da sua conta? No próximo login será pedido o código 2FA novamente.')) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/api/account/2fa/revoke-devices', {
@@ -9344,7 +9665,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
           this.userToDelete = null;
           this.notifs.unshift({
             icon: '🗑️',
-            ib: 'bg-rose-50 text-rose-600',
+            ib: 'bg-amber-50 text-amber-600',
             titulo: 'Utilizador Eliminado',
             msg: data.message,
             data: 'Agora mesmo',
@@ -9507,6 +9828,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.mobileMenuOpen = false;
       this.$nextTick(() => {
         if (p === 'dashboard') renderCharts(this.theme);
+        if (p === 'ouvidoria') this.loadComplaints();
         if (window.lucide) lucide.createIcons();
       });
     },
@@ -10179,13 +10501,13 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     ],
 
     wfStatuses: [
-      { key: 'novo', label: 'Novo', count: 24, color: 'text-indigo-600 dark:text-indigo-400', sc: 's-novo', dot: 'bg-indigo-500' },
+      { key: 'novo', label: 'Novo', count: 24, color: 'text-blue-600 dark:text-blue-400', sc: 's-novo', dot: 'bg-blue-500' },
       { key: 'analise', label: 'Em Análise', count: 18, color: 'text-amber-600 dark:text-yellow-400', sc: 's-analise', dot: 'bg-amber-500' },
       { key: 'orcamento', label: 'Orçamento', count: 7, color: 'text-blue-600 dark:text-blue-400', sc: 's-exec', dot: 'bg-blue-500' },
       { key: 'aguardando', label: 'Ag. Cliente', count: 10, color: 'text-orange-600 dark:text-orange-400', sc: 's-wait', dot: 'bg-orange-500' },
       { key: 'execucao', label: 'Em Execução', count: 21, color: 'text-cyan-600 dark:text-cyan-400', sc: 's-exec', dot: 'bg-cyan-500' },
       { key: 'concluido', label: 'Concluído', count: 13, color: 'text-emerald-600 dark:text-emerald-400', sc: 's-done', dot: 'bg-emerald-500' },
-      { key: 'cancelado', label: 'Cancelado', count: 3, color: 'text-rose-600 dark:text-red-400', sc: 's-cancel', dot: 'bg-rose-500' }
+      { key: 'cancelado', label: 'Cancelado', count: 3, color: 'text-amber-600 dark:text-red-400', sc: 's-cancel', dot: 'bg-amber-500' }
     ],
 
     allRequests: [
@@ -10288,7 +10610,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         technician: "Casimiro Gundja",
         timeline: [{ data: "23/11/2026 15:45", date: "23/11/2026 15:45", desc: "Setup inicial e arquitetura de dados.", title: "Setup inicial e arquitetura de dados.", dot: "bg-cyan-500" }],
         messages: []
-      },{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-indigo-500"}],"messages":[]},{"id":13,"protocol":"SOL-2026-000013","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","cliente":"gundja","empresa":"gundja","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED: \ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","description":"\ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","data":"12\/10\/2026 02:06","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 02:06","date":"12\/10\/2026 02:06","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","dot":"bg-indigo-500"}],"messages":[]},{"id":12,"protocol":"SOL-2026-000012","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","cliente":"Banco de Fomento Angola","empresa":"Banco de Fomento Angola","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm): \ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","description":"\ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","data":"11\/10\/2026 23:23","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 23:23","date":"11\/10\/2026 23:23","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","dot":"bg-indigo-500"}],"messages":[]},{"id":11,"protocol":"SOL-2026-000011","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","cliente":"Banco de Fomento Angola Teste","empresa":"Banco de Fomento Angola Teste","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio: \ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","description":"\ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","data":"11\/10\/2026 20:47","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 20:47","date":"11\/10\/2026 20:47","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","dot":"bg-indigo-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-indigo-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":7,"protocol":"SOL-2026-000007","business_unit_id":2,"title":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","titulo":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC: Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","description":"Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","data":"21\/09\/2026 10:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 12:00","date":"21\/09\/2026 12:00","desc":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","title":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","dot":"bg-amber-500"}],"messages":[]},{"id":4,"protocol":"SOL-2026-000004","business_unit_id":3,"title":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","titulo":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Academy","unit":"RACHI Academy","unitBadge":"bg-indigo-500\/15 text-indigo-700 border-indigo-200","descricao":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados: Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","description":"Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","data":"21\/09\/2026 08:30","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"High","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 08:30","date":"21\/09\/2026 08:30","desc":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","title":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","dot":"bg-indigo-500"}],"messages":[{"id":7,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","text":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","data":"21\/09\/2026 08:35","is_staff":false,"fromUser":true}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":6,"protocol":"SOL-2026-000006","business_unit_id":4,"title":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","titulo":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software: Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","description":"Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","data":"17\/09\/2026 16:20","status":"Aguardando Cliente","statusLabel":"Aguardando Cliente","status_key":"waiting_customer","priority":"High","sc":"s-wait","dot":"bg-orange-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","title":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","title":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"21\/09\/2026 11:00","date":"21\/09\/2026 11:00","desc":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","title":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","dot":"bg-orange-500"}],"messages":[]},{"id":2,"protocol":"SOL-2026-000002","business_unit_id":2,"title":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","titulo":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos: Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","description":"Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","data":"16\/09\/2026 14:00","status":"Em execu\u00e7\u00e3o","statusLabel":"Em execu\u00e7\u00e3o","status_key":"in_progress","priority":"Normal","sc":"s-exec","dot":"bg-cyan-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 16:30","date":"20\/09\/2026 16:30","desc":"Em Fase de Acabamento \u0026 Corte","title":"Em Fase de Acabamento \u0026 Corte","dot":"bg-cyan-500"},{"data":"17\/09\/2026 11:20","date":"17\/09\/2026 11:20","desc":"Prova de Cor e Impress\u00e3o Aprovada","title":"Prova de Cor e Impress\u00e3o Aprovada","dot":"bg-cyan-500"},{"data":"16\/09\/2026 14:00","date":"16\/09\/2026 14:00","desc":"Ordem de Produ\u00e7\u00e3o Iniciada","title":"Ordem de Produ\u00e7\u00e3o Iniciada","dot":"bg-cyan-500"}],"messages":[{"id":3,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"A prova digital ficou excelente, autorizamos a tiragem completa.","text":"A prova digital ficou excelente, autorizamos a tiragem completa.","data":"16\/09\/2026 15:30","is_staff":false,"fromUser":true},{"id":4,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","text":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","data":"16\/09\/2026 16:00","is_staff":true,"fromUser":false}]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-rose-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-rose-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]},{"id":3,"protocol":"SOL-2026-000003","business_unit_id":4,"title":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","titulo":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios: Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","description":"Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","data":"05\/09\/2026 10:00","status":"Conclu\u00edda","statusLabel":"Conclu\u00edda","status_key":"completed","priority":"Normal","sc":"s-done","dot":"bg-emerald-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"18\/09\/2026 17:00","date":"18\/09\/2026 17:00","desc":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","title":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","dot":"bg-emerald-500"},{"data":"12\/09\/2026 15:00","date":"12\/09\/2026 15:00","desc":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","title":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","dot":"bg-emerald-500"},{"data":"05\/09\/2026 10:00","date":"05\/09\/2026 10:00","desc":"Contrato de Consultoria Ativado","title":"Contrato de Consultoria Ativado","dot":"bg-emerald-500"}],"messages":[{"id":5,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","text":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","data":"18\/09\/2026 17:30","is_staff":true,"fromUser":false}]}],
+      },{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-blue-500"}],"messages":[]},{"id":13,"protocol":"SOL-2026-000013","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","cliente":"gundja","empresa":"gundja","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED: \ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","description":"\ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","data":"12\/10\/2026 02:06","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 02:06","date":"12\/10\/2026 02:06","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","dot":"bg-blue-500"}],"messages":[]},{"id":12,"protocol":"SOL-2026-000012","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","cliente":"Banco de Fomento Angola","empresa":"Banco de Fomento Angola","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm): \ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","description":"\ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","data":"11\/10\/2026 23:23","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 23:23","date":"11\/10\/2026 23:23","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","dot":"bg-blue-500"}],"messages":[]},{"id":11,"protocol":"SOL-2026-000011","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","cliente":"Banco de Fomento Angola Teste","empresa":"Banco de Fomento Angola Teste","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio: \ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","description":"\ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","data":"11\/10\/2026 20:47","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 20:47","date":"11\/10\/2026 20:47","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","dot":"bg-blue-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-blue-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":7,"protocol":"SOL-2026-000007","business_unit_id":2,"title":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","titulo":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC: Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","description":"Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","data":"21\/09\/2026 10:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 12:00","date":"21\/09\/2026 12:00","desc":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","title":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","dot":"bg-amber-500"}],"messages":[]},{"id":4,"protocol":"SOL-2026-000004","business_unit_id":3,"title":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","titulo":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Academy","unit":"RACHI Academy","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Forma\u00e7\u00e3o Executiva em Ciberseguran\u00e7a \u0026 Prote\u00e7\u00e3o de Dados: Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","description":"Solicita\u00e7\u00e3o de turma corporativa in-company para 15 gestores da \u00e1rea de infraestrutura de TI.","data":"21\/09\/2026 08:30","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"High","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 08:30","date":"21\/09\/2026 08:30","desc":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","title":"Solicita\u00e7\u00e3o Aberta (#SOL-2026-000004)","dot":"bg-blue-500"}],"messages":[{"id":7,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","text":"Gostar\u00edamos de saber a disponibilidade de instrutores para in\u00edcio na primeira quinzena de outubro.","data":"21\/09\/2026 08:35","is_staff":false,"fromUser":true}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":6,"protocol":"SOL-2026-000006","business_unit_id":4,"title":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","titulo":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software: Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","description":"Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","data":"17\/09\/2026 16:20","status":"Aguardando Cliente","statusLabel":"Aguardando Cliente","status_key":"waiting_customer","priority":"High","sc":"s-wait","dot":"bg-orange-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","title":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","title":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"21\/09\/2026 11:00","date":"21\/09\/2026 11:00","desc":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","title":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","dot":"bg-orange-500"}],"messages":[]},{"id":2,"protocol":"SOL-2026-000002","business_unit_id":2,"title":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","titulo":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos: Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","description":"Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","data":"16\/09\/2026 14:00","status":"Em execu\u00e7\u00e3o","statusLabel":"Em execu\u00e7\u00e3o","status_key":"in_progress","priority":"Normal","sc":"s-exec","dot":"bg-cyan-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 16:30","date":"20\/09\/2026 16:30","desc":"Em Fase de Acabamento \u0026 Corte","title":"Em Fase de Acabamento \u0026 Corte","dot":"bg-cyan-500"},{"data":"17\/09\/2026 11:20","date":"17\/09\/2026 11:20","desc":"Prova de Cor e Impress\u00e3o Aprovada","title":"Prova de Cor e Impress\u00e3o Aprovada","dot":"bg-cyan-500"},{"data":"16\/09\/2026 14:00","date":"16\/09\/2026 14:00","desc":"Ordem de Produ\u00e7\u00e3o Iniciada","title":"Ordem de Produ\u00e7\u00e3o Iniciada","dot":"bg-cyan-500"}],"messages":[{"id":3,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"A prova digital ficou excelente, autorizamos a tiragem completa.","text":"A prova digital ficou excelente, autorizamos a tiragem completa.","data":"16\/09\/2026 15:30","is_staff":false,"fromUser":true},{"id":4,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","text":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","data":"16\/09\/2026 16:00","is_staff":true,"fromUser":false}]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-amber-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]},{"id":3,"protocol":"SOL-2026-000003","business_unit_id":4,"title":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","titulo":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios: Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","description":"Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","data":"05\/09\/2026 10:00","status":"Conclu\u00edda","statusLabel":"Conclu\u00edda","status_key":"completed","priority":"Normal","sc":"s-done","dot":"bg-emerald-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"18\/09\/2026 17:00","date":"18\/09\/2026 17:00","desc":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","title":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","dot":"bg-emerald-500"},{"data":"12\/09\/2026 15:00","date":"12\/09\/2026 15:00","desc":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","title":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","dot":"bg-emerald-500"},{"data":"05\/09\/2026 10:00","date":"05\/09\/2026 10:00","desc":"Contrato de Consultoria Ativado","title":"Contrato de Consultoria Ativado","dot":"bg-emerald-500"}],"messages":[{"id":5,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","text":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","data":"18\/09\/2026 17:30","is_staff":true,"fromUser":false}]}],
     reqFilterSearch: '',
     reqFilterUnit: 'Todas',
     reqFilterStatus: 'Todos',
@@ -10475,36 +10797,204 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
     },
-    async editService(srv) {
-      const novoNome = prompt('Editar nome do serviço:', srv.nome);
-      if (!novoNome) return;
-      const novoPreco = prompt('Editar preço base (ex: AOA 300.000,00):', srv.precoBase);
-      if (novoPreco === null) return;
+    openNewServiceModal() {
+      this.editingServiceId = null;
+      this.serviceForm = { nome: '', business_unit_id: '1', precoBase: 'AOA 150.000,00', estimated_days: '5', descricao: '', status: 'active', isSubmitting: false };
+      this.showServiceModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    editService(srv) {
+      if (!srv) return;
+      this.editingServiceId = srv.id;
+      this.serviceForm = {
+        nome: srv.nome || '',
+        business_unit_id: String(srv.business_unit_id || '1'),
+        precoBase: srv.precoBase || '',
+        estimated_days: srv.estimated_days != null ? String(srv.estimated_days) : '',
+        descricao: srv.descricao || '',
+        status: srv.status === 'Inativo' ? 'inactive' : 'active',
+        isSubmitting: false
+      };
+      this.showServiceModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async submitServiceForm() {
+      const nome = (this.serviceForm.nome || '').trim();
+      if (!nome) {
+        this.showAlert('warning', 'Atenção', 'O nome do serviço é obrigatório.');
+        return;
+      }
+      this.serviceForm.isSubmitting = true;
+      const isEdit = Boolean(this.editingServiceId);
+      const url = isEdit ? `/admin/services/${this.editingServiceId}/update` : '/admin/services/create';
+      const unitNames = { '1': 'RACHI TEC', '2': 'RACHI PRINT', '3': 'RACHI ACADEMY', '4': 'RACHI HUMAN CAPITAL' };
       try {
-        const res = await fetch(`/admin/services/${srv.id}/update`, {
+        const res = await fetch(url, {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nome: novoNome.trim(), precoBase: novoPreco || srv.precoBase })
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({
+            nome,
+            business_unit_id: Number(this.serviceForm.business_unit_id || 1),
+            categoria: unitNames[String(this.serviceForm.business_unit_id || '1')] || 'RACHI TEC',
+            precoBase: this.serviceForm.precoBase,
+            estimated_days: this.serviceForm.estimated_days ? Number(this.serviceForm.estimated_days) : null,
+            descricao: (this.serviceForm.descricao || '').trim(),
+            status: this.serviceForm.status || 'active'
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.service) {
+          this.showAlert('error', isEdit ? 'Erro ao atualizar' : 'Erro ao criar serviço', (data && data.message) || 'Não foi possível guardar o serviço.');
+          return;
+        }
+        if (isEdit) {
+          const idx = (this.servicesCatalog || []).findIndex(s => String(s.id) === String(this.editingServiceId));
+          if (idx !== -1) Object.assign(this.servicesCatalog[idx], data.service);
+          this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas na base de dados.');
+        } else {
+          this.servicesCatalog.unshift(data.service);
+          this.showAlert('success', 'Serviço Criado', 'Novo serviço registado na base de dados.');
+        }
+        this.showServiceModal = false;
+        this.editingServiceId = null;
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      } finally {
+        this.serviceForm.isSubmitting = false;
+      }
+    },
+    async syncOfficialServices() {
+      this.syncingOfficialServices = true;
+      try {
+        const res = await fetch('/admin/services/sync-official', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.success) {
-          this.showAlert('error', 'Erro ao atualizar', (data && data.message) || 'Não foi possível atualizar o serviço.');
+          this.showAlert('error', 'Erro na Sincronização', (data && data.message) || 'Não foi possível sincronizar os serviços oficiais.');
           return;
         }
-        Object.assign(srv, data.service);
-        this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas na base de dados.');
+        if (Array.isArray(data.services)) this.servicesCatalog = data.services;
+        this.showAlert('success', 'Serviços Sincronizados', data.message || 'Serviços oficiais sincronizados com sucesso!');
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (e) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      } finally {
+        this.syncingOfficialServices = false;
+      }
+    },
+    get pendingComplaintsCount() {
+      return (this.complaintsList || []).filter(c => ['recebido', 'em_analise'].includes(String(c.status || '').toLowerCase())).length;
+    },
+    get filteredComplaints() {
+      const q = (this.complaintSearch || '').trim().toLowerCase();
+      return (this.complaintsList || []).filter(c => {
+        if (this.complaintFilter === 'reclamacao' && c.type !== 'reclamacao') return false;
+        if (this.complaintFilter === 'denuncia' && c.type !== 'denuncia') return false;
+        if (this.complaintFilter === 'recebido' && !['recebido', 'em_analise'].includes(c.status)) return false;
+        if (this.complaintFilter === 'resolvido' && !['respondido', 'resolvido'].includes(c.status)) return false;
+        if (q && !`${c.protocol || ''} ${c.subject || ''} ${c.business_unit || ''} ${c.name || ''} ${c.category || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    },
+    formatComplaintStatus(st) {
+      const map = { recebido: 'Recebido', em_analise: 'Em Análise', respondido: 'Respondido', resolvido: 'Resolvido', arquivado: 'Arquivado' };
+      return map[st] || st || 'Recebido';
+    },
+    async loadComplaints(showToast = false) {
+      try {
+        const res = await fetch('/admin/complaints', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && Array.isArray(data.complaints)) {
+          this.complaintsList = data.complaints;
+          if (showToast) this.showAlert('success', 'Ouvidoria Atualizada', `${data.complaints.length} protocolo(s) carregado(s).`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    openComplaintModal(item) {
+      if (!item) return;
+      this.selectedComplaint = item;
+      this.complaintForm = { status: item.status || 'em_analise', response_notes: item.response_notes || '', isSubmitting: false };
+      this.showComplaintModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async saveComplaintUpdate() {
+      if (!this.selectedComplaint) return;
+      this.complaintForm.isSubmitting = true;
+      try {
+        const res = await fetch(`/admin/complaints/${this.selectedComplaint.id}/update`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({ status: this.complaintForm.status, response_notes: this.complaintForm.response_notes })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível atualizar o protocolo.');
+          return;
+        }
+        if (data.complaint) Object.assign(this.selectedComplaint, data.complaint);
+        this.showComplaintModal = false;
+        this.showAlert('success', 'Protocolo Atualizado', data.message || 'Resposta guardada com sucesso!');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      } finally {
+        this.complaintForm.isSubmitting = false;
+      }
+    },
+    async deleteComplaint(item) {
+      if (!item || !window.confirm(`Deseja excluir o registo de ouvidoria ${item.protocol}?`)) return;
+      try {
+        const res = await fetch(`/admin/complaints/${item.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          this.complaintsList = (this.complaintsList || []).filter(c => c.id !== item.id);
+          this.showAlert('success', 'Registo Removido', data.message || 'Protocolo excluído.');
+        } else {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível remover o registo.');
+        }
+      } catch (_) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
     },
     async deleteService(srv) {
-      if (!confirm(`Deseja remover o serviço "${srv.nome}"?`)) return;
+      if (!confirm(`Deseja excluir o serviço "${srv.nome}"?`)) return;
       try {
         const res = await fetch(`/admin/services/${srv.id}/delete`, {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
           body: JSON.stringify({})
         });
         const data = await res.json().catch(() => null);
@@ -10515,29 +11005,6 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const idx = this.servicesCatalog.findIndex(s => s.id === srv.id);
         if (idx !== -1) this.servicesCatalog.splice(idx, 1);
         this.showAlert('success', 'Serviço Removido', 'Serviço eliminado do catálogo.');
-      } catch (e) {
-        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
-      }
-    },
-    async openNewServiceModal() {
-      const nome = prompt('Nome do novo serviço:');
-      if (!nome) return;
-      const cat = prompt('Categoria (ex: TECNOLOGIA & SOFTWARE, CONSULTORIA RH, IMPRESSÃO & GRÁFICA):', 'TECNOLOGIA & SOFTWARE') || 'TECNOLOGIA & SOFTWARE';
-      const preco = prompt('Preço base (ex: AOA 250.000,00):', 'AOA 250.000,00') || 'AOA 250.000,00';
-      try {
-        const res = await fetch('/admin/services/create', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nome: nome.trim(), categoria: cat.toUpperCase(), precoBase: preco })
-        });
-        const data = await res.json().catch(() => null);
-        if (!res.ok || !data?.success || !data.service) {
-          this.showAlert('error', 'Erro ao criar serviço', (data && data.message) || 'Não foi possível guardar o serviço.');
-          return;
-        }
-        this.servicesCatalog.unshift(data.service);
-        this.showAlert('success', 'Serviço Criado', 'Novo serviço registado na base de dados.');
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
@@ -10631,9 +11098,53 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
 
     openCreateJobModal() {
-      this.newJob = { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', isSubmitting: false };
+      this.editingJobId = null;
+      this.newJob = { cargo: '', empresa: 'RACHI Human Capital', local: 'Luanda', mod: 'Presencial', sal: '', prazo: '30 dias', req: '', status: 'Aberta', isSubmitting: false };
       this.showCreateJobModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    openEditJobModal(job) {
+      if (!job) return;
+      this.editingJobId = job.id;
+      this.newJob = {
+        cargo: job.cargo || '',
+        empresa: job.empresa || 'RACHI Human Capital',
+        local: job.local || 'Luanda',
+        mod: job.mod || job.modelo || 'Presencial',
+        sal: job.sal || '',
+        prazo: job.prazo || '30 dias',
+        req: job.req || '',
+        status: job.status || 'Aberta',
+        isSubmitting: false
+      };
+      this.showCreateJobModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async deleteJob(job) {
+      if (!job || !window.confirm(`Deseja excluir a vaga "${job.cargo}"?`)) return;
+      try {
+        const res = await fetch(`/admin/capital/jobs/${job.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          this.rhJobs = (this.rhJobs || []).filter(j => String(j.id) !== String(job.id));
+          this.showAlert('success', 'Vaga Excluída', data.message || 'Vaga removida do Human Capital.');
+        } else {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível excluir a vaga.');
+        }
+      } catch (err) {
+        this.showAlert('error', 'Erro de Conexão', 'Falha ao conectar ao servidor.');
+      }
     },
 
     saveTalentBank() {
@@ -10778,9 +11289,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         return;
       }
       this.newJob.isSubmitting = true;
+      const isEdit = Boolean(this.editingJobId);
+      const url = isEdit ? `/admin/capital/jobs/${this.editingJobId}/update` : '/admin/capital/jobs/create';
       try {
-        const res = await fetch('/admin/capital/jobs/create', {
+        const res = await fetch(url, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -10790,12 +11304,19 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         const data = await res.json();
         if (data.success && data.job) {
-          this.rhJobs.unshift(data.job);
+          if (isEdit) {
+            const idx = (this.rhJobs || []).findIndex(j => String(j.id) === String(this.editingJobId));
+            if (idx !== -1) Object.assign(this.rhJobs[idx], data.job);
+            this.showAlert('success', 'Vaga Atualizada', data.message || 'Vaga corporativa atualizada com sucesso!');
+          } else {
+            this.rhJobs.unshift(data.job);
+            this.showAlert('success', 'Vaga Publicada', data.message || 'Vaga corporativa adicionada ao Human Capital!');
+          }
           this.showCreateJobModal = false;
-          this.showAlert('success', 'Vaga Publicada', data.message || 'Vaga corporativa adicionada ao Human Capital!');
+          this.editingJobId = null;
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } else {
-          this.showAlert('error', 'Erro', data.message || 'Não foi possível publicar a vaga.');
+          this.showAlert('error', 'Erro', data.message || 'Não foi possível guardar a vaga.');
         }
       } catch (err) {
         this.showAlert('error', 'Erro de Conexão', 'Falha ao conectar ao servidor.');
@@ -11735,7 +12256,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       return out;
     },
     tecOrders: [{"id":3,"numero":"PED-00003","cliente":"gundja","total":"AOA 1.489.000,29","status":"Pending","data":"12\/10\/2026 03:28"},{"id":1,"numero":"PED-00001","cliente":"Empresa Teste Luanda Lda","total":"AOA 2.978.000,58","status":"Pending","data":"12\/10\/2026 03:24"},{"id":2,"numero":"PED-00002","cliente":"Super Administrador RACHI","total":"AOA 1.489.000,29","status":"Pending","data":"12\/10\/2026 03:24"}],
-    tecRequests: [{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-indigo-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-indigo-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-rose-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-rose-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]}],
+    tecRequests: [{"id":14,"protocol":"TEC-2026-000014","business_unit_id":1,"title":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","titulo":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital","cliente":"Silva \u0026 Filhos Lda","empresa":"Silva \u0026 Filhos Lda","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Consultoria \u0026 Transforma\u00e7\u00e3o Digital: \ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","description":"\ud83d\udda5\ufe0f Unidade: RACHI Tec\n\ud83d\udccc Servi\u00e7o \/ Assunto: Consultoria \u0026 Transforma\u00e7\u00e3o Digital\n\ud83d\udc64 Solicitante: Teste Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Silva \u0026 Filhos Lda\n\ud83d\udcde Contacto: 923000111\n\u2709\ufe0f Email: antonio.teste@empresa.ao\n\u2b50 Plano \/ Modalidade: Enterprise Pro\n\n\ud83d\udcdd Detalhes da Demanda:\nGostar\u00edamos de agendar um diagn\u00f3stico de processos para a nossa empresa.","data":"12\/10\/2026 03:01","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 03:01","date":"12\/10\/2026 03:01","desc":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","title":"Formul\u00e1rio preenchido na p\u00e1gina RACHI Tec (Consultoria \u0026 Transforma\u00e7\u00e3o Digital)","dot":"bg-blue-500"}],"messages":[]},{"id":10,"protocol":"SOL-2026-000010","business_unit_id":1,"title":"solici","titulo":"solici","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"solici: solici","description":"solici","data":"23\/09\/2026 03:48","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 02:48","date":"23\/09\/2026 02:48","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000010)","dot":"bg-blue-500"}],"messages":[{"id":11,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false},{"id":12,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"oi","text":"oi","data":"25\/09\/2026 19:19","is_staff":true,"fromUser":false}]},{"id":9,"protocol":"SOL-2026-000009","business_unit_id":1,"title":"Teste teste","titulo":"Teste teste","cliente":"Gundja","empresa":"Gundja","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Teste teste: Testetetetetetetet Descri\u00e7\u00e3o","description":"Testetetetetetetet Descri\u00e7\u00e3o","data":"23\/09\/2026 03:35","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"23\/09\/2026 03:38","date":"23\/09\/2026 03:38","desc":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","title":"Status alterado para \u0022Em An\u00e1lise\u0022 pelo administrador.","dot":"bg-amber-500"},{"data":"23\/09\/2026 02:35","date":"23\/09\/2026 02:35","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000009)","dot":"bg-amber-500"}],"messages":[{"id":10,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Resposta teste","text":"Resposta teste","data":"23\/09\/2026 03:37","is_staff":true,"fromUser":false}]},{"id":1,"protocol":"SOL-2026-000001","business_unit_id":1,"title":"Desenvolvimento de Novo Website Institucional \u0026 Portal","titulo":"Desenvolvimento de Novo Website Institucional \u0026 Portal","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Desenvolvimento de Novo Website Institucional \u0026 Portal: Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","description":"Moderniza\u00e7\u00e3o do portal corporativo com \u00e1rea de agendamento de consultas, cat\u00e1logo de produtos e integra\u00e7\u00e3o de pagamentos.","data":"19\/09\/2026 09:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"High","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"19\/09\/2026 11:00","date":"19\/09\/2026 11:00","desc":"Em An\u00e1lise de Requisitos e Arquitetura","title":"Em An\u00e1lise de Requisitos e Arquitetura","dot":"bg-amber-500"},{"data":"19\/09\/2026 10:30","date":"19\/09\/2026 10:30","desc":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","title":"Atribu\u00edda ao T\u00e9cnico Casimiro Gundja","dot":"bg-amber-500"},{"data":"19\/09\/2026 09:15","date":"19\/09\/2026 09:15","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000001)","dot":"bg-amber-500"}],"messages":[{"id":1,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","text":"Ol\u00e1, enviamos o briefing t\u00e9cnico e a paleta da nossa marca.","data":"19\/09\/2026 11:15","is_staff":false,"fromUser":true},{"id":2,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","text":"Recebido com sucesso! Estamos finalizando a proposta or\u00e7ament\u00e1ria detalhada.","data":"19\/09\/2026 11:45","is_staff":true,"fromUser":false},{"id":6,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"Mensagem de teste do cliente via API","text":"Mensagem de teste do cliente via API","data":"23\/09\/2026 02:49","is_staff":false,"fromUser":true}]},{"id":5,"protocol":"SOL-2026-000005","business_unit_id":1,"title":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","titulo":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Implementa\u00e7\u00e3o de Servidor Local \u0026 Firewall Perimetral: Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","description":"Fornecimento e parametriza\u00e7\u00e3o de firewall com VPN corporativa, backup redundante e controle de tr\u00e1fego.","data":"18\/09\/2026 14:00","status":"Or\u00e7amentada","statusLabel":"Or\u00e7amentada","status_key":"quoted","priority":"Normal","sc":"s-analise","dot":"bg-blue-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 10:00","date":"20\/09\/2026 10:00","desc":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","title":"Proposta comercial or\u00e7amentada e enviada para aprova\u00e7\u00e3o do cliente.","dot":"bg-blue-500"},{"data":"18\/09\/2026 14:00","date":"18\/09\/2026 14:00","desc":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","title":"Solicita\u00e7\u00e3o Criada (#SOL-2026-000005)","dot":"bg-blue-500"}],"messages":[]},{"id":8,"protocol":"SOL-2026-000008","business_unit_id":1,"title":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","titulo":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Tec","unit":"RACHI Tec","unitBadge":"bg-blue-500\/15 text-blue-700 border-blue-200","descricao":"Repara\u00e7\u00e3o de Servidores Legados Fora de Garantia: Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","description":"Pedido cancelado por indisponibilidade de pe\u00e7as originais no fabricante internacional.","data":"10\/09\/2026 11:00","status":"Cancelada","statusLabel":"Cancelada","status_key":"cancelled","priority":"Low","sc":"s-cancel","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/09\/2026 14:00","date":"12\/09\/2026 14:00","desc":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","title":"Cancelado a pedido do cliente devido \u00e0 obsolesc\u00eancia dos componentes.","dot":"bg-amber-500"}],"messages":[{"id":8,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Ola","text":"Ola","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false},{"id":9,"user_id":18,"nome":"Administra\u00e7\u00e3o","sender":"Administra\u00e7\u00e3o","message":"Bom dia","text":"Bom dia","data":"23\/09\/2026 03:34","is_staff":true,"fromUser":false}]}],
     tecTab: 'pedidos',
     stockSearch: '',
     stockFilter: 'all',
@@ -12166,12 +12687,12 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     rhJobs: [{"id":7,"cargo":"Formaliza\u00e7\u00e3o e Legaliza\u00e7\u00e3o de Empresas","empresa":"RACHI Human Capital","local":"Luanda \/ Nacional","mod":"Presencial \/ H\u00edbrido","sal":"AOA 150.000,00","cands":12,"prazo":"12 dias","req":"Apoio integral na constitui\u00e7\u00e3o, certid\u00f5es, NIF e regulariza\u00e7\u00e3o de neg\u00f3cios em Angola.","status":"Aberta"},{"id":8,"cargo":"Recrutamento e Gest\u00e3o de Pessoas","empresa":"RACHI Human Capital","local":"Luanda \/ Nacional","mod":"Presencial \/ H\u00edbrido","sal":"AOA 95.000,00","cands":12,"prazo":"15 dias","req":"Sele\u00e7\u00e3o de talentos qualificados e estrutura\u00e7\u00e3o de equipas de alto desempenho.","status":"Aberta"}],
     gProducts: [{"id":"p_6","nome":"Capa Tem\u00e1tica Naruto para iPhone 11 \/ 12 Pro","desc":"Capa protetora personalizada em silicone de alta resist\u00eancia com acabamento premium.","mat":"Acabamento Premium","tam":"Personalizado","qtm":12,"preco":"AOA 7.000,00","prazo":"2-3 dias \u00fateis","status":"Ativo"},{"id":"s_5","nome":"Design de Identidade Visual e Logotipo","desc":"Cria\u00e7\u00e3o de marca, manual de normas gr\u00e1ficas e presen\u00e7a institucional forte.","mat":"Impress\u00e3o Digital \/ UV","tam":"A definir","qtm":1,"preco":"AOA 120.000,00","prazo":"7 dias","status":"Ativo"},{"id":"s_6","nome":"Produ\u00e7\u00e3o Gr\u00e1fica: Banners, Roll-ups e Brindes","desc":"Impress\u00e3o em grande formato, cart\u00f5es de visita de luxo e brindes corporativos.","mat":"Impress\u00e3o Digital \/ UV","tam":"A definir","qtm":1,"preco":"AOA 35.000,00","prazo":"3 dias","status":"Ativo"}],
     capitalRequests: [{"id":6,"protocol":"SOL-2026-000006","business_unit_id":4,"title":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","titulo":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Recrutamento \u0026 Hunting de 3 Engenheiros de Software: Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","description":"Triagem, aplica\u00e7\u00e3o de testes t\u00e9cnicos e entrevistas para contrata\u00e7\u00e3o imediata de 3 desenvolvedores Full Stack.","data":"17\/09\/2026 16:20","status":"Aguardando Cliente","statusLabel":"Aguardando Cliente","status_key":"waiting_customer","priority":"High","sc":"s-wait","dot":"bg-orange-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","title":"Status alterado para \u0022Ag. Cliente\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"12\/10\/2026 02:38","date":"12\/10\/2026 02:38","desc":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","title":"Status alterado para \u0022Em Execu\u00e7\u00e3o\u0022 pelo administrador.","dot":"bg-orange-500"},{"data":"21\/09\/2026 11:00","date":"21\/09\/2026 11:00","desc":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","title":"Aguardando valida\u00e7\u00e3o dos perfis finais pela Dire\u00e7\u00e3o do Cliente.","dot":"bg-orange-500"}],"messages":[]},{"id":3,"protocol":"SOL-2026-000003","business_unit_id":4,"title":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","titulo":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Human Capital","unit":"RACHI Human Capital","unitBadge":"bg-emerald-500\/15 text-emerald-700 border-emerald-200","descricao":"Diagn\u00f3stico e Estrutura\u00e7\u00e3o de Cargos \u0026 Sal\u00e1rios: Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","description":"Elabora\u00e7\u00e3o de manual de cargos, matriz de compet\u00eancias e plano de cargos e sal\u00e1rios para 28 colaboradores.","data":"05\/09\/2026 10:00","status":"Conclu\u00edda","statusLabel":"Conclu\u00edda","status_key":"completed","priority":"Normal","sc":"s-done","dot":"bg-emerald-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"18\/09\/2026 17:00","date":"18\/09\/2026 17:00","desc":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","title":"Entrega do Dossi\u00ea Final e Homologa\u00e7\u00e3o","dot":"bg-emerald-500"},{"data":"12\/09\/2026 15:00","date":"12\/09\/2026 15:00","desc":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","title":"Apresenta\u00e7\u00e3o do Diagn\u00f3stico Preliminar","dot":"bg-emerald-500"},{"data":"05\/09\/2026 10:00","date":"05\/09\/2026 10:00","desc":"Contrato de Consultoria Ativado","title":"Contrato de Consultoria Ativado","dot":"bg-emerald-500"}],"messages":[{"id":5,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","text":"Dossi\u00ea final homologado e entregue com sucesso \u00e0 Dire\u00e7\u00e3o.","data":"18\/09\/2026 17:30","is_staff":true,"fromUser":false}]}],
-    printRequests: [{"id":13,"protocol":"SOL-2026-000013","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","cliente":"gundja","empresa":"gundja","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED: \ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","description":"\ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","data":"12\/10\/2026 02:06","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 02:06","date":"12\/10\/2026 02:06","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","dot":"bg-indigo-500"}],"messages":[]},{"id":12,"protocol":"SOL-2026-000012","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","cliente":"Banco de Fomento Angola","empresa":"Banco de Fomento Angola","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm): \ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","description":"\ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","data":"11\/10\/2026 23:23","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 23:23","date":"11\/10\/2026 23:23","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","dot":"bg-indigo-500"}],"messages":[]},{"id":11,"protocol":"SOL-2026-000011","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","cliente":"Banco de Fomento Angola Teste","empresa":"Banco de Fomento Angola Teste","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio: \ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","description":"\ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","data":"11\/10\/2026 20:47","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-indigo-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 20:47","date":"11\/10\/2026 20:47","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","dot":"bg-indigo-500"}],"messages":[]},{"id":7,"protocol":"SOL-2026-000007","business_unit_id":2,"title":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","titulo":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC: Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","description":"Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","data":"21\/09\/2026 10:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 12:00","date":"21\/09\/2026 12:00","desc":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","title":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","dot":"bg-amber-500"}],"messages":[]},{"id":2,"protocol":"SOL-2026-000002","business_unit_id":2,"title":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","titulo":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos: Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","description":"Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","data":"16\/09\/2026 14:00","status":"Em execu\u00e7\u00e3o","statusLabel":"Em execu\u00e7\u00e3o","status_key":"in_progress","priority":"Normal","sc":"s-exec","dot":"bg-cyan-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 16:30","date":"20\/09\/2026 16:30","desc":"Em Fase de Acabamento \u0026 Corte","title":"Em Fase de Acabamento \u0026 Corte","dot":"bg-cyan-500"},{"data":"17\/09\/2026 11:20","date":"17\/09\/2026 11:20","desc":"Prova de Cor e Impress\u00e3o Aprovada","title":"Prova de Cor e Impress\u00e3o Aprovada","dot":"bg-cyan-500"},{"data":"16\/09\/2026 14:00","date":"16\/09\/2026 14:00","desc":"Ordem de Produ\u00e7\u00e3o Iniciada","title":"Ordem de Produ\u00e7\u00e3o Iniciada","dot":"bg-cyan-500"}],"messages":[{"id":3,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"A prova digital ficou excelente, autorizamos a tiragem completa.","text":"A prova digital ficou excelente, autorizamos a tiragem completa.","data":"16\/09\/2026 15:30","is_staff":false,"fromUser":true},{"id":4,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","text":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","data":"16\/09\/2026 16:00","is_staff":true,"fromUser":false}]}],
+    printRequests: [{"id":13,"protocol":"SOL-2026-000013","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED","cliente":"gundja","empresa":"gundja","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Garrafas T\u00e9rmicas Inteligentes com Display LED: \ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","description":"\ud83d\udce6 Produto: Garrafas T\u00e9rmicas Inteligentes com Display LED\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Materiais promocionais \u0026 Brindes\n\ud83d\udc64 Solicitante: casimiro\n\ud83c\udfe2 Empresa: gundja\n\ud83d\udcde Telefone \/ WhatsApp: 1293797234927\n\u2709\ufe0f Email: casimirogundja@outlook.com\n\ud83d\udd22 Quantidade Estimada: 30\n\u23f1\ufe0f Prazo Desejado: Prazo Normal (3 a 5 dias \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nteste teste","data":"12\/10\/2026 02:06","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Normal","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"12\/10\/2026 02:06","date":"12\/10\/2026 02:06","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Garrafas T\u00e9rmicas Inteligentes com Display LED)","dot":"bg-blue-500"}],"messages":[]},{"id":12,"protocol":"SOL-2026-000012","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm)","cliente":"Banco de Fomento Angola","empresa":"Banco de Fomento Angola","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banner Premium (85x200cm): \ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","description":"\ud83d\udce6 Produto: Roll-up Banner Premium (85x200cm)\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Linha 1 \u2014 Grande Formato\n\ud83d\udc64 Solicitante: Dr. Antonio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola\n\ud83d\udcde Telefone \/ WhatsApp: +244 923 111 222\n\u2709\ufe0f Email: antonio.silva@bfa.ao\n\ud83d\udd22 Quantidade Estimada: 5 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nPreciso para a confer\u00eancia de sexta-feira com acabamento mate.","data":"11\/10\/2026 23:23","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 23:23","date":"11\/10\/2026 23:23","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banner Premium (85x200cm))","dot":"bg-blue-500"}],"messages":[]},{"id":11,"protocol":"SOL-2026-000011","business_unit_id":2,"title":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","titulo":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio","cliente":"Banco de Fomento Angola Teste","empresa":"Banco de Fomento Angola Teste","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Cota\u00e7\u00e3o Gr\u00e1fica: Roll-up Banners Autoportantes em Alum\u00ednio: \ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","description":"\ud83d\udce6 Produto: Roll-up Banners Autoportantes em Alum\u00ednio\n\ud83c\udff7\ufe0f Linha Gr\u00e1fica: Gr\u00e1fica para Eventos \u0026 Feiras\n\ud83d\udc64 Solicitante: Dr. Ant\u00f3nio Silva\n\ud83c\udfe2 Empresa: Banco de Fomento Angola Teste\n\ud83d\udcde Telefone \/ WhatsApp: +244 972 888 585\n\u2709\ufe0f Email: antonio.silva@bancoteste.ao\n\ud83d\udd22 Quantidade Estimada: 15 unidades\n\u23f1\ufe0f Prazo Desejado: Urg\u00eancia Expresso (24h a 48h \u00fateis)\n\n\ud83d\udcdd Especifica\u00e7\u00f5es \u0026 Detalhes:\nLonas de alta defini\u00e7\u00e3o anti-reflexo com estojos almofadados para confer\u00eancia.","data":"11\/10\/2026 20:47","status":"Nova","statusLabel":"Nova","status_key":"new","priority":"Urgent","sc":"s-novo","dot":"bg-blue-500","responsavel":"Casimiro Gundja (Especialista Web)","technician":"Casimiro Gundja (Especialista Web)","timeline":[{"data":"11\/10\/2026 20:47","date":"11\/10\/2026 20:47","desc":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","title":"Solicita\u00e7\u00e3o de cota\u00e7\u00e3o enviada pelo cat\u00e1logo online (Roll-up Banners Autoportantes em Alum\u00ednio)","dot":"bg-blue-500"}],"messages":[]},{"id":7,"protocol":"SOL-2026-000007","business_unit_id":2,"title":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","titulo":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Confec\u00e7\u00e3o de 500 Pastas Institucionais \u0026 Crach\u00e1s PVC: Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","description":"Impress\u00e3o em PVC 0.76mm com cord\u00e3o personalizado e pastas com acabamento especial e corte a laser.","data":"21\/09\/2026 10:15","status":"Em an\u00e1lise","statusLabel":"Em an\u00e1lise","status_key":"in_analysis","priority":"Normal","sc":"s-analise","dot":"bg-amber-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"21\/09\/2026 12:00","date":"21\/09\/2026 12:00","desc":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","title":"Em an\u00e1lise de viabilidade de mat\u00e9ria-prima e prazo de entrega.","dot":"bg-amber-500"}],"messages":[]},{"id":2,"protocol":"SOL-2026-000002","business_unit_id":2,"title":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","titulo":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos","cliente":"Super Administrador RACHI","empresa":"Super Administrador RACHI","servico":"RACHI Print","unit":"RACHI Print","unitBadge":"bg-amber-500\/15 text-amber-700 border-amber-200","descricao":"Produ\u00e7\u00e3o de Material Gr\u00e1fico \u0026 Brindes Corporativos: Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","description":"Impress\u00e3o offset de 1.000 cat\u00e1logos com lamina\u00e7\u00e3o fosca, 2 Roll-ups retr\u00e1teis e 200 pastas institucionais com bolsa.","data":"16\/09\/2026 14:00","status":"Em execu\u00e7\u00e3o","statusLabel":"Em execu\u00e7\u00e3o","status_key":"in_progress","priority":"Normal","sc":"s-exec","dot":"bg-cyan-500","responsavel":"Casimiro Gundja","technician":"Casimiro Gundja","timeline":[{"data":"20\/09\/2026 16:30","date":"20\/09\/2026 16:30","desc":"Em Fase de Acabamento \u0026 Corte","title":"Em Fase de Acabamento \u0026 Corte","dot":"bg-cyan-500"},{"data":"17\/09\/2026 11:20","date":"17\/09\/2026 11:20","desc":"Prova de Cor e Impress\u00e3o Aprovada","title":"Prova de Cor e Impress\u00e3o Aprovada","dot":"bg-cyan-500"},{"data":"16\/09\/2026 14:00","date":"16\/09\/2026 14:00","desc":"Ordem de Produ\u00e7\u00e3o Iniciada","title":"Ordem de Produ\u00e7\u00e3o Iniciada","dot":"bg-cyan-500"}],"messages":[{"id":3,"user_id":1,"nome":"Super Administrador RACHI","sender":"Super Administrador RACHI","message":"A prova digital ficou excelente, autorizamos a tiragem completa.","text":"A prova digital ficou excelente, autorizamos a tiragem completa.","data":"16\/09\/2026 15:30","is_staff":false,"fromUser":true},{"id":4,"user_id":7,"nome":"Casimiro Gundja","sender":"Casimiro Gundja","message":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","text":"\u00d3timo! Previs\u00e3o de entrega do lote para quinta-feira no vosso escrit\u00f3rio.","data":"16\/09\/2026 16:00","is_staff":true,"fromUser":false}]}],
     printQuotes: [],
 
     finMods: [
       { label: 'RACHI Store / Tec', icon: '🛒', value: "2.100.000,00", pct: 43, bc: 'bg-sky-500' },
-      { label: 'RACHI Academy', icon: '🎓', value: "1.250.000,00", pct: 26, bc: 'bg-indigo-600' },
+      { label: 'RACHI Academy', icon: '🎓', value: "1.250.000,00", pct: 26, bc: 'bg-blue-600' },
       { label: 'RACHI Print', icon: '🖨️', value: "450.000,00", pct: 9, bc: 'bg-amber-500' },
       { label: 'Human Capital', icon: '👥', value: "1.050.000,00", pct: 22, bc: 'bg-emerald-600' }
     ],
@@ -12190,7 +12711,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     notifs: [
       { icon: '📋', ib: 'bg-amber-50 text-amber-600 dark:bg-orange-500/10 dark:text-orange-400', titulo: 'Nova Demanda Corporativa', msg: 'A Empresa Alpha Lda. registou uma nova solicitação de recrutamento de TI.', data: '21/09/2026 09:00', lida: false },
       { icon: '🎓', ib: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400', titulo: 'Nova Matrícula na Academy', msg: 'Pedro Alves matriculou-se em Cibersegurança e Proteção de Dados.', data: '21/09/2026 08:45', lida: false },
-      { icon: '🛒', ib: 'bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400', titulo: 'Novo Pedido Loja #154', msg: 'Inov Quimua solicitou compra corporativa de 10 notebooks ThinkPad.', data: '21/09/2026 08:30', lida: false },
+      { icon: '🛒', ib: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400', titulo: 'Novo Pedido Loja #154', msg: 'Inov Quimua solicitou compra corporativa de 10 notebooks ThinkPad.', data: '21/09/2026 08:30', lida: false },
       { icon: '⚠️', ib: 'bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400', titulo: 'Alerta de Stock Mínimo', msg: 'Monitor LG 27" — restam apenas 3 unidades no stock central.', data: '20/09/2026 18:00', lida: false }
     ]
   };

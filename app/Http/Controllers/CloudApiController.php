@@ -155,8 +155,10 @@ class CloudApiController extends Controller
     public function twoFactorStatus(Request $request)
     {
         $u = $request->user();
+        $isSuperAdmin = ($u->role?->slug ?? '') === 'super_admin';
+        $allowTrust = !$isSuperAdmin;
         $trustedCount = 0;
-        if (\Illuminate\Support\Facades\Schema::hasTable('user_2fa_trusted_devices')) {
+        if ($allowTrust && \Illuminate\Support\Facades\Schema::hasTable('user_2fa_trusted_devices')) {
             $trustedCount = DB::table('user_2fa_trusted_devices')
                 ->where('user_id', $u->id)
                 ->where('expires_at', '>', now())
@@ -167,7 +169,8 @@ class CloudApiController extends Controller
             'enabled' => !is_null($u->two_factor_confirmed_at),
             'confirmed_at' => $u->two_factor_confirmed_at?->toIso8601String(),
             'trusted_devices_count' => $trustedCount,
-            'trust_days' => 7,
+            'can_trust_device' => $allowTrust,
+            'trust_days' => $allowTrust ? 3 : 0,
             'email' => $u->email,
             'name' => $u->name,
         ]);
@@ -902,10 +905,30 @@ class CloudApiController extends Controller
         return response()->json(['success' => true, 'order' => $order]);
     }
 
+    private function formatAdminService(Service $s): array
+    {
+        $priceNum = (float) ($s->base_price ?? 0);
+        return [
+            'id' => $s->id,
+            'nome' => $s->name,
+            'codigo' => $s->slug ? strtoupper(substr($s->slug, 0, 18)) : 'SRV-' . $s->id,
+            'descricao' => $s->short_description ?: ($s->description ?: 'Serviço profissional disponibilizado pela RACHI.'),
+            'categoria' => strtoupper($s->businessUnit?->name ?? 'TECNOLOGIA & SOFTWARE'),
+            'business_unit_id' => (int) ($s->business_unit_id ?? 1),
+            'precoBase' => 'AOA ' . number_format($priceNum, 2, ',', '.'),
+            'valorNum' => $priceNum,
+            'prazo' => $s->estimated_days ? ($s->estimated_days . ' dias') : 'Sob consulta',
+            'estimated_days' => $s->estimated_days ? (int) $s->estimated_days : null,
+            'status' => $s->status === 'active' ? 'Ativo' : 'Inativo',
+            'icon' => 'layers',
+        ];
+    }
+
     public function adminServices()
     {
         $this->admin();
-        return response()->json(['success' => true, 'services' => Service::latest('id')->get()]);
+        $services = Service::with('businessUnit')->latest('id')->get()->map(fn (Service $s) => $this->formatAdminService($s));
+        return response()->json(['success' => true, 'services' => $services]);
     }
 
     public function createAdminService(Request $request)
@@ -913,29 +936,57 @@ class CloudApiController extends Controller
         $this->admin();
         $name = trim((string) $request->input('name', $request->input('nome', '')));
         abort_if($name === '', 422, 'Nome do serviço é obrigatório.');
+        $rawPrice = preg_replace('/[^\d.,]/', '', (string) $request->input('precoBase', $request->input('base_price', $request->input('preco', '0'))));
+        $normalizedPrice = str_replace(',', '.', str_replace('.', '', $rawPrice));
+        $priceNum = is_numeric($request->input('valorNum')) ? (float) $request->input('valorNum') : (is_numeric($normalizedPrice) ? (float) $normalizedPrice : 0);
+        $estDaysRaw = preg_replace('/[^0-9]/', '', (string) $request->input('estimated_days', $request->input('prazo', '')));
+        $desc = trim((string) $request->input('short_description', $request->input('descricao', 'Serviço profissional disponibilizado pela RACHI.')));
         $service = Service::create([
             'business_unit_id' => (int) $request->input('business_unit_id', 1),
             'name' => $name,
             'slug' => \Illuminate\Support\Str::slug($name) . '-' . random_int(100, 999),
-            'short_description' => $request->input('short_description', $request->input('descricao')),
-            'base_price' => is_numeric($request->input('base_price', $request->input('preco'))) ? (float) $request->input('base_price', $request->input('preco')) : null,
+            'description' => $desc,
+            'short_description' => mb_substr($desc, 0, 250),
+            'base_price' => max(0, $priceNum),
+            'estimated_days' => $estDaysRaw !== '' ? (int) $estDaysRaw : null,
             'status' => $request->input('status', 'active'),
-        ]);
-        return response()->json(['success' => true, 'service' => $service]);
+        ])->load('businessUnit');
+        $this->logActivity('service_created', Service::class, $service->id, "Serviço '{$name}' criado no catálogo.");
+        return response()->json(['success' => true, 'service' => $this->formatAdminService($service)]);
     }
 
     public function updateAdminService(Request $request, $id)
     {
         $this->admin();
         $service = Service::findOrFail($id);
+        $name = $request->input('name', $request->input('nome'));
+        $desc = $request->input('short_description', $request->input('descricao'));
+        $rawPrice = $request->input('precoBase', $request->input('base_price', $request->input('preco')));
+        $priceNum = null;
+        if (is_numeric($request->input('valorNum'))) {
+            $priceNum = max(0, (float) $request->input('valorNum'));
+        } elseif ($rawPrice !== null) {
+            $clean = str_replace(',', '.', str_replace('.', '', preg_replace('/[^\d.,]/', '', (string) $rawPrice)));
+            if (is_numeric($clean)) $priceNum = max(0, (float) $clean);
+        }
+        $estDays = $service->estimated_days;
+        if ($request->has('estimated_days') || $request->has('prazo')) {
+            $estDaysRaw = preg_replace('/[^0-9]/', '', (string) $request->input('estimated_days', $request->input('prazo', '')));
+            $estDays = $estDaysRaw !== '' ? (int) $estDaysRaw : null;
+        }
         $service->fill(array_filter([
-            'name' => $request->input('name', $request->input('nome')),
-            'short_description' => $request->input('short_description', $request->input('descricao')),
-            'base_price' => $request->input('base_price', $request->input('preco')),
+            'business_unit_id' => $request->filled('business_unit_id') ? (int) $request->input('business_unit_id') : null,
+            'name' => $name,
+            'description' => $desc,
+            'short_description' => $desc !== null ? mb_substr((string) $desc, 0, 250) : null,
+            'base_price' => $priceNum,
             'status' => $request->input('status'),
         ], fn ($v) => $v !== null));
+        $service->estimated_days = $estDays;
         $service->save();
-        return response()->json(['success' => true, 'service' => $service]);
+        $service->load('businessUnit');
+        $this->logActivity('service_updated', Service::class, $service->id, "Serviço '{$service->name}' atualizado.");
+        return response()->json(['success' => true, 'service' => $this->formatAdminService($service)]);
     }
 
     public function toggleAdminServiceStatus($id)
@@ -944,14 +995,165 @@ class CloudApiController extends Controller
         $service = Service::findOrFail($id);
         $service->status = $service->status === 'active' ? 'inactive' : 'active';
         $service->save();
-        return response()->json(['success' => true, 'service' => $service]);
+        $this->logActivity('service_toggled', Service::class, $service->id, "Serviço '{$service->name}' alterado para {$service->status}.");
+        return response()->json(['success' => true, 'status' => $service->status === 'active' ? 'Ativo' : 'Inativo', 'service' => $this->formatAdminService($service->load('businessUnit'))]);
     }
 
     public function deleteAdminService($id)
     {
         $this->admin();
-        Service::findOrFail($id)->delete();
+        $service = Service::findOrFail($id);
+        $name = $service->name;
+        $service->delete();
+        $this->logActivity('service_deleted', Service::class, (int) $id, "Serviço '{$name}' removido.");
         return response()->json(['success' => true]);
+    }
+
+    public function syncOfficialServices()
+    {
+        $this->admin();
+        $units = BusinessUnit::pluck('id', 'slug');
+        $sources = [
+            'tec' => \App\Http\Controllers\Public\BusinessUnitController::getRawTecServices(),
+            'print' => \App\Http\Controllers\Public\BusinessUnitController::getRawPrintServices(),
+            'capital' => \App\Http\Controllers\Public\BusinessUnitController::getRawCapitalServices(),
+        ];
+        $createdCount = 0;
+        foreach ($sources as $unitSlug => $items) {
+            $unitId = (int) ($units[$unitSlug] ?? match ($unitSlug) { 'tec' => 1, 'print' => 2, 'capital' => 4, default => 1 });
+            foreach ($items as $item) {
+                $slug = $item['slug'] ?? null;
+                if (!$slug || Service::withTrashed()->where('slug', $slug)->exists()) {
+                    continue;
+                }
+                $priceDigits = preg_replace('/[^\d.,]/', '', (string) ($item['starting_price'] ?? '0'));
+                $priceNorm = str_replace(',', '.', str_replace('.', '', $priceDigits));
+                $priceVal = is_numeric($priceNorm) ? (float) $priceNorm : 0;
+                $daysMatch = [];
+                $estDays = preg_match('/(\d+)/', (string) ($item['prazo'] ?? ''), $daysMatch) ? (int) $daysMatch[1] : null;
+                Service::create([
+                    'business_unit_id' => $unitId,
+                    'name' => $item['title'],
+                    'slug' => $slug,
+                    'short_description' => $item['short_desc'] ?? null,
+                    'description' => $item['full_desc'] ?? ($item['short_desc'] ?? null),
+                    'base_price' => $priceVal,
+                    'estimated_days' => $estDays,
+                    'status' => 'active',
+                ]);
+                $createdCount++;
+            }
+        }
+        $this->logActivity('services_synced', Service::class, null, "Sincronização dos 19 serviços oficiais concluída ({$createdCount} adicionados).");
+        $services = Service::with('businessUnit')->latest('id')->get()->map(fn (Service $s) => $this->formatAdminService($s));
+        return response()->json([
+            'success' => true,
+            'added' => $createdCount,
+            'message' => $createdCount > 0 ? "{$createdCount} serviços oficiais sincronizados com sucesso!" : 'Todos os 19 serviços oficiais já estavam sincronizados.',
+            'services' => $services,
+        ]);
+    }
+
+    public function adminComplaints()
+    {
+        $this->admin();
+        if (!\Illuminate\Support\Facades\Schema::hasTable('complaints_reports')) {
+            return response()->json(['success' => true, 'complaints' => []]);
+        }
+        $items = DB::table('complaints_reports')->orderByDesc('id')->limit(200)->get();
+        return response()->json(['success' => true, 'complaints' => $items]);
+    }
+
+    public function updateAdminComplaint(Request $request, $id)
+    {
+        $this->admin();
+        abort_unless(\Illuminate\Support\Facades\Schema::hasTable('complaints_reports'), 404, 'Tabela de ouvidoria indisponível.');
+        $existing = DB::table('complaints_reports')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Registo de ouvidoria não encontrado.');
+
+        $allowed = ['recebido', 'em_analise', 'respondido', 'resolvido', 'arquivado'];
+        $nextStatus = in_array((string) $request->input('status'), $allowed, true) ? (string) $request->input('status') : $existing->status;
+        $notes = $request->has('response_notes') ? trim((string) $request->input('response_notes')) : $existing->response_notes;
+
+        DB::table('complaints_reports')->where('id', (int) $id)->update([
+            'status' => $nextStatus,
+            'response_notes' => $notes !== '' ? $notes : null,
+            'responded_at' => $notes !== '' ? now() : $existing->responded_at,
+            'updated_at' => now(),
+        ]);
+        $updated = DB::table('complaints_reports')->where('id', (int) $id)->first();
+        $this->logActivity('complaint_updated', 'ComplaintReport', (int) $id, "Ouvidoria #{$existing->protocol} atualizada para '{$nextStatus}'.");
+
+        return response()->json([
+            'success' => true,
+            'message' => "Protocolo {$existing->protocol} atualizado com sucesso!",
+            'complaint' => $updated,
+        ]);
+    }
+
+    public function deleteAdminComplaint($id)
+    {
+        $this->admin();
+        abort_unless(\Illuminate\Support\Facades\Schema::hasTable('complaints_reports'), 404, 'Tabela de ouvidoria indisponível.');
+        $existing = DB::table('complaints_reports')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Registo de ouvidoria não encontrado.');
+        DB::table('complaints_reports')->where('id', (int) $id)->delete();
+        $this->logActivity('complaint_deleted', 'ComplaintReport', (int) $id, "Ouvidoria #{$existing->protocol} removida.");
+        return response()->json(['success' => true, 'message' => "Protocolo {$existing->protocol} removido."]);
+    }
+
+    public function updateCapitalJob(Request $request, $id)
+    {
+        $this->admin();
+        $service = Service::findOrFail($id);
+        $cargo = trim((string) $request->input('cargo', $service->name));
+        abort_if($cargo === '', 422, 'O título do cargo/vaga é obrigatório.');
+        $empresa = trim((string) $request->input('empresa', 'RACHI Human Capital')) ?: 'RACHI Human Capital';
+        $local = trim((string) $request->input('local', 'Luanda')) ?: 'Luanda';
+        $mod = trim((string) $request->input('mod', 'Presencial')) ?: 'Presencial';
+        $sal = trim((string) $request->input('sal', 'Sob Proposta')) ?: 'Sob Proposta';
+        $req = trim((string) $request->input('req', $service->short_description ?? '')) ?: 'Consultoria & Alocação Especializada';
+        $prazo = trim((string) $request->input('prazo', '30 dias')) ?: '30 dias';
+        $statusStr = strtolower((string) $request->input('status', 'active'));
+        $dbStatus = in_array($statusStr, ['encerrada', 'inactive', 'inativo'], true) ? 'inactive' : 'active';
+        $numPrice = preg_replace('/[^0-9.]/', '', str_replace(',', '.', $sal));
+        $estDays = (int) preg_replace('/[^0-9]/', '', $prazo) ?: ($service->estimated_days ?? 30);
+
+        $service->update([
+            'name' => $cargo,
+            'short_description' => $req,
+            'base_price' => is_numeric($numPrice) && (float) $numPrice > 0 ? (float) $numPrice : $service->base_price,
+            'estimated_days' => $estDays,
+            'status' => $dbStatus,
+        ]);
+        $this->logActivity('job_updated', Service::class, $service->id, "Vaga '{$cargo}' atualizada no Human Capital.");
+
+        return response()->json([
+            'success' => true,
+            'message' => "Vaga '{$cargo}' atualizada com sucesso!",
+            'job' => [
+                'id' => $service->id,
+                'cargo' => $cargo,
+                'empresa' => $empresa,
+                'local' => $local,
+                'mod' => $mod,
+                'modelo' => $mod,
+                'sal' => $sal,
+                'prazo' => $prazo,
+                'req' => $req,
+                'status' => $dbStatus === 'active' ? 'Aberta' : 'Encerrada',
+            ],
+        ]);
+    }
+
+    public function deleteCapitalJob($id)
+    {
+        $this->admin();
+        $service = Service::findOrFail($id);
+        $name = $service->name;
+        $service->delete();
+        $this->logActivity('job_deleted', Service::class, (int) $id, "Vaga '{$name}' removida do Human Capital.");
+        return response()->json(['success' => true, 'message' => "Vaga '{$name}' removida com sucesso!"]);
     }
 
     public function adminTecProducts()

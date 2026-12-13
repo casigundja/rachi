@@ -143,10 +143,29 @@ final class TwoFactorAdminTest extends TestCase
         $this->assertNull($rodrigues->two_factor_secret);
         $this->assertNull($rodrigues->two_factor_confirmed_at);
 
-        // 6. Revogação de dispositivos confiáveis (7 dias) regista auditoria e responde 200
-        $this->actingAs($casimiro)->postJson('/api/account/2fa/revoke-devices')
+        // 6. Regra de dispositivo confiável: Super Admin = instantâneo (0 dias), outros perfis = 3 dias
+        $this->actingAs($casimiro)->getJson('/api/account/2fa/status')
+            ->assertOk()
+            ->assertJsonPath('can_trust_device', false)
+            ->assertJsonPath('trust_days', 0);
+
+        $adminRoleId = Role::where('slug', 'admin')->firstOrFail()->id;
+        $normalAdmin = User::create([
+            'name' => 'Gestor Admin',
+            'email' => 'gestor.admin@rachi.ao',
+            'password' => Hash::make('TempGestor2026!'),
+            'role_id' => $adminRoleId,
+            'status' => 'active',
+        ]);
+        $this->actingAs($normalAdmin)->getJson('/api/account/2fa/status')
+            ->assertOk()
+            ->assertJsonPath('can_trust_device', true)
+            ->assertJsonPath('trust_days', 3);
+
+        // 7. Revogação de dispositivos confiáveis (3 dias) regista auditoria e responde 200
+        $this->actingAs($normalAdmin)->postJson('/api/account/2fa/revoke-devices')
             ->assertOk()
             ->assertJsonPath('success', true);
-        $this->assertDatabaseHas('activity_logs', ['action' => '2fa_devices_revoked', 'user_id' => $casimiro->id]);
+        $this->assertDatabaseHas('activity_logs', ['action' => '2fa_devices_revoked', 'user_id' => $normalAdmin->id]);
     }
 }

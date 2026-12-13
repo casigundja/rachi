@@ -100,9 +100,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/tec/orders/{id}/status', [CloudApiController::class, 'updateTecOrderStatus']);
     Route::get('/admin/services', [CloudApiController::class, 'adminServices']);
     Route::post('/admin/services/create', [CloudApiController::class, 'createAdminService']);
+    Route::post('/admin/services/sync-official', [CloudApiController::class, 'syncOfficialServices']);
     Route::post('/admin/services/{id}/update', [CloudApiController::class, 'updateAdminService']);
     Route::post('/admin/services/{id}/toggle-status', [CloudApiController::class, 'toggleAdminServiceStatus']);
     Route::post('/admin/services/{id}/delete', [CloudApiController::class, 'deleteAdminService']);
+    Route::get('/admin/complaints', [CloudApiController::class, 'adminComplaints']);
+    Route::post('/admin/complaints/{id}/update', [CloudApiController::class, 'updateAdminComplaint']);
+    Route::post('/admin/complaints/{id}/delete', [CloudApiController::class, 'deleteAdminComplaint']);
     Route::get('/admin/tec/products', [CloudApiController::class, 'adminTecProducts']);
     Route::post('/admin/tec/products/{id}/update', [CloudApiController::class, 'updateTecProduct']);
     Route::post('/admin/tec/products/{id}/delete', [CloudApiController::class, 'deleteTecProduct']);
@@ -112,6 +116,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/print/products', [CloudApiController::class, 'adminPrintProducts']);
     Route::post('/admin/print/orders/{id}/update', [CloudApiController::class, 'updatePrintService']);
     Route::post('/admin/print/orders/{id}/delete', [CloudApiController::class, 'deletePrintService']);
+    Route::post('/admin/capital/jobs/{id}/update', [CloudApiController::class, 'updateCapitalJob']);
+    Route::post('/admin/capital/jobs/{id}/delete', [CloudApiController::class, 'deleteCapitalJob']);
 
     // Aliases para mensagens e status de solicitações (paridade com o Worker)
     Route::get('/admin/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index']);

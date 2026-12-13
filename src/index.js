@@ -8399,7 +8399,10 @@ async function getTwoFactorPending(c) {
   return row ? { token, user: row } : null;
 }
 __name(getTwoFactorPending, "getTwoFactorPending");
-var TWO_FACTOR_TRUST_DAYS = 7;
+var TWO_FACTOR_TRUST_DAYS = 3;
+function canUseTrustedDevice(roleSlug) {
+  return String(roleSlug || "") !== "super_admin";
+}
 async function ensureTrustedDevicesTable(db) {
   await db.query(`CREATE TABLE IF NOT EXISTS user_2fa_trusted_devices (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, user_agent TEXT, ip_address TEXT, expires_at TEXT NOT NULL, created_at TEXT NOT NULL)`);
 }
@@ -8433,7 +8436,7 @@ async function grantTrustedDevice(c, userId) {
   const ua = String(c.req.header("user-agent") || "Browser").slice(0, 255);
   await db.query(
     `INSERT INTO user_2fa_trusted_devices(token_hash, user_id, user_agent, ip_address, expires_at, created_at)
-     VALUES($1, $2, $3, $4, now()+interval '7 days', now())`,
+     VALUES($1, $2, $3, $4, now()+interval '3 days', now())`,
     [await digest("trust:" + token), userId, ua, ip]
   );
   setCookie(c, "rachi_2fa_trusted", token, {
@@ -8470,7 +8473,8 @@ auth.post("/login", async (c) => {
   if (!u) return fail(422, "E-mail ou palavra-passe incorretos.");
   let trustedBypass = false;
   if (TWO_FACTOR_ROLES.includes(u.role_slug)) {
-    trustedBypass = Boolean(u.two_factor_confirmed_at) && await hasValidTrustedDevice(c, u.id);
+    const allowTrust = canUseTrustedDevice(u.role_slug);
+    trustedBypass = allowTrust && Boolean(u.two_factor_confirmed_at) && await hasValidTrustedDevice(c, u.id);
     if (!trustedBypass) {
       await createTwoFactorPending(c, u.id);
       return done(c, { requires_2fa: true, redirect: "/login/2fa" }, "/login/2fa");
@@ -8502,7 +8506,8 @@ auth.get("/login/2fa", async (c) => {
     await c.get("db").query("UPDATE users SET two_factor_secret=$1 WHERE id=$2", [secret, u.id]);
   }
   const otpauthUri = setupRequired ? `otpauth://totp/RACHI:${encodeURIComponent(u.email)}?secret=${secret}&issuer=RACHI` : "";
-  return html(twoFactorPage({ email: u.email, name: u.name, setupRequired, secret: setupRequired ? secret : "", otpauthUri }));
+  const allowTrust = canUseTrustedDevice(u.role_slug);
+  return html(twoFactorPage({ email: u.email, name: u.name, setupRequired, secret: setupRequired ? secret : "", otpauthUri, canTrustDevice: allowTrust, trustDays: TWO_FACTOR_TRUST_DAYS }));
 });
 auth.post("/login/2fa/verify", async (c) => {
   await limit(c, "2fa", 10);
@@ -8542,9 +8547,12 @@ auth.post("/login/2fa/verify", async (c) => {
   }
   await db.query("DELETE FROM worker_sessions WHERE token_hash=$1", [await digest("2fa:" + pending.token)]);
   deleteCookie(c, "rachi_2fa_pending", { path: "/" });
-  const shouldTrust = d.trust_device !== false && d.trust_device !== "false" && d.trust_device !== "0" && d.trust_device !== 0;
+  const allowTrust = canUseTrustedDevice(u.role_slug);
+  const shouldTrust = allowTrust && d.trust_device !== false && d.trust_device !== "false" && d.trust_device !== "0" && d.trust_device !== 0;
   if (shouldTrust) {
     await grantTrustedDevice(c, u.id);
+  } else if (!allowTrust) {
+    await revokeTrustedDevices(db, u.id, c);
   }
   await loginSession(c, u.id);
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [u.id]);
@@ -8725,18 +8733,22 @@ auth.get("/api/account/2fa/status", async (c) => {
   const u = user(c), db = c.get("db");
   const row = await db.one("SELECT id, name, email, two_factor_confirmed_at FROM users WHERE id=$1 AND deleted_at IS NULL", [u.id]);
   if (!row) return fail(404, "Utilizador não encontrado.");
+  const allowTrust = canUseTrustedDevice(u.role_slug);
   let trustedCount = 0;
-  try {
-    await ensureTrustedDevicesTable(db);
-    const tc = await db.one("SELECT count(*) AS total FROM user_2fa_trusted_devices WHERE user_id=$1 AND expires_at>now()", [u.id]);
-    trustedCount = Number(tc?.total || 0);
-  } catch { }
+  if (allowTrust) {
+    try {
+      await ensureTrustedDevicesTable(db);
+      const tc = await db.one("SELECT count(*) AS total FROM user_2fa_trusted_devices WHERE user_id=$1 AND expires_at>now()", [u.id]);
+      trustedCount = Number(tc?.total || 0);
+    } catch { }
+  }
   return c.json({
     success: true,
     enabled: Boolean(row.two_factor_confirmed_at),
     confirmed_at: row.two_factor_confirmed_at || null,
     trusted_devices_count: trustedCount,
-    trust_days: TWO_FACTOR_TRUST_DAYS,
+    can_trust_device: allowTrust,
+    trust_days: allowTrust ? TWO_FACTOR_TRUST_DAYS : 0,
     email: row.email,
     name: row.name
   });
@@ -10681,7 +10693,7 @@ management.post("/admin/requests/create", async (c) => {
   return c.json({ success: true, message: `Ordem ${r.protocol} registada com sucesso!`, request: r });
 });
 management.post("/admin/capital/jobs/create", async (c) => {
-  user(c, "admin");
+  const currentUser = user(c, "admin");
   const d = await body(c), db = c.get("db");
   const cargo = text(d, "cargo", 255);
   const empresa = text(d, "empresa", 255, false) || "RACHI Human Capital";
@@ -10693,10 +10705,49 @@ management.post("/admin/capital/jobs/create", async (c) => {
   const numPrice = Number(String(sal).replace(",", ".").replace(/[^0-9.]/g, ""));
   const slug = cargo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
   const s = await db.one("INSERT INTO services(business_unit_id,name,slug,short_description,base_price,estimated_days,status,created_at,updated_at) VALUES(4,$1,$2,$3,$4,30,'active',now(),now()) RETURNING id", [cargo, slug, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : null]);
+  await logActivity(db, currentUser.id, "job_created", "App\\Models\\Service", s.id, `Vaga '${cargo}' publicada no Human Capital.`, c.req);
   return c.json({
     success: true,
-    job: { id: s.id, cargo, empresa, local, mod, sal, cands: 0, prazo, req, status: "Aberta" }
+    job: { id: s.id, cargo, empresa, local, mod, modelo: mod, sal, cands: 0, prazo, req, status: "Aberta" }
   });
+});
+management.post("/admin/capital/jobs/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const d = await body(c), db = c.get("db");
+  const existing = await db.one("SELECT * FROM services WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!existing) return fail(404, "Vaga não encontrada.");
+  const cargo = text({ cargo: d.cargo ?? existing.name }, "cargo", 255);
+  const empresa = text(d, "empresa", 255, false) || "RACHI Human Capital";
+  const local = text(d, "local", 120, false) || "Luanda";
+  const mod = text(d, "mod", 80, false) || "Presencial";
+  const sal = text(d, "sal", 120, false) || "Sob Proposta";
+  const req = text(d, "req", 1e3, false) || existing.short_description || "Consultoria & Alocação Especializada";
+  const prazo = text(d, "prazo", 80, false) || (existing.estimated_days ? `${existing.estimated_days} dias` : "30 dias");
+  const statusStr = String(d.status ?? "").toLowerCase();
+  const dbStatus = (statusStr === "encerrada" || statusStr === "inactive" || statusStr === "inativo") ? "inactive" : "active";
+  const numPrice = Number(String(sal).replace(",", ".").replace(/[^0-9.]/g, ""));
+  const estDays = Number(String(prazo).replace(/[^0-9]/g, "")) || existing.estimated_days || 30;
+  await db.query(
+    "UPDATE services SET name=$1, short_description=$2, base_price=$3, estimated_days=$4, status=$5, updated_at=now() WHERE id=$6",
+    [cargo, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : existing.base_price, estDays, dbStatus, id]
+  );
+  await logActivity(db, currentUser.id, "job_updated", "App\\Models\\Service", id, `Vaga '${cargo}' atualizada no Human Capital.`, c.req);
+  return c.json({
+    success: true,
+    message: `Vaga '${cargo}' atualizada com sucesso!`,
+    job: { id, cargo, empresa, local, mod, modelo: mod, sal, prazo, req, status: dbStatus === "active" ? "Aberta" : "Encerrada" }
+  });
+});
+management.post("/admin/capital/jobs/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, name FROM services WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!existing) return fail(404, "Vaga não encontrada.");
+  await db.query("UPDATE services SET deleted_at=now(), updated_at=now() WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "job_deleted", "App\\Models\\Service", id, `Vaga '${existing.name}' removida do Human Capital.`, c.req);
+  return c.json({ success: true, message: `Vaga '${existing.name}' removida com sucesso!` });
 });
 management.get("/admin/data/:entity", async (c) => {
   const sql = {
@@ -10728,8 +10779,11 @@ management.get("/admin/services", async (c) => {
       codigo: s.slug ? s.slug.toUpperCase().slice(0, 18) : `SRV-${s.id}`,
       descricao: s.short_description || s.description || "Serviço profissional disponibilizado pela RACHI.",
       categoria: (s.unit_name || "TECNOLOGIA & SOFTWARE").toUpperCase(),
+      business_unit_id: Number(s.business_unit_id || 1),
       precoBase: "AOA " + priceNum.toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
       valorNum: priceNum,
+      prazo: s.estimated_days ? `${s.estimated_days} dias` : "Sob consulta",
+      estimated_days: Number(s.estimated_days || 0) || null,
       status: s.status === "active" ? "Ativo" : "Inativo",
       icon: "layers"
     };
@@ -10745,11 +10799,15 @@ management.post("/admin/services/create", async (c) => {
   const rawPrice = String(d.precoBase ?? d.base_price ?? "0").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
   const valorNum = Math.max(0, Number(d.valorNum ?? rawPrice) || 0);
   const slug = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-  const buRow = await db.one("SELECT id, name FROM business_units WHERE lower(name) LIKE $1 LIMIT 1", ["%" + cat.toLowerCase().split(" ")[0] + "%"]) || await db.one("SELECT id, name FROM business_units ORDER BY id LIMIT 1");
+  const reqUnitId = Number(d.business_unit_id || 0);
+  const buRow = reqUnitId > 0
+    ? await db.one("SELECT id, name FROM business_units WHERE id=$1 LIMIT 1", [reqUnitId])
+    : (await db.one("SELECT id, name FROM business_units WHERE lower(name) LIKE $1 LIMIT 1", ["%" + cat.toLowerCase().split(" ")[0] + "%"]) || await db.one("SELECT id, name FROM business_units ORDER BY id LIMIT 1"));
+  const estDays = Number(String(d.estimated_days ?? d.prazo ?? "").replace(/[^0-9]/g, "")) || null;
   const created = await db.one(
-    `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, status, created_at, updated_at)
-     VALUES($1, $2, $3, $4, $5, $6, 'fixed', 'active', now(), now()) RETURNING *`,
-    [buRow ? buRow.id : 1, nome, slug, desc, desc.slice(0, 250), valorNum]
+    `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, estimated_days, pricing_type, status, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, $6, $7, 'fixed', 'active', now(), now()) RETURNING *`,
+    [buRow ? buRow.id : 1, nome, slug, desc, desc.slice(0, 250), valorNum, estDays]
   );
   await logActivity(db, currentUser.id, "service_created", "App\\Models\\Service", created.id, `Serviço '${nome}' criado no catálogo.`, c.req);
   return c.json({
@@ -10760,8 +10818,11 @@ management.post("/admin/services/create", async (c) => {
       codigo: created.slug.toUpperCase().slice(0, 18),
       descricao: created.short_description || created.description,
       categoria: (buRow?.name || cat).toUpperCase(),
+      business_unit_id: Number(created.business_unit_id || 1),
       precoBase: "AOA " + Number(created.base_price || 0).toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
       valorNum: Number(created.base_price || 0),
+      prazo: created.estimated_days ? `${created.estimated_days} dias` : "Sob consulta",
+      estimated_days: Number(created.estimated_days || 0) || null,
       status: "Ativo",
       icon: "layers"
     }
@@ -10777,9 +10838,14 @@ management.post("/admin/services/:id/update", async (c) => {
   const desc = String(d.descricao ?? d.description ?? existing.description ?? "").trim();
   const rawPrice = String(d.precoBase ?? d.base_price ?? existing.base_price ?? "0").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
   const valorNum = Math.max(0, Number(d.valorNum ?? rawPrice) || Number(existing.base_price || 0));
+  const nextUnitId = Number(d.business_unit_id || 0) || Number(existing.business_unit_id || 1);
+  const estDays = d.estimated_days !== undefined || d.prazo !== undefined
+    ? (Number(String(d.estimated_days ?? d.prazo ?? "").replace(/[^0-9]/g, "")) || null)
+    : existing.estimated_days;
+  const buRow = await db.one("SELECT id, name FROM business_units WHERE id=$1 LIMIT 1", [nextUnitId]);
   const updated = await db.one(
-    "UPDATE services SET name=$1, description=$2, short_description=$3, base_price=$4, updated_at=now() WHERE id=$5 RETURNING *",
-    [nome, desc, desc.slice(0, 250), valorNum, id]
+    "UPDATE services SET business_unit_id=$1, name=$2, description=$3, short_description=$4, base_price=$5, estimated_days=$6, updated_at=now() WHERE id=$7 RETURNING *",
+    [nextUnitId, nome, desc, desc.slice(0, 250), valorNum, estDays, id]
   );
   await logActivity(db, currentUser.id, "service_updated", "App\\Models\\Service", id, `Serviço '${nome}' atualizado.`, c.req);
   return c.json({
@@ -10787,8 +10853,13 @@ management.post("/admin/services/:id/update", async (c) => {
     service: {
       id: updated.id,
       nome: updated.name,
+      codigo: updated.slug ? updated.slug.toUpperCase().slice(0, 18) : `SRV-${updated.id}`,
+      categoria: (buRow?.name || "RACHI").toUpperCase(),
+      business_unit_id: Number(updated.business_unit_id || 1),
       precoBase: "AOA " + Number(updated.base_price || 0).toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
       valorNum: Number(updated.base_price || 0),
+      prazo: updated.estimated_days ? `${updated.estimated_days} dias` : "Sob consulta",
+      estimated_days: Number(updated.estimated_days || 0) || null,
       descricao: updated.short_description || updated.description,
       status: updated.status === "active" ? "Ativo" : "Inativo"
     }
@@ -10814,6 +10885,102 @@ management.post("/admin/services/:id/delete", async (c) => {
   await db.query("UPDATE services SET deleted_at=now(), updated_at=now() WHERE id=$1", [id]);
   await logActivity(db, currentUser.id, "service_deleted", "App\\Models\\Service", id, `Serviço '${existing.name}' removido.`, c.req);
   return c.json({ success: true });
+});
+management.post("/admin/services/sync-official", async (c) => {
+  const currentUser = user(c, "admin");
+  const db = c.get("db");
+  const official = [
+    { unit: 1, slug: "consultoria-transformacao-digital", name: "Consultoria em transformação digital", desc: "Apoio estratégico para modernizar a empresa com tecnologia, processos e cultura digital.", price: 120000, days: 15 },
+    { unit: 1, slug: "criacao-websites", name: "Criação de websites", desc: "Desenvolvimento de websites institucionais, páginas comerciais e lojas online responsivas.", price: 95000, days: 10 },
+    { unit: 1, slug: "digitalizacao-processos", name: "Digitalização de processos", desc: "Automação de fluxos internos, formulários digitais e eliminação de papel.", price: 140000, days: 15 },
+    { unit: 1, slug: "implementacao-sistemas-gestao", name: "Implementação de sistemas de gestão", desc: "Implantação de ERP, CRM e softwares de facturação certificados pela AGT.", price: 220000, days: 20 },
+    { unit: 1, slug: "suporte-tecnico-especializado", name: "Suporte técnico especializado", desc: "Assistência técnica preventiva e corretiva para redes, servidores e estações de trabalho.", price: 80000, days: 2 },
+    { unit: 2, slug: "design-identidade-visual", name: "Design de identidade visual & Branding", desc: "Criação de logótipos, manuais de marca e ecossistema visual corporativo.", price: 120000, days: 7 },
+    { unit: 2, slug: "documentos-institucionais", name: "Impressão de documentos institucionais", desc: "Impressão de relatórios, brochuras, manuais, propostas e documentos oficiais.", price: 18500, days: 3 },
+    { unit: 2, slug: "materiais-promocionais", name: "Materiais promocionais & Brindes", desc: "Criação e produção de brindes e materiais promocionais para campanhas e fidelização.", price: 24000, days: 5 },
+    { unit: 2, slug: "producao-grafica-corporativa", name: "Produção gráfica corporativa", desc: "Produção de materiais gráficos e papelaria corporativa alinhados à identidade visual.", price: 15000, days: 3 },
+    { unit: 2, slug: "grafica-eventos", name: "Produção gráfica para eventos & sinalética", desc: "Banners, backdrops, credenciais, roll-ups e sinalética para eventos corporativos.", price: 22000, days: 2 },
+    { unit: 2, slug: "embalagens-cartonagem-rotulos", name: "Embalagens, Cartonagem, Sacolas & Rótulos", desc: "Produção de embalagens personalizadas, caixas rígidas, sacolas e rótulos.", price: 35000, days: 5 },
+    { unit: 2, slug: "vestuario-bordados-textil", name: "Vestuário Corporativo, Bordados & Estampagem", desc: "Uniformes corporativos, polos, camisas, bonés e coletes bordados ou estampados.", price: 28000, days: 5 },
+    { unit: 2, slug: "sinaletica-comunicacao-visual", name: "Sinalética Corporativa, Letras 3D & Frotas", desc: "Placas de fachada, letras caixa 3D LED, sinalética interna e decoração de viaturas.", price: 65000, days: 7 },
+    { unit: 4, slug: "cedencia-temporaria", name: "Cedência temporária de trabalhadores", desc: "Disponibilização temporária de trabalhadores qualificados para a sua empresa.", price: 85000, days: 5 },
+    { unit: 4, slug: "constituicao-legalizacao-empresas", name: "Constituição e legalização de empresas", desc: "Apoio completo na constituição e legalização da sua empresa em Angola.", price: 185000, days: 10 },
+    { unit: 4, slug: "consultoria-recursos-humanos", name: "Consultoria em recursos humanos", desc: "Consultoria especializada em gestão de pessoas, PCR e conformidade LGT.", price: 150000, days: 10 },
+    { unit: 4, slug: "organizacao-contabilidade", name: "Organização de contabilidade", desc: "Organização documental e apoio completo à gestão contabilística e fiscal (AGT).", price: 95000, days: 15 },
+    { unit: 4, slug: "registo-inss", name: "Registo no INSS", desc: "Apoio no registo de empresas e trabalhadores no INSS e emissão de guias.", price: 65000, days: 5 },
+    { unit: 4, slug: "regularizacao-documental", name: "Regularização documental empresarial", desc: "Alvarás SILAC, certidões fiscais AGT/INSS e organização de arquivo corporativo.", price: 120000, days: 10 }
+  ];
+  let createdCount = 0;
+  for (const item of official) {
+    const exists = await db.one("SELECT id FROM services WHERE slug=$1 LIMIT 1", [item.slug]);
+    if (!exists) {
+      await db.query(
+        `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, estimated_days, pricing_type, status, created_at, updated_at)
+         VALUES($1, $2, $3, $4, $5, $6, $7, 'fixed', 'active', now(), now())`,
+        [item.unit, item.name, item.slug, item.desc, item.desc, item.price, item.days]
+      );
+      createdCount++;
+    }
+  }
+  await logActivity(db, currentUser.id, "services_synced", "App\\Models\\Service", null, `Sincronização dos 19 serviços oficiais concluída (${createdCount} adicionados).`, c.req);
+  const rows = await db.query(
+    `SELECT s.id, s.name, s.slug, s.description, s.short_description, s.base_price, s.pricing_type, s.estimated_days, s.status, s.business_unit_id, bu.name unit_name
+     FROM services s LEFT JOIN business_units bu ON bu.id=s.business_unit_id
+     WHERE s.deleted_at IS NULL ORDER BY s.id DESC`
+  );
+  const fmt = rows.map((s) => {
+    const priceNum = Number(s.base_price || 0);
+    return {
+      id: s.id, nome: s.name, codigo: s.slug ? s.slug.toUpperCase().slice(0, 18) : `SRV-${s.id}`,
+      descricao: s.short_description || s.description || "Serviço profissional disponibilizado pela RACHI.",
+      categoria: (s.unit_name || "TECNOLOGIA & SOFTWARE").toUpperCase(),
+      business_unit_id: Number(s.business_unit_id || 1),
+      precoBase: "AOA " + priceNum.toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
+      valorNum: priceNum, prazo: s.estimated_days ? `${s.estimated_days} dias` : "Sob consulta",
+      estimated_days: Number(s.estimated_days || 0) || null,
+      status: s.status === "active" ? "Ativo" : "Inativo", icon: "layers"
+    };
+  });
+  return c.json({ success: true, added: createdCount, message: createdCount > 0 ? `${createdCount} serviços oficiais sincronizados com sucesso!` : "Todos os 19 serviços oficiais já estavam sincronizados.", services: fmt });
+});
+management.get("/admin/complaints", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  await ensureComplaintsTable(db);
+  const items = await db.query(
+    `SELECT id, protocol, type, is_anonymous, business_unit, category, order_or_invoice_ref, incident_date,
+            name, email, phone, nif_or_company, subject, description, attachment_name, status, response_notes, responded_at, created_at, updated_at
+     FROM complaints_reports ORDER BY id DESC LIMIT 200`
+  );
+  return c.json({ success: true, complaints: items });
+});
+management.post("/admin/complaints/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const d = await body(c), db = c.get("db");
+  await ensureComplaintsTable(db);
+  const existing = await db.one("SELECT * FROM complaints_reports WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Registo de ouvidoria não encontrado.");
+  const allowedStatuses = ["recebido", "em_analise", "respondido", "resolvido", "arquivado"];
+  const nextStatus = allowedStatuses.includes(String(d.status || "")) ? String(d.status) : existing.status;
+  const notes = d.response_notes !== undefined ? String(d.response_notes || "").trim() : existing.response_notes;
+  const updated = await db.one(
+    `UPDATE complaints_reports SET status=$1, response_notes=$2, responded_at=CASE WHEN $2 IS NOT NULL AND $2<>'' THEN now() ELSE responded_at END, updated_at=now() WHERE id=$3 RETURNING *`,
+    [nextStatus, notes || null, id]
+  );
+  await logActivity(db, currentUser.id, "complaint_updated", "ComplaintReport", id, `Ouvidoria #${existing.protocol} atualizada para '${nextStatus}'.`, c.req);
+  return c.json({ success: true, message: `Protocolo ${existing.protocol} atualizado com sucesso!`, complaint: updated });
+});
+management.post("/admin/complaints/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  await ensureComplaintsTable(db);
+  const existing = await db.one("SELECT id, protocol FROM complaints_reports WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Registo de ouvidoria não encontrado.");
+  await db.query("DELETE FROM complaints_reports WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "complaint_deleted", "ComplaintReport", id, `Ouvidoria #${existing.protocol} removida.`, c.req);
+  return c.json({ success: true, message: `Protocolo ${existing.protocol} removido.` });
 });
 management.get("/api/stock", async (c) => {
   user(c, "staff");
@@ -11610,7 +11777,7 @@ function shell(title, content) {
   return `<!doctype html><html lang="pt"><head><link rel="stylesheet" href="/toast.css"><script src="/toast.js"><\/script><script src="/auth-session.js"><\/script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} \xB7 RACHI</title><link rel="stylesheet" href="/worker.css"><script src="/worker-ui.js" defer><\/script></head><body><header><a class="brand" href="/">RACHI<span>Solu\xE7\xF5es inteligentes</span></a><nav><a href="/loja">Loja</a><a href="/academy/cursos">Academy</a><a href="/cliente/dashboard">Minha conta</a></nav></header><main>${content}</main><footer>RACHI \xB7 Tecnologia, forma\xE7\xE3o e servi\xE7os empresariais</footer></body></html>`;
 }
 __name(shell, "shell");
-function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
+function twoFactorPage({ email, name, setupRequired, secret, otpauthUri, canTrustDevice = true, trustDays = 3 }) {
   const safeEmail = esc(email);
   const safeName = esc(name || email);
   const safeSecret = esc(secret || "");
@@ -11645,10 +11812,12 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
         <input id="code-2fa" type="text" autocomplete="one-time-code" required placeholder="${setupRequired ? "000000" : "000000 ou XXXX-XXXX"}"
           class="w-full h-11 px-4 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
       </div>
-      <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 cursor-pointer select-none">
+      ${canTrustDevice ? `<label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 cursor-pointer select-none">
         <input id="trust-device-2fa" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#0050f0] shrink-0">
-        <span>Confiar neste navegador por <strong>7 dias</strong> (não pedir o código 2FA novamente neste dispositivo)</span>
-      </label>
+        <span>Confiar neste navegador por <strong>${Number(trustDays) || 3} dias</strong> (não pedir o código 2FA novamente neste dispositivo)</span>
+      </label>` : `<div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/30 text-xs text-[#92400e] font-medium">
+        <span><strong>Segurança Super Admin:</strong> a verificação 2FA é solicitada instantaneamente a cada login neste perfil (dispositivo confiável desativado).</span>
+      </div>`}
       <div id="err-2fa" class="hidden text-xs text-[#92400e] bg-[#f5a800]/10 border border-[#f5a800]/40 rounded-xl p-2.5 font-medium"></div>
       <button id="btn-verify-2fa" type="submit" class="w-full h-11 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm transition cursor-pointer">
         ${setupRequired ? "Confirmar e Ativar 2FA" : "Verificar Código"}
@@ -11684,7 +11853,7 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri }) {
         err.classList.add('hidden');
         var code = document.getElementById('code-2fa').value.trim();
         var trustEl = document.getElementById('trust-device-2fa');
-        var trustDevice = trustEl ? Boolean(trustEl.checked) : true;
+        var trustDevice = trustEl ? Boolean(trustEl.checked) : false;
         var csrfCookie = (document.cookie.match(/(?:^|;\\s*)rachi_csrf=([a-f0-9]{64})/) || [])[1];
         var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
         if (csrfCookie) headers['X-CSRF-TOKEN'] = csrfCookie;

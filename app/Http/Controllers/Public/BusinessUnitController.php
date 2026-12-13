@@ -251,6 +251,11 @@ class BusinessUnitController extends Controller
 
     public static function getCapitalServices(): array
     {
+        return self::applyDatabaseOverrides(self::getRawCapitalServices(), 'capital');
+    }
+
+    public static function getRawCapitalServices(): array
+    {
         return [
             [
                 'id' => 1,
@@ -509,6 +514,11 @@ class BusinessUnitController extends Controller
 
     public static function getTecServices(): array
     {
+        return self::applyDatabaseOverrides(self::getRawTecServices(), 'tec');
+    }
+
+    public static function getRawTecServices(): array
+    {
         return [
             [
                 'id' => 1,
@@ -724,6 +734,11 @@ class BusinessUnitController extends Controller
     }
 
     public static function getPrintServices(): array
+    {
+        return self::applyDatabaseOverrides(self::getRawPrintServices(), 'print');
+    }
+
+    public static function getRawPrintServices(): array
     {
         return [
             [
@@ -1542,6 +1557,57 @@ class BusinessUnitController extends Controller
                 'whatsapp_msg' => 'Olá! Gostaria de solicitar cotação para Sinalética Corporativa, Letras 3D ou Decoração de Frotas na RACHI Print.'
             ],
         ];
+    }
+
+    private static function applyDatabaseOverrides(array $services, string $unitSlug): array
+    {
+        try {
+            if (!\Illuminate\Support\Facades\Schema::hasTable('services')) {
+                return $services;
+            }
+            $unitId = BusinessUnit::where('slug', $unitSlug)->value('id');
+            if (!$unitId) {
+                return $services;
+            }
+            $dbServices = Service::withTrashed()
+                ->where('business_unit_id', $unitId)
+                ->get()
+                ->keyBy('slug');
+
+            if ($dbServices->isEmpty()) {
+                return $services;
+            }
+
+            $result = [];
+            foreach ($services as $item) {
+                $slug = $item['slug'] ?? '';
+                if ($slug && $dbServices->has($slug)) {
+                    $row = $dbServices->get($slug);
+                    if ($row->trashed() || $row->status !== 'active') {
+                        continue;
+                    }
+                    if (!empty($row->name)) {
+                        $item['title'] = $row->name;
+                    }
+                    if (!empty($row->short_description)) {
+                        $item['short_desc'] = $row->short_description;
+                    }
+                    if (!empty($row->description)) {
+                        $item['full_desc'] = $row->description;
+                    }
+                    if ($row->base_price !== null && (float) $row->base_price > 0) {
+                        $item['starting_price'] = number_format((float) $row->base_price, 0, ',', '.') . ' Kz';
+                    }
+                    if (!empty($row->estimated_days)) {
+                        $item['prazo'] = $row->estimated_days . ' dias úteis';
+                    }
+                }
+                $result[] = $item;
+            }
+            return $result;
+        } catch (\Throwable $e) {
+            return $services;
+        }
     }
 
     public function show(string $unit): View

@@ -210,39 +210,39 @@ if (!function_exists('formatAdminUserRecord')) {
         $roleMap = [
             'super_admin' => [
                 'tipo' => 'Admin Master',
-                'tc' => 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+                'tc' => 'bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8]',
                 'mod' => ['Todos os Módulos'],
-                'av' => 'bg-gradient-to-br from-blue-600 to-indigo-700'
+                'av' => 'bg-gradient-to-br from-[#0050f0] to-[#071326]'
             ],
             'admin' => [
                 'tipo' => 'Administrador',
-                'tc' => 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+                'tc' => 'bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8]',
                 'mod' => ['Loja', 'Academy', 'Print', 'Human Capital'],
-                'av' => 'bg-gradient-to-br from-blue-500 to-cyan-600'
+                'av' => 'bg-gradient-to-br from-[#0050f0] to-[#00a3e0]'
             ],
             'manager' => [
                 'tipo' => 'Gestor de Unidade',
-                'tc' => 'bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300',
+                'tc' => 'bg-[#00a3e0]/10 text-[#0077b6] dark:bg-[#00a3e0]/20 dark:text-[#38bdf8]',
                 'mod' => ['Loja', 'Print'],
-                'av' => 'bg-gradient-to-br from-teal-500 to-cyan-600'
+                'av' => 'bg-gradient-to-br from-[#00a3e0] to-[#0050f0]'
             ],
             'employee' => [
                 'tipo' => 'Funcionário',
-                'tc' => 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300',
+                'tc' => 'bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200',
                 'mod' => ['Gráfica', 'Loja'],
-                'av' => 'bg-gradient-to-br from-purple-600 to-violet-700'
+                'av' => 'bg-gradient-to-br from-[#071326] to-[#0c1527]'
             ],
             'rh_specialist' => [
                 'tipo' => 'Especialista RH',
-                'tc' => 'bg-amber-100 text-amber-800 dark:bg-orange-500/20 dark:text-orange-300',
+                'tc' => 'bg-[#f5a800]/15 text-[#b45309] dark:bg-[#f5a800]/20 dark:text-[#fbbf24]',
                 'mod' => ['Human Capital'],
-                'av' => 'bg-gradient-to-br from-orange-600 to-amber-700'
+                'av' => 'bg-gradient-to-br from-[#f5a800] to-[#d97706]'
             ],
             'instructor' => [
                 'tipo' => 'Instrutora Academy',
-                'tc' => 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300',
+                'tc' => 'bg-[#0050f0]/10 text-[#0050f0] dark:bg-[#0050f0]/20 dark:text-[#38bdf8]',
                 'mod' => ['Academy'],
-                'av' => 'bg-gradient-to-br from-indigo-600 to-blue-700'
+                'av' => 'bg-gradient-to-br from-[#0050f0] to-[#0040d0]'
             ],
             'student' => [
                 'tipo' => 'Aluno / Cliente',
