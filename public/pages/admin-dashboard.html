@@ -1128,7 +1128,7 @@ html.dark .panze-hdr-pill {
     
     <div>
       <div @click="toggleMenu('loja')" 
-        :class="openMenus.loja || currentPage.startsWith('loja') || ['sites','dominios','trafego','projetos'].includes(currentPage) ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" 
+        :class="openMenus.loja || currentPage.startsWith('loja') || currentPage==='tec-operacoes' || (currentPage==='servicos' && serviceUnitFilter==='1') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" 
         class="sidebar-item" 
         data-legend="RACHI Tec">
         <img src="/images/areas/rachi-tec.png" alt="RACHI Tec" class="w-4 h-4 object-contain shrink-0" onerror="this.onerror=null; this.src='/images/rachi-symbol.svg'">
@@ -1150,18 +1150,6 @@ html.dark .panze-hdr-pill {
         </div>
         <div @click="setPage('loja-estoque')" :class="currentPage==='loja-estoque'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Controlo de Stock</span>
-        </div>
-        <div @click="setPage('projetos')" :class="currentPage==='projetos'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Projetos TI</span>
-        </div>
-        <div @click="setPage('sites')" :class="currentPage==='sites'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Sites</span>
-        </div>
-        <div @click="setPage('dominios')" :class="currentPage==='dominios'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Domínios</span>
-        </div>
-        <div @click="setPage('trafego')" :class="currentPage==='trafego'?'active':''" class="sidebar-sub-item">
-          <span class="sidebar-sub-dot"></span><span class="sl">Tráfego</span>
         </div>
       </div>
     </div>
