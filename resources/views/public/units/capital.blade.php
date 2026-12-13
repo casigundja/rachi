@@ -677,7 +677,7 @@
                 </nav>
 
                 <div class="max-w-4xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0050f0]/10 border border-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-5">
+                    <div class="inline-flex items-center gap-2 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-5">
                         <span class="w-2 h-2 rounded-full bg-[#00a3e0] animate-pulse"></span>
                         Pessoas, Gestão &amp; Apoio Empresarial
                     </div>
@@ -909,7 +909,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <div class="lg:col-span-5 rounded-3xl p-8 bg-[#071326] text-white border border-white/10 flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a3e0]/15 border border-[#00a3e0]/30 text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">Recrutamento &amp; Seleção</span>
+                        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">Recrutamento &amp; Seleção</span>
                         <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight" style="font-family: 'Outfit', sans-serif;">Precisa contratar talentos ou procura uma nova oportunidade?</h2>
                         <p class="text-sm text-slate-300 leading-relaxed">O nosso Banco de Talentos conecta profissionais pré-avaliados em Angola às empresas que precisam de equipas ágeis e produtivas.</p>
                     </div>

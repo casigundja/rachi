@@ -6,7 +6,7 @@
             <div class="hidden md:block absolute -bottom-24 -left-16 w-64 h-64 bg-[#00a3e0]/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 space-y-6">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a3e0]/15 border border-[#00a3e0]/30 text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#00a3e0]"></span>
                     Apoio Empresarial Estruturado
                 </span>
