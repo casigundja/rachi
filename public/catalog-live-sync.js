@@ -69,13 +69,13 @@
             cardEl.className = 'rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4';
             cardEl.innerHTML =
               '<div class="space-y-2.5">' +
-                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0050f0]/10 text-[#0050f0] border border-[#0050f0]/20">Novo Serviço RACHI</span>' +
+                '<span class="inline-flex items-center text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Serviço Oficial RACHI</span>' +
                 '<h3 class="text-lg font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">' + esc(s.name) + '</h3>' +
                 '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(s.short_description || s.description || 'Serviço especializado disponibilizado pela RACHI.') + '</p>' +
               '</div>' +
               '<div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">' +
-                '<div><div class="text-[10px] uppercase font-bold text-slate-400">A partir de</div><div class="text-base font-black text-[#0050f0]" style="font-family:Outfit">' + esc(fmtKz(s.base_price)) + '</div></div>' +
-                '<a href="#solicitar" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition">Solicitar Proposta</a>' +
+                '<div><div class="text-[10px] uppercase font-bold text-slate-400">A partir de</div><div class="text-base font-black text-[#0050f0] dark:text-[#38bdf8]" style="font-family:Outfit">' + esc(fmtKz(s.base_price)) + '</div></div>' +
+                '<a href="' + (unitSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar') + '" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition">Solicitar Proposta</a>' +
               '</div>';
             gridContainer.appendChild(cardEl);
           });
@@ -101,7 +101,7 @@
             el.className = 'rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between gap-4';
             el.innerHTML =
               '<div class="space-y-2">' +
-                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0050f0]/10 text-[#0050f0] border border-[#0050f0]/20">RACHI Academy • ' + esc((course.duration_hours || 20) + 'h') + '</span>' +
+                '<span class="inline-flex items-center text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">RACHI Academy • ' + esc((course.duration_hours || 20) + 'h') + '</span>' +
                 '<h3 class="text-lg font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">' + esc(course.name) + '</h3>' +
                 '<p class="text-sm text-slate-600 dark:text-slate-300">' + esc(course.short_description || course.description || 'Formação profissional certificada pela RACHI Academy.') + '</p>' +
               '</div>' +
