@@ -1272,21 +1272,78 @@ class CloudApiController extends Controller
 
     private function ensureCustomerNotificationsTable(): void
     {
-        if (\Illuminate\Support\Facades\Schema::hasTable('customer_notifications')) {
-            return;
+        if (!\Illuminate\Support\Facades\Schema::hasTable('customer_notifications')) {
+            \Illuminate\Support\Facades\Schema::create('customer_notifications', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('user_id')->nullable()->index();
+                $table->string('client_email', 255)->nullable()->index();
+                $table->string('client_phone', 40)->nullable();
+                $table->string('client_name', 255)->nullable();
+                $table->string('unit_slug', 30)->default('geral');
+                $table->string('title', 255);
+                $table->text('message');
+                $table->string('attachment_url', 500)->nullable();
+                $table->string('attachment_name', 255)->nullable();
+                $table->unsignedBigInteger('operation_id')->nullable();
+                $table->boolean('is_read')->default(false);
+                $table->timestamps();
+            });
+        } else {
+            foreach (['client_phone', 'attachment_url', 'attachment_name'] as $col) {
+                if (!\Illuminate\Support\Facades\Schema::hasColumn('customer_notifications', $col)) {
+                    \Illuminate\Support\Facades\Schema::table('customer_notifications', function (\Illuminate\Database\Schema\Blueprint $table) use ($col) {
+                        $table->string($col, $col === 'attachment_url' ? 500 : 255)->nullable();
+                    });
+                }
+            }
         }
-        \Illuminate\Support\Facades\Schema::create('customer_notifications', function (\Illuminate\Database\Schema\Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('user_id')->nullable()->index();
-            $table->string('client_email', 255)->nullable()->index();
-            $table->string('client_name', 255)->nullable();
-            $table->string('unit_slug', 30)->default('geral');
-            $table->string('title', 255);
-            $table->text('message');
-            $table->unsignedBigInteger('operation_id')->nullable();
-            $table->boolean('is_read')->default(false);
-            $table->timestamps();
-        });
+        if (!\Illuminate\Support\Facades\Schema::hasTable('notification_attachments')) {
+            \Illuminate\Support\Facades\Schema::create('notification_attachments', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('name', 255);
+                $table->string('mime_type', 120)->default('application/octet-stream');
+                $table->longText('content_base64');
+                $table->timestamps();
+            });
+        }
+    }
+
+    public function uploadNotificationFile(Request $request)
+    {
+        $this->admin();
+        $this->ensureCustomerNotificationsTable();
+        $file = $request->file('file');
+        abort_if(!$file || !$file->isValid(), 422, 'Selecione um ficheiro válido (máx. 10 MB).');
+        $ext = strtolower($file->getClientOriginalExtension());
+        abort_unless(in_array($ext, ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'docx', 'zip'], true), 422, 'Formato não permitido (use PDF, JPG, PNG, WEBP, DOCX ou ZIP).');
+        abort_if($file->getSize() > 10 * 1024 * 1024, 422, 'O ficheiro excede o limite de 10 MB.');
+        $name = mb_substr($file->getClientOriginalName(), 0, 255);
+        $id = DB::table('notification_attachments')->insertGetId([
+            'name' => $name,
+            'mime_type' => $file->getMimeType() ?: 'application/octet-stream',
+            'content_base64' => base64_encode(file_get_contents($file->getRealPath())),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return response()->json([
+            'success' => true,
+            'attachment_url' => '/api/my/notifications/file/' . $id,
+            'attachment_name' => $name,
+        ]);
+    }
+
+    public function downloadNotificationFile(Request $request, $id)
+    {
+        $this->ensureCustomerNotificationsTable();
+        $att = DB::table('notification_attachments')->where('id', (int) $id)->first();
+        abort_unless($att, 404, 'Documento não encontrado.');
+        $raw = base64_decode($att->content_base64);
+        return response($raw, 200, [
+            'Content-Type' => $att->mime_type ?: 'application/octet-stream',
+            'Content-Disposition' => 'attachment; filename="' . str_replace('"', '', $att->name) . '"',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function sendCustomerNotification(Request $request)
@@ -1297,34 +1354,65 @@ class CloudApiController extends Controller
         $message = trim((string) $request->input('message', ''));
         abort_if($title === '' || $message === '', 422, 'Título e mensagem da notificação são obrigatórios.');
         $clientEmail = strtolower(trim((string) $request->input('client_email', ''))) ?: null;
+        $clientPhone = trim((string) $request->input('client_phone', '')) ?: null;
         $clientName = trim((string) $request->input('client_name', '')) ?: null;
+        $attachmentUrl = trim((string) $request->input('attachment_url', '')) ?: null;
+        $attachmentName = trim((string) $request->input('attachment_name', '')) ?: null;
         $unitSlug = in_array((string) $request->input('unit_slug'), ['tec', 'print', 'academy', 'capital'], true) ? (string) $request->input('unit_slug') : 'geral';
         $operationId = $request->filled('operation_id') ? (int) $request->input('operation_id') : null;
 
         $userId = null;
         if ($clientEmail) {
-            $userId = User::whereRaw('LOWER(email) = ?', [$clientEmail])->value('id');
+            $uObj = User::whereRaw('LOWER(email) = ?', [$clientEmail])->first();
+            if ($uObj) {
+                $userId = $uObj->id;
+                if (!$clientPhone) $clientPhone = $uObj->phone ?: ($uObj->customer?->whatsapp ?: $uObj->customer?->phone);
+            }
         }
         if (!$userId && $clientName) {
-            $userId = User::whereRaw('LOWER(name) = ?', [strtolower($clientName)])->value('id')
-                ?? Customer::whereRaw('LOWER(company_name) = ?', [strtolower($clientName)])->value('user_id');
+            $uObj = User::whereRaw('LOWER(name) = ?', [strtolower($clientName)])->first();
+            if ($uObj) {
+                $userId = $uObj->id;
+                if (!$clientPhone) $clientPhone = $uObj->phone ?: ($uObj->customer?->whatsapp ?: $uObj->customer?->phone);
+            } else {
+                $cust = Customer::whereRaw('LOWER(company_name) = ?', [strtolower($clientName)])->first();
+                if ($cust) {
+                    $userId = $cust->user_id;
+                    if (!$clientPhone) $clientPhone = $cust->whatsapp ?: $cust->phone;
+                }
+            }
         }
 
         $id = DB::table('customer_notifications')->insertGetId([
             'user_id' => $userId,
             'client_email' => $clientEmail,
+            'client_phone' => $clientPhone,
             'client_name' => $clientName,
             'unit_slug' => $unitSlug,
             'title' => $title,
             'message' => $message,
+            'attachment_url' => $attachmentUrl,
+            'attachment_name' => $attachmentName,
             'operation_id' => $operationId,
             'is_read' => false,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
         $row = DB::table('customer_notifications')->where('id', $id)->first();
+        $digits = preg_replace('/\D/', '', (string) $clientPhone);
+        $waUrl = null;
+        if (strlen($digits) >= 9) {
+            $full = str_starts_with($digits, '244') ? $digits : ('244' . $digits);
+            $waMsg = "Olá" . ($clientName ? " {$clientName}" : "") . "! *RACHI — {$title}*\n\n{$message}\n\nAcompanhe no seu Portal do Cliente: https://rachi.ao/cliente/dashboard";
+            $waUrl = 'https://wa.me/' . $full . '?text=' . rawurlencode($waMsg);
+        }
         $this->logActivity('customer_notified', 'CustomerNotification', (int) $id, "Notificação enviada ao cliente ({$clientName}/{$clientEmail}): {$title}");
-        return response()->json(['success' => true, 'message' => 'Notificação enviada para o Portal do Cliente!', 'notification' => $row]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Notificação enviada para o Portal do Cliente!',
+            'notification' => $row,
+            'whatsapp_url' => $waUrl,
+        ]);
     }
 
     public function myNotifications(Request $request)

@@ -8196,14 +8196,18 @@ html.dark .panze-hdr-pill {
           <button type="button" @click="showNotifyClientModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <form @submit.prevent="sendClientNotification()" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome / Empresa do Cliente</label>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome / Empresa</label>
               <input type="text" x-model="notifyClientForm.client_name" placeholder="Nome ou empresa" class="ia w-full">
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail do Cliente (opcional)</label>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail (Portal/Email)</label>
               <input type="email" x-model="notifyClientForm.client_email" placeholder="cliente@empresa.ao" class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">WhatsApp / Telefone</label>
+              <input type="text" x-model="notifyClientForm.client_phone" placeholder="+244 9XX XXX XXX" class="ia w-full">
             </div>
           </div>
           <div>
@@ -8212,8 +8216,23 @@ html.dark .panze-hdr-pill {
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mensagem para o Cliente *</label>
-            <textarea x-model="notifyClientForm.message" rows="4" required class="ia w-full"></textarea>
+            <textarea x-model="notifyClientForm.message" rows="3" required class="ia w-full"></textarea>
           </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 space-y-2">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Anexar Documento Oficial (Certidão, Prova Gráfica, Certificado — PDF/Imagem até 10 MB)</label>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="file" @change="uploadNotifyAttachment($event)" accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.zip" class="text-xs text-slate-600 dark:text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0050f0]/10 file:text-[#0050f0] hover:file:bg-[#0050f0]/20 cursor-pointer">
+              <span x-show="notifyClientForm.uploading" class="text-[11px] font-bold text-[#0050f0]">A carregar ficheiro...</span>
+              <span x-show="notifyClientForm.attachment_name && !notifyClientForm.uploading" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8]">
+                <i data-lucide="paperclip" class="w-3 h-3"></i>
+                <span x-text="notifyClientForm.attachment_name"></span>
+              </span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+            <input type="checkbox" x-model="notifyClientForm.open_whatsapp" class="w-4 h-4 rounded accent-[#25D366]">
+            <span>Espelhar aviso também no <strong>WhatsApp</strong> após enviar ao Portal</span>
+          </label>
           <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/10">
             <button type="button" @click="showNotifyClientModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
             <button type="submit" :disabled="notifyClientForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
@@ -9197,7 +9216,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     curriculumModules: [],
     newModuleTitle: '',
     showNotifyClientModal: false,
-    notifyClientForm: { unit_slug: 'geral', client_name: '', client_email: '', title: '', message: '', operation_id: null, isSubmitting: false },
+    notifyClientForm: { unit_slug: 'geral', client_name: '', client_email: '', client_phone: '', title: '', message: '', attachment_url: '', attachment_name: '', uploading: false, open_whatsapp: true, operation_id: null, isSubmitting: false },
     showJobCandidatesModal: false,
     selectedJobForCandidates: null,
     jobCandidateStageFilter: 'Todos',
@@ -11297,13 +11316,45 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         unit_slug: op.unit_slug || 'geral',
         client_name: op.client_name || '',
         client_email: clientMatch?.email || '',
+        client_phone: (clientMatch?.tel && clientMatch.tel !== '—') ? clientMatch.tel : '',
         title: `Atualização: ${op.title}`,
         message: `Olá${op.client_name ? ' ' + op.client_name : ''}! O seu serviço "${op.title}" (${op.service_type || 'RACHI'}) avançou para a etapa "${op.stage || 'Em Andamento'}".${op.due_date ? ' Prazo previsto: ' + op.due_date + '.' : ''}`,
+        attachment_url: '',
+        attachment_name: '',
+        uploading: false,
+        open_whatsapp: true,
         operation_id: op.id || null,
         isSubmitting: false
       };
       this.showNotifyClientModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async uploadNotifyAttachment(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      this.notifyClientForm.uploading = true;
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const res = await fetch('/admin/notifications/upload', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: fd
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          this.notifyClientForm.attachment_url = data.attachment_url || '';
+          this.notifyClientForm.attachment_name = data.attachment_name || file.name;
+          this.showAlert('success', 'Documento Anexado', `Ficheiro "${this.notifyClientForm.attachment_name}" pronto para envio.`);
+        } else {
+          this.showAlert('error', 'Erro no Upload', (data && data.message) || 'Não foi possível anexar o ficheiro.');
+        }
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao carregar o documento.');
+      } finally {
+        this.notifyClientForm.uploading = false;
+      }
     },
     async sendClientNotification() {
       if (!(this.notifyClientForm.title || '').trim() || !(this.notifyClientForm.message || '').trim()) return;
@@ -11318,7 +11369,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const data = await res.json().catch(() => null);
         if (res.ok && data?.success) {
           this.showNotifyClientModal = false;
-          this.showAlert('success', 'Cliente Notificado', data.message || 'Aviso enviado para o Portal do Cliente!');
+          if (this.notifyClientForm.open_whatsapp && data.whatsapp_url) {
+            window.open(data.whatsapp_url, '_blank');
+          }
+          const extra = data.email_sent ? ' (também enviado por e-mail)' : '';
+          this.showAlert('success', 'Cliente Notificado', (data.message || 'Aviso enviado para o Portal do Cliente!') + extra);
         } else {
           this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível enviar a notificação.');
         }

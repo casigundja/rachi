@@ -922,6 +922,13 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
               </div>
               <div class="font-bold text-sm text-slate-900 dark:text-white" x-text="n.title"></div>
               <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line" x-text="n.message"></div>
+              <div x-show="n.attachment_url" class="pt-1.5">
+                <a :href="n.attachment_url" target="_blank" download
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:text-[#38bdf8] border border-[#0050f0]/20 text-xs font-bold transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span x-text="n.attachment_name || 'Baixar Documento Oficial'"></span>
+                </a>
+              </div>
             </div>
             <button x-show="!Number(n.is_read)" type="button" @click="markNotificationRead(n)"
                     class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition cursor-pointer shrink-0">

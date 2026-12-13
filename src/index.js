@@ -11106,8 +11106,42 @@ management.post("/admin/academy/lessons/:id/delete", async (c) => {
   return c.json({ success: true, message: "Aula removida com sucesso." });
 });
 async function ensureCustomerNotificationsTable(db) {
-  await db.query(`CREATE TABLE IF NOT EXISTS customer_notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, client_email TEXT, client_name TEXT, unit_slug TEXT DEFAULT 'geral', title TEXT NOT NULL, message TEXT NOT NULL, operation_id INTEGER, is_read INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT)`);
+  await db.query(`CREATE TABLE IF NOT EXISTS customer_notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, client_email TEXT, client_phone TEXT, client_name TEXT, unit_slug TEXT DEFAULT 'geral', title TEXT NOT NULL, message TEXT NOT NULL, attachment_url TEXT, attachment_name TEXT, operation_id INTEGER, is_read INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT)`);
+  for (const col of ["client_phone TEXT", "attachment_url TEXT", "attachment_name TEXT"]) {
+    await db.query(`ALTER TABLE customer_notifications ADD COLUMN ${col}`).catch(() => {});
+  }
+  await db.query(`CREATE TABLE IF NOT EXISTS notification_attachments (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, mime_type TEXT DEFAULT 'application/octet-stream', content BLOB NOT NULL, created_at TEXT)`);
 }
+management.post("/admin/notifications/upload", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  const data = await c.req.formData();
+  const file = data.get("file");
+  if (!file || typeof file === "string" || file.size === 0 || file.size > 10 * 1024 * 1024) return fail(422, "Anexe um ficheiro válido de até 10 MB.");
+  const ext = file.name.split(".").pop()?.toLowerCase();
+  if (!ext || !["pdf", "jpg", "jpeg", "png", "webp", "docx", "zip"].includes(ext)) return fail(422, "Formato não permitido (use PDF, JPG, PNG, WEBP, DOCX ou ZIP).");
+  const row = await db.one(
+    "INSERT INTO notification_attachments(name,mime_type,content,created_at) VALUES($1,$2,$3,now()) RETURNING id,name",
+    [file.name.slice(0, 255), file.type || "application/octet-stream", Buffer.from(await file.arrayBuffer())]
+  );
+  return c.json({ success: true, attachment_url: `/api/my/notifications/file/${row.id}`, attachment_name: row.name });
+});
+catalog.get("/api/my/notifications/file/:id", async (c) => {
+  user(c);
+  const db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  const att = await db.one("SELECT id,name,mime_type,content FROM notification_attachments WHERE id=$1", [integer(c.req.param("id"))]);
+  if (!att) return fail(404, "Documento não encontrado.");
+  return new Response(new Uint8Array(att.content), {
+    headers: {
+      "Content-Type": att.mime_type || "application/octet-stream",
+      "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(att.name)}`,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+});
 management.post("/admin/notifications/send", async (c) => {
   const currentUser = user(c, "admin");
   const d = await body(c), db = c.get("db");
@@ -11116,29 +11150,55 @@ management.post("/admin/notifications/send", async (c) => {
   const message = String(d.message || "").trim();
   if (!message) return fail(422, "A mensagem da notificação é obrigatória.");
   const clientEmail = String(d.client_email || "").trim().toLowerCase() || null;
+  let clientPhone = String(d.client_phone || "").trim() || null;
   const clientName = String(d.client_name || "").trim() || null;
+  const attachmentUrl = String(d.attachment_url || "").trim() || null;
+  const attachmentName = String(d.attachment_name || "").trim() || null;
   const unitSlug = ["tec", "print", "academy", "capital"].includes(String(d.unit_slug || "")) ? String(d.unit_slug) : "geral";
   const operationId = d.operation_id ? Number(d.operation_id) || null : null;
   let userId = null;
   if (clientEmail) {
-    const uRow = await db.one("SELECT id FROM users WHERE lower(email)=$1 AND deleted_at IS NULL LIMIT 1", [clientEmail]);
-    if (uRow) userId = uRow.id;
+    const uRow = await db.one("SELECT id, phone FROM users WHERE lower(email)=$1 AND deleted_at IS NULL LIMIT 1", [clientEmail]);
+    if (uRow) { userId = uRow.id; if (!clientPhone && uRow.phone) clientPhone = uRow.phone; }
   }
   if (!userId && clientName) {
-    const uRow = await db.one("SELECT id FROM users WHERE lower(name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
-    if (uRow) userId = uRow.id;
+    const uRow = await db.one("SELECT id, phone FROM users WHERE lower(name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
+    if (uRow) { userId = uRow.id; if (!clientPhone && uRow.phone) clientPhone = uRow.phone; }
     else {
-      const cRow = await db.one("SELECT user_id FROM customers WHERE lower(company_name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
-      if (cRow) userId = cRow.user_id;
+      const cRow = await db.one("SELECT user_id, phone, whatsapp FROM customers WHERE lower(company_name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
+      if (cRow) { userId = cRow.user_id; if (!clientPhone) clientPhone = cRow.whatsapp || cRow.phone || null; }
     }
   }
   const row = await db.one(
-    `INSERT INTO customer_notifications(user_id,client_email,client_name,unit_slug,title,message,operation_id,is_read,created_at,updated_at)
-     VALUES($1,$2,$3,$4,$5,$6,$7,0,now(),now()) RETURNING *`,
-    [userId, clientEmail, clientName, unitSlug, title, message, operationId]
+    `INSERT INTO customer_notifications(user_id,client_email,client_phone,client_name,unit_slug,title,message,attachment_url,attachment_name,operation_id,is_read,created_at,updated_at)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,0,now(),now()) RETURNING *`,
+    [userId, clientEmail, clientPhone, clientName, unitSlug, title, message, attachmentUrl, attachmentName, operationId]
   );
+  let emailSent = false;
+  if (clientEmail && c.env?.RESEND_API_KEY) {
+    try {
+      const rEmail = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${c.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: c.env.RESEND_FROM || "RACHI <noreply@rachi.ao>",
+          to: [clientEmail],
+          subject: `RACHI — ${title}`,
+          text: `${message}\n\nAceda ao seu Portal do Cliente: https://rachi.ao/cliente/dashboard`
+        })
+      });
+      emailSent = rEmail.ok;
+    } catch {}
+  }
+  const digits = String(clientPhone || "").replace(/\D/g, "");
+  let whatsappUrl = null;
+  if (digits.length >= 9) {
+    const full = digits.startsWith("244") ? digits : "244" + digits;
+    const waMsg = `Olá${clientName ? " " + clientName : ""}! *RACHI — ${title}*\n\n${message}\n\nAcompanhe no seu Portal do Cliente: https://rachi.ao/cliente/dashboard`;
+    whatsappUrl = `https://wa.me/${full}?text=${encodeURIComponent(waMsg)}`;
+  }
   await logActivity(db, currentUser.id, "customer_notified", "CustomerNotification", row.id, `Notificação enviada ao cliente (${clientName || clientEmail || "Geral"}): ${title}`, c.req);
-  return c.json({ success: true, message: "Notificação enviada para o Portal do Cliente!", notification: row });
+  return c.json({ success: true, message: "Notificação enviada para o Portal do Cliente!", notification: row, whatsapp_url: whatsappUrl, email_sent: emailSent });
 });
 catalog.get("/api/my/notifications", async (c) => {
   const u = user(c), db = c.get("db");
