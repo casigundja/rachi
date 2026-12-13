@@ -4102,131 +4102,87 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
       </div>      
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        
-        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 dark:border-white/5 flex items-center gap-1.5 overflow-x-auto">
-          <button @click="serviceUnitFilter = 'all'" type="button"
-                  :class="serviceUnitFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <button @click="serviceTab = 'todos'" type="button"
+                  :class="serviceTab === 'todos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
                   class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            Todas Unidades (<span x-text="(servicesCatalog || []).length"></span>)
+            Todos (<span x-text="serviceStats.total"></span>)
           </button>
-          <button @click="serviceUnitFilter = '1'" type="button"
-                  :class="serviceUnitFilter === '1' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+          <button @click="serviceTab = 'ativos'" type="button"
+                  :class="serviceTab === 'ativos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
                   class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            RACHI Tec (<span x-text="countServicesByUnit('1')"></span>)
+            Ativos (<span x-text="serviceStats.ativos"></span>)
           </button>
-          <button @click="serviceUnitFilter = '2'" type="button"
-                  :class="serviceUnitFilter === '2' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+          <button @click="serviceTab = 'inativos'" type="button"
+                  :class="serviceTab === 'inativos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'"
                   class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            RACHI Print (<span x-text="countServicesByUnit('2')"></span>)
-          </button>
-          <button @click="serviceUnitFilter = '3'" type="button"
-                  :class="serviceUnitFilter === '3' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            RACHI Academy (<span x-text="countServicesByUnit('3')"></span>)
-          </button>
-          <button @click="serviceUnitFilter = '4'" type="button"
-                  :class="serviceUnitFilter === '4' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
-            RACHI Human Capital (<span x-text="countServicesByUnit('4')"></span>)
+            Inativos (<span x-text="serviceStats.inativos"></span>)
           </button>
         </div>
 
-        <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          
-          <div class="flex items-center gap-1.5">
-            <button @click="serviceTab = 'todos'" 
-                    type="button"
-                    :class="serviceTab === 'todos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
-              Todos (<span x-text="serviceStats.total"></span>)
-            </button>
-            <button @click="serviceTab = 'ativos'" 
-                    type="button"
-                    :class="serviceTab === 'ativos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
-              Ativos (<span x-text="serviceStats.ativos"></span>)
-            </button>
-            <button @click="serviceTab = 'inativos'" 
-                    type="button"
-                    :class="serviceTab === 'inativos' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
-              Inativos (<span x-text="serviceStats.inativos"></span>)
-            </button>
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="serviceSearch" placeholder="Buscar por serviço, código ou descrição..."
+                   class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
           </div>
-
-          
-          <div class="flex items-center gap-2.5 w-full sm:w-auto">
-            <div class="relative w-full sm:w-72">
-              <input type="text" x-model="serviceSearch" placeholder="Buscar serviço por nome, categoria ou código..."
-                     class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-hidden focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-            </div>
-            <button type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
-          </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="filteredServices.length + ' serviços'"></span>
         </div>
+      </div>
 
-        
+      <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="at">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4 sm:px-6">Serviço</th>
-                <th class="py-3 px-4">Categoria</th>
-                <th class="py-3 px-4">Preço Base</th>
-                <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4 sm:px-6 text-right">Ações</th>
+              <tr>
+                <th>Serviço</th>
+                <th>Unidade</th>
+                <th>Preço Base</th>
+                <th>Status</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+            <tbody>
               <template x-for="srv in filteredServices" :key="srv.id">
-                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
-                  
-                  <td class="py-3.5 px-4 sm:px-6">
+                <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
+                  <td>
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
+                      <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/15 flex items-center justify-center shrink-0">
                         <i :data-lucide="srv.icon || 'layers'" class="w-4 h-4"></i>
                       </div>
                       <div class="min-w-0">
-                        <div class="font-bold text-slate-900 dark:text-white text-xs truncate max-w-sm" x-text="srv.nome"></div>
+                        <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm truncate max-w-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="srv.nome"></div>
                         <div class="text-[11px] text-slate-400 truncate max-w-sm" x-text="srv.descricao || srv.codigo"></div>
                       </div>
                     </div>
                   </td>
-
-                  
-                  <td class="py-3.5 px-4">
-                    <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-white/10" x-text="srv.categoria"></span>
+                  <td>
+                    <span class="text-xs font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="srv.categoria"></span>
                   </td>
-
-                  
-                  <td class="py-3.5 px-4 font-bold text-xs text-slate-900 dark:text-white" x-text="srv.precoBase"></td>
-
-                  
-                  <td class="py-3.5 px-4">
-                    <span class="text-xs font-bold uppercase tracking-wider" 
+                  <td>
+                    <span class="font-black text-sm text-slate-900 dark:text-white" style="font-family:Outfit" x-text="srv.precoBase"></span>
+                  </td>
+                  <td>
+                    <span class="text-xs font-bold"
                           :class="srv.status === 'Ativo' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'"
                           x-text="srv.status"></span>
                   </td>
-
-                  
-                  <td class="py-3.5 px-4 sm:px-6 text-right">
-                    <div class="flex items-center justify-end gap-1.5">
-                      <button @click="editService(srv)" 
-                              type="button"
-                              class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1 transition cursor-pointer">
-                        <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                  <td class="text-right">
+                    <div class="inline-flex items-center justify-end gap-1.5">
+                      <button @click="editService(srv)" type="button"
+                              class="px-2.5 py-1 rounded-lg border border-[#0050f0]/30 bg-blue-50/70 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:bg-[#0050f0]/10 dark:text-[#38bdf8] dark:hover:bg-[#0050f0] dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
+                        <i data-lucide="pencil" class="w-3 h-3"></i>
                         <span>Editar</span>
                       </button>
-                      <button @click="toggleServiceStatus(srv)" 
-                              type="button"
-                              class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-medium text-slate-700 dark:text-slate-200 transition cursor-pointer"
-                              x-text="srv.status === 'Ativo' ? 'Desativar' : 'Ativar'">
+                      <button @click="toggleServiceStatus(srv)" type="button"
+                              class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                              x-text="srv.status === 'Ativo' ? 'Pausar' : 'Ativar'">
                       </button>
-                      <button @click="deleteService(srv)" 
-                              type="button"
-                              class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 hover:border-[#f5a800]/30 transition cursor-pointer"
+                      <button @click="deleteService(srv)" type="button"
+                              class="p-1.5 rounded-lg border border-[#f5a800]/30 bg-[#f5a800]/10 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 dark:text-[#fbbf24] transition cursor-pointer"
                               title="Excluir serviço">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                       </button>
                     </div>
                   </td>
@@ -4234,7 +4190,7 @@ html.dark .panze-hdr-pill {
               </template>
               <tr x-show="filteredServices.length === 0">
                 <td colspan="5" class="text-center py-10 text-slate-400 text-xs italic">
-                  Nenhum serviço encontrado com os filtros selecionados.
+                  Nenhum serviço encontrado nesta unidade. Clique em "Sincronizar 19 Serviços do Site" ou "+ Novo Serviço".
                 </td>
               </tr>
             </tbody>
@@ -7469,29 +7425,36 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto">
-            <button type="button" @click="rhOpTab = 'all'" :class="rhOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
-            <button type="button" @click="rhOpTab = 'processo_rh'" :class="rhOpTab === 'processo_rh' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Legalização &amp; Documentos</button>
-            <button type="button" @click="rhOpTab = 'obrigacao_rh'" :class="rhOpTab === 'obrigacao_rh' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Contabilidade &amp; INSS Mensal</button>
-            <button type="button" @click="rhOpTab = 'cedencia'" :class="rhOpTab === 'cedencia' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Cedência Temporária</button>
-          </div>
-          <input type="text" x-model="opSearch" placeholder="Buscar empresa, serviço ou etapa..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <button type="button" @click="rhOpTab = 'all'" :class="rhOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos (<span x-text="getUnitOperations('capital','all').length"></span>)</button>
+          <button type="button" @click="rhOpTab = 'processo_rh'" :class="rhOpTab === 'processo_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Legalização &amp; Documentos</button>
+          <button type="button" @click="rhOpTab = 'obrigacao_rh'" :class="rhOpTab === 'obrigacao_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Contabilidade &amp; INSS Mensal</button>
+          <button type="button" @click="rhOpTab = 'cedencia'" :class="rhOpTab === 'cedencia' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Cedência Temporária</button>
         </div>
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="opSearch" placeholder="Buscar empresa, serviço ou etapa..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('capital', rhOpTab).length + ' registos'"></span>
+        </div>
+      </div>
+
+      <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="at">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4">Processo / Serviço</th>
-                <th class="py-3 px-4">Empresa Cliente</th>
-                <th class="py-3 px-4">Etapa Atual</th>
-                <th class="py-3 px-4">Prazo / Vencimento</th>
-                <th class="py-3 px-4">Valor</th>
-                <th class="py-3 px-4 text-right">Ações</th>
+              <tr>
+                <th>Processo / Serviço</th>
+                <th>Empresa Cliente</th>
+                <th>Etapa Atual</th>
+                <th>Prazo / Vencimento</th>
+                <th>Valor</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+            <tbody>
               <template x-for="op in getUnitOperations('capital', rhOpTab)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
@@ -7543,31 +7506,38 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto">
-            <template x-for="st in ['all','Briefing','Pré-Impressão','Prova Digital','Impressão','Acabamento','Entregue']" :key="st">
-              <button type="button" @click="printProdStage = st"
-                      :class="printProdStage === st ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'"
-                      class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0"
-                      x-text="st === 'all' ? 'Todas Etapas' : st"></button>
-            </template>
-          </div>
-          <input type="text" x-model="opSearch" placeholder="Buscar trabalho, cliente ou serviço..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <template x-for="st in ['all','Briefing','Pré-Impressão','Prova Digital','Impressão','Acabamento','Entregue']" :key="st">
+            <button type="button" @click="printProdStage = st"
+                    :class="printProdStage === st ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0"
+                    x-text="st === 'all' ? 'Todas Etapas' : st"></button>
+          </template>
         </div>
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="opSearch" placeholder="Buscar trabalho, cliente ou serviço..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('print', 'all', printProdStage).length + ' ordens'"></span>
+        </div>
+      </div>
+
+      <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="at">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4">Trabalho / Linha Gráfica</th>
-                <th class="py-3 px-4">Cliente</th>
-                <th class="py-3 px-4">Etapa na Oficina</th>
-                <th class="py-3 px-4">Prazo Entrega</th>
-                <th class="py-3 px-4">Valor</th>
-                <th class="py-3 px-4 text-right">Ações</th>
+              <tr>
+                <th>Trabalho / Linha Gráfica</th>
+                <th>Cliente</th>
+                <th>Etapa na Oficina</th>
+                <th>Prazo Entrega</th>
+                <th>Valor</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+            <tbody>
               <template x-for="op in getUnitOperations('print', 'all', printProdStage)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
@@ -7619,29 +7589,36 @@ html.dark .panze-hdr-pill {
         </button>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto">
-            <button type="button" @click="tecOpTab = 'all'" :class="tecOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
-            <button type="button" @click="tecOpTab = 'contrato_tec'" :class="tecOpTab === 'contrato_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Suporte Técnico &amp; SLA</button>
-            <button type="button" @click="tecOpTab = 'projeto_tec'" :class="tecOpTab === 'projeto_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Projetos Web / ERP</button>
-            <button type="button" @click="tecOpTab = 'dominio_tec'" :class="tecOpTab === 'dominio_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Domínios &amp; Hosting</button>
-          </div>
-          <input type="text" x-model="opSearch" placeholder="Buscar cliente, domínio ou contrato..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <button type="button" @click="tecOpTab = 'all'" :class="tecOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos (<span x-text="getUnitOperations('tec','all').length"></span>)</button>
+          <button type="button" @click="tecOpTab = 'contrato_tec'" :class="tecOpTab === 'contrato_tec' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Suporte Técnico &amp; SLA</button>
+          <button type="button" @click="tecOpTab = 'projeto_tec'" :class="tecOpTab === 'projeto_tec' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Projetos Web / ERP</button>
+          <button type="button" @click="tecOpTab = 'dominio_tec'" :class="tecOpTab === 'dominio_tec' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Domínios &amp; Hosting</button>
         </div>
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative w-full md:w-64">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="opSearch" placeholder="Buscar cliente, domínio ou contrato..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('tec', tecOpTab).length + ' registos'"></span>
+        </div>
+      </div>
+
+      <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="at">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4">Projeto / Contrato / Domínio</th>
-                <th class="py-3 px-4">Cliente</th>
-                <th class="py-3 px-4">Estado / Fase</th>
-                <th class="py-3 px-4">Renovação / Prazo</th>
-                <th class="py-3 px-4">Valor</th>
-                <th class="py-3 px-4 text-right">Ações</th>
+              <tr>
+                <th>Projeto / Contrato / Domínio</th>
+                <th>Cliente</th>
+                <th>Estado / Fase</th>
+                <th>Renovação / Prazo</th>
+                <th>Valor</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+            <tbody>
               <template x-for="op in getUnitOperations('tec', tecOpTab)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
@@ -7934,44 +7911,47 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
-            <button type="button" @click="complaintFilter = 'all'"
-                    :class="complaintFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
-            <button type="button" @click="complaintFilter = 'reclamacao'"
-                    :class="complaintFilter === 'reclamacao' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Reclamações</button>
-            <button type="button" @click="complaintFilter = 'denuncia'"
-                    :class="complaintFilter === 'denuncia' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Denúncias</button>
-            <button type="button" @click="complaintFilter = 'recebido'"
-                    :class="complaintFilter === 'recebido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Pendentes</button>
-            <button type="button" @click="complaintFilter = 'resolvido'"
-                    :class="complaintFilter === 'resolvido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
-                    class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Resolvidos</button>
-          </div>
+      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          <button type="button" @click="complaintFilter = 'all'"
+                  :class="complaintFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos (<span x-text="(complaintsList || []).length"></span>)</button>
+          <button type="button" @click="complaintFilter = 'reclamacao'"
+                  :class="complaintFilter === 'reclamacao' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Reclamações</button>
+          <button type="button" @click="complaintFilter = 'denuncia'"
+                  :class="complaintFilter === 'denuncia' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Denúncias</button>
+          <button type="button" @click="complaintFilter = 'recebido'"
+                  :class="complaintFilter === 'recebido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Pendentes</button>
+          <button type="button" @click="complaintFilter = 'resolvido'"
+                  :class="complaintFilter === 'resolvido' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Resolvidos</button>
+        </div>
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
           <div class="relative w-full md:w-72">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
             <input type="text" x-model="complaintSearch" placeholder="Buscar por protocolo, assunto ou unidade..."
                    class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
           </div>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="filteredComplaints.length + ' protocolos'"></span>
         </div>
+      </div>
 
+      <div class="sc2 p-0 overflow-hidden">
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
+          <table class="at">
             <thead>
-              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
-                <th class="py-3 px-4">Protocolo</th>
-                <th class="py-3 px-4">Tipo &amp; Unidade</th>
-                <th class="py-3 px-4">Assunto &amp; Relator</th>
-                <th class="py-3 px-4">Estado</th>
-                <th class="py-3 px-4 text-right">Ações</th>
+              <tr>
+                <th>Protocolo</th>
+                <th>Tipo &amp; Unidade</th>
+                <th>Assunto &amp; Relator</th>
+                <th>Estado</th>
+                <th class="text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+            <tbody>
               <template x-for="item in filteredComplaints" :key="item.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4 font-mono font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="item.protocol"></td>
