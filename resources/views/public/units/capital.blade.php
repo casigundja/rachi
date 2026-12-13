@@ -565,16 +565,16 @@
                 @else
                 @endauth
 
-                <button type="button" @click="capitalModalOpen = true; $nextTick(() => { if (window.lucide) window.lucide.createIcons(); })" class="btn-cta-unit btn-cta-capital hidden sm:inline-flex cursor-pointer">
+                <a href="#solicitar-cotacao" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition cursor-pointer">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
                         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                     </svg>
                     <span>Solicitar Consultoria</span>
-                </button>
+                </a>
 
                 <!-- Mobile Menu Button -->
-                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#10b981] focus:outline-none cursor-pointer" aria-label="Menu Principal">
+                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -663,81 +663,73 @@
         <!-- ======================================================== -->
         <!-- 1. HERO BANNER: RACHI Human Capital                      -->
         <!-- ======================================================== -->
-        <section class="bg-gradient-to-b from-slate-50 via-white to-slate-50/80 dark:from-[#071326] dark:via-[#0c182c] dark:to-[#071326] text-slate-900 dark:text-white pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
-            <!-- Ambient Glow Gradients (Desktop only to prevent Safari WebKit black tile artifact on mobile) -->
-            <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(16,185,129,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(16,185,129,0.22),transparent_70%)] pointer-events-none"></div>
-            <div class="hidden md:block absolute top-1/3 -right-20 w-96 h-96 bg-emerald-500/5 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <section class="bg-gradient-to-b from-[#f4f6fb] via-white to-[#f4f6fb]/80 dark:from-[#071326] dark:via-[#0c1527] dark:to-[#071326] text-slate-900 dark:text-white pt-12 sm:pt-16 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300">
+            <div class="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(0,80,240,0.10),transparent_70%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(0,163,224,0.18),transparent_70%)] pointer-events-none"></div>
+            <div class="hidden md:block absolute top-1/3 -right-20 w-96 h-96 bg-[#0050f0]/5 dark:bg-[#0050f0]/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto relative z-10">
-                
-                <!-- Breadcrumbs -->
                 <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6 font-medium">
-                    <a href="/" class="hover:text-slate-900 dark:hover:text-white transition cursor-pointer">Início</a>
+                    <a href="/" class="hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition cursor-pointer">Início</a>
                     <span>/</span>
                     <span class="text-slate-400 dark:text-slate-500">Soluções</span>
                     <span>/</span>
-                    <span class="text-emerald-700 dark:text-[#10b981] font-semibold">RACHI Human Capital</span>
+                    <span class="text-[#0050f0] dark:text-[#38bdf8] font-semibold">RACHI Human Capital</span>
                 </nav>
 
                 <div class="max-w-4xl">
-                    <!-- Pill Tag -->
-                    <div class="inline-flex items-center gap-2 text-emerald-800 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
-                        <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0050f0]/10 border border-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold uppercase tracking-wider mb-5">
+                        <span class="w-2 h-2 rounded-full bg-[#00a3e0] animate-pulse"></span>
                         Pessoas, Gestão &amp; Apoio Empresarial
                     </div>
 
-                    <!-- Main H1 -->
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-tight" style="font-family: 'Outfit', sans-serif;">
                         RACHI Human Capital
                     </h1>
 
-                    <!-- Main Subtitle requested by user -->
-                    <p class="text-lg sm:text-2xl text-slate-600 dark:text-slate-200 mt-4 leading-relaxed font-normal">
-                        Serviços empresariais, recursos humanos, contabilidade e regularização documental.
+                    <p class="text-lg sm:text-2xl text-slate-600 dark:text-slate-300 mt-4 leading-relaxed font-normal">
+                        Serviços empresariais, recursos humanos, contabilidade e regularização documental em Angola com rigor jurídico e acompanhamento no Portal do Cliente.
                     </p>
 
-                    <!-- CTAs -->
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                        <a href="#solicitar-cotacao" class="btn-cta-emerald text-sm px-6 py-3.5 shadow-lg shadow-emerald-500/20">
+                        <a href="#solicitar-cotacao" class="inline-flex items-center justify-center gap-2 bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold rounded-xl shadow-xs transition text-sm px-6 py-3.5">
                             <i data-lucide="message-square" class="w-4 h-4"></i>
                             <span>Falar com um Consultor</span>
                         </a>
-                        <a href="#servicos-capital" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300/80 dark:border-white/15 text-slate-800 dark:text-white font-semibold text-sm transition shadow-xs">
-                            <i data-lucide="layers" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                        <a href="#servicos-capital" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 font-semibold text-sm transition">
+                            <i data-lucide="layers" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
                             <span>Explorar os Nossos Serviços</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- 3 Pilares Oficiais: Segurança Garantida, Processo Rápido, Suporte Especializado -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
-                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 shadow-xs hover:shadow-md transition-shadow">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-14 pt-10 border-t border-slate-200 dark:border-white/10">
+                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs">
+                        <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
                         <div>
                             <div class="font-bold text-sm text-slate-900 dark:text-white">Segurança Garantida</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400">Rigor jurídico e fiscal para sua empresa</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Rigor jurídico, fiscal (AGT) e INSS</div>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 shadow-xs hover:shadow-md transition-shadow">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs">
+                        <div class="w-10 h-10 rounded-xl bg-[#00a3e0]/10 text-[#00a3e0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
                             <i data-lucide="zap" class="w-5 h-5"></i>
                         </div>
                         <div>
                             <div class="font-bold text-sm text-slate-900 dark:text-white">Processo Rápido</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400">Tramitação célere e prazos reduzidos</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Tramitação célere no GUE e SILAC</div>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 shadow-xs hover:shadow-md transition-shadow">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs">
+                        <div class="w-10 h-10 rounded-xl bg-[#f5a800]/10 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
                             <i data-lucide="headphones" class="w-5 h-5"></i>
                         </div>
                         <div>
                             <div class="font-bold text-sm text-slate-900 dark:text-white">Suporte Especializado</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400">Consultores dedicados em Angola</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Consultores dedicados e Portal do Cliente</div>
                         </div>
                     </div>
                 </div>
@@ -745,322 +737,242 @@
             </div>
         </section>
 
-        <!-- ======================================================== -->
-        <!-- 2. OS NOSSOS SERVIÇOS (As 6 Soluções Oficiais)          -->
-        <!-- ======================================================== -->
-        <section id="servicos-capital" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="inline-flex items-center gap-2 text-[#10b981] font-bold text-xs uppercase tracking-widest">
+        <!-- 2. OS NOSSOS SERVIÇOS (Filtro por Pilar + Padrão RACHI) -->
+        <section id="servicos-capital" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{ activePillar: 'all' }">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 text-[#0050f0] dark:text-[#38bdf8] font-bold text-xs uppercase tracking-widest">
                     Os nossos serviços
                 </span>
-                
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mt-4 tracking-tight">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white mt-3 tracking-tight" style="font-family: 'Outfit', sans-serif;">
                     Escolha o serviço ideal para impulsionar o seu negócio
                 </h2>
-
-                <p class="text-slate-600 text-base sm:text-lg mt-3.5 leading-relaxed">
-                    Soluções completas e especializadas para apoiar todas as etapas da sua empresa. Selecione qualquer serviço para consultar a página com informações completas, preços e meios de solicitação.
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mt-3.5 leading-relaxed">
+                    Filtre por área de necessidade ou clique num serviço para ver documentos necessários, etapas e solicitar proposta personalizada.
                 </p>
 
-                <!-- Capsule de Garantias Oficiais -->
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xs mt-6">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 text-xs font-bold">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                        <span>Segurança Garantida</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-800 dark:text-amber-400 text-xs font-bold">
-                        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
-                        <span>Processo Rápido</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500/10 text-sky-800 dark:text-sky-400 text-xs font-bold">
-                        <i data-lucide="headphones" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
-                        <span>Suporte Especializado</span>
-                    </span>
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-7 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10">
+                    <button type="button" @click="activePillar = 'all'" :class="activePillar === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-white/5 font-semibold'" class="px-4 py-2 rounded-xl text-xs transition cursor-pointer">Todos (6)</button>
+                    <button type="button" @click="activePillar = 'legalizacao'" :class="activePillar === 'legalizacao' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-white/5 font-semibold'" class="px-4 py-2 rounded-xl text-xs transition cursor-pointer">Legalização &amp; Documentos</button>
+                    <button type="button" @click="activePillar = 'contabilidade'" :class="activePillar === 'contabilidade' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-white/5 font-semibold'" class="px-4 py-2 rounded-xl text-xs transition cursor-pointer">Contabilidade &amp; AGT</button>
+                    <button type="button" @click="activePillar = 'rh'" :class="activePillar === 'rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-white/5 font-semibold'" class="px-4 py-2 rounded-xl text-xs transition cursor-pointer">RH &amp; INSS</button>
                 </div>
             </div>
 
-            <!-- Grade de 6 Serviços Oficiais Interativos -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                <!-- SERVIÇO 1: Cedência temporária de trabalhadores -->
-                <a href="{{ route('capital.service.show', 'cedencia-temporaria') }}" class="service-card card-accent-emerald group text-decoration-none">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <a href="{{ route('capital.service.show', 'cedencia-temporaria') }}" x-show="activePillar === 'all' || activePillar === 'rh'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-cedencia-temporaria.jpg') }}" alt="Cedência temporária de trabalhadores" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-emerald mb-2">
-                            01 • Gestão de Talentos
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#10b981] transition-colors">
-                            Cedência temporária de trabalhadores
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Disponibilização de trabalhadores qualificados com gestão salarial, fiscal e jurídica assegurada.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-emerald">✓</span>
-                                <span>Profissionais pré-avaliados</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-emerald">✓</span>
-                                <span>Processo ágil e flexível</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-emerald">✓</span>
-                                <span>Conformidade legal garantida</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">01 • Gestão de Talentos</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Cedência temporária de trabalhadores</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Disponibilização de trabalhadores qualificados com gestão salarial, fiscal e jurídica assegurada.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Profissionais pré-avaliados</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Processo ágil e flexível</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Conformidade legal (LGT) garantida</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#10b981] group-hover:shadow-lg group-hover:shadow-emerald-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
 
-                <!-- SERVIÇO 2: Constituição e legalização de empresas -->
-                <a href="{{ route('capital.service.show', 'constituicao-legalizacao-empresas') }}" class="service-card card-accent-blue group text-decoration-none">
+                <a href="{{ route('capital.service.show', 'constituicao-legalizacao-empresas') }}" x-show="activePillar === 'all' || activePillar === 'legalizacao'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-constituicao-empresas.jpg') }}" alt="Constituição e legalização de empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-blue mb-2">
-                            02 • Legalização
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                            Constituição e legalização de empresas
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Apoio completo na abertura de sociedades comerciais, registo no GUE e enquadramento fiscal na AGT.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-blue">✓</span>
-                                <span>Acompanhamento integral</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-blue">✓</span>
-                                <span>Documentação e estatutos inclusos</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-blue">✓</span>
-                                <span>Prazos reduzidos e sem burocracia</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">02 • Legalização</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Constituição e legalização de empresas</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Apoio completo na abertura de sociedades comerciais, registo no GUE e enquadramento fiscal na AGT.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Acompanhamento integral no GUE</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Documentação e estatutos inclusos</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>NIF definitivo AGT e publicação oficial</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-blue-600 group-hover:shadow-lg group-hover:shadow-blue-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
 
-                <!-- SERVIÇO 3: Consultoria em recursos humanos -->
-                <a href="{{ route('capital.service.show', 'consultoria-recursos-humanos') }}" class="service-card card-accent-purple group text-decoration-none">
+                <a href="{{ route('capital.service.show', 'consultoria-recursos-humanos') }}" x-show="activePillar === 'all' || activePillar === 'rh'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-consultoria-rh.jpg') }}" alt="Consultoria em recursos humanos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-purple mb-2">
-                            03 • Estratégia RH
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                            Consultoria em recursos humanos
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Diagnóstico organizacional, planos de carreira (PCR), políticas internas e avaliação de desempenho.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-purple">✓</span>
-                                <span>Diagnóstico e auditoria de RH</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-purple">✓</span>
-                                <span>Plano de cargos e remunerações</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-purple">✓</span>
-                                <span>Políticas internas e metas (KPIs)</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">03 • Estratégia RH</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Consultoria em recursos humanos</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Diagnóstico organizacional, planos de carreira (PCR), políticas internas e avaliação de desempenho.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Diagnóstico e auditoria de RH</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Plano de cargos e remunerações</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Políticas internas e metas (KPIs)</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-purple-600 group-hover:shadow-lg group-hover:shadow-purple-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
 
-                <!-- SERVIÇO 4: Organização de contabilidade -->
-                <a href="{{ route('capital.service.show', 'organizacao-contabilidade') }}" class="service-card card-accent-amber group text-decoration-none">
+                <a href="{{ route('capital.service.show', 'organizacao-contabilidade') }}" x-show="activePillar === 'all' || activePillar === 'contabilidade'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-organizacao-contabilidade.jpg') }}" alt="Organização de contabilidade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-amber mb-2">
-                            04 • Finanças &amp; Contas
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                            Organização de contabilidade
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Contabilidade geral e analítica, apuramento mensal de impostos e fecho anual de contas.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-amber">✓</span>
-                                <span>Apuramento mensal de IVA e IRT</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-amber">✓</span>
-                                <span>Balancetes e demonstrações financeiras</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-amber">✓</span>
-                                <span>Supervisão por contabilista certificado</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">04 • Finanças &amp; Contas</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Organização de contabilidade</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Contabilidade geral e analítica, apuramento mensal de impostos e fecho anual de contas.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Apuramento mensal de IVA e IRT</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Balancetes e demonstrações financeiras</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Supervisão por contabilista certificado</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-amber-600 group-hover:shadow-lg group-hover:shadow-amber-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
 
-                <!-- SERVIÇO 5: Registo no INSS -->
-                <a href="{{ route('capital.service.show', 'registo-inss') }}" class="service-card card-accent-sky group text-decoration-none">
+                <a href="{{ route('capital.service.show', 'registo-inss') }}" x-show="activePillar === 'all' || activePillar === 'rh'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-registo-inss.jpg') }}" alt="Registo no INSS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-sky mb-2">
-                            05 • Segurança Social
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-                            Registo no INSS
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Inscrição de empresas e trabalhadores, submissão de declarações e emissão de guias de pagamento.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-sky">✓</span>
-                                <span>Inscrição da empresa e funcionários</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-sky">✓</span>
-                                <span>Geração de guias mensais (8% + 3%)</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-sky">✓</span>
-                                <span>Certidões de não devedor oficiais</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">05 • Segurança Social</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Registo no INSS</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Inscrição de empresas e trabalhadores, submissão de declarações e emissão de guias de pagamento.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Inscrição da empresa e funcionários</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Geração de guias mensais (8% + 3%)</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Certidões de não devedor oficiais</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-sky-600 group-hover:shadow-lg group-hover:shadow-sky-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
 
-                <!-- SERVIÇO 6: Regularização documental empresarial -->
-                <a href="{{ route('capital.service.show', 'regularizacao-documental') }}" class="service-card card-accent-teal group text-decoration-none">
+                <a href="{{ route('capital.service.show', 'regularizacao-documental') }}" x-show="activePillar === 'all' || activePillar === 'legalizacao'" class="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none">
                     <div>
-                        <!-- Imagem do Serviço -->
-                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">
+                        <div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">
                             <img src="{{ asset('images/services/service-regularizacao-documental.jpg') }}" alt="Regularização documental empresarial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>
                         </div>
-                        <span class="badge-category badge-cat-teal mb-2">
-                            06 • Compliance &amp; Arquivo
-                        </span>
-
-                        <h3 class="text-xl font-black text-slate-900 dark:text-white mt-5 tracking-tight leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                            Regularização documental empresarial
-                        </h3>
-
-                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">
-                            Auditoria de licenças, emissão/renovação de Alvará Comercial pelo SILAC e organização documental.
-                        </p>
-
-                        <!-- 3 Bullets Oficiais -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-teal">✓</span>
-                                <span>Emissão e renovação de Alvará Comercial</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-teal">✓</span>
-                                <span>Certidões de não devedor AGT / INSS</span>
-                            </div>
-                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                                <span class="card-bullet bullet-teal">✓</span>
-                                <span>Organização física e digital do arquivo</span>
-                            </div>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2.5">06 • Compliance &amp; Arquivo</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: 'Outfit', sans-serif;">Regularização documental empresarial</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">Auditoria de licenças, emissão/renovação de Alvará Comercial pelo SILAC e organização documental.</p>
+                        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Emissão e renovação de Alvará Comercial</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Certidões de não devedor AGT / INSS</span></div>
+                            <div class="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 font-medium"><span class="w-4 h-4 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0">✓</span><span>Organização física e digital do arquivo</span></div>
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-
-                        <div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-teal-600 group-hover:shadow-lg group-hover:shadow-teal-500/25">
-                            <span>Ver Detalhes &amp; Solicitar Proposta</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                        </div>
-                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10"><div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]"><span>Ver Detalhes &amp; Solicitar Proposta</span><i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i></div></div>
                 </a>
-
             </div>
+        </section>
 
+        <!-- CONFORMIDADE & PRAZOS EM ANGOLA -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="rounded-3xl bg-[#f4f6fb] dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-8 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">Conformidade em Angola</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1" style="font-family: 'Outfit', sans-serif;">Obrigações empresariais sob controlo mensal</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md">Evite multas, bloqueios fiscais e atrasos. A nossa equipa monitora prazos críticos e entrega comprovativos no Portal do Cliente.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
+                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#f5a800]/10 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 text-[11px] font-extrabold">Até Dia 10</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Segurança Social (INSS)</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Submissão da folha de remunerações, emissão de guias (8% + 3%) e Certidão de Não Devedor.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
+                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold">Mensal • AGT</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Impostos IVA &amp; IRT</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Apuramento mensal, declarações fiscais no Portal do Contribuinte e balancetes certificados.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
+                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#00a3e0]/10 text-[#00a3e0] dark:text-[#38bdf8] text-[11px] font-extrabold">GUE &amp; SILAC</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Alvará &amp; Licenciamento</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Constituição de sociedades, alterações societárias e renovação de Alvará Comercial sem burocracia.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 space-y-2">
+                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold">Digital 24/7</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Portal do Cliente</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Acompanhe cada protocolo em tempo real e faça download de faturas, guias e certidões oficiais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECRUTAMENTO & BANCO DE TALENTOS -->
+        <section id="banco-talentos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-5 rounded-3xl p-8 bg-[#071326] text-white border border-white/10 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00a3e0]/15 border border-[#00a3e0]/30 text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">Recrutamento &amp; Seleção</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white leading-tight" style="font-family: 'Outfit', sans-serif;">Precisa contratar talentos ou procura uma nova oportunidade?</h2>
+                        <p class="text-sm text-slate-300 leading-relaxed">O nosso Banco de Talentos conecta profissionais pré-avaliados em Angola às empresas que precisam de equipas ágeis e produtivas.</p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <button type="button" onclick="window.selectCapitalService && window.selectCapitalService('cedencia-temporaria', 'Cedência temporária de trabalhadores', 'Recrutamento & Seleção')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            <span>Sou Empresa: Solicitar Recrutamento</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 rounded-3xl p-8 bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs" x-data="rachiTalentForm()">
+                    <div class="mb-5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">Para Profissionais</span>
+                        <h3 class="text-xl font-black text-slate-900 dark:text-white mt-1" style="font-family: 'Outfit', sans-serif;">Registar no Banco de Talentos RACHI</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Os seus dados entram diretamente na base de recrutamento da RACHI Human Capital.</p>
+                    </div>
+                    <form x-show="!submitted" @submit.prevent="submit()" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Nome Completo *<input required maxlength="255" x-model="data.nome" type="text" placeholder="Ex: Joana Domingos" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#071326] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></label>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Telefone / WhatsApp *<input required maxlength="40" x-model="data.telefone" type="tel" placeholder="+244 9XX XXX XXX" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#071326] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></label>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">E-mail<input maxlength="255" x-model="data.email" type="email" placeholder="nome@email.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#071326] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></label>
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Área / Especialidade *<input required maxlength="160" x-model="data.especialidade" type="text" placeholder="Ex: Contabilidade, RH, TI, Vendas" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#071326] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></label>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
+                            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 sm:w-48">Nível de Experiência<select x-model="data.nivel" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-[#071326] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"><option value="Estagiário">Estagiário</option><option value="Júnior">Júnior</option><option value="Pleno">Pleno</option><option value="Sénior">Sénior</option><option value="Gestão / Direção">Gestão / Direção</option></select></label>
+                            <button type="submit" :disabled="submitting" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition cursor-pointer disabled:opacity-50"><i data-lucide="user-plus" class="w-4 h-4"></i><span x-text="submitting ? 'A registar…' : 'Entrar no Banco de Talentos'"></span></button>
+                        </div>
+                        <p x-show="error" x-text="error" class="text-xs font-semibold text-[#b45309] dark:text-[#fbbf24]"></p>
+                    </form>
+                    <div x-show="submitted" x-cloak class="p-6 rounded-2xl bg-[#f4f6fb] dark:bg-[#071326] border border-[#0050f0]/20 text-center space-y-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+                        <h4 class="text-base font-black text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Perfil Registado com Sucesso!</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">A nossa equipa de Recrutamento RACHI já recebeu o seu perfil no Banco de Talentos.</p>
+                        <button type="button" @click="submitted = false; data = { nome: '', telefone: '', email: '', especialidade: '', nivel: 'Pleno' }" class="mt-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer">Registar Outro Perfil</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERGUNTAS FREQUENTES (FAQ) -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" x-data="{ openFaq: 1 }">
+            <div class="text-center mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">Dúvidas Frequentes</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1" style="font-family: 'Outfit', sans-serif;">Perguntas Frequentes</h2>
+            </div>
+            <div class="space-y-3">
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 overflow-hidden">
+                    <button type="button" @click="openFaq = openFaq === 1 ? 0 : 1" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"><span class="text-sm font-bold text-slate-900 dark:text-white">Quanto tempo leva para constituir e legalizar uma empresa em Angola?</span><span class="text-[#0050f0] dark:text-[#38bdf8] font-bold text-lg" x-text="openFaq === 1 ? '−' : '+'"></span></button>
+                    <div x-show="openFaq === 1" class="px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Em média entre 5 e 12 dias úteis após receção dos documentos dos sócios, incluindo reserva de nome, estatutos, registo comercial no GUE, NIF definitivo na AGT e encaminhamento ao Diário da República.</div>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 overflow-hidden">
+                    <button type="button" @click="openFaq = openFaq === 2 ? 0 : 2" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"><span class="text-sm font-bold text-slate-900 dark:text-white">Posso contratar apenas a contabilidade mensal ou regularização pontual?</span><span class="text-[#0050f0] dark:text-[#38bdf8] font-bold text-lg" x-text="openFaq === 2 ? '−' : '+'"></span></button>
+                    <div x-show="openFaq === 2" x-cloak class="px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sim. Trabalhamos tanto em regime de avença mensal contínua (contabilidade, folha salarial e INSS) quanto em processos pontuais (constituição, renovação de Alvará SILAC, certidões de não devedor).</div>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 overflow-hidden">
+                    <button type="button" @click="openFaq = openFaq === 3 ? 0 : 3" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"><span class="text-sm font-bold text-slate-900 dark:text-white">Como acompanho o andamento do meu processo e recebo certidões?</span><span class="text-[#0050f0] dark:text-[#38bdf8] font-bold text-lg" x-text="openFaq === 3 ? '−' : '+'"></span></button>
+                    <div x-show="openFaq === 3" x-cloak class="px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Ao submeter o pedido recebe um protocolo oficial na hora. Todas as etapas, avisos de prazos e documentos finais (faturas proforma, guias, certidões) ficam disponíveis no Portal do Cliente RACHI.</div>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 overflow-hidden">
+                    <button type="button" @click="openFaq = openFaq === 4 ? 0 : 4" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"><span class="text-sm font-bold text-slate-900 dark:text-white">A RACHI emite fatura proforma oficial em Kwanzas (AOA)?</span><span class="text-[#0050f0] dark:text-[#38bdf8] font-bold text-lg" x-text="openFaq === 4 ? '−' : '+'"></span></button>
+                    <div x-show="openFaq === 4" x-cloak class="px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sim. Após validação do escopo com o nosso consultor, emitimos proposta detalhada e fatura proforma oficial em Kwanzas (AOA) para aprovação da sua administração.</div>
+                </div>
+            </div>
         </section>
 
         <!-- ======================================================== -->
@@ -1137,92 +1049,6 @@
             }
         });
     </script>
-    <!-- MODAL INTERATIVO DE CONSULTORIA RACHI HUMAN CAPITAL -->
-    <div x-show="capitalModalOpen" x-cloak
-         @keydown.escape.window="capitalModalOpen = false"
-         class="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4"
-         x-transition:enter="transition ease-out duration-300"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
-         x-transition:leave="transition ease-in duration-200"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0">
-        <div @click.away="capitalModalOpen = false"
-             x-data="rachiCapitalForm()"
-             class="bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-left">
-            <button type="button" @click="capitalModalOpen = false" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white transition cursor-pointer" aria-label="Fechar janela">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-
-            <div class="mb-5 pr-8">
-                <span class="text-xs uppercase font-extrabold tracking-widest text-[#10b981] block">RACHI Human Capital &bull; Consultoria</span>
-                <h3 class="text-xl sm:text-2xl font-black font-heading text-slate-900 dark:text-white mt-1">
-                    Solicitar Consultoria
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Selecione o serviço pretendido e deixe os seus dados. A solicitação segue diretamente para o painel administrativo.
-                </p>
-            </div>
-
-            <div x-show="formSubmitted" x-cloak class="p-6 text-center space-y-3 bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-700/50 rounded-2xl">
-                <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
-                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-                </div>
-                <h4 class="text-lg font-bold text-slate-900 dark:text-white">Solicitação Registada com Sucesso!</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300">O seu número de protocolo oficial:</p>
-                <div class="py-2 px-4 rounded-xl bg-white dark:bg-[#071326] border border-emerald-400 font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 select-all" x-text="formProtocol"></div>
-                <button type="button" @click="capitalModalOpen = false; formSubmitted = false; formProtocol = ''" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 text-xs font-bold transition cursor-pointer">Concluir</button>
-            </div>
-
-            <form x-show="!formSubmitted" @submit.prevent="submitForm()" class="space-y-4">
-                <p x-show="formError" x-text="formError" role="alert" class="text-xs text-[#b45309] dark:text-[#fbbf24] font-semibold"></p>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Serviço Pretendido</label>
-                    <select x-model="capitalServiceSlug" @change="capitalService = $event.target.selectedOptions[0].textContent.trim()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-                        <option value="">Consultoria Human Capital (Geral)</option>
-                        @foreach($capitalServices as $capitalService)
-                            <option value="{{ $capitalService['slug'] }}">{{ $capitalService['title'] }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nome Completo *</label>
-                        <input required maxlength="255" x-model="formData.nome" type="text" autocomplete="name" placeholder="Ex: Dr. António Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Empresa / Organização</label>
-                        <input maxlength="255" x-model="formData.empresa" type="text" autocomplete="organization" placeholder="Ex: Empresa Lda." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Telefone / WhatsApp *</label>
-                        <input required maxlength="40" x-model="formData.telefone" type="tel" autocomplete="tel" placeholder="Ex: +244 9..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">E-mail Corporativo</label>
-                        <input maxlength="255" x-model="formData.email" type="email" autocomplete="email" placeholder="Ex: rh@empresa.ao" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Detalhes da Solicitação</label>
-                    <textarea maxlength="3000" x-model="formData.detalhes" rows="2" placeholder="Descreva brevemente o serviço ou necessidade da sua empresa..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></textarea>
-                </div>
-
-                <div class="pt-3 flex items-center justify-end gap-3">
-                    <button type="button" @click="capitalModalOpen = false" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer">
-                        Cancelar
-                    </button>
-                    <button type="submit" :disabled="formSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold rounded-xl shadow-xs transition text-xs px-5 py-2.5 cursor-pointer disabled:opacity-50" x-text="formSubmitting ? 'A enviar…' : 'Solicitar Consultoria'"></button>
-                </div>
-            </form>
-        </div>
-    </div>
 
 <script src="/worker-public.js"></script>    @include('components.theme-toggle-fab')
 <script src="/catalog-live-sync.js" defer></script>

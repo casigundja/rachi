@@ -1513,6 +1513,31 @@ class CloudApiController extends Controller
         return response()->json(['success' => true, 'talent' => $row, 'message' => "{$nome} adicionado ao Banco de Talentos!"]);
     }
 
+    public function storePublicTalent(Request $request)
+    {
+        $this->ensureTalentBankTable();
+        $nome = trim((string) $request->input('nome', ''));
+        $telefone = trim((string) $request->input('telefone', ''));
+        if (mb_strlen($nome) < 2) {
+            return response()->json(['success' => false, 'message' => 'Introduza o seu nome completo.'], 422);
+        }
+        if (mb_strlen($telefone) < 6) {
+            return response()->json(['success' => false, 'message' => 'Introduza um número de telefone ou WhatsApp válido.'], 422);
+        }
+        $id = DB::table('talent_bank')->insertGetId([
+            'nome' => $nome,
+            'email' => trim((string) $request->input('email', '')) ?: null,
+            'telefone' => $telefone,
+            'especialidade' => trim((string) $request->input('especialidade', 'Geral')) ?: 'Geral',
+            'nivel' => trim((string) $request->input('nivel', 'Pleno')) ?: 'Pleno',
+            'job_id' => null,
+            'stage' => 'Candidatura Web',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        return response()->json(['success' => true, 'talent_id' => $id, 'message' => 'Candidatura registada no Banco de Talentos RACHI!']);
+    }
+
     public function updateAdminTalent(Request $request, $id)
     {
         $this->admin();

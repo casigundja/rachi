@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt" class="scroll-smooth">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -183,7 +183,7 @@
         }
 
 
-        .btn-cta-emerald {
+        .inline-flex items-center justify-center gap-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold shadow-xs transition {
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: #ffffff;
             font-weight: 700;
@@ -198,7 +198,7 @@
             transition: all 0.25s ease;
             box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
         }
-        .btn-cta-emerald:hover {
+        .inline-flex items-center justify-center gap-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold shadow-xs transition:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 22px rgba(16, 185, 129, 0.45);
             background: linear-gradient(135deg, #059669 0%, #047857 100%);
@@ -281,7 +281,7 @@
         }
 
         /* Badges & Category Tags in Dark Mode */
-        html.dark main .bg-emerald-50 {
+        html.dark main .bg-[#0050f0]/10 {
             background-color: rgba(16, 185, 129, 0.15) !important;
             border-color: rgba(16, 185, 129, 0.3) !important;
             color: #34d399 !important;
@@ -404,7 +404,7 @@
                             <span class="font-medium text-xs">O que fazemos</span>
                         </a>
                         <a href="/#diferencial" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
-                            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+                            <span class="w-7 h-7 rounded-lg bg-[#0050f0]/15 text-[#38bdf8] flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
                             <span class="font-medium text-xs">O nosso diferencial</span>
                         </a>
                         <a href="/#parceiros" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
@@ -434,13 +434,13 @@
             <!-- Header Actions -->
             <div class="flex items-center gap-2.5 sm:gap-3">
                 @include('components.header-preferences')
-                <button type="button" @click="openProposalModal()" class="btn-cta-emerald group hidden sm:inline-flex cursor-pointer">
+                <button type="button" @click="openProposalModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold shadow-xs transition group hidden sm:inline-flex cursor-pointer">
                     <i data-lucide="send" class="w-4 h-4"></i>
                     <span>Pedir Proposta</span>
                 </button>
 
                 <!-- Mobile Menu Button -->
-                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#10b981] focus:outline-none cursor-pointer" aria-label="Menu Principal">
+                <button @click.stop="mobileMenuOpen = !mobileMenuOpen" class="mobile-menu-btn lg:hidden p-2 rounded-xl text-slate-800 dark:text-white hover:text-[#0050f0] dark:text-[#38bdf8] focus:outline-none cursor-pointer" aria-label="Menu Principal">
                     <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -451,19 +451,19 @@
 
         <!-- Mobile Menu Dropdown -->
         <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden absolute top-full left-3 right-3 mt-2 bg-white/98 dark:bg-[#071326]/98 backdrop-blur-2xl border border-slate-200 dark:border-white/10 px-6 py-4 space-y-3 shadow-2xl rounded-2xl z-50">
-            <a href="/" class="block font-medium py-1.5 text-slate-800 dark:text-white hover:text-[#10b981]">Home</a>
+            <a href="/" class="block font-medium py-1.5 text-slate-800 dark:text-white hover:text-[#0050f0] dark:text-[#38bdf8]">Home</a>
             <div class="border-t border-slate-200 dark:border-white/10 pt-2">
-                <span class="text-xs uppercase font-bold text-[#10b981] tracking-wider">Soluções</span>
+                <span class="text-xs uppercase font-bold text-[#0050f0] dark:text-[#38bdf8] tracking-wider">Soluções</span>
                 <div class="pl-3 mt-1 space-y-1.5">
-                    <a href="/capital" class="block text-sm text-emerald-600 dark:text-emerald-400 font-bold">RACHI Human Capital</a>
-                    <a href="/academy" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-indigo-500">RACHI Academy</a>
+                    <a href="/capital" class="block text-sm text-[#0050f0] dark:text-[#38bdf8] font-bold">RACHI Human Capital</a>
+                    <a href="/academy" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-[#0050f0]">RACHI Academy</a>
                     <a href="/tec" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-sky-500">RACHI Tec</a>
                     <a href="/print" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-amber-500">RACHI Print</a>
                 </div>
             </div>
             <div class="border-t border-slate-200 dark:border-white/10 pt-2 space-y-1">
                 <a href="/capital#servicos-capital" @click="mobileMenuOpen = false" class="block font-medium py-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">Os nossos serviços</a>
-                <button type="button" @click="mobileMenuOpen = false; openProposalModal()" class="block w-full text-left py-1 text-[#10b981] font-bold cursor-pointer">Pedir Proposta</button>
+                <button type="button" @click="mobileMenuOpen = false; openProposalModal()" class="block w-full text-left py-1 text-[#0050f0] dark:text-[#38bdf8] font-bold cursor-pointer">Pedir Proposta</button>
             </div>
         </div>
     </header>
@@ -475,11 +475,11 @@
         <!-- ======================================================== -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
-                <a href="/" class="hover:text-emerald-500 transition">Portal RACHI</a>
+                <a href="/" class="hover:text-[#0050f0] transition">Portal RACHI</a>
                 <span class="text-slate-400">/</span>
-                <a href="/capital" class="hover:text-emerald-500 transition">Human Capital</a>
+                <a href="/capital" class="hover:text-[#0050f0] transition">Human Capital</a>
                 <span class="text-slate-400">/</span>
-                <a href="/capital#servicos-capital" class="hover:text-emerald-500 transition">Serviços</a>
+                <a href="/capital#servicos-capital" class="hover:text-[#0050f0] transition">Serviços</a>
                 <span class="text-slate-400">/</span>
                 <span class="text-slate-900 dark:text-white font-semibold truncate">{{ $service['title'] }}</span>
             </nav>
@@ -489,14 +489,14 @@
         <!-- 1. HERO DO SERVIÇO                                       -->
         <!-- ======================================================== -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            <div class="relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#071326] via-[#0d2238] to-[#071326] border border-emerald-500/25 overflow-hidden shadow-2xl text-white">
-                <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative rounded-3xl p-8 sm:p-12 lg:p-16 bg-gradient-to-br from-[#071326] via-[#0d2238] to-[#071326] border border-[#0050f0]/30 overflow-hidden shadow-2xl text-white">
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#0050f0]/10 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6">
                         <div class="flex flex-wrap items-center gap-3">
-                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#10b981]">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">
                                 {{ $service['tag'] }}
                             </span>
                             <span class="text-slate-600">&bull;</span>
@@ -516,7 +516,7 @@
                         <!-- Destaques Rápidos: SLA, Garantia, Preço Base -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10">
                             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                                <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5 mb-1">
+                                <div class="text-[11px] uppercase tracking-wider text-[#38bdf8] font-bold flex items-center gap-1.5 mb-1">
                                     <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                                     <span>Prazo Médio</span>
                                 </div>
@@ -524,7 +524,7 @@
                             </div>
 
                             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                                <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5 mb-1">
+                                <div class="text-[11px] uppercase tracking-wider text-[#38bdf8] font-bold flex items-center gap-1.5 mb-1">
                                     <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                                     <span>Garantia RACHI</span>
                                 </div>
@@ -532,19 +532,19 @@
                             </div>
 
                             <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-                                <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5 mb-1">
+                                <div class="text-[11px] uppercase tracking-wider text-[#38bdf8] font-bold flex items-center gap-1.5 mb-1">
                                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                                     <span>Modelo de Contratação</span>
                                 </div>
                                 <div class="font-bold text-sm text-white">
-                                    <strong class="text-lg text-[#10b981]">Sob Proposta Personalizada</strong>
+                                    <strong class="text-lg text-[#0050f0] dark:text-[#38bdf8]">Sob Proposta Personalizada</strong>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Botões de Ação Imediata -->
                         <div class="pt-4 flex flex-col sm:flex-row items-center gap-4">
-                            <button type="button" @click="openProposalModal()" class="btn-cta-emerald w-full sm:w-auto px-7 py-4 text-sm font-bold shadow-lg shadow-emerald-500/25 cursor-pointer">
+                            <button type="button" @click="openProposalModal()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold shadow-xs transition w-full sm:w-auto px-7 py-4 text-sm font-bold shadow-lg shadow-[#0050f0]/20 cursor-pointer">
                                 <i data-lucide="send" class="w-4 h-4"></i>
                                 <span>Solicitar Proposta Online</span>
                             </button>
@@ -566,10 +566,10 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#071326]/85 via-transparent to-transparent"></div>
                                 <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-300">
                                     <span class="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 font-bold text-white flex items-center gap-1.5">
-                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#10b981]"></i>
+                                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
                                         Serviço Oficial RACHI
                                     </span>
-                                    <span class="text-[11px] text-emerald-400 font-semibold tracking-wider uppercase">Garantia Ativa</span>
+                                    <span class="text-[11px] text-[#38bdf8] font-semibold tracking-wider uppercase">Garantia Ativa</span>
                                 </div>
                             </div>
                         </div>
@@ -588,11 +588,11 @@
                 <div class="lg:col-span-7 bg-white dark:bg-[#071326] p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-5">
                     <div class="space-y-5">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#10b981] dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+                            <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] dark:bg-[#0050f0]/20 dark:text-[#38bdf8] flex items-center justify-center border border-[#0050f0]/20 dark:border-[#0050f0]/30">
                                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Escopo Detalhado</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Escopo Detalhado</span>
                                 <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">O que está incluído no serviço</h2>
                             </div>
                         </div>
@@ -600,15 +600,15 @@
                         <div class="space-y-2.5">
                             @foreach($service['includes'] as $inc)
                                 <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-[#0a1a33]/60 border border-slate-100 dark:border-slate-800/80">
-                                    <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-xs shrink-0 font-bold mt-0.5">✓</span>
+                                    <span class="w-5 h-5 rounded-full bg-[#0050f0]/10 dark:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-xs shrink-0 font-bold mt-0.5">✓</span>
                                     <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">{{ $inc }}</span>
                                 </div>
                             @endforeach
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5">
-                        <i data-lucide="shield" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <div class="p-4 rounded-2xl bg-[#0050f0]/10 border border-[#0050f0]/20 text-xs text-[#0050f0] dark:text-[#38bdf8] flex items-start gap-2.5">
+                        <i data-lucide="shield" class="w-4 h-4 text-[#0050f0] shrink-0 mt-0.5"></i>
                         <div>
                             <strong>Segurança &amp; Conformidade Garantidas:</strong> Todas as tramitações são executadas em estrita harmonia com as leis angolanas (LGT, AGT, INSS e MINDCOM) por especialistas credenciados.
                         </div>
@@ -630,7 +630,7 @@
                     <div class="space-y-4 pt-1 relative">
                         @foreach($service['steps'] as $st)
                             <div class="flex items-start gap-3.5">
-                                <div class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-emerald-500/15 text-[#10b981] font-black text-xs flex items-center justify-center shrink-0 border border-emerald-500/25">
+                                <div class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] font-black text-xs flex items-center justify-center shrink-0 border border-[#0050f0]/30">
                                     {{ $st['num'] }}
                                 </div>
                                 <div class="flex-1">
@@ -642,7 +642,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="button" @click="openProposalModal()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-[#10b981] text-white font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                        <button type="button" @click="openProposalModal()" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-[#0050f0] text-white font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                             <span>Iniciar Solicitação</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
@@ -655,26 +655,52 @@
         <!-- ======================================================== -->
         <!-- 3. TABELA DE PREÇOS & PACOTES EM KWANZAS                -->
         <!-- ======================================================== -->
+                <!-- Documentos Necessários (Checklist) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 sm:p-8 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Preparação Rápida</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" style="font-family: 'Outfit', sans-serif;">Documentos Necessários (Checklist)</h2>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5a800]/10 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30 text-[11px] font-bold self-start sm:self-auto">
+                        Não tem tudo? A RACHI orienta passo a passo.
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#f4f6fb] dark:bg-[#071326] border border-slate-200/70 dark:border-white/10"><span class="w-5 h-5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">Certidão Comercial e Cartão de NIF da empresa (ou BI dos sócios)</span></div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#f4f6fb] dark:bg-[#071326] border border-slate-200/70 dark:border-white/10"><span class="w-5 h-5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">Identificação do representante legal / contacto responsável</span></div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#f4f6fb] dark:bg-[#071326] border border-slate-200/70 dark:border-white/10"><span class="w-5 h-5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">Breve descrição do objetivo e prazo pretendido</span></div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#f4f6fb] dark:bg-[#071326] border border-slate-200/70 dark:border-white/10"><span class="w-5 h-5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span><span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">Documentos prévios da AGT / INSS / GUE (quando aplicável)</span></div>
+                </div>
+            </div>
+        </section>
+
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#10b981]">
-                    Tabela de Preços e Pacotes
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">
+                    Modalidades de Contratação
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-3 tracking-tight">
-                    Valores transparentes e planos à medida
+                    Planos estruturados à medida da sua empresa
                 </h2>
                 <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2">
-                    Cotações em Kwanzas (AOA) com emissão de factura proforma oficial imediata.
+                    Orçamento personalizado com emissão de fatura proforma oficial em Kwanzas (AOA).
                 </p>
             </div>
 
             <!-- Grade dos 3 Planos -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @foreach($service['plans'] as $plan)
-                    <div class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border {{ $plan['popular'] ? 'bg-white dark:bg-[#071326] border-[#10b981] shadow-xl shadow-emerald-500/10 ring-2 ring-[#10b981]' : 'bg-white dark:bg-[#071326] border-slate-200 dark:border-slate-800 shadow-sm' }}">
+                    <div class="relative rounded-3xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between border {{ $plan['popular'] ? 'bg-white dark:bg-[#071326] border-[#0050f0] shadow-xl shadow-[#0050f0]/10 ring-2 ring-[#0050f0]' : 'bg-white dark:bg-[#071326] border-slate-200 dark:border-slate-800 shadow-sm' }}">
                         
                         @if($plan['popular'])
-                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#10b981] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#0050f0] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
                                 Mais Escolhido
                             </div>
                         @endif
@@ -692,7 +718,7 @@
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Inclui:</div>
                                 @foreach($plan['features'] as $feat)
                                     <div class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                                        <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
+                                        <span class="w-4 h-4 rounded-full bg-[#0050f0]/10 dark:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>
                                         <span>{{ $feat }}</span>
                                     </div>
                                 @endforeach
@@ -702,7 +728,7 @@
                         <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
                             <button type="button" 
                                @click="openProposalModal('{{ $plan['name'] }}')"
-                               class="w-full py-3 px-4 rounded-xl font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer {{ $plan['popular'] ? 'bg-[#10b981] hover:bg-[#059669] text-white shadow-md shadow-emerald-500/25' : 'bg-slate-900 hover:bg-[#10b981] text-white dark:bg-slate-800 dark:hover:bg-[#10b981]' }}">
+                               class="w-full py-3 px-4 rounded-xl font-bold text-xs transition duration-200 flex items-center justify-center gap-2 cursor-pointer {{ $plan['popular'] ? 'bg-[#0050f0] hover:bg-[#0040d0] text-white shadow-md shadow-[#0050f0]/20' : 'bg-slate-900 hover:bg-[#0050f0] text-white dark:bg-slate-800 dark:hover:bg-[#0050f0]' }}">
                                 <span>Solicitar este Plano</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
@@ -727,7 +753,7 @@
             <div class="bg-white dark:bg-[#071326] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-10 lg:p-12">
                 
                 <div class="max-w-3xl mb-8">
-                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#10b981]">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">
                         Como Solicitar
                     </span>
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mt-3">
@@ -774,7 +800,7 @@
                                     </div>
                                     <div>
                                         <div class="text-[10px] text-slate-400 uppercase font-semibold">Linha Telefónica</div>
-                                        <a href="tel:+244972888585" class="font-bold text-slate-900 dark:text-white hover:text-[#10b981] transition">(+244) 972 888 585</a>
+                                        <a href="tel:+244972888585" class="font-bold text-slate-900 dark:text-white hover:text-[#0050f0] dark:text-[#38bdf8] transition">(+244) 972 888 585</a>
                                     </div>
                                 </div>
 
@@ -784,7 +810,7 @@
                                     </div>
                                     <div>
                                         <div class="text-[10px] text-slate-400 uppercase font-semibold">E-mail Institucional</div>
-                                        <a href="mailto:capital@rachi.ao" class="font-bold text-slate-900 dark:text-white hover:text-[#10b981] transition">capital@rachi.ao</a>
+                                        <a href="mailto:capital@rachi.ao" class="font-bold text-slate-900 dark:text-white hover:text-[#0050f0] dark:text-[#38bdf8] transition">capital@rachi.ao</a>
                                     </div>
                                 </div>
 
@@ -799,8 +825,8 @@
                                 </div>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-                                <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                            <div class="p-3.5 rounded-xl bg-[#0050f0]/10 border border-[#0050f0]/20 text-center">
+                                <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8]">
                                     ✓ Confidencialidade e Contrato Blindado
                                 </span>
                             </div>
@@ -817,12 +843,12 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-200 dark:border-slate-800">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#10b981]">Conheça Também</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#0050f0] dark:text-[#38bdf8]">Conheça Também</span>
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
                         Outros serviços da RACHI Human Capital
                     </h2>
                 </div>
-                <a href="/capital#servicos-capital" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1">
+                <a href="/capital#servicos-capital" class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline flex items-center gap-1">
                     <span>Ver todos no portal</span>
                     <span>&rarr;</span>
                 </a>
@@ -836,12 +862,12 @@
                                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                     {{ $other['num'] }}
                                 </span>
-                                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                                <span class="text-xs font-extrabold text-[#0050f0] dark:text-[#38bdf8]">
                                     Sob Proposta
                                 </span>
                             </div>
 
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#10b981] transition">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0050f0] dark:text-[#38bdf8] transition">
                                 {{ $other['title'] }}
                             </h3>
 
@@ -850,7 +876,7 @@
                             </p>
                         </div>
 
-                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-bold">
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-[#0050f0] dark:text-[#38bdf8] font-bold">
                             <span>Ver informações completas</span>
                             <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                         </div>
@@ -877,23 +903,23 @@
                                  alt="RACHI Human Capital" 
                                  class="h-8 w-auto object-contain filter drop-shadow-[0_0_4px_rgba(255,255,255,0.35)] group-hover:scale-105 transition-all">
                         </picture>
-                        <span class="font-display font-bold text-base text-slate-900 dark:text-white">RACHI <span class="text-[#10b981]">Human Capital</span></span>
+                        <span class="font-display font-bold text-base text-slate-900 dark:text-white">RACHI <span class="text-[#0050f0] dark:text-[#38bdf8]">Human Capital</span></span>
                     </a>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                         Serviços empresariais, recursos humanos, contabilidade e regularização documental com rigor institucional.
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#10b981] mb-3">Soluções RACHI</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] mb-3">Soluções RACHI</h4>
                     <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                        <li><a href="/capital" class="hover:text-emerald-400 transition text-emerald-400 font-bold">RACHI Human Capital</a></li>
-                        <li><a href="/academy" class="hover:text-indigo-400 transition">RACHI Academy</a></li>
+                        <li><a href="/capital" class="hover:text-[#38bdf8] transition text-[#38bdf8] font-bold">RACHI Human Capital</a></li>
+                        <li><a href="/academy" class="hover:text-[#38bdf8] transition">RACHI Academy</a></li>
                         <li><a href="/tec" class="hover:text-sky-400 transition">RACHI Tec</a></li>
                         <li><a href="/print" class="hover:text-amber-400 transition">RACHI Print</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#10b981] mb-3">Navegação</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] mb-3">Navegação</h4>
                     <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
                         <li><a href="/" class="hover:text-slate-900 dark:hover:text-white transition">Portal RACHI</a></li>
                         <li><a href="/capital#servicos-capital" class="hover:text-slate-900 dark:hover:text-white transition">Serviços Capital</a></li>
@@ -902,7 +928,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#10b981] mb-3">Contacto</h4>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] mb-3">Contacto</h4>
                     <p class="text-xs text-slate-600 dark:text-slate-400">Luanda — Angola</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Horário: Seg-Sex 08h às 17h</p>
                     <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Consultoria presencial e suporte corporativo contínuo.</p>
@@ -1011,7 +1037,7 @@
 
                 <!-- Feedback de Sucesso -->
                 <div x-show="formSubmitted" class="py-6 text-center space-y-4">
-                    <div class="w-14 h-14 rounded-full bg-emerald-500/15 text-[#10b981] flex items-center justify-center mx-auto border border-emerald-500/30">
+                    <div class="w-14 h-14 rounded-full bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto border border-emerald-500/30">
                         <i data-lucide="check-circle" class="w-7 h-7"></i>
                     </div>
                     <h4 class="text-lg font-black text-slate-900 dark:text-white">Solicitação Enviada com Sucesso!</h4>

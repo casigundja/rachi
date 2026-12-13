@@ -646,6 +646,7 @@ Route::middleware('throttle:30,1')->group(function () {
     Route::post('/api/academy/inscrever', [\App\Http\Controllers\Public\AcademyRequestController::class, 'store'])->name('api.academy.enroll');
     Route::post('/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
     Route::post('/api/capital/solicitar-cotacao', [\App\Http\Controllers\Public\CapitalRequestController::class, 'store']);
+    Route::post('/api/capital/talentos', [\App\Http\Controllers\CloudApiController::class, 'storePublicTalent']);
 });
 Route::post('/api/loja/pedidos', [\App\Http\Controllers\Public\StoreOrderController::class, 'store'])->name('api.loja.order');
 Route::get('/admin/tec/orders', [\App\Http\Controllers\Public\StoreOrderController::class, 'getTecOrders'])->middleware(['auth', 'role:admin|super_admin']);

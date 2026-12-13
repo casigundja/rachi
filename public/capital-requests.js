@@ -42,3 +42,50 @@ window.rachiCapitalForm = function (options = {}) {
         },
     };
 };
+
+window.rachiTalentForm = function () {
+    return {
+        submitted: false, submitting: false, error: '',
+        data: { nome: '', telefone: '', email: '', especialidade: '', nivel: 'Pleno' },
+        async submit() {
+            if (this.submitting || this.submitted) return;
+            this.error = '';
+            if (!this.data.nome.trim() || !this.data.telefone.trim()) {
+                this.error = 'Preencha o seu nome e contacto telefónico.';
+                return;
+            }
+            this.submitting = true;
+            try {
+                const res = await fetch('/api/capital/talentos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(this.data),
+                });
+                const json = await res.json();
+                if (!res.ok || !json.success) {
+                    this.error = json.message || 'Não foi possível registar a sua candidatura.';
+                    return;
+                }
+                this.submitted = true;
+            } catch (_) {
+                this.error = 'Erro de ligação ao servidor. Tente novamente.';
+            } finally {
+                this.submitting = false;
+            }
+        },
+    };
+};
+
+window.selectCapitalService = function (slug, title, plan) {
+    const section = document.getElementById('solicitar-cotacao');
+    if (section && window.Alpine) {
+        const comp = window.Alpine.$data(section);
+        if (comp) {
+            if (slug !== undefined) comp.capitalServiceSlug = slug;
+            if (title) comp.capitalService = title;
+            if (plan) comp.formData.plano = plan;
+            comp.formSubmitted = false;
+        }
+    }
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};

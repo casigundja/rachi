@@ -11312,6 +11312,22 @@ management.post("/admin/capital/talents/create", async (c) => {
   await logActivity(db, currentUser.id, "talent_created", "TalentBank", row.id, `Talento '${nome}' adicionado ao Banco de Talentos.`, c.req);
   return c.json({ success: true, message: `${nome} adicionado ao Banco de Talentos!`, talent: { ...row, data: String(row.created_at || "").slice(0, 10) } });
 });
+management.post("/api/capital/talentos", async (c) => {
+  const d = await body(c), db = c.get("db");
+  await ensureTalentBankTable(db);
+  const nome = text(d, "nome", 255);
+  if (nome.length < 2) return fail(422, "Introduza o seu nome completo.");
+  const telefone = String(d.telefone || "").trim();
+  if (telefone.length < 6) return fail(422, "Introduza um número de telefone ou WhatsApp válido.");
+  const emailVal = String(d.email || "").trim() || null;
+  const especialidade = String(d.especialidade || "").trim() || "Geral";
+  const nivel = String(d.nivel || "Pleno").trim() || "Pleno";
+  const row = await db.one(
+    `INSERT INTO talent_bank(nome,email,telefone,especialidade,nivel,job_id,stage,created_at,updated_at) VALUES($1,$2,$3,$4,$5,NULL,'Candidatura Web',now(),now()) RETURNING *`,
+    [nome, emailVal, telefone, especialidade, nivel]
+  );
+  return c.json({ success: true, message: "Candidatura registada no Banco de Talentos RACHI!", talent_id: row.id });
+});
 management.post("/admin/capital/talents/:id/update", async (c) => {
   user(c, "admin");
   const id = integer(c.req.param("id")), d = await body(c), db = c.get("db");
