@@ -143,6 +143,13 @@ Quando um card, item de lista ou menu estiver selecionado/ativo:
 - **Cliente**:
   `rounded-2xl rounded-bl-xs bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 p-3.5 shadow-xs text-xs text-slate-800 dark:text-slate-100`
 
+### 5.5 Paginação Obrigatória em Listas e Tabelas
+- Toda tabela ou listagem no Painel Admin e no Portal do Cliente que possa ultrapassar 10 registos **DEVE incluir barra de paginação padronizada RACHI** no rodapé do card da tabela:
+  - Padrão: **10 itens por página** (ocultar a barra automaticamente quando o total for ≤ 10 ou mostrar contador limpo).
+  - Esquerda: `"A mostrar X–Y de Z registos"` (`text-xs text-slate-500 font-medium`).
+  - Direita: botões `Anterior`, indicador `Página X de Y` (`bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] font-bold rounded-lg px-2.5 py-1`) e `Seguinte` (botões secundários neutros `slate`, desativados com `opacity-40 cursor-not-allowed` nos extremos).
+  - Ajuste automático de página quando filtros ou buscas reduzirem o total de páginas.
+
 ---
 
 ## 6. Procedimento Mandatório de Engenharia para o Painel Admin

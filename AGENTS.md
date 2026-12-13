@@ -47,6 +47,8 @@
    - **Assistente IA (RACHI Assist)**: `bg-white dark:bg-[#0c1527] border border-blue-100 dark:border-blue-900/40 text-slate-800 dark:text-slate-100` com badge `text-[#0050f0] dark:text-[#38bdf8]`.
    - **Consultor Humano Executivo**: `bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white shadow-xs`.
    - **Cliente**: `bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100`.
+7. **Paginação Obrigatória em Listas e Tabelas**:
+   - Toda tabela ou listagem no Painel Admin e no Portal do Cliente que possa crescer (> 10 registos) **DEVE incluir barra de paginação padronizada RACHI** no rodapé do card da tabela (`10 itens por página` por padrão, contador `"A mostrar X–Y de Z registos"`, botões `Anterior` / `Página X de Y` / `Seguinte` usando `#0050f0` para estado ativo e neutros `slate` para botões secundários, com ajuste automático de página ao aplicar filtros ou busca).
 
 ---
 

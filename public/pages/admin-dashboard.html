@@ -2487,7 +2487,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
-              <template x-for="u in filteredUsersPrint4" :key="u.id">
+              <template x-for="u in paginateList(filteredUsersPrint4, 'usuarios', 10)" :key="u.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   
                   <td class="py-3.5 px-4 sm:px-6">
@@ -2602,6 +2602,14 @@ html.dark .panze-hdr-pill {
             </tbody>
           </table>
         </div>
+        <div x-show="filteredUsersPrint4.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredUsersPrint4, 'usuarios', 10).from + '–' + pageInfo(filteredUsersPrint4, 'usuarios', 10).to + ' de ' + filteredUsersPrint4.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('usuarios', pageInfo(filteredUsersPrint4, 'usuarios', 10).page - 1, pageInfo(filteredUsersPrint4, 'usuarios', 10).totalPages)" :disabled="pageInfo(filteredUsersPrint4, 'usuarios', 10).page <= 1" :class="pageInfo(filteredUsersPrint4, 'usuarios', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredUsersPrint4, 'usuarios', 10).page + ' de ' + pageInfo(filteredUsersPrint4, 'usuarios', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('usuarios', pageInfo(filteredUsersPrint4, 'usuarios', 10).page + 1, pageInfo(filteredUsersPrint4, 'usuarios', 10).totalPages)" :disabled="pageInfo(filteredUsersPrint4, 'usuarios', 10).page >= pageInfo(filteredUsersPrint4, 'usuarios', 10).totalPages" :class="pageInfo(filteredUsersPrint4, 'usuarios', 10).page >= pageInfo(filteredUsersPrint4, 'usuarios', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2667,7 +2675,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
-              <template x-for="c in filteredClients" :key="c.id">
+              <template x-for="c in paginateList(filteredClients, 'clientes', 10)" :key="c.id">
                 <tr class="hover:bg-slate-50/70 dark:hover:bg-white/[0.02] transition">
                   
                   <td class="py-3 px-4">
@@ -2767,6 +2775,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredClients.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredClients, 'clientes', 10).from + '–' + pageInfo(filteredClients, 'clientes', 10).to + ' de ' + filteredClients.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('clientes', pageInfo(filteredClients, 'clientes', 10).page - 1, pageInfo(filteredClients, 'clientes', 10).totalPages)" :disabled="pageInfo(filteredClients, 'clientes', 10).page <= 1" :class="pageInfo(filteredClients, 'clientes', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredClients, 'clientes', 10).page + ' de ' + pageInfo(filteredClients, 'clientes', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('clientes', pageInfo(filteredClients, 'clientes', 10).page + 1, pageInfo(filteredClients, 'clientes', 10).totalPages)" :disabled="pageInfo(filteredClients, 'clientes', 10).page >= pageInfo(filteredClients, 'clientes', 10).totalPages" :class="pageInfo(filteredClients, 'clientes', 10).page >= pageInfo(filteredClients, 'clientes', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -3153,7 +3169,7 @@ html.dark .panze-hdr-pill {
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-white/5">
-                  <template x-for="req in filteredRequests" :key="req.id">
+                  <template x-for="req in paginateList(filteredRequests, 'solicitacoes', 10)" :key="req.id">
                     <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                       
                       <td class="py-3.5 px-4 sm:px-6">
@@ -3204,6 +3220,14 @@ html.dark .panze-hdr-pill {
                   </tr>
                 </tbody>
               </table>
+            </div>
+            <div x-show="filteredRequests.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+              <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredRequests, 'solicitacoes', 10).from + '–' + pageInfo(filteredRequests, 'solicitacoes', 10).to + ' de ' + filteredRequests.length + ' registos'"></span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" @click="setTablePage('solicitacoes', pageInfo(filteredRequests, 'solicitacoes', 10).page - 1, pageInfo(filteredRequests, 'solicitacoes', 10).totalPages)" :disabled="pageInfo(filteredRequests, 'solicitacoes', 10).page <= 1" :class="pageInfo(filteredRequests, 'solicitacoes', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+                <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredRequests, 'solicitacoes', 10).page + ' de ' + pageInfo(filteredRequests, 'solicitacoes', 10).totalPages"></span>
+                <button type="button" @click="setTablePage('solicitacoes', pageInfo(filteredRequests, 'solicitacoes', 10).page + 1, pageInfo(filteredRequests, 'solicitacoes', 10).totalPages)" :disabled="pageInfo(filteredRequests, 'solicitacoes', 10).page >= pageInfo(filteredRequests, 'solicitacoes', 10).totalPages" :class="pageInfo(filteredRequests, 'solicitacoes', 10).page >= pageInfo(filteredRequests, 'solicitacoes', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+              </div>
             </div>
           </div>
         </div>
@@ -4025,7 +4049,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="g in filteredPrintProducts" :key="g.id">
+              <template x-for="g in paginateList(filteredPrintProducts, 'print_produtos', 10)" :key="g.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <div class="flex items-center gap-3">
@@ -4076,6 +4100,14 @@ html.dark .panze-hdr-pill {
               </template>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredPrintProducts.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredPrintProducts, 'print_produtos', 10).from + '–' + pageInfo(filteredPrintProducts, 'print_produtos', 10).to + ' de ' + filteredPrintProducts.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('print_produtos', pageInfo(filteredPrintProducts, 'print_produtos', 10).page - 1, pageInfo(filteredPrintProducts, 'print_produtos', 10).totalPages)" :disabled="pageInfo(filteredPrintProducts, 'print_produtos', 10).page <= 1" :class="pageInfo(filteredPrintProducts, 'print_produtos', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredPrintProducts, 'print_produtos', 10).page + ' de ' + pageInfo(filteredPrintProducts, 'print_produtos', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('print_produtos', pageInfo(filteredPrintProducts, 'print_produtos', 10).page + 1, pageInfo(filteredPrintProducts, 'print_produtos', 10).totalPages)" :disabled="pageInfo(filteredPrintProducts, 'print_produtos', 10).page >= pageInfo(filteredPrintProducts, 'print_produtos', 10).totalPages" :class="pageInfo(filteredPrintProducts, 'print_produtos', 10).page >= pageInfo(filteredPrintProducts, 'print_produtos', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -4151,7 +4183,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="srv in filteredServices" :key="srv.id">
+              <template x-for="srv in paginateList(filteredServices, 'servicos', 10)" :key="srv.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <div class="flex items-center gap-3">
@@ -4202,6 +4234,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredServices.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredServices, 'servicos', 10).from + '–' + pageInfo(filteredServices, 'servicos', 10).to + ' de ' + filteredServices.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('servicos', pageInfo(filteredServices, 'servicos', 10).page - 1, pageInfo(filteredServices, 'servicos', 10).totalPages)" :disabled="pageInfo(filteredServices, 'servicos', 10).page <= 1" :class="pageInfo(filteredServices, 'servicos', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredServices, 'servicos', 10).page + ' de ' + pageInfo(filteredServices, 'servicos', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('servicos', pageInfo(filteredServices, 'servicos', 10).page + 1, pageInfo(filteredServices, 'servicos', 10).totalPages)" :disabled="pageInfo(filteredServices, 'servicos', 10).page >= pageInfo(filteredServices, 'servicos', 10).totalPages" :class="pageInfo(filteredServices, 'servicos', 10).page >= pageInfo(filteredServices, 'servicos', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -7462,7 +7502,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="op in getUnitOperations('capital', rhOpTab)" :key="op.id">
+              <template x-for="op in paginateList(getUnitOperations('capital', rhOpTab), 'rh_ops', 10)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
@@ -7491,6 +7531,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="getUnitOperations('capital', rhOpTab).length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).from + '–' + pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).to + ' de ' + getUnitOperations('capital', rhOpTab).length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('rh_ops', pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page - 1, pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page <= 1" :class="pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page + ' de ' + pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('rh_ops', pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page + 1, pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page >= pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).totalPages" :class="pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).page >= pageInfo(getUnitOperations('capital', rhOpTab), 'rh_ops', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -7545,7 +7593,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="op in getUnitOperations('print', 'all', printProdStage)" :key="op.id">
+              <template x-for="op in paginateList(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
@@ -7574,6 +7622,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="getUnitOperations('print', 'all', printProdStage).length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).from + '–' + pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).to + ' de ' + getUnitOperations('print', 'all', printProdStage).length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('print_ops', pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page - 1, pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page <= 1" :class="pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page + ' de ' + pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('print_ops', pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page + 1, pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page >= pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).totalPages" :class="pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).page >= pageInfo(getUnitOperations('print', 'all', printProdStage), 'print_ops', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -7626,7 +7682,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="op in getUnitOperations('tec', tecOpTab)" :key="op.id">
+              <template x-for="op in paginateList(getUnitOperations('tec', tecOpTab), 'tec_ops', 10)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
@@ -7654,6 +7710,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="getUnitOperations('tec', tecOpTab).length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).from + '–' + pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).to + ' de ' + getUnitOperations('tec', tecOpTab).length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('tec_ops', pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page - 1, pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page <= 1" :class="pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page + ' de ' + pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('tec_ops', pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page + 1, pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page >= pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).totalPages" :class="pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).page >= pageInfo(getUnitOperations('tec', tecOpTab), 'tec_ops', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -7959,7 +8023,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="item in filteredComplaints" :key="item.id">
+              <template x-for="item in paginateList(filteredComplaints, 'ouvidoria', 10)" :key="item.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4 font-mono font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="item.protocol"></td>
                   <td class="py-3.5 px-4">
@@ -8002,6 +8066,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredComplaints.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredComplaints, 'ouvidoria', 10).from + '–' + pageInfo(filteredComplaints, 'ouvidoria', 10).to + ' de ' + filteredComplaints.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('ouvidoria', pageInfo(filteredComplaints, 'ouvidoria', 10).page - 1, pageInfo(filteredComplaints, 'ouvidoria', 10).totalPages)" :disabled="pageInfo(filteredComplaints, 'ouvidoria', 10).page <= 1" :class="pageInfo(filteredComplaints, 'ouvidoria', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredComplaints, 'ouvidoria', 10).page + ' de ' + pageInfo(filteredComplaints, 'ouvidoria', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('ouvidoria', pageInfo(filteredComplaints, 'ouvidoria', 10).page + 1, pageInfo(filteredComplaints, 'ouvidoria', 10).totalPages)" :disabled="pageInfo(filteredComplaints, 'ouvidoria', 10).page >= pageInfo(filteredComplaints, 'ouvidoria', 10).totalPages" :class="pageInfo(filteredComplaints, 'ouvidoria', 10).page >= pageInfo(filteredComplaints, 'ouvidoria', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -8741,6 +8813,28 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     selectedComplaint: null,
     complaintForm: { status: 'em_analise', response_notes: '', isSubmitting: false },
     operationsList: [],
+    tablePages: {},
+    paginateList(list, key, perPage = 10) {
+      const arr = Array.isArray(list) ? list : [];
+      const totalPages = Math.max(1, Math.ceil(arr.length / perPage));
+      const cur = Math.min(Math.max(1, Number(this.tablePages[key] || 1)), totalPages);
+      const start = (cur - 1) * perPage;
+      return arr.slice(start, start + perPage);
+    },
+    pageInfo(list, key, perPage = 10) {
+      const arr = Array.isArray(list) ? list : [];
+      const total = arr.length;
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
+      const page = Math.min(Math.max(1, Number(this.tablePages[key] || 1)), totalPages);
+      const from = total === 0 ? 0 : ((page - 1) * perPage) + 1;
+      const to = Math.min(total, page * perPage);
+      return { page, totalPages, total, from, to };
+    },
+    setTablePage(key, page, totalPages) {
+      const next = Math.min(Math.max(1, Number(page) || 1), Math.max(1, Number(totalPages) || 1));
+      this.tablePages = { ...this.tablePages, [key]: next };
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
     opSearch: '',
     rhOpTab: 'all',
     tecOpTab: 'all',

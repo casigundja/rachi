@@ -916,7 +916,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       </div>
 
       <div class="space-y-3">
-        <template x-for="n in notifications" :key="n.id">
+        <template x-for="n in paginateClient(notifications, 'notifs', 10)" :key="n.id">
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border p-4 shadow-xs transition flex flex-col sm:flex-row sm:items-start justify-between gap-3"
                :class="!Number(n.is_read) ? 'border-l-4 border-l-[#0050f0] border-slate-200 dark:border-white/10 bg-blue-50/30 dark:bg-[#0050f0]/5' : 'border-slate-200/80 dark:border-white/10'">
             <div class="space-y-1">
@@ -943,6 +943,14 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </template>
         <div x-show="notifications.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center text-xs text-slate-400">
           Ainda não existem avisos ou notificações da equipa RACHI para a sua conta.
+        </div>
+        <div x-show="notifications.length > 10" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xs">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(notifications, 'notifs', 10).from + '–' + clientPageInfo(notifications, 'notifs', 10).to + ' de ' + notifications.length + ' avisos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setClientPage('notifs', clientPageInfo(notifications, 'notifs', 10).page - 1, clientPageInfo(notifications, 'notifs', 10).totalPages)" :disabled="clientPageInfo(notifications, 'notifs', 10).page <= 1" :class="clientPageInfo(notifications, 'notifs', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(notifications, 'notifs', 10).page + ' de ' + clientPageInfo(notifications, 'notifs', 10).totalPages"></span>
+            <button type="button" @click="setClientPage('notifs', clientPageInfo(notifications, 'notifs', 10).page + 1, clientPageInfo(notifications, 'notifs', 10).totalPages)" :disabled="clientPageInfo(notifications, 'notifs', 10).page >= clientPageInfo(notifications, 'notifs', 10).totalPages" :class="clientPageInfo(notifications, 'notifs', 10).page >= clientPageInfo(notifications, 'notifs', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </div>
@@ -997,7 +1005,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
               </tr>
             </thead>
             <tbody>
-              <template x-for="r in filteredRequests" :key="r.id">
+              <template x-for="r in paginateClient(filteredRequests, 'reqs', 10)" :key="r.id">
                 <tr>
                   <td class="font-mono text-xs font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol"></td>
                   <td>
@@ -1030,6 +1038,14 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredRequests.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(filteredRequests, 'reqs', 10).from + '–' + clientPageInfo(filteredRequests, 'reqs', 10).to + ' de ' + filteredRequests.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setClientPage('reqs', clientPageInfo(filteredRequests, 'reqs', 10).page - 1, clientPageInfo(filteredRequests, 'reqs', 10).totalPages)" :disabled="clientPageInfo(filteredRequests, 'reqs', 10).page <= 1" :class="clientPageInfo(filteredRequests, 'reqs', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(filteredRequests, 'reqs', 10).page + ' de ' + clientPageInfo(filteredRequests, 'reqs', 10).totalPages"></span>
+            <button type="button" @click="setClientPage('reqs', clientPageInfo(filteredRequests, 'reqs', 10).page + 1, clientPageInfo(filteredRequests, 'reqs', 10).totalPages)" :disabled="clientPageInfo(filteredRequests, 'reqs', 10).page >= clientPageInfo(filteredRequests, 'reqs', 10).totalPages" :class="clientPageInfo(filteredRequests, 'reqs', 10).page >= clientPageInfo(filteredRequests, 'reqs', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1457,6 +1473,28 @@ function clienteApp() {
     newMessage: '',
     notifications: [],
     unreadNotificationsCount: 0,
+    clientPages: {},
+    paginateClient(list, key, perPage = 10) {
+      const arr = Array.isArray(list) ? list : [];
+      const totalPages = Math.max(1, Math.ceil(arr.length / perPage));
+      const cur = Math.min(Math.max(1, Number(this.clientPages[key] || 1)), totalPages);
+      const start = (cur - 1) * perPage;
+      return arr.slice(start, start + perPage);
+    },
+    clientPageInfo(list, key, perPage = 10) {
+      const arr = Array.isArray(list) ? list : [];
+      const total = arr.length;
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
+      const page = Math.min(Math.max(1, Number(this.clientPages[key] || 1)), totalPages);
+      const from = total === 0 ? 0 : ((page - 1) * perPage) + 1;
+      const to = Math.min(total, page * perPage);
+      return { page, totalPages, total, from, to };
+    },
+    setClientPage(key, page, totalPages) {
+      const next = Math.min(Math.max(1, Number(page) || 1), Math.max(1, Number(totalPages) || 1));
+      this.clientPages = { ...this.clientPages, [key]: next };
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
 
     statusLabels: {
       'new': 'Novo Chamado',
