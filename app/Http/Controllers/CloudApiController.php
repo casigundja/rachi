@@ -1251,9 +1251,9 @@ class CloudApiController extends Controller
         $mod = \App\Models\CourseModule::findOrFail((int) $id);
         $title = trim((string) $request->input('title', ''));
         abort_if($title === '', 422, 'O título da aula é obrigatório.');
-        $sort = ((int) CourseLesson::where('module_id', $mod->id)->max('sort_order')) + 1;
+        $sort = ((int) CourseLesson::where('course_module_id', $mod->id)->max('sort_order')) + 1;
         $lesson = CourseLesson::create([
-            'module_id' => $mod->id,
+            'course_module_id' => $mod->id,
             'title' => $title,
             'content' => trim((string) $request->input('content', '')) ?: null,
             'video_url' => trim((string) $request->input('video_url', '')) ?: null,

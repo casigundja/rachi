@@ -11075,8 +11075,8 @@ management.get("/admin/academy/courses/:id/curriculum", async (c) => {
   const course = await db.one("SELECT id, name FROM courses WHERE id=$1 AND deleted_at IS NULL", [id]);
   if (!course) return fail(404, "Curso não encontrado.");
   const mods = await db.query("SELECT * FROM course_modules WHERE course_id=$1 ORDER BY sort_order ASC, id ASC", [id]);
-  const lessons = mods.length ? await db.query(`SELECT * FROM course_lessons WHERE module_id IN (${mods.map((_, i) => `$${i + 1}`).join(",")}) ORDER BY sort_order ASC, id ASC`, mods.map((m) => m.id)) : [];
-  const modules = mods.map((m) => ({ ...m, lessons: lessons.filter((l) => Number(l.module_id) === Number(m.id)) }));
+  const lessons = mods.length ? await db.query(`SELECT * FROM course_lessons WHERE course_module_id IN (${mods.map((_, i) => `$${i + 1}`).join(",")}) ORDER BY sort_order ASC, id ASC`, mods.map((m) => m.id)) : [];
+  const modules = mods.map((m) => ({ ...m, lessons: lessons.filter((l) => Number(l.course_module_id) === Number(m.id)) }));
   return c.json({ success: true, course, modules });
 });
 management.post("/admin/academy/courses/:id/modules/create", async (c) => {
@@ -11095,8 +11095,8 @@ management.post("/admin/academy/modules/:id/lessons/create", async (c) => {
   const content = String(d.content || "").trim() || null;
   const videoUrl = String(d.video_url || "").trim() || null;
   const dur = Number(d.duration_minutes || 20) || 20;
-  const maxSort = await db.one("SELECT COALESCE(MAX(sort_order),0) AS mx FROM course_lessons WHERE module_id=$1", [id]);
-  const lesson = await db.one("INSERT INTO course_lessons(module_id,title,content,video_url,duration_minutes,sort_order,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,now(),now()) RETURNING *", [id, title, content, videoUrl, dur, Number(maxSort?.mx || 0) + 1]);
+  const maxSort = await db.one("SELECT COALESCE(MAX(sort_order),0) AS mx FROM course_lessons WHERE course_module_id=$1", [id]);
+  const lesson = await db.one("INSERT INTO course_lessons(course_module_id,title,content,video_url,duration_minutes,sort_order,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,now(),now()) RETURNING *", [id, title, content, videoUrl, dur, Number(maxSort?.mx || 0) + 1]);
   return c.json({ success: true, lesson, message: `Aula '${title}' adicionada!` });
 });
 management.post("/admin/academy/lessons/:id/delete", async (c) => {
@@ -13025,7 +13025,7 @@ var index_default = {
       if (/^\/cliente\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/solicitacoes", url).toString(), 302);
       if (/^\/cliente\/pedidos\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/pedidos", url).toString(), 302);
       if (/^\/funcionario\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/dashboard#solicitacoes", url).toString(), 302);
-      if (/^\/(images|css|build|libs|uploads)\//.test(path) || path.startsWith("/favicon") || path === "/apple-touch-icon.png" || path === "/site.webmanifest" || ["/auth-session.js", "/worker.css", "/worker-marketing.css", "/worker-ui.js", "/worker-public.js", "/ai-chat-widget.js", "/robots.txt"].includes(path)) return env.ASSETS.fetch(request);
+      if (/^\/(images|css|build|libs|uploads)\//.test(path) || path.startsWith("/favicon") || path === "/apple-touch-icon.png" || path === "/site.webmanifest" || ["/auth-session.js", "/catalog-live-sync.js", "/worker.css", "/worker-marketing.css", "/worker-ui.js", "/worker-public.js", "/ai-chat-widget.js", "/robots.txt"].includes(path)) return env.ASSETS.fetch(request);
     }
     const aliases = { "/cliente/solicitacoes": "/solicitacoes/nova", "/admin/solicitacoes/conversas": "/solicitacoes/conversas" };
     let rewritten = aliases[path] ?? path;
