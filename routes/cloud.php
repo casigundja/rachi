@@ -128,6 +128,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/academy/courses/{id}/update', [CloudApiController::class, 'updateAdminCourse']);
     Route::post('/admin/academy/courses/{id}/delete', [CloudApiController::class, 'deleteAdminCourse']);
     Route::get('/admin/print/products', [CloudApiController::class, 'adminPrintProducts']);
+    Route::post('/admin/print/products/sync-catalog', [CloudApiController::class, 'syncPrintCatalog']);
     Route::post('/admin/print/orders/{id}/update', [CloudApiController::class, 'updatePrintService']);
     Route::post('/admin/print/orders/{id}/delete', [CloudApiController::class, 'deletePrintService']);
     Route::post('/admin/capital/jobs/{id}/update', [CloudApiController::class, 'updateCapitalJob']);

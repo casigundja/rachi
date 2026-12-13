@@ -10527,6 +10527,60 @@ management.get("/admin/print/products", async (c) => {
   const rows = await db.query("SELECT * FROM services WHERE business_unit_id=$1 AND deleted_at IS NULL ORDER BY id DESC", [buId]);
   return c.json({ items: rows.map(formatPrintItem) });
 });
+management.post("/admin/print/products/sync-catalog", async (c) => {
+  const currentUser = user(c, "admin");
+  const db = c.get("db");
+  const unit = await db.one("SELECT id FROM business_units WHERE slug='print' LIMIT 1");
+  const buId = unit ? unit.id : 2;
+  const catalogItems = [
+    { slug: "print-prod-relatorios-gestao-contas", name: "Relatórios de Gestão & Contas", mat: "Capa Dura & Hot-Stamping • Couché 135g", desc: "Produção executiva para relatórios anuais de contas com capa dura personalizada e lombada PUR.", price: 75000, days: 3 },
+    { slug: "print-prod-brochuras-catalogos", name: "Brochuras & Catálogos Institucionais", mat: "Acabamento Soft-Touch • Couché 300g/150g", desc: "Catálogos comerciais e brochuras de apresentação com laminação mate toque de veludo.", price: 35000, days: 3 },
+    { slug: "print-prod-manuais-operacionais", name: "Manuais Operacionais & Guias Técnicos", mat: "Wire-o Metálico Nobre • Capa PVC", desc: "Manuais de procedimentos internos, compliance e formação corporativa com divisórias plastificadas.", price: 24000, days: 2 },
+    { slug: "print-prod-certificados-diplomas", name: "Certificados & Diplomas Oficiais", mat: "Papel Vergê 300g & Selo Dourado", desc: "Diplomas executivos e certificados impressos em papéis texturados com chancela e relevo.", price: 18500, days: 2 },
+    { slug: "print-prod-propostas-concurso", name: "Propostas Comerciais de Concurso", mat: "Pastas Executivas com Bolsa • Preflight", desc: "Dossiers e propostas de concurso público organizados com divisórias e caixas arquivadoras.", price: 28000, days: 2 },
+    { slug: "print-prod-livros-corporativos", name: "Livros & Publicações Corporativas", mat: "Costura Smyth & Capa Dura • Cetim", desc: "Publicações comemorativas e códigos de ética com encadernação costurada de luxo.", price: 95000, days: 5 },
+    { slug: "print-prod-canetas-executivas", name: "Canetas Executivas Personalizadas RACHI", mat: "Metal Cromado • Gravação Laser", desc: "Canetas executivas metálicas com gravação resistente em 4 cores institucionais.", price: 24000, days: 3 },
+    { slug: "print-prod-agenda-moleskine", name: "Agenda Executiva Moleskine 2026", mat: "Pele Sintética • Baixo-Relevo (Debossing)", desc: "Agenda executiva almofadada com gravação em baixo-relevo, fecho elástico e fita marcadora.", price: 32000, days: 4 },
+    { slug: "print-prod-canecas-ceramica-vip", name: "Canecas de Cerâmica Corporativas VIP", mat: "Cerâmica Premium • Sublimação HD", desc: "Canecas corporativas nas cores da marca com personalização durável para equipas e eventos.", price: 24000, days: 3 },
+    { slug: "print-prod-garrafas-termicas-led", name: "Garrafas Térmicas Inteligentes com Display LED", mat: "Aço Inox 304 • Display Touch • 500ml", desc: "Garrafas térmicas a vácuo com sensor digital LED de temperatura e gravação a laser.", price: 45000, days: 4 },
+    { slug: "print-prod-sacolas-ecologicas-eco", name: "Sacolas Ecológicas & Kits Eco Sustentáveis", mat: "Cortiça Natural & Bambu • ESG", desc: "Conjunto sustentável com caderno em cortiça, folhas recicladas e caneta de bambu gravada a laser.", price: 38000, days: 4 },
+    { slug: "print-prod-fitas-lanyard-kits", name: "Fitas Lanyard Executivas & Porta-Cartões", mat: "Cetim Sublimado HD • Kit Boas-Vindas", desc: "Fitas lanyard personalizadas com mosquetão metálico e composição de kits onboarding.", price: 24000, days: 3 },
+    { slug: "print-prod-pastas-envelopes", name: "Pastas Corporativas & Envelopes Timbrados", mat: "Cartolina 300g Soft-Touch • A4/C4/DL", desc: "Pastas com bolsa e orelha, envelopes timbrados e papelaria corporativa completa.", price: 28000, days: 3 },
+    { slug: "print-prod-papel-timbrado-a4", name: "Papel Timbrado Oficial A4", mat: "Offset 90g/100g Premium • Fidelidade CMYK", desc: "Papel de carta institucional A4 com impressão de alta definição para correspondência oficial.", price: 15000, days: 2 },
+    { slug: "print-prod-crachas-pvc", name: "Crachás Executivos em PVC Rígido", mat: "PVC Rígido 0.76mm • Frente e Verso", desc: "Cartões de identificação corporativa e controlo de acessos com impressão HD.", price: 18000, days: 2 },
+    { slug: "print-prod-blocos-autocopiativos", name: "Blocos & Facturação Autocopiativa", mat: "Papel Químico 2/3 Vias • Numerado", desc: "Blocos de guias, recibos e folhas de obra numerados com serrilha de destaque.", price: 22000, days: 3 },
+    { slug: "print-prod-cartoes-visita-vip", name: "Cartões de Visita Executivos VIP", mat: "Couché 350g • Soft-Touch & Verniz UV", desc: "Cartões de visita com plastificação aveludada e verniz UV localizado no logótipo.", price: 15000, days: 2 },
+    { slug: "print-prod-carimbos-trodat", name: "Carimbos Automáticos Autoentintados", mat: "Mecanismo Trodat/Colop • Borracha Laser", desc: "Carimbos profissionais autoentintados para gerência, financeiro e receção.", price: 16000, days: 2 },
+    { slug: "print-prod-bones-trucker", name: "Bonés Corporativos Trucker Premium", mat: "Sarja Estruturada + Rede • Bordado 3D", desc: "Bonés corporativos respiráveis com bordado de alta definição em 4 cores.", price: 28000, days: 4 },
+    { slug: "print-prod-rollup-banners", name: "Roll-up Banners Autoportantes em Alumínio", mat: "Alumínio Anodizado 85x200cm • Lona Fosca", desc: "Estrutura retrátil em alumínio reforçado com lona fotográfica anti-reflexo e saco.", price: 22000, days: 2 },
+    { slug: "print-prod-backdrop-palco", name: "Backdrop Fotográfico de Palco & Imprensa", mat: "Lona Fosca Anti-Reflexo 3x2m • Ilhós", desc: "Painel de grande formato sem emendas para fundo de palco e conferências.", price: 65000, days: 2 },
+    { slug: "print-prod-balcao-promocional", name: "Balcão Promocional Portátil / Degustação", mat: "Estrutura Desmontável + Testeira Aérea", desc: "Balcão portátil personalizado com prateleira interna e bolsa de transporte.", price: 55000, days: 3 },
+    { slug: "print-prod-lonas-grande-formato", name: "Lonas de Grande Formato & Banners com Ilhós", mat: "Lona Frontlight 440g • Impressão UV", desc: "Lonas publicitárias externas de alta resistência com bainha reforçada e ilhós.", price: 25000, days: 2 },
+    { slug: "print-prod-vinil-adesivo-fachadas", name: "Vinil Adesivo, Sinalética & Fachadas 3D", mat: "ACM / Acrílico / LED / Vinil Jateado", desc: "Letras caixa 3D retroiluminadas, placas direcionais e vinil fosco para escritórios.", price: 85000, days: 5 },
+    { slug: "print-prod-decoracao-frotas", name: "Decoração de Frotas, Outdoors & MUPIs", mat: "Vinil Automotivo Polimérico + Laminação UV", desc: "Envelopamento técnico de carrinhas e viaturas comerciais com durabilidade externa.", price: 120000, days: 5 },
+    { slug: "print-prod-flyers-folhetos", name: "Flyers, Folhetos & Folders Promocionais", mat: "Couché 150g/170g • Impressão Offset HD", desc: "Materiais promocionais para campanhas, lançamentos e distribuição em feiras.", price: 18000, days: 2 }
+  ];
+  let added = 0;
+  for (const item of catalogItems) {
+    const exists = await db.one("SELECT id FROM services WHERE slug=$1 LIMIT 1", [item.slug]);
+    if (!exists) {
+      await db.query(
+        `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, status, featured, created_at, updated_at)
+         VALUES($1, $2, $3, $4, $5, $6, 'fixed', $7, 'active', 0, now(), now())`,
+        [buId, item.name, item.slug, item.desc, item.mat, item.price, item.days]
+      );
+      added++;
+    }
+  }
+  await logActivity(db, currentUser.id, "print_catalog_synced", "App\\Models\\Service", null, `Catálogo gráfico sincronizado (${added} produtos adicionados).`, c.req);
+  const rows = await db.query("SELECT * FROM services WHERE business_unit_id=$1 AND deleted_at IS NULL ORDER BY id DESC", [buId]);
+  return c.json({
+    success: true,
+    added,
+    message: added > 0 ? `${added} produtos gráficos sincronizados com sucesso!` : "Todos os produtos gráficos já estão sincronizados.",
+    items: rows.map(formatPrintItem)
+  });
+});
 management.post("/admin/print/orders/create", async (c) => {
   const currentUser = user(c, "admin");
   const d = await body(c), db = c.get("db");

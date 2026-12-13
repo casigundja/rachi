@@ -1780,7 +1780,45 @@ class CloudApiController extends Controller
         $this->admin();
         $unit = BusinessUnit::where('slug', 'print')->first();
         $products = $unit ? Product::where('business_unit_id', $unit->id)->latest('id')->get() : collect();
-        return response()->json(['success' => true, 'products' => $products]);
+        $items = $unit ? Service::where('business_unit_id', $unit->id)->latest('id')->get() : collect();
+        return response()->json(['success' => true, 'products' => $products, 'items' => $items]);
+    }
+
+    public function syncPrintCatalog()
+    {
+        $this->admin();
+        $buId = (int) (BusinessUnit::where('slug', 'print')->value('id') ?? 2);
+        $printServices = \App\Http\Controllers\Public\BusinessUnitController::getRawPrintServices();
+        $added = 0;
+        foreach ($printServices as $line) {
+            $baseDigits = preg_replace('/[^\d.,]/', '', (string) ($line['starting_price'] ?? '25000'));
+            $basePrice = (float) str_replace(',', '.', str_replace('.', '', $baseDigits)) ?: 25000;
+            foreach (($line['products'] ?? []) as $prod) {
+                $name = trim((string) ($prod['name'] ?? ''));
+                if ($name === '') continue;
+                $slug = 'print-prod-' . \Illuminate\Support\Str::slug($name);
+                if (Service::withTrashed()->where('slug', $slug)->exists()) continue;
+                $specs = is_array($prod['specs'] ?? null) ? implode(' | ', $prod['specs']) : ($prod['tag'] ?? 'Acabamento Premium');
+                Service::create([
+                    'business_unit_id' => $buId,
+                    'name' => $name,
+                    'slug' => $slug,
+                    'short_description' => mb_substr($specs, 0, 250),
+                    'description' => $prod['desc'] ?? $specs,
+                    'base_price' => $basePrice,
+                    'estimated_days' => 3,
+                    'status' => 'active',
+                ]);
+                $added++;
+            }
+        }
+        $this->logActivity('print_catalog_synced', Service::class, null, "Catálogo gráfico sincronizado ({$added} produtos adicionados).");
+        return response()->json([
+            'success' => true,
+            'added' => $added,
+            'message' => $added > 0 ? "{$added} produtos gráficos sincronizados com sucesso!" : 'Todos os produtos gráficos já estão sincronizados.',
+            'items' => Service::where('business_unit_id', $buId)->latest('id')->get(),
+        ]);
     }
 
     public function updatePrintService(Request $request, $id)

@@ -3966,10 +3966,17 @@ html.dark .panze-hdr-pill {
             <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Controlo de tiragens, acabamentos, formatos fotográficos e produção publicitária.</p>
           </div>
         </div>
-        <button type="button" @click="openCreatePrintModal()" class="bap cursor-pointer text-xs sm:text-sm">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Novo Pedido Gráfico</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" @click="syncPrintCatalog()" :disabled="syncingPrintCatalog"
+                  class="bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5" :class="syncingPrintCatalog ? 'animate-spin' : ''"></i>
+            <span x-text="syncingPrintCatalog ? 'A sincronizar...' : 'Sincronizar Catálogo Gráfico'"></span>
+          </button>
+          <button type="button" @click="openCreatePrintModal()" class="bap cursor-pointer text-xs sm:text-sm">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Novo Pedido Gráfico</span>
+          </button>
+        </div>
       </div>
 
       
@@ -8723,6 +8730,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showServiceModal: false,
     editingServiceId: null,
     syncingOfficialServices: false,
+    syncingPrintCatalog: false,
+    _autoSyncedPrint: false,
     serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', status: 'active', isSubmitting: false },
     complaintsList: [],
     complaintFilter: 'all',
@@ -12368,11 +12377,44 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         if (!res.ok) return;
         const data = await res.json();
-        if (Array.isArray(data.items) && data.items.length > 0) {
+        if (Array.isArray(data.items)) {
           this.gProducts = data.items;
+          if (data.items.length <= 2 && !this._autoSyncedPrint) {
+            this._autoSyncedPrint = true;
+            await this.syncPrintCatalog(true);
+            return;
+          }
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         }
       } catch (e) {}
+    },
+
+    async syncPrintCatalog(silent = false) {
+      this.syncingPrintCatalog = true;
+      try {
+        const res = await fetch('/admin/print/products/sync-catalog', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          if (Array.isArray(data.items)) this.gProducts = data.items;
+          if (!silent) this.showAlert('success', 'Catálogo Gráfico Sincronizado', data.message || 'Produtos gráficos sincronizados!');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } else if (!silent) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível sincronizar o catálogo gráfico.');
+        }
+      } catch (_) {
+        if (!silent) this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.syncingPrintCatalog = false;
+      }
     },
 
     openCreatePrintModal() {
