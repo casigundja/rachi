@@ -1102,6 +1102,174 @@ class CloudApiController extends Controller
         return response()->json(['success' => true, 'message' => "Protocolo {$existing->protocol} removido."]);
     }
 
+    private function ensureOperationsTable(): void
+    {
+        if (\Illuminate\Support\Facades\Schema::hasTable('unit_operations')) {
+            return;
+        }
+        \Illuminate\Support\Facades\Schema::create('unit_operations', function (\Illuminate\Database\Schema\Blueprint $table) {
+            $table->id();
+            $table->string('unit_slug', 30)->index();
+            $table->string('module', 60)->index();
+            $table->string('title', 255);
+            $table->string('client_name', 255)->nullable();
+            $table->string('service_type', 160)->nullable();
+            $table->string('stage', 80)->default('Novo');
+            $table->string('due_date', 40)->nullable();
+            $table->decimal('amount', 14, 2)->nullable();
+            $table->string('status', 40)->default('Ativo');
+            $table->text('notes')->nullable();
+            $table->text('meta_json')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function adminOperations(Request $request)
+    {
+        $this->admin();
+        $this->ensureOperationsTable();
+        $q = DB::table('unit_operations')->orderByDesc('id');
+        if ($request->filled('unit')) {
+            $q->where('unit_slug', (string) $request->query('unit'));
+        }
+        if ($request->filled('module')) {
+            $q->where('module', (string) $request->query('module'));
+        }
+        $items = $q->limit(300)->get()->map(function ($row) {
+            $row->meta = $row->meta_json ? (json_decode($row->meta_json, true) ?: []) : [];
+            return $row;
+        });
+        return response()->json(['success' => true, 'operations' => $items]);
+    }
+
+    public function createAdminOperation(Request $request)
+    {
+        $this->admin();
+        $this->ensureOperationsTable();
+        $title = trim((string) $request->input('title', ''));
+        abort_if($title === '', 422, 'O título do registo operacional é obrigatório.');
+        $unitSlug = in_array((string) $request->input('unit_slug'), ['tec', 'print', 'academy', 'capital'], true) ? (string) $request->input('unit_slug') : 'capital';
+        $module = trim((string) $request->input('module', 'geral')) ?: 'geral';
+        $amountRaw = $request->input('amount');
+        $amount = ($amountRaw !== null && $amountRaw !== '') ? (float) preg_replace('/[^0-9.]/', '', str_replace(',', '.', (string) $amountRaw)) : null;
+        $meta = $request->input('meta');
+        $id = DB::table('unit_operations')->insertGetId([
+            'unit_slug' => $unitSlug,
+            'module' => $module,
+            'title' => $title,
+            'client_name' => trim((string) $request->input('client_name', '')) ?: null,
+            'service_type' => trim((string) $request->input('service_type', '')) ?: null,
+            'stage' => trim((string) $request->input('stage', 'Em Andamento')) ?: 'Em Andamento',
+            'due_date' => trim((string) $request->input('due_date', '')) ?: null,
+            'amount' => $amount,
+            'status' => trim((string) $request->input('status', 'Ativo')) ?: 'Ativo',
+            'notes' => trim((string) $request->input('notes', '')) ?: null,
+            'meta_json' => is_array($meta) ? json_encode($meta) : null,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $row = DB::table('unit_operations')->where('id', $id)->first();
+        $row->meta = $row->meta_json ? (json_decode($row->meta_json, true) ?: []) : [];
+        $this->logActivity('operation_created', 'UnitOperation', (int) $id, "Operação '{$title}' criada ({$unitSlug}/{$module}).");
+        return response()->json(['success' => true, 'operation' => $row, 'message' => "Registo '{$title}' guardado com sucesso!"]);
+    }
+
+    public function updateAdminOperation(Request $request, $id)
+    {
+        $this->admin();
+        $this->ensureOperationsTable();
+        $existing = DB::table('unit_operations')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Registo operacional não encontrado.');
+        $title = trim((string) $request->input('title', $existing->title));
+        abort_if($title === '', 422, 'O título é obrigatório.');
+        $amount = $existing->amount;
+        if ($request->has('amount')) {
+            $raw = $request->input('amount');
+            $amount = ($raw !== null && $raw !== '') ? (float) preg_replace('/[^0-9.]/', '', str_replace(',', '.', (string) $raw)) : null;
+        }
+        $metaJson = $existing->meta_json;
+        if ($request->has('meta')) {
+            $metaJson = is_array($request->input('meta')) ? json_encode($request->input('meta')) : null;
+        }
+        DB::table('unit_operations')->where('id', (int) $id)->update([
+            'module' => trim((string) $request->input('module', $existing->module)) ?: $existing->module,
+            'title' => $title,
+            'client_name' => $request->has('client_name') ? (trim((string) $request->input('client_name')) ?: null) : $existing->client_name,
+            'service_type' => $request->has('service_type') ? (trim((string) $request->input('service_type')) ?: null) : $existing->service_type,
+            'stage' => trim((string) $request->input('stage', $existing->stage)) ?: $existing->stage,
+            'due_date' => $request->has('due_date') ? (trim((string) $request->input('due_date')) ?: null) : $existing->due_date,
+            'amount' => $amount,
+            'status' => trim((string) $request->input('status', $existing->status)) ?: $existing->status,
+            'notes' => $request->has('notes') ? (trim((string) $request->input('notes')) ?: null) : $existing->notes,
+            'meta_json' => $metaJson,
+            'updated_at' => now(),
+        ]);
+        $row = DB::table('unit_operations')->where('id', (int) $id)->first();
+        $row->meta = $row->meta_json ? (json_decode($row->meta_json, true) ?: []) : [];
+        $this->logActivity('operation_updated', 'UnitOperation', (int) $id, "Operação '{$title}' atualizada.");
+        return response()->json(['success' => true, 'operation' => $row, 'message' => "Registo '{$title}' atualizado!"]);
+    }
+
+    public function deleteAdminOperation($id)
+    {
+        $this->admin();
+        $this->ensureOperationsTable();
+        $existing = DB::table('unit_operations')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Registo operacional não encontrado.');
+        DB::table('unit_operations')->where('id', (int) $id)->delete();
+        $this->logActivity('operation_deleted', 'UnitOperation', (int) $id, "Operação '{$existing->title}' removida.");
+        return response()->json(['success' => true, 'message' => "Registo '{$existing->title}' removido."]);
+    }
+
+    public function courseCurriculum($id)
+    {
+        $this->admin();
+        $course = Course::with(['modules.lessons'])->findOrFail((int) $id);
+        return response()->json(['success' => true, 'course' => ['id' => $course->id, 'name' => $course->name], 'modules' => $course->modules]);
+    }
+
+    public function createCourseModule(Request $request, $id)
+    {
+        $this->admin();
+        $course = Course::findOrFail((int) $id);
+        $title = trim((string) $request->input('title', ''));
+        abort_if($title === '', 422, 'O título do módulo é obrigatório.');
+        $sort = ((int) \App\Models\CourseModule::where('course_id', $course->id)->max('sort_order')) + 1;
+        $mod = \App\Models\CourseModule::create([
+            'course_id' => $course->id,
+            'title' => $title,
+            'description' => trim((string) $request->input('description', '')) ?: null,
+            'sort_order' => $sort,
+        ]);
+        $mod->setRelation('lessons', collect());
+        return response()->json(['success' => true, 'module' => $mod, 'message' => "Módulo '{$title}' adicionado!"]);
+    }
+
+    public function createCourseLesson(Request $request, $id)
+    {
+        $this->admin();
+        $mod = \App\Models\CourseModule::findOrFail((int) $id);
+        $title = trim((string) $request->input('title', ''));
+        abort_if($title === '', 422, 'O título da aula é obrigatório.');
+        $sort = ((int) CourseLesson::where('module_id', $mod->id)->max('sort_order')) + 1;
+        $lesson = CourseLesson::create([
+            'module_id' => $mod->id,
+            'title' => $title,
+            'content' => trim((string) $request->input('content', '')) ?: null,
+            'video_url' => trim((string) $request->input('video_url', '')) ?: null,
+            'duration_minutes' => (int) $request->input('duration_minutes', 20) ?: 20,
+            'sort_order' => $sort,
+        ]);
+        return response()->json(['success' => true, 'lesson' => $lesson, 'message' => "Aula '{$title}' adicionada!"]);
+    }
+
+    public function deleteCourseLesson($id)
+    {
+        $this->admin();
+        CourseLesson::findOrFail((int) $id)->delete();
+        return response()->json(['success' => true, 'message' => 'Aula removida com sucesso.']);
+    }
+
     public function updateCapitalJob(Request $request, $id)
     {
         $this->admin();

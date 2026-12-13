@@ -10982,6 +10982,129 @@ management.post("/admin/complaints/:id/delete", async (c) => {
   await logActivity(db, currentUser.id, "complaint_deleted", "ComplaintReport", id, `Ouvidoria #${existing.protocol} removida.`, c.req);
   return c.json({ success: true, message: `Protocolo ${existing.protocol} removido.` });
 });
+async function ensureUnitOperationsTable(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS unit_operations (id INTEGER PRIMARY KEY AUTOINCREMENT, unit_slug TEXT NOT NULL, module TEXT NOT NULL, title TEXT NOT NULL, client_name TEXT, service_type TEXT, stage TEXT DEFAULT 'Em Andamento', due_date TEXT, amount REAL, status TEXT DEFAULT 'Ativo', notes TEXT, meta_json TEXT, created_at TEXT, updated_at TEXT)`);
+}
+management.get("/admin/operations", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const unit = String(c.req.query("unit") || "").trim();
+  const mod = String(c.req.query("module") || "").trim();
+  const conds = [];
+  const params = [];
+  if (unit) { params.push(unit); conds.push(`unit_slug=$${params.length}`); }
+  if (mod) { params.push(mod); conds.push(`module=$${params.length}`); }
+  const where = conds.length ? "WHERE " + conds.join(" AND ") : "";
+  const rows = await db.query(`SELECT * FROM unit_operations ${where} ORDER BY id DESC LIMIT 300`, params);
+  const operations = rows.map((r) => {
+    let meta = {};
+    try { meta = r.meta_json ? JSON.parse(r.meta_json) : {}; } catch {}
+    return { ...r, meta };
+  });
+  return c.json({ success: true, operations });
+});
+management.post("/admin/operations/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const title = text(d, "title", 255);
+  const unitSlug = ["tec", "print", "academy", "capital"].includes(String(d.unit_slug || "")) ? String(d.unit_slug) : "capital";
+  const mod = text(d, "module", 60, false) || "geral";
+  const clientName = text(d, "client_name", 255, false) || null;
+  const serviceType = text(d, "service_type", 160, false) || null;
+  const stage = text(d, "stage", 80, false) || "Em Andamento";
+  const dueDate = text(d, "due_date", 40, false) || null;
+  const rawAmt = d.amount !== undefined && d.amount !== null && String(d.amount).trim() !== "" ? Number(String(d.amount).replace(",", ".").replace(/[^0-9.]/g, "")) : null;
+  const amount = Number.isFinite(rawAmt) ? rawAmt : null;
+  const status = text(d, "status", 40, false) || "Ativo";
+  const notes = String(d.notes || "").trim() || null;
+  const metaJson = d.meta && typeof d.meta === "object" ? JSON.stringify(d.meta) : null;
+  const row = await db.one(
+    `INSERT INTO unit_operations(unit_slug,module,title,client_name,service_type,stage,due_date,amount,status,notes,meta_json,created_at,updated_at)
+     VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,now(),now()) RETURNING *`,
+    [unitSlug, mod, title, clientName, serviceType, stage, dueDate, amount, status, notes, metaJson]
+  );
+  await logActivity(db, currentUser.id, "operation_created", "UnitOperation", row.id, `Operação '${title}' criada (${unitSlug}/${mod}).`, c.req);
+  return c.json({ success: true, message: `Registo '${title}' guardado com sucesso!`, operation: { ...row, meta: d.meta || {} } });
+});
+management.post("/admin/operations/:id/update", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const d = await body(c), db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const existing = await db.one("SELECT * FROM unit_operations WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Registo operacional não encontrado.");
+  const title = text({ title: d.title ?? existing.title }, "title", 255);
+  const mod = text({ module: d.module ?? existing.module }, "module", 60, false) || existing.module;
+  const clientName = d.client_name !== undefined ? (String(d.client_name || "").trim() || null) : existing.client_name;
+  const serviceType = d.service_type !== undefined ? (String(d.service_type || "").trim() || null) : existing.service_type;
+  const stage = d.stage !== undefined ? (String(d.stage || "").trim() || existing.stage) : existing.stage;
+  const dueDate = d.due_date !== undefined ? (String(d.due_date || "").trim() || null) : existing.due_date;
+  let amount = existing.amount;
+  if (d.amount !== undefined) {
+    const rawAmt = String(d.amount ?? "").trim() !== "" ? Number(String(d.amount).replace(",", ".").replace(/[^0-9.]/g, "")) : null;
+    amount = Number.isFinite(rawAmt) ? rawAmt : null;
+  }
+  const status = d.status !== undefined ? (String(d.status || "").trim() || existing.status) : existing.status;
+  const notes = d.notes !== undefined ? (String(d.notes || "").trim() || null) : existing.notes;
+  const metaJson = d.meta !== undefined ? (d.meta && typeof d.meta === "object" ? JSON.stringify(d.meta) : null) : existing.meta_json;
+  const row = await db.one(
+    `UPDATE unit_operations SET module=$1,title=$2,client_name=$3,service_type=$4,stage=$5,due_date=$6,amount=$7,status=$8,notes=$9,meta_json=$10,updated_at=now() WHERE id=$11 RETURNING *`,
+    [mod, title, clientName, serviceType, stage, dueDate, amount, status, notes, metaJson, id]
+  );
+  let meta = {};
+  try { meta = row.meta_json ? JSON.parse(row.meta_json) : {}; } catch {}
+  await logActivity(db, currentUser.id, "operation_updated", "UnitOperation", id, `Operação '${title}' atualizada.`, c.req);
+  return c.json({ success: true, message: `Registo '${title}' atualizado!`, operation: { ...row, meta } });
+});
+management.post("/admin/operations/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const existing = await db.one("SELECT id, title FROM unit_operations WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Registo operacional não encontrado.");
+  await db.query("DELETE FROM unit_operations WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "operation_deleted", "UnitOperation", id, `Operação '${existing.title}' removida.`, c.req);
+  return c.json({ success: true, message: `Registo '${existing.title}' removido.` });
+});
+management.get("/admin/academy/courses/:id/curriculum", async (c) => {
+  user(c, "admin");
+  const id = integer(c.req.param("id")), db = c.get("db");
+  const course = await db.one("SELECT id, name FROM courses WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!course) return fail(404, "Curso não encontrado.");
+  const mods = await db.query("SELECT * FROM course_modules WHERE course_id=$1 ORDER BY sort_order ASC, id ASC", [id]);
+  const lessons = mods.length ? await db.query(`SELECT * FROM course_lessons WHERE module_id IN (${mods.map((_, i) => `$${i + 1}`).join(",")}) ORDER BY sort_order ASC, id ASC`, mods.map((m) => m.id)) : [];
+  const modules = mods.map((m) => ({ ...m, lessons: lessons.filter((l) => Number(l.module_id) === Number(m.id)) }));
+  return c.json({ success: true, course, modules });
+});
+management.post("/admin/academy/courses/:id/modules/create", async (c) => {
+  user(c, "admin");
+  const id = integer(c.req.param("id")), d = await body(c), db = c.get("db");
+  const title = text(d, "title", 255);
+  const desc = String(d.description || "").trim() || null;
+  const maxSort = await db.one("SELECT COALESCE(MAX(sort_order),0) AS mx FROM course_modules WHERE course_id=$1", [id]);
+  const mod = await db.one("INSERT INTO course_modules(course_id,title,description,sort_order,created_at,updated_at) VALUES($1,$2,$3,$4,now(),now()) RETURNING *", [id, title, desc, Number(maxSort?.mx || 0) + 1]);
+  return c.json({ success: true, module: { ...mod, lessons: [] }, message: `Módulo '${title}' adicionado!` });
+});
+management.post("/admin/academy/modules/:id/lessons/create", async (c) => {
+  user(c, "admin");
+  const id = integer(c.req.param("id")), d = await body(c), db = c.get("db");
+  const title = text(d, "title", 255);
+  const content = String(d.content || "").trim() || null;
+  const videoUrl = String(d.video_url || "").trim() || null;
+  const dur = Number(d.duration_minutes || 20) || 20;
+  const maxSort = await db.one("SELECT COALESCE(MAX(sort_order),0) AS mx FROM course_lessons WHERE module_id=$1", [id]);
+  const lesson = await db.one("INSERT INTO course_lessons(module_id,title,content,video_url,duration_minutes,sort_order,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,now(),now()) RETURNING *", [id, title, content, videoUrl, dur, Number(maxSort?.mx || 0) + 1]);
+  return c.json({ success: true, lesson, message: `Aula '${title}' adicionada!` });
+});
+management.post("/admin/academy/lessons/:id/delete", async (c) => {
+  user(c, "admin");
+  const id = integer(c.req.param("id")), db = c.get("db");
+  await db.query("DELETE FROM course_lessons WHERE id=$1", [id]);
+  return c.json({ success: true, message: "Aula removida com sucesso." });
+});
 management.get("/api/stock", async (c) => {
   user(c, "staff");
   return c.json({ products: await c.get("db").query("SELECT id, name, sku, stock_quantity, minimum_stock FROM products WHERE deleted_at IS NULL ORDER BY name") });

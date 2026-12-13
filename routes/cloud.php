@@ -107,6 +107,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/complaints', [CloudApiController::class, 'adminComplaints']);
     Route::post('/admin/complaints/{id}/update', [CloudApiController::class, 'updateAdminComplaint']);
     Route::post('/admin/complaints/{id}/delete', [CloudApiController::class, 'deleteAdminComplaint']);
+    Route::get('/admin/operations', [CloudApiController::class, 'adminOperations']);
+    Route::post('/admin/operations/create', [CloudApiController::class, 'createAdminOperation']);
+    Route::post('/admin/operations/{id}/update', [CloudApiController::class, 'updateAdminOperation']);
+    Route::post('/admin/operations/{id}/delete', [CloudApiController::class, 'deleteAdminOperation']);
+    Route::get('/admin/academy/courses/{id}/curriculum', [CloudApiController::class, 'courseCurriculum']);
+    Route::post('/admin/academy/courses/{id}/modules/create', [CloudApiController::class, 'createCourseModule']);
+    Route::post('/admin/academy/modules/{id}/lessons/create', [CloudApiController::class, 'createCourseLesson']);
+    Route::post('/admin/academy/lessons/{id}/delete', [CloudApiController::class, 'deleteCourseLesson']);
     Route::get('/admin/tec/products', [CloudApiController::class, 'adminTecProducts']);
     Route::post('/admin/tec/products/{id}/update', [CloudApiController::class, 'updateTecProduct']);
     Route::post('/admin/tec/products/{id}/delete', [CloudApiController::class, 'deleteTecProduct']);

@@ -1136,6 +1136,12 @@ html.dark .panze-hdr-pill {
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.loja?'open':''"></i>
       </div>
       <div class="sidebar-sub-menu" x-show="openMenus.loja" x-transition>
+        <div @click="openUnitServices('1')" :class="currentPage==='servicos' && serviceUnitFilter==='1' ? 'active' : ''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Serviços Tec</span>
+        </div>
+        <div @click="setPage('tec-operacoes')" :class="currentPage==='tec-operacoes'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Contratos SLA &amp; Operações</span>
+        </div>
         <div @click="setPage('loja-produtos')" :class="currentPage==='loja-produtos'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Catálogo &amp; Produtos</span>
         </div>
@@ -1162,14 +1168,20 @@ html.dark .panze-hdr-pill {
 
     
     <div>
-      <div @click="toggleMenu('academy')" :class="openMenus.academy || currentPage.startsWith('academy') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Academy">
+      <div @click="toggleMenu('academy')" :class="openMenus.academy || currentPage.startsWith('academy') || (currentPage==='servicos' && serviceUnitFilter==='3') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Academy">
         <img src="/images/areas/rachi-academy.png" alt="RACHI Academy" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Academy</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.academy?'open':''"></i>
       </div>
       <div class="sidebar-sub-menu" x-show="openMenus.academy" x-transition>
+        <div @click="openUnitServices('3')" :class="currentPage==='servicos' && serviceUnitFilter==='3' ? 'active' : ''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Serviços Academy</span>
+        </div>
         <div @click="setPage('academy-cursos')" :class="currentPage==='academy-cursos'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Cursos</span>
+        </div>
+        <div @click="setPage('academy-lms')" :class="currentPage==='academy-lms'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Conteúdo &amp; Certificados</span>
         </div>
         <div @click="setPage('academy-alunos')" :class="currentPage==='academy-alunos'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Alunos</span>
@@ -1179,12 +1191,18 @@ html.dark .panze-hdr-pill {
 
     
     <div>
-      <div @click="toggleMenu('rh')" :class="openMenus.rh || currentPage.startsWith('rh') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Human Capital">
+      <div @click="toggleMenu('rh')" :class="openMenus.rh || currentPage.startsWith('rh') || (currentPage==='servicos' && serviceUnitFilter==='4') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Human Capital">
         <img src="/images/areas/rachi-human-capital.png" alt="RACHI Human Capital" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Human Capital</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.rh?'open':''"></i>
       </div>
       <div class="sidebar-sub-menu" x-show="openMenus.rh" x-transition>
+        <div @click="openUnitServices('4')" :class="currentPage==='servicos' && serviceUnitFilter==='4' ? 'active' : ''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Serviços RH</span>
+        </div>
+        <div @click="setPage('rh-processos')" :class="currentPage==='rh-processos'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Processos &amp; Obrigações</span>
+        </div>
         <div @click="setPage('rh-solicitacoes')" :class="currentPage==='rh-solicitacoes'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Solicitações RH</span>
         </div>
@@ -1199,12 +1217,18 @@ html.dark .panze-hdr-pill {
 
     
     <div>
-      <div @click="toggleMenu('grafica')" :class="openMenus.grafica || currentPage.startsWith('grafica') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Print">
+      <div @click="toggleMenu('grafica')" :class="openMenus.grafica || currentPage.startsWith('grafica') || (currentPage==='servicos' && serviceUnitFilter==='2') ? 'text-[#0050f0] dark:text-[#38bdf8] font-bold' : ''" class="sidebar-item" data-legend="RACHI Print">
         <img src="/images/areas/rachi-print.png" alt="RACHI Print" class="w-4 h-4 object-contain shrink-0">
         <span class="sl">RACHI Print</span>
         <i data-lucide="chevron-right" class="sa sl w-3.5 h-3.5" :class="openMenus.grafica?'open':''"></i>
       </div>
       <div class="sidebar-sub-menu" x-show="openMenus.grafica" x-transition>
+        <div @click="openUnitServices('2')" :class="currentPage==='servicos' && serviceUnitFilter==='2' ? 'active' : ''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Serviços Print</span>
+        </div>
+        <div @click="setPage('grafica-producao')" :class="currentPage==='grafica-producao'?'active':''" class="sidebar-sub-item">
+          <span class="sidebar-sub-dot"></span><span class="sl">Fila de Produção</span>
+        </div>
         <div @click="setPage('grafica-produtos')" :class="currentPage==='grafica-produtos'?'active':''" class="sidebar-sub-item">
           <span class="sidebar-sub-dot"></span><span class="sl">Produtos Gráficos</span>
         </div>
@@ -4093,6 +4117,34 @@ html.dark .panze-hdr-pill {
       </div>      
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
         
+        <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 dark:border-white/5 flex items-center gap-1.5 overflow-x-auto">
+          <button @click="serviceUnitFilter = 'all'" type="button"
+                  :class="serviceUnitFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            Todas Unidades (<span x-text="(servicesCatalog || []).length"></span>)
+          </button>
+          <button @click="serviceUnitFilter = '1'" type="button"
+                  :class="serviceUnitFilter === '1' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            RACHI Tec (<span x-text="countServicesByUnit('1')"></span>)
+          </button>
+          <button @click="serviceUnitFilter = '2'" type="button"
+                  :class="serviceUnitFilter === '2' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            RACHI Print (<span x-text="countServicesByUnit('2')"></span>)
+          </button>
+          <button @click="serviceUnitFilter = '3'" type="button"
+                  :class="serviceUnitFilter === '3' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            RACHI Academy (<span x-text="countServicesByUnit('3')"></span>)
+          </button>
+          <button @click="serviceUnitFilter = '4'" type="button"
+                  :class="serviceUnitFilter === '4' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 font-semibold'"
+                  class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">
+            RACHI Human Capital (<span x-text="countServicesByUnit('4')"></span>)
+          </button>
+        </div>
+
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
           
           <div class="flex items-center gap-1.5">
@@ -7753,6 +7805,391 @@ html.dark .panze-hdr-pill {
 
     
     
+    <section x-show="currentPage==='rh-processos'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
+            <img src="/images/areas/rachi-human-capital.png" alt="RACHI Human Capital" class="h-9 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Human Capital — Processos &amp; Obrigações</h1>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Legalização (GUE/AGT), Contabilidade, INSS, Regularização Documental e Cedência Temporária.</p>
+          </div>
+        </div>
+        <button type="button" @click="openNewOperationModal('capital', rhOpTab === 'all' ? 'processo_rh' : rhOpTab)"
+                class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Novo Processo / Contrato</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button type="button" @click="rhOpTab = 'all'" :class="rhOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
+            <button type="button" @click="rhOpTab = 'processo_rh'" :class="rhOpTab === 'processo_rh' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Legalização &amp; Documentos</button>
+            <button type="button" @click="rhOpTab = 'obrigacao_rh'" :class="rhOpTab === 'obrigacao_rh' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Contabilidade &amp; INSS Mensal</button>
+            <button type="button" @click="rhOpTab = 'cedencia'" :class="rhOpTab === 'cedencia' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Cedência Temporária</button>
+          </div>
+          <input type="text" x-model="opSearch" placeholder="Buscar empresa, serviço ou etapa..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
+                <th class="py-3 px-4">Processo / Serviço</th>
+                <th class="py-3 px-4">Empresa Cliente</th>
+                <th class="py-3 px-4">Etapa Atual</th>
+                <th class="py-3 px-4">Prazo / Vencimento</th>
+                <th class="py-3 px-4">Valor</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="op in getUnitOperations('capital', rhOpTab)" :key="op.id">
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
+                    <div class="text-[11px] text-slate-500" x-text="op.service_type || op.module"></div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.stage"></span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="text-xs font-semibold" :class="isDueSoon(op.due_date) ? 'text-[#d97706] dark:text-[#fbbf24] font-bold' : 'text-slate-600 dark:text-slate-300'" x-text="op.due_date || 'Sem prazo'"></span>
+                  </td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer" title="Avançar para próxima etapa">Avançar →</button>
+                      <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
+                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="getUnitOperations('capital', rhOpTab).length === 0">
+                <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">Nenhum processo registado nesta categoria. Clique em "Novo Processo / Contrato" para iniciar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section x-show="currentPage==='grafica-producao'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
+            <img src="/images/areas/rachi-print.png" alt="RACHI Print" class="h-9 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Print — Fila de Produção Gráfica</h1>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Controlo de oficina: Briefing → Pré-Impressão → Prova Digital → Impressão → Acabamento → Entrega.</p>
+          </div>
+        </div>
+        <button type="button" @click="openNewOperationModal('print', 'producao_print')"
+                class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Nova Ordem de Produção</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <template x-for="st in ['all','Briefing','Pré-Impressão','Prova Digital','Impressão','Acabamento','Entregue']" :key="st">
+              <button type="button" @click="printProdStage = st"
+                      :class="printProdStage === st ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'"
+                      class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0"
+                      x-text="st === 'all' ? 'Todas Etapas' : st"></button>
+            </template>
+          </div>
+          <input type="text" x-model="opSearch" placeholder="Buscar trabalho, cliente ou serviço..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
+                <th class="py-3 px-4">Trabalho / Linha Gráfica</th>
+                <th class="py-3 px-4">Cliente</th>
+                <th class="py-3 px-4">Etapa na Oficina</th>
+                <th class="py-3 px-4">Prazo Entrega</th>
+                <th class="py-3 px-4">Valor</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="op in getUnitOperations('print', 'all', printProdStage)" :key="op.id">
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
+                    <div class="text-[11px] text-slate-500" x-text="op.service_type || 'Produção Gráfica'"></div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold"
+                          :class="op.stage === 'Prova Digital' ? 'bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20'"
+                          x-text="op.stage"></span>
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="op.due_date || 'A definir'"></td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer">Avançar →</button>
+                      <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
+                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="getUnitOperations('print', 'all', printProdStage).length === 0">
+                <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">Nenhuma ordem de produção na fila. Clique em "Nova Ordem de Produção" para criar.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section x-show="currentPage==='tec-operacoes'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
+            <img src="/images/areas/rachi-tec.png" alt="RACHI Tec" class="h-9 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Tec — Contratos SLA, Projetos &amp; Domínios</h1>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Gestão persistente de contratos de suporte técnico, projetos ERP/Web e renovação de domínios.</p>
+          </div>
+        </div>
+        <button type="button" @click="openNewOperationModal('tec', tecOpTab === 'all' ? 'contrato_tec' : tecOpTab)"
+                class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Novo Contrato / Projeto TI</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button type="button" @click="tecOpTab = 'all'" :class="tecOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
+            <button type="button" @click="tecOpTab = 'contrato_tec'" :class="tecOpTab === 'contrato_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Suporte Técnico &amp; SLA</button>
+            <button type="button" @click="tecOpTab = 'projeto_tec'" :class="tecOpTab === 'projeto_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Projetos Web / ERP</button>
+            <button type="button" @click="tecOpTab = 'dominio_tec'" :class="tecOpTab === 'dominio_tec' ? 'bg-[#0050f0] text-white font-bold' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-semibold'" class="px-3 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Domínios &amp; Hosting</button>
+          </div>
+          <input type="text" x-model="opSearch" placeholder="Buscar cliente, domínio ou contrato..." class="w-full md:w-64 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
+                <th class="py-3 px-4">Projeto / Contrato / Domínio</th>
+                <th class="py-3 px-4">Cliente</th>
+                <th class="py-3 px-4">Estado / Fase</th>
+                <th class="py-3 px-4">Renovação / Prazo</th>
+                <th class="py-3 px-4">Valor</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="op in getUnitOperations('tec', tecOpTab)" :key="op.id">
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
+                    <div class="text-[11px] text-slate-500" x-text="op.service_type || op.module"></div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.stage"></span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="text-xs font-semibold" :class="isDueSoon(op.due_date) ? 'text-[#d97706] dark:text-[#fbbf24] font-bold' : 'text-slate-600 dark:text-slate-300'" x-text="op.due_date || '—'"></span>
+                  </td>
+                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
+                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="getUnitOperations('tec', tecOpTab).length === 0">
+                <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">Nenhum contrato, domínio ou projeto registado no banco. Clique em "Novo Contrato / Projeto TI".</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section x-show="currentPage==='academy-lms'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
+            <img src="/images/areas/rachi-academy.png" alt="RACHI Academy" class="h-9 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Academy — Conteúdo, Turmas &amp; Certificados</h1>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Editor de módulos e aulas dos cursos, gestão de turmas e emissão de certificados oficiais.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" @click="academyLmsTab = 'conteudo'" :class="academyLmsTab === 'conteudo' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold'" class="px-3.5 py-2 rounded-xl text-xs transition cursor-pointer">Módulos &amp; Aulas</button>
+          <button type="button" @click="academyLmsTab = 'certificados'" :class="academyLmsTab === 'certificados' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold'" class="px-3.5 py-2 rounded-xl text-xs transition cursor-pointer">Turmas &amp; Certificados</button>
+        </div>
+      </div>
+
+      <div x-show="academyLmsTab === 'conteudo'" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3 justify-between">
+          <div class="flex-1 max-w-md">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Selecione o Curso para editar Módulos e Aulas</label>
+            <select x-model="curriculumCourseId" @change="loadCourseCurriculum()" class="ia w-full">
+              <option value="">— Escolha um curso —</option>
+              <template x-for="c in (academyCourses || [])" :key="c.id">
+                <option :value="c.id" x-text="c.titulo || c.name"></option>
+              </template>
+            </select>
+          </div>
+          <div x-show="curriculumCourseId" class="flex items-center gap-2">
+            <input type="text" x-model="newModuleTitle" placeholder="Título do novo módulo..." class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+            <button type="button" @click="addCourseModule()" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-3.5 py-2 rounded-xl text-xs cursor-pointer shrink-0">+ Módulo</button>
+          </div>
+        </div>
+
+        <div x-show="curriculumCourseId" class="space-y-3">
+          <template x-for="mod in curriculumModules" :key="mod.id">
+            <div class="rounded-2xl border border-slate-200/80 dark:border-white/10 p-4 bg-slate-50/50 dark:bg-white/[0.02] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-sm text-slate-900 dark:text-white" x-text="mod.title"></div>
+                <span class="text-[11px] font-semibold text-slate-500" x-text="(mod.lessons || []).length + ' aula(s)'"></span>
+              </div>
+              <div class="space-y-1.5">
+                <template x-for="ls in (mod.lessons || [])" :key="ls.id">
+                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/70 dark:border-white/10 text-xs">
+                    <div class="min-w-0">
+                      <span class="font-bold text-slate-800 dark:text-slate-100" x-text="ls.title"></span>
+                      <span class="text-[11px] text-slate-400 ml-2" x-text="(ls.duration_minutes || 20) + ' min'"></span>
+                    </div>
+                    <button type="button" @click="deleteCourseLesson(mod, ls)" class="p-1 rounded-lg text-slate-400 hover:text-[#b45309] hover:bg-[#f5a800]/10 cursor-pointer" title="Excluir aula"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </template>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">
+                <input type="text" x-model="mod._newLessonTitle" placeholder="Título da nova aula..." class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                <input type="text" x-model="mod._newLessonVideo" placeholder="URL do vídeo (opcional)" class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                <button type="button" @click="addCourseLesson(mod)" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer shrink-0">+ Aula</button>
+              </div>
+            </div>
+          </template>
+          <div x-show="curriculumModules.length === 0" class="text-center py-8 text-xs text-slate-400 italic">Nenhum módulo cadastrado neste curso. Adicione o primeiro módulo acima.</div>
+        </div>
+      </div>
+
+      <div x-show="academyLmsTab === 'certificados'" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Turmas Ativas &amp; Certificados Emitidos</div>
+          <div class="flex items-center gap-2">
+            <button type="button" @click="openNewOperationModal('academy', 'turma_academy')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-semibold text-xs cursor-pointer">+ Nova Turma</button>
+            <button type="button" @click="openNewOperationModal('academy', 'certificado_academy')" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer">+ Emitir Certificado</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-100 dark:border-white/5 text-[10px] font-black uppercase tracking-wider text-slate-400 bg-slate-50/50 dark:bg-white/[0.01]">
+                <th class="py-3 px-4">Turma / Código Certificado</th>
+                <th class="py-3 px-4">Aluno / Formador</th>
+                <th class="py-3 px-4">Tipo</th>
+                <th class="py-3 px-4">Data / Estado</th>
+                <th class="py-3 px-4 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              <template x-for="op in getUnitOperations('academy', 'all')" :key="op.id">
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
+                    <div class="text-[11px] text-slate-500" x-text="op.service_type || 'RACHI Academy'"></div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.module === 'certificado_academy' ? 'Certificado' : 'Turma'"></span>
+                  </td>
+                  <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="(op.due_date || '—') + ' • ' + (op.stage || 'Ativo')"></td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
+                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="getUnitOperations('academy', 'all').length === 0">
+                <td colspan="5" class="text-center py-10 text-slate-400 text-xs italic">Nenhuma turma ou certificado registado ainda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div x-show="showOperationModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+      <div @click="showOperationModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-white/10">
+          <div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="editingOperationId ? 'Editar Registo Operacional' : 'Novo Registo Operacional'"></h3>
+            <p class="text-xs text-slate-500 mt-0.5" x-text="'Unidade: ' + String(operationForm.unit_slug || '').toUpperCase()"></p>
+          </div>
+          <button type="button" @click="showOperationModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form @submit.prevent="saveOperationForm()" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Título / Referência *</label>
+            <input type="text" x-model="operationForm.title" required placeholder="Ex: Legalização GUE — Empresa XYZ / CERT-RACHI-2026" class="ia w-full">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Cliente / Colaborador / Aluno</label>
+              <input type="text" x-model="operationForm.client_name" placeholder="Nome do cliente ou empresa" class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Serviço Associado</label>
+              <input type="text" x-model="operationForm.service_type" placeholder="Ex: Registo INSS, Roll-up, Suporte SLA..." class="ia w-full">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Etapa / Fase</label>
+              <input type="text" x-model="operationForm.stage" placeholder="Ex: Briefing, Em Análise..." class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Prazo / Vencimento</label>
+              <input type="date" x-model="operationForm.due_date" class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Valor (AOA)</label>
+              <input type="number" step="0.01" min="0" x-model="operationForm.amount" placeholder="0.00" class="ia w-full">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Notas / Link de Arte / Documentos</label>
+            <textarea x-model="operationForm.notes" rows="3" placeholder="Detalhes operacionais, checklist ou link de comprovativo..." class="ia w-full"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/10">
+            <button type="button" @click="showOperationModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" :disabled="operationForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
+              <span x-text="operationForm.isSubmitting ? 'A guardar...' : (editingOperationId ? 'Guardar Alterações' : 'Criar Registo')"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <section x-show="currentPage==='ouvidoria'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -8713,6 +9150,18 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showComplaintModal: false,
     selectedComplaint: null,
     complaintForm: { status: 'em_analise', response_notes: '', isSubmitting: false },
+    operationsList: [],
+    opSearch: '',
+    rhOpTab: 'all',
+    tecOpTab: 'all',
+    printProdStage: 'all',
+    academyLmsTab: 'conteudo',
+    showOperationModal: false,
+    editingOperationId: null,
+    operationForm: { unit_slug: 'capital', module: 'processo_rh', title: '', client_name: '', service_type: '', stage: 'Em Andamento', due_date: '', amount: '', status: 'Ativo', notes: '', isSubmitting: false },
+    curriculumCourseId: '',
+    curriculumModules: [],
+    newModuleTitle: '',
     showJobCandidatesModal: false,
     selectedJobForCandidates: null,
     jobCandidateStageFilter: 'Todos',
@@ -9829,6 +10278,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => {
         if (p === 'dashboard') renderCharts(this.theme);
         if (p === 'ouvidoria') this.loadComplaints();
+        if (['rh-processos', 'grafica-producao', 'tec-operacoes', 'academy-lms'].includes(p)) this.loadOperations();
         if (window.lucide) lucide.createIcons();
       });
     },
@@ -10726,9 +11176,26 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.showAlert('success', 'Fatura Emitida', 'Novo lançamento adicionado ao faturamento.');
     },
 
-    // CATÁLOGO DE SERVIÇOS (PRINT 3)
+    // CATÁLOGO DE SERVIÇOS (SEGMENTADO POR UNIDADE)
     serviceTab: 'todos',
+    serviceUnitFilter: 'all',
     serviceSearch: '',
+    resolveServiceUnitId(s) {
+      if (s && s.business_unit_id) return String(s.business_unit_id);
+      const cat = String((s && s.categoria) || '').toUpperCase();
+      if (cat.includes('PRINT') || cat.includes('GRÁF') || cat.includes('GRAF') || cat.includes('DESIGN')) return '2';
+      if (cat.includes('ACADEMY') || cat.includes('CURSO') || cat.includes('FORM')) return '3';
+      if (cat.includes('CAPITAL') || cat.includes('RH') || cat.includes('HUM')) return '4';
+      return '1';
+    },
+    countServicesByUnit(unitId) {
+      return (this.servicesCatalog || []).filter(s => this.resolveServiceUnitId(s) === String(unitId)).length;
+    },
+    openUnitServices(unitId) {
+      this.serviceUnitFilter = String(unitId || 'all');
+      this.serviceTab = 'todos';
+      this.setPage('servicos');
+    },
     servicesCatalog: [
       { id: 1, nome: 'Desenvolvimento Web & E-commerce', codigo: 'SRV-TI-01', descricao: 'Lojas virtuais, portais corporativos e plataformas sob medida.', categoria: 'TECNOLOGIA & SOFTWARE', precoBase: 'AOA 450.000,00', valorNum: 450000, status: 'Ativo', icon: 'globe' },
       { id: 2, nome: 'Consultoria & Transformação Digital', codigo: 'SRV-TI-02', descricao: 'Diagnóstico tecnológico, automação e modernização de processos.', categoria: 'TECNOLOGIA & SOFTWARE', precoBase: 'AOA 350.000,00', valorNum: 350000, status: 'Ativo', icon: 'cpu' },
@@ -10739,7 +11206,10 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       { id: 7, nome: 'Brindes & Materiais Promocionais Personalizados', codigo: 'SRV-PRT-02', descricao: 'Garrafas térmicas, agendas, crachás e kits corporativos.', categoria: 'IMPRESSÃO & GRÁFICA', precoBase: 'AOA 500.000,00', valorNum: 500000, status: 'Ativo', icon: 'gift' }
     ],
     get serviceStats() {
-      const list = this.servicesCatalog || [];
+      let list = this.servicesCatalog || [];
+      if (this.serviceUnitFilter && this.serviceUnitFilter !== 'all') {
+        list = list.filter(s => this.resolveServiceUnitId(s) === String(this.serviceUnitFilter));
+      }
       const ativos = list.filter(s => s.status === 'Ativo').length;
       const inativos = list.filter(s => s.status !== 'Ativo').length;
       const sum = list.reduce((acc, s) => acc + (s.valorNum || 0), 0);
@@ -10753,6 +11223,9 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
     get filteredServices() {
       let list = this.servicesCatalog || [];
+      if (this.serviceUnitFilter && this.serviceUnitFilter !== 'all') {
+        list = list.filter(s => this.resolveServiceUnitId(s) === String(this.serviceUnitFilter));
+      }
       if (this.serviceTab === 'ativos') list = list.filter(s => s.status === 'Ativo');
       else if (this.serviceTab === 'inativos') list = list.filter(s => s.status !== 'Ativo');
 
@@ -10799,7 +11272,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     },
     openNewServiceModal() {
       this.editingServiceId = null;
-      this.serviceForm = { nome: '', business_unit_id: '1', precoBase: 'AOA 150.000,00', estimated_days: '5', descricao: '', status: 'active', isSubmitting: false };
+      const defaultUnit = (this.serviceUnitFilter && this.serviceUnitFilter !== 'all') ? String(this.serviceUnitFilter) : '1';
+      this.serviceForm = { nome: '', business_unit_id: defaultUnit, precoBase: 'AOA 150.000,00', estimated_days: '5', descricao: '', status: 'active', isSubmitting: false };
       this.showServiceModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -10983,6 +11457,201 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       } catch (_) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
+    },
+    async loadOperations() {
+      try {
+        const res = await fetch('/admin/operations', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && Array.isArray(data.operations)) {
+          this.operationsList = data.operations;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    getUnitOperations(unitSlug, modFilter = 'all', stageFilter = 'all') {
+      const q = (this.opSearch || '').trim().toLowerCase();
+      return (this.operationsList || []).filter(op => {
+        if (op.unit_slug !== unitSlug) return false;
+        if (modFilter && modFilter !== 'all' && op.module !== modFilter) return false;
+        if (stageFilter && stageFilter !== 'all' && op.stage !== stageFilter) return false;
+        if (q && !`${op.title || ''} ${op.client_name || ''} ${op.service_type || ''} ${op.stage || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    },
+    isDueSoon(dueDate) {
+      if (!dueDate) return false;
+      const d = new Date(dueDate + 'T00:00:00');
+      if (isNaN(d.getTime())) return false;
+      const diffDays = (d.getTime() - Date.now()) / 86400000;
+      return diffDays <= 15;
+    },
+    openNewOperationModal(unitSlug, mod) {
+      this.editingOperationId = null;
+      const defaultStage = unitSlug === 'print' ? 'Briefing' : (mod === 'certificado_academy' ? 'Emitido' : (mod === 'processo_rh' ? 'GUE / Admissibilidade' : 'Em Andamento'));
+      const defaultTitle = mod === 'certificado_academy' ? ('CERT-RACHI-' + Math.floor(10000 + Math.random() * 90000)) : '';
+      this.operationForm = { unit_slug: unitSlug, module: mod || 'geral', title: defaultTitle, client_name: '', service_type: '', stage: defaultStage, due_date: '', amount: '', status: 'Ativo', notes: '', isSubmitting: false };
+      this.showOperationModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    openEditOperationModal(op) {
+      if (!op) return;
+      this.editingOperationId = op.id;
+      this.operationForm = {
+        unit_slug: op.unit_slug || 'capital',
+        module: op.module || 'geral',
+        title: op.title || '',
+        client_name: op.client_name || '',
+        service_type: op.service_type || '',
+        stage: op.stage || 'Em Andamento',
+        due_date: op.due_date || '',
+        amount: op.amount != null ? String(op.amount) : '',
+        status: op.status || 'Ativo',
+        notes: op.notes || '',
+        isSubmitting: false
+      };
+      this.showOperationModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async saveOperationForm() {
+      if (!(this.operationForm.title || '').trim()) return;
+      this.operationForm.isSubmitting = true;
+      const isEdit = Boolean(this.editingOperationId);
+      const url = isEdit ? `/admin/operations/${this.editingOperationId}/update` : '/admin/operations/create';
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify(this.operationForm)
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.operation) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível guardar o registo.');
+          return;
+        }
+        if (isEdit) {
+          const idx = (this.operationsList || []).findIndex(o => String(o.id) === String(this.editingOperationId));
+          if (idx !== -1) Object.assign(this.operationsList[idx], data.operation);
+        } else {
+          this.operationsList.unshift(data.operation);
+        }
+        this.showOperationModal = false;
+        this.editingOperationId = null;
+        this.showAlert('success', isEdit ? 'Atualizado' : 'Criado', data.message || 'Registo operacional guardado!');
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.operationForm.isSubmitting = false;
+      }
+    },
+    async advanceOperationStage(op) {
+      if (!op) return;
+      const flows = {
+        print: ['Briefing', 'Pré-Impressão', 'Prova Digital', 'Aprovado', 'Impressão', 'Acabamento', 'Entregue'],
+        capital: ['GUE / Admissibilidade', 'Pacto Social', 'NIF AGT', 'Registo INSS', 'Alvará SILAC', 'Concluído']
+      };
+      const seq = flows[op.unit_slug] || ['Novo', 'Em Andamento', 'Em Revisão', 'Concluído'];
+      const curIdx = seq.indexOf(op.stage);
+      const nextStage = curIdx >= 0 && curIdx < seq.length - 1 ? seq[curIdx + 1] : seq[seq.length - 1];
+      if (nextStage === op.stage) {
+        this.showAlert('info', 'Etapa Final', 'Este registo já se encontra na etapa final.');
+        return;
+      }
+      try {
+        const res = await fetch(`/admin/operations/${op.id}/update`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ stage: nextStage })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && data.operation) {
+          Object.assign(op, data.operation);
+          this.showAlert('success', 'Etapa Avançada', `"${op.title}" movido para: ${nextStage}.`);
+        }
+      } catch (_) {}
+    },
+    async deleteOperation(op) {
+      if (!op || !window.confirm(`Deseja excluir "${op.title}"?`)) return;
+      try {
+        const res = await fetch(`/admin/operations/${op.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          this.operationsList = (this.operationsList || []).filter(o => o.id !== op.id);
+          this.showAlert('success', 'Excluído', data.message || 'Registo removido.');
+        }
+      } catch (_) {}
+    },
+    async loadCourseCurriculum() {
+      if (!this.curriculumCourseId) { this.curriculumModules = []; return; }
+      try {
+        const res = await fetch(`/admin/academy/courses/${this.curriculumCourseId}/curriculum`, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && Array.isArray(data.modules)) {
+          this.curriculumModules = data.modules.map(m => ({ ...m, _newLessonTitle: '', _newLessonVideo: '' }));
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    async addCourseModule() {
+      const title = (this.newModuleTitle || '').trim();
+      if (!this.curriculumCourseId || !title) return;
+      try {
+        const res = await fetch(`/admin/academy/courses/${this.curriculumCourseId}/modules/create`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ title })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && data.module) {
+          this.curriculumModules.push({ ...data.module, _newLessonTitle: '', _newLessonVideo: '' });
+          this.newModuleTitle = '';
+          this.showAlert('success', 'Módulo Criado', data.message || 'Módulo adicionado ao curso!');
+        }
+      } catch (_) {}
+    },
+    async addCourseLesson(mod) {
+      const title = (mod._newLessonTitle || '').trim();
+      if (!mod || !title) return;
+      try {
+        const res = await fetch(`/admin/academy/modules/${mod.id}/lessons/create`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ title, video_url: (mod._newLessonVideo || '').trim() })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && data.lesson) {
+          if (!Array.isArray(mod.lessons)) mod.lessons = [];
+          mod.lessons.push(data.lesson);
+          mod._newLessonTitle = '';
+          mod._newLessonVideo = '';
+          this.showAlert('success', 'Aula Adicionada', data.message || 'Aula gravada no módulo!');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    async deleteCourseLesson(mod, ls) {
+      if (!ls || !window.confirm(`Excluir a aula "${ls.title}"?`)) return;
+      try {
+        const res = await fetch(`/admin/academy/lessons/${ls.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({})
+        });
+        if (res.ok) {
+          mod.lessons = (mod.lessons || []).filter(l => l.id !== ls.id);
+          this.showAlert('success', 'Aula Excluída', 'Aula removida do módulo.');
+        }
+      } catch (_) {}
     },
     async deleteService(srv) {
       if (!confirm(`Deseja excluir o serviço "${srv.nome}"?`)) return;
