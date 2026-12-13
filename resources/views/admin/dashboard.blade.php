@@ -1257,12 +1257,6 @@ html.dark .panze-hdr-pill {
     
     <div class="sg mt-2">OPERAÇÕES &amp; SERVIÇOS</div>
     
-    <div @click="setPage('servicos')" :class="currentPage==='servicos'?'active':''" class="sidebar-item" data-legend="Catálogo de Serviços" title="Catálogo de Serviços das 4 Unidades">
-      <i data-lucide="layers" class="si"></i>
-      <span class="sl">Catálogo de Serviços</span>
-      <span class="sb2 badge bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] px-2 py-0.5 rounded-full ms-auto font-semibold" x-text="(servicesCatalog || []).length"></span>
-    </div>
-
     <div @click="setPage('solicitacoes')" :class="currentPage==='solicitacoes'?'active':''" class="sidebar-item" data-legend="Solicitações" title="Central de Solicitações">
       <i data-lucide="inbox" class="si"></i>
       <span class="sl">Solicitações</span>
@@ -4095,9 +4089,14 @@ html.dark .panze-hdr-pill {
     <section x-show="currentPage==='servicos'" x-cloak class="space-y-6">
       
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Catálogo de Serviços</h1>
-          <p class="text-slate-500 text-sm mt-0.5">Gestão de pacotes, consultorias e serviços oferecidos pela RACHI.</p>
+        <div class="flex items-center gap-3.5">
+          <div x-show="serviceUnitFilter !== 'all'" class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
+            <img :src="currentServiceUnitMeta.logo" :alt="currentServiceUnitMeta.name" class="h-9 w-auto object-contain">
+          </div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="currentServiceUnitMeta.title"></h1>
+            <p class="text-slate-500 text-sm mt-0.5" x-text="currentServiceUnitMeta.subtitle"></p>
+          </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button @click="syncOfficialServices()"
@@ -11178,8 +11177,17 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
 
     // CATÁLOGO DE SERVIÇOS (SEGMENTADO POR UNIDADE)
     serviceTab: 'todos',
-    serviceUnitFilter: 'all',
+    serviceUnitFilter: '1',
     serviceSearch: '',
+    get currentServiceUnitMeta() {
+      const map = {
+        '1': { name: 'RACHI Tec', title: 'RACHI Tec — Serviços de Tecnologia', subtitle: 'Gestão exclusiva dos serviços digitais, websites, sistemas ERP e suporte técnico da RACHI Tec.', logo: '/images/areas/rachi-tec.png' },
+        '2': { name: 'RACHI Print', title: 'RACHI Print — Serviços Gráficos', subtitle: 'Gestão exclusiva de identidade visual, impressão corporativa, brindes, embalagens e sinalética.', logo: '/images/areas/rachi-print.png' },
+        '3': { name: 'RACHI Academy', title: 'RACHI Academy — Serviços de Formação', subtitle: 'Gestão exclusiva de pacotes formativos, treinamentos in-company e serviços educacionais.', logo: '/images/areas/rachi-academy.png' },
+        '4': { name: 'RACHI Human Capital', title: 'RACHI Human Capital — Serviços RH & Legal', subtitle: 'Gestão exclusiva de cedência temporária, legalização, consultoria RH, contabilidade e INSS.', logo: '/images/areas/rachi-human-capital.png' }
+      };
+      return map[String(this.serviceUnitFilter)] || { name: 'RACHI', title: 'Catálogo de Serviços por Unidade', subtitle: 'Selecione uma unidade abaixo para gerir os serviços separadamente.', logo: '/images/rachi-symbol.svg' };
+    },
     resolveServiceUnitId(s) {
       if (s && s.business_unit_id) return String(s.business_unit_id);
       const cat = String((s && s.categoria) || '').toUpperCase();
