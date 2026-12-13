@@ -10962,7 +10962,9 @@ management.post("/admin/services/sync-official", async (c) => {
     { unit: 4, slug: "consultoria-recursos-humanos", name: "Consultoria em recursos humanos", desc: "Consultoria especializada em gestão de pessoas, PCR e conformidade LGT.", price: 150000, days: 10 },
     { unit: 4, slug: "organizacao-contabilidade", name: "Organização de contabilidade", desc: "Organização documental e apoio completo à gestão contabilística e fiscal (AGT).", price: 95000, days: 15 },
     { unit: 4, slug: "registo-inss", name: "Registo no INSS", desc: "Apoio no registo de empresas e trabalhadores no INSS e emissão de guias.", price: 65000, days: 5 },
-    { unit: 4, slug: "regularizacao-documental", name: "Regularização documental empresarial", desc: "Alvarás SILAC, certidões fiscais AGT/INSS e organização de arquivo corporativo.", price: 120000, days: 10 }
+    { unit: 4, slug: "regularizacao-documental", name: "Regularização documental empresarial", desc: "Alvarás SILAC, certidões fiscais AGT/INSS e organização de arquivo corporativo.", price: 120000, days: 10 },
+    { unit: 3, slug: "academy-mini-curso-institucional", name: "Mini-curso Institucional — 2 dias (16h)", desc: "Formação intensiva prática de 16 horas em Engenharia Social, Segurança e Gestão para equipas.", price: 100000, days: 2 },
+    { unit: 3, slug: "academy-formacao-in-company", name: "Formação In-Company Personalizada", desc: "Programa corporativo sob medida ministrado nas instalações da empresa ou online com certificação RACHI Academy.", price: 250000, days: 5 }
   ];
   let createdCount = 0;
   for (const item of official) {

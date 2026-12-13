@@ -8730,6 +8730,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     showServiceModal: false,
     editingServiceId: null,
     syncingOfficialServices: false,
+    _autoSyncedOfficial: false,
     syncingPrintCatalog: false,
     _autoSyncedPrint: false,
     serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', status: 'active', isSubmitting: false },
@@ -10845,6 +10846,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const data = await res.json();
         if (data && data.success && Array.isArray(data.services)) {
           this.servicesCatalog = data.services;
+          if (!this._autoSyncedOfficial && (this.countServicesByUnit('4') < 6 || this.countServicesByUnit('3') < 2)) {
+            this._autoSyncedOfficial = true;
+            await this.syncOfficialServices(true);
+            return;
+          }
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         }
       } catch (e) {}
@@ -11015,7 +11021,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         this.serviceForm.isSubmitting = false;
       }
     },
-    async syncOfficialServices() {
+    async syncOfficialServices(silent = false) {
       this.syncingOfficialServices = true;
       try {
         const res = await fetch('/admin/services/sync-official', {
@@ -11030,14 +11036,14 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.success) {
-          this.showAlert('error', 'Erro na Sincronização', (data && data.message) || 'Não foi possível sincronizar os serviços oficiais.');
+          if (!silent) this.showAlert('error', 'Erro na Sincronização', (data && data.message) || 'Não foi possível sincronizar os serviços oficiais.');
           return;
         }
         if (Array.isArray(data.services)) this.servicesCatalog = data.services;
-        this.showAlert('success', 'Serviços Sincronizados', data.message || 'Serviços oficiais sincronizados com sucesso!');
+        if (!silent) this.showAlert('success', 'Serviços Sincronizados', data.message || 'Serviços oficiais sincronizados com sucesso!');
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (e) {
-        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+        if (!silent) this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       } finally {
         this.syncingOfficialServices = false;
       }

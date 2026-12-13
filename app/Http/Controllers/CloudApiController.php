@@ -1017,6 +1017,10 @@ class CloudApiController extends Controller
             'tec' => \App\Http\Controllers\Public\BusinessUnitController::getRawTecServices(),
             'print' => \App\Http\Controllers\Public\BusinessUnitController::getRawPrintServices(),
             'capital' => \App\Http\Controllers\Public\BusinessUnitController::getRawCapitalServices(),
+            'academy' => [
+                ['slug' => 'academy-mini-curso-institucional', 'title' => 'Mini-curso Institucional — 2 dias (16h)', 'short_desc' => 'Formação intensiva prática de 16 horas em Engenharia Social, Segurança e Gestão para equipas.', 'full_desc' => 'Formação intensiva prática de 16 horas em Engenharia Social, Segurança e Gestão para equipas.', 'starting_price' => '100.000 Kz', 'prazo' => '2 dias'],
+                ['slug' => 'academy-formacao-in-company', 'title' => 'Formação In-Company Personalizada', 'short_desc' => 'Programa corporativo sob medida ministrado nas instalações da empresa ou online com certificação RACHI Academy.', 'full_desc' => 'Programa corporativo sob medida ministrado nas instalações da empresa ou online com certificação RACHI Academy.', 'starting_price' => '250.000 Kz', 'prazo' => '5 dias'],
+            ],
         ];
         $createdCount = 0;
         foreach ($sources as $unitSlug => $items) {
