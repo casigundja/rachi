@@ -121,6 +121,23 @@ final class UnitsAndNotificationsTest extends TestCase
         $this->actingAs($clientUser)->postJson("/api/my/notifications/{$notifId}/read")->assertOk()->assertJsonPath('success', true);
         $this->actingAs($clientUser)->getJson('/api/my/notifications')->assertOk()->assertJsonPath('unread_count', 0);
 
+        // 5. Talent Bank CRUD (D1/Laravel)
+        $tal = $this->actingAs($admin)->postJson('/admin/capital/talents/create', [
+            'nome' => 'Ana Silva',
+            'email' => 'ana@talento.ao',
+            'especialidade' => 'Contabilidade',
+            'nivel' => 'Sénior',
+        ])->assertOk()->assertJsonPath('success', true);
+        $talId = $tal->json('talent.id');
+        $this->actingAs($admin)->getJson('/admin/capital/talents')->assertOk()->assertJsonCount(1, 'talents');
+        $this->actingAs($admin)->postJson("/admin/capital/talents/{$talId}/update", ['stage' => 'Entrevista'])->assertOk()->assertJsonPath('talent.stage', 'Entrevista');
+        $this->actingAs($admin)->postJson("/admin/capital/talents/{$talId}/delete")->assertOk()->assertJsonPath('success', true);
+
+        // 6. Live Chat Admin Persistence
+        $this->actingAs($admin)->postJson('/admin/live-chat/sess_test_1/reply', ['text' => 'Olá, em que posso ajudar?'])->assertOk()->assertJsonPath('success', true);
+        $this->actingAs($admin)->getJson('/admin/live-chat/conversations')->assertOk()->assertJsonCount(1, 'conversations');
+        $this->actingAs($admin)->postJson('/admin/live-chat/sess_test_1/mode', ['ai_mode' => 'ai_handling', 'status' => 'online'])->assertOk()->assertJsonPath('success', true);
+
         // Cleanup op
         $this->actingAs($admin)->postJson("/admin/operations/{$opId}/delete")->assertOk()->assertJsonPath('success', true);
     }

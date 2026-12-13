@@ -8512,7 +8512,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       if (this.liveChatChannel) {
         this.liveChatChannel.postMessage(payload);
       }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+      fetch('/admin/live-chat/' + encodeURIComponent(conv.sessionId || conv.id) + '/mode', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+        body: JSON.stringify({ ai_mode: 'human_handling', status: 'online', system_text: '👤 [Sistema]: Assumiu este atendimento. A IA foi pausada para esta conversa.' })
+      }).catch(() => {});
       this.showAlert('success', 'Atendimento Assumido', 'Assumiu a conversa com ' + conv.name + '. A IA está pausada.');
       this.$nextTick(() => {
         const chatBox = document.getElementById('chatMessagesScroll');
@@ -8538,7 +8542,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       if (this.liveChatChannel) {
         this.liveChatChannel.postMessage(payload);
       }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+      fetch('/admin/live-chat/' + encodeURIComponent(conv.sessionId || conv.id) + '/mode', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+        body: JSON.stringify({ ai_mode: 'ai_handling', status: 'online', system_text: '🤖 [Sistema]: Atendimento devolvido ao assistente virtual de IA da RACHI.' })
+      }).catch(() => {});
       this.showAlert('info', 'IA Reativada', 'O assistente virtual de IA voltou a responder automaticamente para ' + conv.name + '.');
       this.$nextTick(() => {
         const chatBox = document.getElementById('chatMessagesScroll');
@@ -8607,7 +8615,11 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       if (this.liveChatChannel) {
         this.liveChatChannel.postMessage(payload);
       }
-      localStorage.setItem('rachi_live_chat_sync', JSON.stringify({ ...payload, _ts: Date.now() }));
+      fetch('/admin/live-chat/' + encodeURIComponent(conv.sessionId || conv.id) + '/reply', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+        body: JSON.stringify({ text: msgText })
+      }).catch(() => {});
 
       this.$nextTick(() => {
         const chatBox = document.getElementById('chatMessagesScroll');
@@ -8758,7 +8770,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     jobCandidateSearch: '',
     showAddJobCandidateForm: false,
     newJobCandidate: { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' },
-    talentBank: (() => { try { return JSON.parse(localStorage.getItem('rachi_talent_bank_v1') || '[]') || []; } catch (_) { return []; } })(),
+    talentBank: [],
     showAddTalentForm: false,
     talentSearch: '',
     talentStageFilter: 'Todos',
@@ -9868,6 +9880,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.$nextTick(() => {
         if (p === 'dashboard') renderCharts(this.theme);
         if (p === 'ouvidoria') this.loadComplaints();
+        if (p === 'rh-candidatos') this.loadTalentBank();
+        if (p === 'messenger') this.loadLiveChatConversations();
         if (['rh-processos', 'grafica-producao', 'tec-operacoes', 'academy-lms'].includes(p)) this.loadOperations();
         if (window.lucide) lucide.createIcons();
       });
@@ -10462,6 +10476,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.refreshAdminServices();
       this.loadOperations();
       this.loadComplaints();
+      this.loadTalentBank();
+      this.loadLiveChatConversations();
       window.setInterval(() => this.refreshAdminRequests(), 5000);
       this.initLiveChatSync();
 
@@ -11483,9 +11499,31 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       }
     },
 
-    saveTalentBank() {
-      try { localStorage.setItem('rachi_talent_bank_v1', JSON.stringify(this.talentBank || [])); } catch (_) {}
+    async loadLiveChatConversations() {
+      try {
+        const res = await fetch('/admin/live-chat/conversations', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && Array.isArray(data.conversations)) {
+          this.conversations = data.conversations;
+          if (!this.activeChatId && this.conversations.length > 0) this.activeChatId = this.conversations[0].id;
+          this.messengerStats.today = this.conversations.length;
+          this.messengerStats.livechat = this.conversations.filter(c => c.channel === 'livechat').length;
+          this.messengerStats.whatsapp = this.conversations.filter(c => c.channel === 'whatsapp').length;
+          this.messengerStats.portal = this.conversations.filter(c => c.channel === 'portal').length;
+        }
+      } catch (_) {}
     },
+    async loadTalentBank() {
+      try {
+        const res = await fetch('/admin/capital/talents', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && Array.isArray(data.talents)) {
+          this.talentBank = data.talents;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    saveTalentBank() { /* Persistido em D1/Laravel via /admin/capital/talents */ },
 
     getJobTitleById(jobId) {
       if (!jobId) return '';
@@ -11502,37 +11540,54 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       });
     },
 
-    addTalentToBank() {
+    async addTalentToBank() {
       const nome = (this.newTalent.nome || '').trim();
       if (!nome) return;
-      const now = new Date();
-      const item = {
-        id: Date.now(),
-        nome,
-        email: (this.newTalent.email || '').trim(),
-        telefone: (this.newTalent.telefone || '').trim(),
-        especialidade: (this.newTalent.especialidade || '').trim(),
-        nivel: this.newTalent.nivel || 'Pleno',
-        job_id: this.newTalent.job_id ? Number(this.newTalent.job_id) : null,
-        stage: this.newTalent.job_id ? 'Inscrito' : (this.newTalent.stage || 'Disponível'),
-        data: now.toLocaleDateString('pt-AO')
-      };
-      this.talentBank.unshift(item);
-      if (item.job_id) {
-        const job = (this.rhJobs || []).find(j => String(j.id) === String(item.job_id));
-        if (job) job.cands = Math.max(Number(job.cands || 0), this.talentBank.filter(t => String(t.job_id) === String(job.id)).length);
+      try {
+        const res = await fetch('/admin/capital/talents/create', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({
+            nome,
+            email: (this.newTalent.email || '').trim(),
+            telefone: (this.newTalent.telefone || '').trim(),
+            especialidade: (this.newTalent.especialidade || '').trim(),
+            nivel: this.newTalent.nivel || 'Pleno',
+            job_id: this.newTalent.job_id ? Number(this.newTalent.job_id) : null,
+            stage: this.newTalent.job_id ? 'Inscrito' : (this.newTalent.stage || 'Disponível')
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.talent) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível guardar o talento.');
+          return;
+        }
+        this.talentBank.unshift(data.talent);
+        if (data.talent.job_id) {
+          const job = (this.rhJobs || []).find(j => String(j.id) === String(data.talent.job_id));
+          if (job) job.cands = Math.max(Number(job.cands || 0), this.talentBank.filter(t => String(t.job_id) === String(job.id)).length);
+        }
+        this.newTalent = { nome: '', email: '', telefone: '', especialidade: '', nivel: 'Pleno', job_id: '', stage: 'Disponível' };
+        this.showAddTalentForm = false;
+        this.showAlert('success', 'Talento Registado', nome + ' foi guardado no Banco de Talentos (BD).');
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao guardar talento.');
       }
-      this.saveTalentBank();
-      this.newTalent = { nome: '', email: '', telefone: '', especialidade: '', nivel: 'Pleno', job_id: '', stage: 'Disponível' };
-      this.showAddTalentForm = false;
-      this.showAlert('success', 'Talento Registado', nome + ' foi adicionado ao Banco de Talentos.');
-      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
-    removeTalentFromBank(id) {
-      this.talentBank = (this.talentBank || []).filter(t => t.id !== id);
-      this.saveTalentBank();
-      this.showAlert('info', 'Talento Removido', 'O registo foi removido do Banco de Talentos.');
+    async removeTalentFromBank(id) {
+      try {
+        const res = await fetch('/admin/capital/talents/' + id + '/delete', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({})
+        });
+        if (res.ok) {
+          this.talentBank = (this.talentBank || []).filter(t => t.id !== id);
+          this.showAlert('info', 'Talento Removido', 'O registo foi removido do Banco de Talentos.');
+        }
+      } catch (_) {}
     },
 
     openJobCandidatesModal(job) {
@@ -11552,24 +11607,41 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       return (this.talentBank || []).filter(t => String(t.job_id || '') !== String(job.id));
     },
 
-    linkExistingTalentToJob(talentId) {
+    async linkExistingTalentToJob(talentId) {
       const job = this.selectedJobForCandidates;
       const t = (this.talentBank || []).find(x => String(x.id) === String(talentId));
       if (!job || !t) return;
-      t.job_id = job.id;
-      if (!t.stage || t.stage === 'Disponível') t.stage = 'Inscrito';
-      job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
-      this.saveTalentBank();
-      this.showAlert('success', 'Talento Vinculado', t.nome + ' foi associado à vaga ' + job.cargo + '.');
-      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      const nextStage = (!t.stage || t.stage === 'Disponível') ? 'Inscrito' : t.stage;
+      try {
+        const res = await fetch('/admin/capital/talents/' + t.id + '/update', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ job_id: job.id, stage: nextStage })
+        });
+        if (res.ok) {
+          t.job_id = job.id;
+          t.stage = nextStage;
+          job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
+          this.showAlert('success', 'Talento Vinculado', t.nome + ' foi associado à vaga ' + job.cargo + '.');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
     },
 
-    unlinkTalentFromJob(talentId) {
+    async unlinkTalentFromJob(talentId) {
       const t = (this.talentBank || []).find(x => String(x.id) === String(talentId));
       if (!t) return;
-      t.job_id = null;
-      this.saveTalentBank();
-      this.showAlert('info', 'Desvinculado', t.nome + ' permanece no Banco de Talentos Geral.');
+      try {
+        const res = await fetch('/admin/capital/talents/' + t.id + '/update', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ job_id: null })
+        });
+        if (res.ok) {
+          t.job_id = null;
+          this.showAlert('info', 'Desvinculado', t.nome + ' permanece no Banco de Talentos Geral.');
+        }
+      } catch (_) {}
     },
 
     get filteredJobCandidates() {
@@ -11584,28 +11656,34 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       });
     },
 
-    addJobCandidate() {
+    async addJobCandidate() {
       const job = this.selectedJobForCandidates;
       const nome = (this.newJobCandidate.nome || '').trim();
       if (!job || !nome) return;
-      const now = new Date();
-      this.talentBank.unshift({
-        id: Date.now(),
-        nome,
-        email: (this.newJobCandidate.email || '').trim(),
-        telefone: (this.newJobCandidate.telefone || '').trim(),
-        especialidade: (this.newJobCandidate.especialidade || '').trim(),
-        nivel: 'Pleno',
-        job_id: job.id,
-        stage: this.newJobCandidate.stage || 'Inscrito',
-        data: now.toLocaleDateString('pt-AO')
-      });
-      job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
-      this.saveTalentBank();
-      this.newJobCandidate = { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' };
-      this.showAddJobCandidateForm = false;
-      this.showAlert('success', 'Candidato Registado', nome + ' foi adicionado à vaga ' + job.cargo + ' e ao Banco de Talentos.');
-      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      try {
+        const res = await fetch('/admin/capital/talents/create', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({
+            nome,
+            email: (this.newJobCandidate.email || '').trim(),
+            telefone: (this.newJobCandidate.telefone || '').trim(),
+            especialidade: (this.newJobCandidate.especialidade || '').trim(),
+            nivel: 'Pleno',
+            job_id: job.id,
+            stage: this.newJobCandidate.stage || 'Inscrito'
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && data.talent) {
+          this.talentBank.unshift(data.talent);
+          job.cands = Math.max(Number(job.cands || 0), (this.talentBank || []).filter(x => String(x.job_id) === String(job.id)).length);
+          this.newJobCandidate = { nome: '', email: '', telefone: '', especialidade: '', stage: 'Inscrito' };
+          this.showAddJobCandidateForm = false;
+          this.showAlert('success', 'Candidato Registado', nome + ' foi guardado na vaga ' + job.cargo + ' e no Banco de Talentos.');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
     },
 
     openJobCandidateWhatsApp(cand, job) {

@@ -11227,6 +11227,152 @@ catalog.post("/api/my/notifications/read-all", async (c) => {
   await db.query("UPDATE customer_notifications SET is_read=1, updated_at=now() WHERE user_id=$1 OR lower(COALESCE(client_email,''))=$2", [u.id, String(u.email || "").toLowerCase()]);
   return c.json({ success: true });
 });
+async function ensureTalentBankTable(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS talent_bank (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, email TEXT, telefone TEXT, especialidade TEXT, nivel TEXT DEFAULT 'Pleno', job_id INTEGER, stage TEXT DEFAULT 'Disponível', created_at TEXT, updated_at TEXT)`);
+}
+management.get("/admin/capital/talents", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  await ensureTalentBankTable(db);
+  const rows = await db.query("SELECT * FROM talent_bank ORDER BY id DESC LIMIT 300");
+  const talents = rows.map((t) => ({ ...t, data: t.created_at ? String(t.created_at).slice(0, 10) : "" }));
+  return c.json({ success: true, talents });
+});
+management.post("/admin/capital/talents/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  await ensureTalentBankTable(db);
+  const nome = text(d, "nome", 255);
+  const emailVal = String(d.email || "").trim() || null;
+  const telefone = String(d.telefone || "").trim() || null;
+  const especialidade = String(d.especialidade || "").trim() || null;
+  const nivel = String(d.nivel || "Pleno").trim() || "Pleno";
+  const jobId = d.job_id ? Number(d.job_id) || null : null;
+  const stage = String(d.stage || "").trim() || (jobId ? "Inscrito" : "Disponível");
+  const row = await db.one(
+    `INSERT INTO talent_bank(nome,email,telefone,especialidade,nivel,job_id,stage,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,now(),now()) RETURNING *`,
+    [nome, emailVal, telefone, especialidade, nivel, jobId, stage]
+  );
+  await logActivity(db, currentUser.id, "talent_created", "TalentBank", row.id, `Talento '${nome}' adicionado ao Banco de Talentos.`, c.req);
+  return c.json({ success: true, message: `${nome} adicionado ao Banco de Talentos!`, talent: { ...row, data: String(row.created_at || "").slice(0, 10) } });
+});
+management.post("/admin/capital/talents/:id/update", async (c) => {
+  user(c, "admin");
+  const id = integer(c.req.param("id")), d = await body(c), db = c.get("db");
+  await ensureTalentBankTable(db);
+  const existing = await db.one("SELECT * FROM talent_bank WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Talento não encontrado.");
+  const nome = d.nome !== undefined ? (String(d.nome).trim() || existing.nome) : existing.nome;
+  const emailVal = d.email !== undefined ? (String(d.email || "").trim() || null) : existing.email;
+  const telefone = d.telefone !== undefined ? (String(d.telefone || "").trim() || null) : existing.telefone;
+  const especialidade = d.especialidade !== undefined ? (String(d.especialidade || "").trim() || null) : existing.especialidade;
+  const nivel = d.nivel !== undefined ? (String(d.nivel || "").trim() || existing.nivel) : existing.nivel;
+  const jobId = d.job_id !== undefined ? (d.job_id ? Number(d.job_id) || null : null) : existing.job_id;
+  const stage = d.stage !== undefined ? (String(d.stage || "").trim() || existing.stage) : existing.stage;
+  const row = await db.one(
+    `UPDATE talent_bank SET nome=$1,email=$2,telefone=$3,especialidade=$4,nivel=$5,job_id=$6,stage=$7,updated_at=now() WHERE id=$8 RETURNING *`,
+    [nome, emailVal, telefone, especialidade, nivel, jobId, stage, id]
+  );
+  return c.json({ success: true, talent: { ...row, data: String(row.created_at || "").slice(0, 10) } });
+});
+management.post("/admin/capital/talents/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id")), db = c.get("db");
+  await ensureTalentBankTable(db);
+  const existing = await db.one("SELECT id, nome FROM talent_bank WHERE id=$1", [id]);
+  if (!existing) return fail(404, "Talento não encontrado.");
+  await db.query("DELETE FROM talent_bank WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "talent_deleted", "TalentBank", id, `Talento '${existing.nome}' removido do Banco de Talentos.`, c.req);
+  return c.json({ success: true, message: "Talento removido do Banco de Talentos." });
+});
+async function ensureLiveChatTables(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS live_chat_sessions (id TEXT PRIMARY KEY, visitor_name TEXT DEFAULT 'Visitante do Site', company TEXT DEFAULT 'Website Oficial RACHI', channel TEXT DEFAULT 'livechat', phone TEXT, ai_mode TEXT DEFAULT 'ai_handling', handoff_reason TEXT, status TEXT DEFAULT 'online', unread_count INTEGER DEFAULT 0, subject TEXT DEFAULT 'Atendimento em Tempo Real', last_time TEXT, created_at TEXT, updated_at TEXT)`);
+  await db.query(`CREATE TABLE IF NOT EXISTS live_chat_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT NOT NULL, sender TEXT DEFAULT 'customer', text TEXT NOT NULL, time_label TEXT, created_at TEXT)`);
+}
+catalog.post("/api/live-chat/message", async (c) => {
+  const d = await body(c), db = c.get("db");
+  await ensureLiveChatTables(db);
+  const sessionId = String(d.sessionId || ("chat_" + Date.now())).slice(0, 100);
+  const textMsg = String(d.text || d.message || "").trim();
+  if (!textMsg) return fail(422, "Mensagem vazia.");
+  const sender = ["customer", "bot", "system"].includes(String(d.sender || "")) ? String(d.sender) : "customer";
+  const nowStr = new Date().toISOString().slice(11, 16);
+  const name = String(d.name || "Visitante do Site").slice(0, 255);
+  const channel = String(d.channel || "livechat").slice(0, 40);
+  const company = channel === "portal" ? "Portal do Cliente" : (channel === "whatsapp" ? "WhatsApp Lead" : "Website Oficial RACHI");
+  const existing = await db.one("SELECT id, unread_count FROM live_chat_sessions WHERE id=$1", [sessionId]);
+  if (!existing) {
+    await db.query(
+      `INSERT INTO live_chat_sessions(id,visitor_name,company,channel,phone,ai_mode,status,unread_count,subject,last_time,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,'online',$7,'Atendimento em Tempo Real',$8,now(),now())`,
+      [sessionId, name, company, channel, d.phone || null, d.handoff ? "waiting_human" : "ai_handling", sender === "customer" ? 1 : 0, nowStr]
+    );
+  } else {
+    await db.query(
+      `UPDATE live_chat_sessions SET unread_count=unread_count+$1, ai_mode=CASE WHEN $2 THEN 'waiting_human' ELSE ai_mode END, last_time=$3, updated_at=now() WHERE id=$4`,
+      [sender === "customer" ? 1 : 0, Boolean(d.handoff), nowStr, sessionId]
+    );
+  }
+  await db.query("INSERT INTO live_chat_messages(session_id,sender,text,time_label,created_at) VALUES($1,$2,$3,$4,now())", [sessionId, sender, textMsg, nowStr]);
+  return c.json({ success: true, sessionId });
+});
+management.get("/admin/live-chat/conversations", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  await ensureLiveChatTables(db);
+  const sessions = await db.query("SELECT * FROM live_chat_sessions ORDER BY updated_at DESC LIMIT 100");
+  const ids = sessions.map((s) => s.id);
+  const msgs = ids.length ? await db.query(`SELECT * FROM live_chat_messages WHERE session_id IN (${ids.map((_, i) => `$${i + 1}`).join(",")}) ORDER BY id ASC`, ids) : [];
+  const conversations = sessions.map((s) => ({
+    id: s.id,
+    sessionId: s.id,
+    name: s.visitor_name || "Visitante do Site",
+    company: s.company || "Website Oficial RACHI",
+    channel: s.channel || "livechat",
+    aiMode: s.ai_mode || "ai_handling",
+    handoffReason: s.handoff_reason || null,
+    phone: s.phone || "+244 972 888 585",
+    avatar: String(s.visitor_name || "VS").slice(0, 2).toUpperCase(),
+    avatarBg: s.channel === "whatsapp" ? "bg-emerald-600" : (s.channel === "portal" ? "bg-amber-600" : "bg-[#0050f0]"),
+    status: s.status || "online",
+    unread: Number(s.unread_count || 0),
+    lastTime: s.last_time || "",
+    subject: s.subject || "Atendimento em Tempo Real",
+    messages: msgs.filter((m) => m.session_id === s.id).map((m) => ({ id: m.id, sender: m.sender, text: m.text, time: m.time_label || "" }))
+  }));
+  return c.json({ success: true, conversations });
+});
+management.post("/admin/live-chat/:sessionId/reply", async (c) => {
+  user(c, "admin");
+  const sessionId = String(c.req.param("sessionId")).slice(0, 100);
+  const d = await body(c), db = c.get("db");
+  await ensureLiveChatTables(db);
+  const textMsg = String(d.text || "").trim();
+  if (!textMsg) return fail(422, "A mensagem é obrigatória.");
+  const nowStr = new Date().toISOString().slice(11, 16);
+  const exists = await db.one("SELECT id FROM live_chat_sessions WHERE id=$1", [sessionId]);
+  if (!exists) {
+    await db.query("INSERT INTO live_chat_sessions(id,ai_mode,unread_count,last_time,created_at,updated_at) VALUES($1,'human_handling',0,$2,now(),now())", [sessionId, nowStr]);
+  } else {
+    await db.query("UPDATE live_chat_sessions SET ai_mode='human_handling', unread_count=0, last_time=$1, updated_at=now() WHERE id=$2", [nowStr, sessionId]);
+  }
+  await db.query("INSERT INTO live_chat_messages(session_id,sender,text,time_label,created_at) VALUES($1,'agent',$2,$3,now())", [sessionId, textMsg, nowStr]);
+  return c.json({ success: true, time: nowStr });
+});
+management.post("/admin/live-chat/:sessionId/mode", async (c) => {
+  user(c, "admin");
+  const sessionId = String(c.req.param("sessionId")).slice(0, 100);
+  const d = await body(c), db = c.get("db");
+  await ensureLiveChatTables(db);
+  const mode = String(d.ai_mode || "human_handling").slice(0, 40);
+  const st = String(d.status || "online").slice(0, 40);
+  const note = String(d.system_text || "").trim();
+  const nowStr = new Date().toISOString().slice(11, 16);
+  await db.query("UPDATE live_chat_sessions SET ai_mode=$1, status=$2, unread_count=0, last_time=$3, updated_at=now() WHERE id=$4", [mode, st, nowStr, sessionId]);
+  if (note) {
+    await db.query("INSERT INTO live_chat_messages(session_id,sender,text,time_label,created_at) VALUES($1,'system',$2,$3,now())", [sessionId, note, nowStr]);
+  }
+  return c.json({ success: true });
+});
 management.get("/api/stock", async (c) => {
   user(c, "staff");
   return c.json({ products: await c.get("db").query("SELECT id, name, sku, stock_quantity, minimum_stock FROM products WHERE deleted_at IS NULL ORDER BY name") });

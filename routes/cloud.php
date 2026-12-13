@@ -132,6 +132,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/print/orders/{id}/delete', [CloudApiController::class, 'deletePrintService']);
     Route::post('/admin/capital/jobs/{id}/update', [CloudApiController::class, 'updateCapitalJob']);
     Route::post('/admin/capital/jobs/{id}/delete', [CloudApiController::class, 'deleteCapitalJob']);
+    Route::get('/admin/capital/talents', [CloudApiController::class, 'adminTalents']);
+    Route::post('/admin/capital/talents/create', [CloudApiController::class, 'createAdminTalent']);
+    Route::post('/admin/capital/talents/{id}/update', [CloudApiController::class, 'updateAdminTalent']);
+    Route::post('/admin/capital/talents/{id}/delete', [CloudApiController::class, 'deleteAdminTalent']);
+    Route::get('/admin/live-chat/conversations', [CloudApiController::class, 'adminLiveChatConversations']);
+    Route::post('/admin/live-chat/{sessionId}/reply', [CloudApiController::class, 'adminLiveChatReply']);
+    Route::post('/admin/live-chat/{sessionId}/mode', [CloudApiController::class, 'adminLiveChatMode']);
 
     // Aliases para mensagens e status de solicitações (paridade com o Worker)
     Route::get('/admin/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index']);

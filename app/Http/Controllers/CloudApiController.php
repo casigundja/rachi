@@ -1455,6 +1455,207 @@ class CloudApiController extends Controller
         return response()->json(['success' => true]);
     }
 
+    private function ensureTalentBankTable(): void
+    {
+        if (\Illuminate\Support\Facades\Schema::hasTable('talent_bank')) {
+            return;
+        }
+        \Illuminate\Support\Facades\Schema::create('talent_bank', function (\Illuminate\Database\Schema\Blueprint $table) {
+            $table->id();
+            $table->string('nome', 255);
+            $table->string('email', 255)->nullable();
+            $table->string('telefone', 50)->nullable();
+            $table->string('especialidade', 255)->nullable();
+            $table->string('nivel', 60)->default('Pleno');
+            $table->unsignedBigInteger('job_id')->nullable()->index();
+            $table->string('stage', 60)->default('Disponível');
+            $table->timestamps();
+        });
+    }
+
+    public function adminTalents()
+    {
+        $this->admin();
+        $this->ensureTalentBankTable();
+        $items = DB::table('talent_bank')->orderByDesc('id')->limit(300)->get()->map(function ($t) {
+            $t->data = $t->created_at ? date('d/m/Y', strtotime((string) $t->created_at)) : date('d/m/Y');
+            return $t;
+        });
+        return response()->json(['success' => true, 'talents' => $items]);
+    }
+
+    public function createAdminTalent(Request $request)
+    {
+        $this->admin();
+        $this->ensureTalentBankTable();
+        $nome = trim((string) $request->input('nome', ''));
+        abort_if($nome === '', 422, 'O nome do candidato é obrigatório.');
+        $jobId = $request->filled('job_id') ? (int) $request->input('job_id') : null;
+        $stage = trim((string) $request->input('stage', '')) ?: ($jobId ? 'Inscrito' : 'Disponível');
+        $id = DB::table('talent_bank')->insertGetId([
+            'nome' => $nome,
+            'email' => trim((string) $request->input('email', '')) ?: null,
+            'telefone' => trim((string) $request->input('telefone', '')) ?: null,
+            'especialidade' => trim((string) $request->input('especialidade', '')) ?: null,
+            'nivel' => trim((string) $request->input('nivel', 'Pleno')) ?: 'Pleno',
+            'job_id' => $jobId,
+            'stage' => $stage,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $row = DB::table('talent_bank')->where('id', $id)->first();
+        $row->data = date('d/m/Y');
+        $this->logActivity('talent_created', 'TalentBank', (int) $id, "Talento '{$nome}' adicionado ao Banco de Talentos.");
+        return response()->json(['success' => true, 'talent' => $row, 'message' => "{$nome} adicionado ao Banco de Talentos!"]);
+    }
+
+    public function updateAdminTalent(Request $request, $id)
+    {
+        $this->admin();
+        $this->ensureTalentBankTable();
+        $existing = DB::table('talent_bank')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Talento não encontrado.');
+        DB::table('talent_bank')->where('id', (int) $id)->update([
+            'nome' => trim((string) $request->input('nome', $existing->nome)) ?: $existing->nome,
+            'email' => $request->has('email') ? (trim((string) $request->input('email')) ?: null) : $existing->email,
+            'telefone' => $request->has('telefone') ? (trim((string) $request->input('telefone')) ?: null) : $existing->telefone,
+            'especialidade' => $request->has('especialidade') ? (trim((string) $request->input('especialidade')) ?: null) : $existing->especialidade,
+            'nivel' => trim((string) $request->input('nivel', $existing->nivel)) ?: $existing->nivel,
+            'job_id' => $request->has('job_id') ? ($request->filled('job_id') ? (int) $request->input('job_id') : null) : $existing->job_id,
+            'stage' => trim((string) $request->input('stage', $existing->stage)) ?: $existing->stage,
+            'updated_at' => now(),
+        ]);
+        $row = DB::table('talent_bank')->where('id', (int) $id)->first();
+        $row->data = $row->created_at ? date('d/m/Y', strtotime((string) $row->created_at)) : date('d/m/Y');
+        return response()->json(['success' => true, 'talent' => $row]);
+    }
+
+    public function deleteAdminTalent($id)
+    {
+        $this->admin();
+        $this->ensureTalentBankTable();
+        $existing = DB::table('talent_bank')->where('id', (int) $id)->first();
+        abort_unless($existing, 404, 'Talento não encontrado.');
+        DB::table('talent_bank')->where('id', (int) $id)->delete();
+        $this->logActivity('talent_deleted', 'TalentBank', (int) $id, "Talento '{$existing->nome}' removido do Banco de Talentos.");
+        return response()->json(['success' => true, 'message' => 'Talento removido do Banco de Talentos.']);
+    }
+
+    private function ensureLiveChatTables(): void
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasTable('live_chat_sessions')) {
+            \Illuminate\Support\Facades\Schema::create('live_chat_sessions', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->string('id', 100)->primary();
+                $table->string('visitor_name', 255)->default('Visitante do Site');
+                $table->string('company', 255)->default('Website Oficial RACHI');
+                $table->string('channel', 40)->default('livechat');
+                $table->string('phone', 50)->nullable();
+                $table->string('ai_mode', 40)->default('ai_handling');
+                $table->string('handoff_reason', 255)->nullable();
+                $table->string('status', 40)->default('online');
+                $table->integer('unread_count')->default(0);
+                $table->string('subject', 255)->default('Atendimento em Tempo Real');
+                $table->string('last_time', 20)->nullable();
+                $table->timestamps();
+            });
+        }
+        if (!\Illuminate\Support\Facades\Schema::hasTable('live_chat_messages')) {
+            \Illuminate\Support\Facades\Schema::create('live_chat_messages', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('session_id', 100)->index();
+                $table->string('sender', 30)->default('customer');
+                $table->text('text');
+                $table->string('time_label', 20)->nullable();
+                $table->timestamp('created_at')->nullable();
+            });
+        }
+    }
+
+    public function adminLiveChatConversations()
+    {
+        $this->admin();
+        $this->ensureLiveChatTables();
+        $sessions = DB::table('live_chat_sessions')->orderByDesc('updated_at')->limit(100)->get();
+        $ids = $sessions->pluck('id')->all();
+        $msgsBySession = $ids
+            ? DB::table('live_chat_messages')->whereIn('session_id', $ids)->orderBy('id')->get()->groupBy('session_id')
+            : collect();
+        $conversations = $sessions->map(function ($s) use ($msgsBySession) {
+            $msgs = ($msgsBySession->get($s->id) ?? collect())->map(fn ($m) => [
+                'id' => $m->id,
+                'sender' => $m->sender,
+                'text' => $m->text,
+                'time' => $m->time_label ?: date('H:i', strtotime((string) ($m->created_at ?? 'now'))),
+            ])->values();
+            return [
+                'id' => $s->id,
+                'sessionId' => $s->id,
+                'name' => $s->visitor_name,
+                'company' => $s->company,
+                'channel' => $s->channel,
+                'aiMode' => $s->ai_mode,
+                'handoffReason' => $s->handoff_reason,
+                'phone' => $s->phone ?: '+244 972 888 585',
+                'avatar' => strtoupper(mb_substr($s->visitor_name ?: 'VS', 0, 2)),
+                'avatarBg' => $s->channel === 'whatsapp' ? 'bg-emerald-600' : ($s->channel === 'portal' ? 'bg-amber-600' : 'bg-[#0050f0]'),
+                'status' => $s->status,
+                'unread' => (int) $s->unread_count,
+                'lastTime' => $s->last_time ?: date('H:i'),
+                'subject' => $s->subject,
+                'messages' => $msgs,
+            ];
+        })->values();
+        return response()->json(['success' => true, 'conversations' => $conversations]);
+    }
+
+    public function adminLiveChatReply(Request $request, $sessionId)
+    {
+        $this->admin();
+        $this->ensureLiveChatTables();
+        $text = trim((string) $request->input('text', ''));
+        abort_if($text === '', 422, 'A mensagem é obrigatória.');
+        $time = date('H:i');
+        DB::table('live_chat_sessions')->updateOrInsert(
+            ['id' => (string) $sessionId],
+            ['ai_mode' => 'human_handling', 'unread_count' => 0, 'last_time' => $time, 'updated_at' => now()]
+        );
+        DB::table('live_chat_messages')->insert([
+            'session_id' => (string) $sessionId,
+            'sender' => 'agent',
+            'text' => $text,
+            'time_label' => $time,
+            'created_at' => now(),
+        ]);
+        return response()->json(['success' => true, 'time' => $time]);
+    }
+
+    public function adminLiveChatMode(Request $request, $sessionId)
+    {
+        $this->admin();
+        $this->ensureLiveChatTables();
+        $mode = trim((string) $request->input('ai_mode', 'human_handling'));
+        $status = trim((string) $request->input('status', 'online'));
+        $note = trim((string) $request->input('system_text', ''));
+        $time = date('H:i');
+        DB::table('live_chat_sessions')->where('id', (string) $sessionId)->update([
+            'ai_mode' => $mode,
+            'status' => $status,
+            'unread_count' => 0,
+            'last_time' => $time,
+            'updated_at' => now(),
+        ]);
+        if ($note !== '') {
+            DB::table('live_chat_messages')->insert([
+                'session_id' => (string) $sessionId,
+                'sender' => 'system',
+                'text' => $note,
+                'time_label' => $time,
+                'created_at' => now(),
+            ]);
+        }
+        return response()->json(['success' => true]);
+    }
+
     public function updateCapitalJob(Request $request, $id)
     {
         $this->admin();
