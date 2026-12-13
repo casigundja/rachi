@@ -7850,6 +7850,7 @@ html.dark .panze-hdr-pill {
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
                       <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer" title="Avançar para próxima etapa">Avançar →</button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
                       <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
@@ -7925,6 +7926,7 @@ html.dark .panze-hdr-pill {
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
                       <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer">Avançar →</button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
                       <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
@@ -7997,6 +7999,7 @@ html.dark .panze-hdr-pill {
                   <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
                       <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
@@ -8108,6 +8111,7 @@ html.dark .panze-hdr-pill {
                   <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="(op.due_date || '—') + ' • ' + (op.stage || 'Ativo')"></td>
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
                       <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
@@ -8171,6 +8175,49 @@ html.dark .panze-hdr-pill {
             <button type="button" @click="showOperationModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
             <button type="submit" :disabled="operationForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
               <span x-text="operationForm.isSubmitting ? 'A guardar...' : (editingOperationId ? 'Guardar Alterações' : 'Criar Registo')"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div x-show="showNotifyClientModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+      <div @click="showNotifyClientModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#f5a800]"></div>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-white/10">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center"><i data-lucide="bell" class="w-4 h-4"></i></div>
+            <div>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit">Notificar Cliente no Portal</h3>
+              <p class="text-xs text-slate-500">O aviso aparece em tempo real na área do cliente (Avisos &amp; Notificações).</p>
+            </div>
+          </div>
+          <button type="button" @click="showNotifyClientModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form @submit.prevent="sendClientNotification()" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome / Empresa do Cliente</label>
+              <input type="text" x-model="notifyClientForm.client_name" placeholder="Nome ou empresa" class="ia w-full">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail do Cliente (opcional)</label>
+              <input type="email" x-model="notifyClientForm.client_email" placeholder="cliente@empresa.ao" class="ia w-full">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Assunto do Aviso *</label>
+            <input type="text" x-model="notifyClientForm.title" required class="ia w-full">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Mensagem para o Cliente *</label>
+            <textarea x-model="notifyClientForm.message" rows="4" required class="ia w-full"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/10">
+            <button type="button" @click="showNotifyClientModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" :disabled="notifyClientForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
+              <span x-text="notifyClientForm.isSubmitting ? 'A enviar...' : 'Enviar Aviso ao Portal'"></span>
             </button>
           </div>
         </form>
@@ -9149,6 +9196,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
     curriculumCourseId: '',
     curriculumModules: [],
     newModuleTitle: '',
+    showNotifyClientModal: false,
+    notifyClientForm: { unit_slug: 'geral', client_name: '', client_email: '', title: '', message: '', operation_id: null, isSubmitting: false },
     showJobCandidatesModal: false,
     selectedJobForCandidates: null,
     jobCandidateStageFilter: 'Todos',
@@ -10857,6 +10906,8 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.refreshAdminCourses();
       this.refreshAdminPrintProducts();
       this.refreshAdminServices();
+      this.loadOperations();
+      this.loadComplaints();
       window.setInterval(() => this.refreshAdminRequests(), 5000);
       this.initLiveChatSync();
 
@@ -11192,15 +11243,7 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
       this.serviceTab = 'todos';
       this.setPage('servicos');
     },
-    servicesCatalog: [
-      { id: 1, nome: 'Desenvolvimento Web & E-commerce', codigo: 'SRV-TI-01', descricao: 'Lojas virtuais, portais corporativos e plataformas sob medida.', categoria: 'TECNOLOGIA & SOFTWARE', precoBase: 'AOA 450.000,00', valorNum: 450000, status: 'Ativo', icon: 'globe' },
-      { id: 2, nome: 'Consultoria & Transformação Digital', codigo: 'SRV-TI-02', descricao: 'Diagnóstico tecnológico, automação e modernização de processos.', categoria: 'TECNOLOGIA & SOFTWARE', precoBase: 'AOA 350.000,00', valorNum: 350000, status: 'Ativo', icon: 'cpu' },
-      { id: 3, nome: 'Identidade Visual & Branding Corporativo', codigo: 'SRV-DSG-01', descricao: 'Criação de marcas, manuais de identidade e papelaria executiva.', categoria: 'DESIGN & BRANDING', precoBase: 'AOA 180.000,00', valorNum: 180000, status: 'Ativo', icon: 'palette' },
-      { id: 4, nome: 'Diagnóstico e Estruturação de Cargos & Salários', codigo: 'SRV-RH-01', descricao: 'Plano de carreiras, matriz salarial e políticas de benefícios.', categoria: 'CONSULTORIA RH', precoBase: 'AOA 280.000,00', valorNum: 280000, status: 'Ativo', icon: 'briefcase' },
-      { id: 5, nome: 'Recrutamento & Seleção Executiva', codigo: 'SRV-RH-02', descricao: 'Headhunting especializado para posições técnicas e de liderança.', categoria: 'CONSULTORIA RH', precoBase: 'AOA 150.000,00', valorNum: 150000, status: 'Ativo', icon: 'user-check' },
-      { id: 6, nome: 'Roll-up Banners & Comunicação Visual', codigo: 'SRV-PRT-01', descricao: 'Estruturas de alumínio e impressão fotográfica de alta definição.', categoria: 'IMPRESSÃO & GRÁFICA', precoBase: 'AOA 85.000,00', valorNum: 85000, status: 'Ativo', icon: 'printer' },
-      { id: 7, nome: 'Brindes & Materiais Promocionais Personalizados', codigo: 'SRV-PRT-02', descricao: 'Garrafas térmicas, agendas, crachás e kits corporativos.', categoria: 'IMPRESSÃO & GRÁFICA', precoBase: 'AOA 500.000,00', valorNum: 500000, status: 'Ativo', icon: 'gift' }
-    ],
+    servicesCatalog: [],
     get serviceStats() {
       let list = this.servicesCatalog || [];
       if (this.serviceUnitFilter && this.serviceUnitFilter !== 'all') {
@@ -11241,11 +11284,49 @@ Regras: Sempre identifique o nome do cliente, empresa, necessidade e prazo. Se o
         const res = await fetch('/admin/services', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
-        if (data && data.success && Array.isArray(data.services) && data.services.length > 0) {
+        if (data && data.success && Array.isArray(data.services)) {
           this.servicesCatalog = data.services;
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         }
       } catch (e) {}
+    },
+    openNotifyClientModal(op) {
+      if (!op) return;
+      const clientMatch = (this.clients || []).find(c => (c.nome || '').toLowerCase() === String(op.client_name || '').toLowerCase());
+      this.notifyClientForm = {
+        unit_slug: op.unit_slug || 'geral',
+        client_name: op.client_name || '',
+        client_email: clientMatch?.email || '',
+        title: `Atualização: ${op.title}`,
+        message: `Olá${op.client_name ? ' ' + op.client_name : ''}! O seu serviço "${op.title}" (${op.service_type || 'RACHI'}) avançou para a etapa "${op.stage || 'Em Andamento'}".${op.due_date ? ' Prazo previsto: ' + op.due_date + '.' : ''}`,
+        operation_id: op.id || null,
+        isSubmitting: false
+      };
+      this.showNotifyClientModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async sendClientNotification() {
+      if (!(this.notifyClientForm.title || '').trim() || !(this.notifyClientForm.message || '').trim()) return;
+      this.notifyClientForm.isSubmitting = true;
+      try {
+        const res = await fetch('/admin/notifications/send', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify(this.notifyClientForm)
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          this.showNotifyClientModal = false;
+          this.showAlert('success', 'Cliente Notificado', data.message || 'Aviso enviado para o Portal do Cliente!');
+        } else {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível enviar a notificação.');
+        }
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao enviar notificação.');
+      } finally {
+        this.notifyClientForm.isSubmitting = false;
+      }
     },
     async toggleServiceStatus(srv) {
       try {

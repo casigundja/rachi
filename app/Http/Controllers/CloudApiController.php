@@ -1270,6 +1270,103 @@ class CloudApiController extends Controller
         return response()->json(['success' => true, 'message' => 'Aula removida com sucesso.']);
     }
 
+    private function ensureCustomerNotificationsTable(): void
+    {
+        if (\Illuminate\Support\Facades\Schema::hasTable('customer_notifications')) {
+            return;
+        }
+        \Illuminate\Support\Facades\Schema::create('customer_notifications', function (\Illuminate\Database\Schema\Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('user_id')->nullable()->index();
+            $table->string('client_email', 255)->nullable()->index();
+            $table->string('client_name', 255)->nullable();
+            $table->string('unit_slug', 30)->default('geral');
+            $table->string('title', 255);
+            $table->text('message');
+            $table->unsignedBigInteger('operation_id')->nullable();
+            $table->boolean('is_read')->default(false);
+            $table->timestamps();
+        });
+    }
+
+    public function sendCustomerNotification(Request $request)
+    {
+        $this->admin();
+        $this->ensureCustomerNotificationsTable();
+        $title = trim((string) $request->input('title', ''));
+        $message = trim((string) $request->input('message', ''));
+        abort_if($title === '' || $message === '', 422, 'Título e mensagem da notificação são obrigatórios.');
+        $clientEmail = strtolower(trim((string) $request->input('client_email', ''))) ?: null;
+        $clientName = trim((string) $request->input('client_name', '')) ?: null;
+        $unitSlug = in_array((string) $request->input('unit_slug'), ['tec', 'print', 'academy', 'capital'], true) ? (string) $request->input('unit_slug') : 'geral';
+        $operationId = $request->filled('operation_id') ? (int) $request->input('operation_id') : null;
+
+        $userId = null;
+        if ($clientEmail) {
+            $userId = User::whereRaw('LOWER(email) = ?', [$clientEmail])->value('id');
+        }
+        if (!$userId && $clientName) {
+            $userId = User::whereRaw('LOWER(name) = ?', [strtolower($clientName)])->value('id')
+                ?? Customer::whereRaw('LOWER(company_name) = ?', [strtolower($clientName)])->value('user_id');
+        }
+
+        $id = DB::table('customer_notifications')->insertGetId([
+            'user_id' => $userId,
+            'client_email' => $clientEmail,
+            'client_name' => $clientName,
+            'unit_slug' => $unitSlug,
+            'title' => $title,
+            'message' => $message,
+            'operation_id' => $operationId,
+            'is_read' => false,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+        $row = DB::table('customer_notifications')->where('id', $id)->first();
+        $this->logActivity('customer_notified', 'CustomerNotification', (int) $id, "Notificação enviada ao cliente ({$clientName}/{$clientEmail}): {$title}");
+        return response()->json(['success' => true, 'message' => 'Notificação enviada para o Portal do Cliente!', 'notification' => $row]);
+    }
+
+    public function myNotifications(Request $request)
+    {
+        $this->ensureCustomerNotificationsTable();
+        $u = $request->user();
+        $email = strtolower((string) $u->email);
+        $name = strtolower(trim((string) $u->name));
+        $company = strtolower(trim((string) ($u->customer?->company_name ?? '')));
+        $items = DB::table('customer_notifications')
+            ->where(function ($q) use ($u, $email, $name, $company) {
+                $q->where('user_id', $u->id);
+                if ($email !== '') $q->orWhereRaw('LOWER(client_email) = ?', [$email]);
+                if ($name !== '') $q->orWhereRaw('LOWER(client_name) = ?', [$name]);
+                if ($company !== '') $q->orWhereRaw('LOWER(client_name) = ?', [$company]);
+            })
+            ->orderByDesc('id')
+            ->limit(100)
+            ->get();
+        $unread = $items->filter(fn ($n) => !$n->is_read)->count();
+        return response()->json(['success' => true, 'notifications' => $items, 'unread_count' => $unread]);
+    }
+
+    public function markNotificationRead(Request $request, $id)
+    {
+        $this->ensureCustomerNotificationsTable();
+        DB::table('customer_notifications')->where('id', (int) $id)->update(['is_read' => true, 'updated_at' => now()]);
+        return response()->json(['success' => true]);
+    }
+
+    public function markAllNotificationsRead(Request $request)
+    {
+        $this->ensureCustomerNotificationsTable();
+        $u = $request->user();
+        $email = strtolower((string) $u->email);
+        DB::table('customer_notifications')
+            ->where('user_id', $u->id)
+            ->orWhereRaw('LOWER(client_email) = ?', [$email])
+            ->update(['is_read' => true, 'updated_at' => now()]);
+        return response()->json(['success' => true]);
+    }
+
     public function updateCapitalJob(Request $request, $id)
     {
         $this->admin();

@@ -60,6 +60,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/cliente/solicitacoes', [CloudApiController::class,'createRequest']);
     Route::post('/solicitacoes/{id}/mensagem', [CloudApiController::class,'message']);
     Route::get('/api/my/courses', [CloudApiController::class,'myCourses']);
+    Route::get('/api/my/notifications', [CloudApiController::class,'myNotifications']);
+    Route::post('/api/my/notifications/{id}/read', [CloudApiController::class,'markNotificationRead']);
+    Route::post('/api/my/notifications/read-all', [CloudApiController::class,'markAllNotificationsRead']);
+    Route::post('/admin/notifications/send', [CloudApiController::class,'sendCustomerNotification']);
     Route::get('/api/lessons/{id}', [CloudApiController::class,'lesson']);
     Route::post('/api/lessons/{id}/progress', [CloudApiController::class,'progress']);
     Route::post('/api/account/password', [CloudApiController::class,'password']);

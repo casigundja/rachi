@@ -491,6 +491,11 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       <i data-lucide="layout-dashboard" class="si"></i>
       <span class="sl">Visão Geral</span>
     </div>
+    <div @click="setPage('notificacoes')" :class="currentPage==='notificacoes'?'active':''" class="sidebar-item" data-legend="Avisos & Notificações" title="Avisos e Notificações da Equipa RACHI">
+      <i data-lucide="bell" class="si"></i>
+      <span class="sl">Avisos &amp; Notificações</span>
+      <span x-show="unreadNotificationsCount > 0" class="sb2 badge bg-[#f5a800] text-slate-950 font-bold text-[10px] px-2 py-0.5 rounded-full ms-auto" x-text="unreadNotificationsCount"></span>
+    </div>
 
     <div class="sg">Demandas & Serviços</div>
     <div @click="setPage('solicitacoes')" :class="currentPage==='solicitacoes'?'active':''" class="sidebar-item" data-legend="Minhas Solicitações" title="Minhas Solicitações">
@@ -893,6 +898,43 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
     <!-- ========================================== -->
     <!-- 2. ABA: MINHAS SOLICITAÇÕES                -->
     <!-- ========================================== -->
+    <div x-show="currentPage === 'notificacoes'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Avisos &amp; Notificações da Equipa RACHI</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Atualizações em tempo real dos seus processos, produções gráficas, contratos TI e formações.</p>
+        </div>
+        <button x-show="unreadNotificationsCount > 0" type="button" @click="markAllNotificationsRead()"
+                class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0">
+          Marcar todas como lidas
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <template x-for="n in notifications" :key="n.id">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border p-4 shadow-xs transition flex flex-col sm:flex-row sm:items-start justify-between gap-3"
+               :class="!Number(n.is_read) ? 'border-l-4 border-l-[#0050f0] border-slate-200 dark:border-white/10 bg-blue-50/30 dark:bg-[#0050f0]/5' : 'border-slate-200/80 dark:border-white/10'">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="'RACHI ' + String(n.unit_slug || 'GERAL').toUpperCase()"></span>
+                <span x-show="!Number(n.is_read)" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30">Nova</span>
+                <span class="text-[11px] text-slate-400" x-text="n.created_at ? String(n.created_at).slice(0, 16).replace('T', ' ') : ''"></span>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white" x-text="n.title"></div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line" x-text="n.message"></div>
+            </div>
+            <button x-show="!Number(n.is_read)" type="button" @click="markNotificationRead(n)"
+                    class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition cursor-pointer shrink-0">
+              Marcar lida
+            </button>
+          </div>
+        </template>
+        <div x-show="notifications.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center text-xs text-slate-400">
+          Ainda não existem avisos ou notificações da equipa RACHI para a sua conta.
+        </div>
+      </div>
+    </div>
+
     <div x-show="currentPage === 'solicitacoes'" x-cloak class="space-y-6">
       <div class="card-box space-y-4">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -1368,6 +1410,8 @@ function clienteApp() {
 
     activeRequest: { request: {}, history: [], messages: [], files: [] },
     newMessage: '',
+    notifications: [],
+    unreadNotificationsCount: 0,
 
     statusLabels: {
       'new': 'Novo Chamado',
@@ -1384,6 +1428,7 @@ function clienteApp() {
     get pageTitle() {
       const titles = {
         'dashboard': 'Visão Geral',
+        'notificacoes': 'Avisos & Notificações',
         'solicitacoes': 'Minhas Solicitações',
         'nova-solicitacao': 'Abrir Solicitação',
         'pedidos': 'Meus Pedidos na Loja',
@@ -1548,9 +1593,42 @@ function clienteApp() {
           const d = await catRes.json();
           if (d.units && d.units.length) this.units = d.units;
         }
+
+        // 6. Notificações enviadas pelo Painel Admin
+        const notifRes = await fetch('/api/my/notifications');
+        if (notifRes.ok) {
+          const d = await notifRes.json();
+          const prevUnread = this.unreadNotificationsCount || 0;
+          this.notifications = d.notifications || [];
+          this.unreadNotificationsCount = Number(d.unread_count || 0);
+          if (silent && this.unreadNotificationsCount > prevUnread && window.RachiToast && this.notifications[0]) {
+            window.RachiToast.info('Nova atualização RACHI: ' + this.notifications[0].title);
+          }
+        }
       } catch (err) {
         console.error('Data load error', err);
       }
+    },
+
+    async markNotificationRead(n) {
+      if (!n) return;
+      try {
+        const res = await fetch('/api/my/notifications/' + n.id + '/read', { method: 'POST', credentials: 'same-origin' });
+        if (res.ok) {
+          n.is_read = 1;
+          this.unreadNotificationsCount = Math.max(0, (this.unreadNotificationsCount || 0) - 1);
+        }
+      } catch (_) {}
+    },
+
+    async markAllNotificationsRead() {
+      try {
+        const res = await fetch('/api/my/notifications/read-all', { method: 'POST', credentials: 'same-origin' });
+        if (res.ok) {
+          this.notifications.forEach(n => { n.is_read = 1; });
+          this.unreadNotificationsCount = 0;
+        }
+      } catch (_) {}
     },
 
     async openRequestDetail(id) {

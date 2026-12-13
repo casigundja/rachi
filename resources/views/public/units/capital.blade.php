@@ -1254,5 +1254,6 @@
     </div>
 
 <script src="/worker-public.js"></script>    @include('components.theme-toggle-fab')
+<script src="/catalog-live-sync.js" defer></script>
 </body>
 </html>

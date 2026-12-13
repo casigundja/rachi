@@ -11105,6 +11105,68 @@ management.post("/admin/academy/lessons/:id/delete", async (c) => {
   await db.query("DELETE FROM course_lessons WHERE id=$1", [id]);
   return c.json({ success: true, message: "Aula removida com sucesso." });
 });
+async function ensureCustomerNotificationsTable(db) {
+  await db.query(`CREATE TABLE IF NOT EXISTS customer_notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, client_email TEXT, client_name TEXT, unit_slug TEXT DEFAULT 'geral', title TEXT NOT NULL, message TEXT NOT NULL, operation_id INTEGER, is_read INTEGER DEFAULT 0, created_at TEXT, updated_at TEXT)`);
+}
+management.post("/admin/notifications/send", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  const title = text(d, "title", 255);
+  const message = String(d.message || "").trim();
+  if (!message) return fail(422, "A mensagem da notificação é obrigatória.");
+  const clientEmail = String(d.client_email || "").trim().toLowerCase() || null;
+  const clientName = String(d.client_name || "").trim() || null;
+  const unitSlug = ["tec", "print", "academy", "capital"].includes(String(d.unit_slug || "")) ? String(d.unit_slug) : "geral";
+  const operationId = d.operation_id ? Number(d.operation_id) || null : null;
+  let userId = null;
+  if (clientEmail) {
+    const uRow = await db.one("SELECT id FROM users WHERE lower(email)=$1 AND deleted_at IS NULL LIMIT 1", [clientEmail]);
+    if (uRow) userId = uRow.id;
+  }
+  if (!userId && clientName) {
+    const uRow = await db.one("SELECT id FROM users WHERE lower(name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
+    if (uRow) userId = uRow.id;
+    else {
+      const cRow = await db.one("SELECT user_id FROM customers WHERE lower(company_name)=$1 AND deleted_at IS NULL LIMIT 1", [clientName.toLowerCase()]);
+      if (cRow) userId = cRow.user_id;
+    }
+  }
+  const row = await db.one(
+    `INSERT INTO customer_notifications(user_id,client_email,client_name,unit_slug,title,message,operation_id,is_read,created_at,updated_at)
+     VALUES($1,$2,$3,$4,$5,$6,$7,0,now(),now()) RETURNING *`,
+    [userId, clientEmail, clientName, unitSlug, title, message, operationId]
+  );
+  await logActivity(db, currentUser.id, "customer_notified", "CustomerNotification", row.id, `Notificação enviada ao cliente (${clientName || clientEmail || "Geral"}): ${title}`, c.req);
+  return c.json({ success: true, message: "Notificação enviada para o Portal do Cliente!", notification: row });
+});
+catalog.get("/api/my/notifications", async (c) => {
+  const u = user(c), db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  const emailLow = String(u.email || "").toLowerCase();
+  const nameLow = String(u.name || "").trim().toLowerCase();
+  const cust = await db.one("SELECT company_name FROM customers WHERE user_id=$1 AND deleted_at IS NULL LIMIT 1", [u.id]);
+  const compLow = String(cust?.company_name || "").trim().toLowerCase();
+  const rows = await db.query(
+    `SELECT * FROM customer_notifications WHERE user_id=$1 OR lower(COALESCE(client_email,''))=$2 OR ($3<>'' AND lower(COALESCE(client_name,''))=$3) OR ($4<>'' AND lower(COALESCE(client_name,''))=$4) ORDER BY id DESC LIMIT 100`,
+    [u.id, emailLow, nameLow, compLow]
+  );
+  const unread = rows.filter((n) => !Number(n.is_read)).length;
+  return c.json({ success: true, notifications: rows, unread_count: unread });
+});
+catalog.post("/api/my/notifications/:id/read", async (c) => {
+  user(c);
+  const id = integer(c.req.param("id")), db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  await db.query("UPDATE customer_notifications SET is_read=1, updated_at=now() WHERE id=$1", [id]);
+  return c.json({ success: true });
+});
+catalog.post("/api/my/notifications/read-all", async (c) => {
+  const u = user(c), db = c.get("db");
+  await ensureCustomerNotificationsTable(db);
+  await db.query("UPDATE customer_notifications SET is_read=1, updated_at=now() WHERE user_id=$1 OR lower(COALESCE(client_email,''))=$2", [u.id, String(u.email || "").toLowerCase()]);
+  return c.json({ success: true });
+});
 management.get("/api/stock", async (c) => {
   user(c, "staff");
   return c.json({ products: await c.get("db").query("SELECT id, name, sku, stock_quantity, minimum_stock FROM products WHERE deleted_at IS NULL ORDER BY name") });
