@@ -1,8 +1,16 @@
 window.rachiCapitalForm = function (options = {}) {
     return {
-        formSubmitted: false, formSubmitting: false, formError: '', formProtocol: '',
+        formSubmitted: false, formSubmitting: false, formError: '', formProtocol: '', copiedProtocol: false,
         formData: {nome:'', empresa:'', telefone:'', email:'', plano:options.plano || '', detalhes:''},
         capitalService: options.servico || 'Consultoria Human Capital', capitalServiceSlug: options.service_slug || '',
+        async copyProtocol() {
+            if (!this.formProtocol || !navigator.clipboard) return;
+            try {
+                await navigator.clipboard.writeText(this.formProtocol);
+                this.copiedProtocol = true;
+                setTimeout(() => { this.copiedProtocol = false; }, 2200);
+            } catch (_) {}
+        },
         async submitForm() {
             if (this.formSubmitting || this.formSubmitted) return;
             this.formError = '';

@@ -1064,37 +1064,8 @@
         </section>
 
         <!-- ======================================================== -->
-        <!-- 3. CTA SECTION (Contacto & Proposta)                     -->
+        <!-- 3. CTA + FORMULÁRIO INTEGRADO (Opção 1 • 2 Colunas)      -->
         <!-- ======================================================== -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-            <div class="relative rounded-3xl p-10 sm:p-14 bg-gradient-to-br from-[#071326] via-[#0d2238] to-[#071326] border border-emerald-500/30 overflow-hidden shadow-2xl text-center text-white">
-                <div class="hidden md:block absolute -top-20 -right-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="hidden md:block absolute -bottom-20 -left-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#10b981]">
-                        Apoio Empresarial Estruturado
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white">
-                        Pronto para organizar e impulsionar a gestão da sua empresa?
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Fale diretamente com os nossos consultores especializados em RH, contabilidade e legalização empresarial em Angola e garanta total conformidade.
-                    </p>
-                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <a href="#solicitar-cotacao" class="btn-cta-emerald text-sm px-6 py-3.5">
-                            <i data-lucide="mail" class="w-4 h-4"></i>
-                            <span>Falar Connosco / Pedir Proposta</span>
-                        </a>
-                        <a href="https://wa.me/244972888585?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20servi%C3%A7os%20com%20a%20RACHI%20Human%20Capital." target="_blank" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
-                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-                            <span>WhatsApp Direto</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     @include('components.capital-request-form')
     </main>
 
@@ -1204,11 +1175,11 @@
             </div>
 
             <form x-show="!formSubmitted" @submit.prevent="submitForm()" class="space-y-4">
-                <p x-show="formError" x-text="formError" role="alert" class="text-xs text-rose-500 font-semibold"></p>
+                <p x-show="formError" x-text="formError" role="alert" class="text-xs text-[#b45309] dark:text-[#fbbf24] font-semibold"></p>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Serviço Pretendido</label>
-                    <select x-model="capitalServiceSlug" @change="capitalService = $event.target.selectedOptions[0].textContent.trim()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                    <select x-model="capitalServiceSlug" @change="capitalService = $event.target.selectedOptions[0].textContent.trim()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                         <option value="">Consultoria Human Capital (Geral)</option>
                         @foreach($capitalServices as $capitalService)
                             <option value="{{ $capitalService['slug'] }}">{{ $capitalService['title'] }}</option>
@@ -1219,35 +1190,35 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nome Completo *</label>
-                        <input required maxlength="255" x-model="formData.nome" type="text" autocomplete="name" placeholder="Ex: Dr. António Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                        <input required maxlength="255" x-model="formData.nome" type="text" autocomplete="name" placeholder="Ex: Dr. António Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Empresa / Organização</label>
-                        <input maxlength="255" x-model="formData.empresa" type="text" autocomplete="organization" placeholder="Ex: Empresa Lda." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                        <input maxlength="255" x-model="formData.empresa" type="text" autocomplete="organization" placeholder="Ex: Empresa Lda." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Telefone / WhatsApp *</label>
-                        <input required maxlength="40" x-model="formData.telefone" type="tel" autocomplete="tel" placeholder="Ex: +244 9..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                        <input required maxlength="40" x-model="formData.telefone" type="tel" autocomplete="tel" placeholder="Ex: +244 9..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">E-mail Corporativo</label>
-                        <input maxlength="255" x-model="formData.email" type="email" autocomplete="email" placeholder="Ex: rh@empresa.ao" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]">
+                        <input maxlength="255" x-model="formData.email" type="email" autocomplete="email" placeholder="Ex: rh@empresa.ao" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Detalhes da Solicitação</label>
-                    <textarea maxlength="3000" x-model="formData.detalhes" rows="2" placeholder="Descreva brevemente o serviço ou necessidade da sua empresa..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#10b981]"></textarea>
+                    <textarea maxlength="3000" x-model="formData.detalhes" rows="2" placeholder="Descreva brevemente o serviço ou necessidade da sua empresa..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-white/[0.05] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></textarea>
                 </div>
 
                 <div class="pt-3 flex items-center justify-end gap-3">
                     <button type="button" @click="capitalModalOpen = false" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer">
                         Cancelar
                     </button>
-                    <button type="submit" :disabled="formSubmitting" class="btn-cta-emerald text-xs px-5 py-2.5 cursor-pointer disabled:opacity-50" x-text="formSubmitting ? 'A enviar…' : 'Solicitar Consultoria'"></button>
+                    <button type="submit" :disabled="formSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold rounded-xl shadow-xs transition text-xs px-5 py-2.5 cursor-pointer disabled:opacity-50" x-text="formSubmitting ? 'A enviar…' : 'Solicitar Consultoria'"></button>
                 </div>
             </form>
         </div>
