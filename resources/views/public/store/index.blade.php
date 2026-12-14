@@ -2788,17 +2788,15 @@
 
                 <!-- Aba 3: Transferência Bancária (BAI / BFA) -->
                 <div x-show="paymentTab === 'transfer'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Contas Oficiais da RACHI em Angola:</p>
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Transferência Bancária (BAI / BFA):</p>
                     <div class="space-y-2 text-xs">
-                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
-                            <span class="font-bold text-[#0050f0] dark:text-[#38bdf8]">Banco BAI</span>
-                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0040 0000 1234 5678 9012 3</p>
+                        <div class="p-3 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-1">
+                            <span class="font-bold text-[#0050f0] dark:text-[#38bdf8]">Coordenadas Oficiais via Fatura Proforma</span>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Para sua segurança, o IBAN oficial (BAI ou BFA) é emitido diretamente na <strong>Fatura Proforma oficial</strong> após confirmação do pedido ou validado pelo nosso WhatsApp Oficial (<strong>+244 972 888 585</strong>).
+                            </p>
                         </div>
-                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
-                            <span class="font-bold text-[#d97706] dark:text-[#fbbf24]">Banco BFA</span>
-                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0006 0000 9876 5432 1012 4</p>
-                        </div>
-                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Beneficiário: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Beneficiário oficial: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
                     </div>
                 </div>
 

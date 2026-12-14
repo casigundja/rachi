@@ -8482,9 +8482,11 @@ async function revokeTrustedDevices(db, userId, c = null) {
 }
 __name(revokeTrustedDevices, "revokeTrustedDevices");
 
-auth.post("/login", async (c) => {
+async function handleLoginSubmit(c, forceAdminPortal = false) {
   await limit(c, "login");
   const d = await body(c), address = email(d), password = text(d, "password", 200);
+  const reqUrl = new URL(c.req.url);
+  const isAdminPortal = forceAdminPortal || d.portal === "admin" || reqUrl.hostname.startsWith("admin.");
   const db = c.get("db");
   const candidate = await db.one(`SELECT u.id, u.email, u.password, u.two_factor_confirmed_at, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.status='active' AND u.deleted_at IS NULL`, [address]);
   let u = null;
@@ -8495,8 +8497,12 @@ auth.post("/login", async (c) => {
     }
   }
   if (!u) return fail(422, "E-mail ou palavra-passe incorretos.");
+  const isStaffRole = TWO_FACTOR_ROLES.includes(u.role_slug);
+  // Isolamento estrito: contas administrativas só podem autenticar pelo portal administrativo (/admin/login ou admin.rachi.ao)
+  if (!isAdminPortal && isStaffRole) return fail(422, "E-mail ou palavra-passe incorretos.");
+  if (isAdminPortal && !isStaffRole) return fail(422, "E-mail ou palavra-passe incorretos.");
   let trustedBypass = false;
-  if (TWO_FACTOR_ROLES.includes(u.role_slug)) {
+  if (isStaffRole) {
     const allowTrust = canUseTrustedDevice(u.role_slug);
     trustedBypass = allowTrust && Boolean(u.two_factor_confirmed_at) && await hasValidTrustedDevice(c, u.id);
     if (!trustedBypass) {
@@ -8518,7 +8524,9 @@ auth.post("/login", async (c) => {
   const isAdmin = ["admin", "super_admin"].includes(record?.role_slug);
   const target2 = isAdmin ? "/admin-dashboard" : "/cliente/dashboard";
   return done(c, { redirect: target2, user: publicUser(record) }, target2);
-});
+}
+auth.post("/login", (c) => handleLoginSubmit(c, false));
+auth.post("/admin/login", (c) => handleLoginSubmit(c, true));
 auth.get("/login/2fa", async (c) => {
   const pending = await getTwoFactorPending(c);
   if (!pending) return c.redirect("/login");
@@ -8584,19 +8592,28 @@ auth.post("/login/2fa/verify", async (c) => {
   const target2 = isAdmin ? "/admin-dashboard" : "/cliente/dashboard";
   return done(c, { redirect: target2, recovery_codes: newRecoveryCodes, trusted_days: shouldTrust ? TWO_FACTOR_TRUST_DAYS : 0 }, target2);
 });
-async function oauthFinishLogin(c, { provider, email: rawEmail, name }) {
+async function oauthFinishLogin(c, { provider, email: rawEmail, name, emailVerified = true }) {
   const db = c.get("db");
   const cleanEmail = String(rawEmail || "").trim().toLowerCase();
   if (!cleanEmail) return fail(422, `O provedor ${provider} não forneceu um e-mail válido.`);
+  if (emailVerified === false) return fail(403, `O endereço de e-mail na sua conta ${provider} não está verificado.`);
+  await db.query(`CREATE TABLE IF NOT EXISTS user_oauth_links (user_id INTEGER NOT NULL, provider TEXT NOT NULL, email TEXT NOT NULL, created_at TEXT, PRIMARY KEY (user_id, provider))`);
   let existing = await db.one(
     "SELECT u.id, u.status, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.deleted_at IS NULL",
     [cleanEmail]
   );
   if (existing && TWO_FACTOR_ROLES.includes(existing.role_slug)) {
-    return html(shell("Acesso Restrito", `<h1>Autenticação Social Não Permitida</h1><p>Contas administrativas ou de funcionários devem iniciar sessão com palavra-passe e 2FA em <a href="/login">/login</a>.</p>`));
+    return html(shell("Acesso Restrito", `<h1>Autenticação Social Não Permitida</h1><p>Contas administrativas ou de funcionários devem iniciar sessão com palavra-passe e 2FA em <a href="/admin/login">/admin/login</a>.</p>`));
   }
   let userId = existing?.id;
-  if (!userId) {
+  if (userId) {
+    // Impedir account takeover: só permite login social em conta existente se este provedor já estiver vinculado
+    const link = await db.one("SELECT user_id FROM user_oauth_links WHERE user_id=$1 AND provider=$2", [userId, provider]);
+    if (!link) {
+      return html(shell("Conta Já Existente", `<h1>Inicie Sessão com a sua Palavra-passe</h1><p>Já existe uma conta RACHI registada com o e-mail <strong>${cleanEmail}</strong>. Por segurança, contas criadas com palavra-passe não podem ser assumidas automaticamente por login social (${provider}).</p><p><a href="/login">Ir para o Login</a></p>`));
+    }
+    await db.query("UPDATE users SET email_verified_at=COALESCE(email_verified_at, now()), updated_at=now() WHERE id=$1", [userId]);
+  } else {
     const role = await db.one("SELECT id FROM roles WHERE slug='customer'");
     const randPw = bcrypt.hashSync(randomToken(), 8);
     const created = await db.one(
@@ -8609,8 +8626,10 @@ async function oauthFinishLogin(c, { provider, email: rawEmail, name }) {
       `INSERT INTO customers(user_id, type, status, created_at, updated_at) VALUES($1, 'individual', 'active', now(), now())`,
       [userId]
     );
-  } else {
-    await db.query("UPDATE users SET email_verified_at=COALESCE(email_verified_at, now()), updated_at=now() WHERE id=$1", [userId]);
+    await db.query(
+      `INSERT INTO user_oauth_links(user_id, provider, email, created_at) VALUES($1, $2, $3, now())`,
+      [userId, provider, cleanEmail]
+    );
   }
   await loginSession(c, userId);
   await db.query("UPDATE users SET last_login_at=now() WHERE id=$1", [userId]);
@@ -8642,7 +8661,7 @@ auth.get("/auth/google/callback", async (c) => {
   if (!tokenData.access_token) return fail(401, "Falha ao autenticar com Google.");
   const profileRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + tokenData.access_token } });
   const profile = await profileRes.json().catch(() => ({}));
-  return oauthFinishLogin(c, { provider: "Google", email: profile.email, name: profile.name });
+  return oauthFinishLogin(c, { provider: "Google", email: profile.email, name: profile.name, emailVerified: profile.email_verified !== false });
 });
 auth.get("/auth/facebook", async (c) => {
   const clientId = c.env.FACEBOOK_CLIENT_ID;
@@ -12387,15 +12406,17 @@ function twoFactorPage({ email, name, setupRequired, secret, otpauthUri, canTrus
 </html>`;
 }
 __name(twoFactorPage, "twoFactorPage");
-function loginPage(register = false) {
-  const isRegister = Boolean(register);
+function loginPage(register = false, isAdminPortal = false) {
+  const isRegister = !isAdminPortal && Boolean(register);
+  const adminMode = Boolean(isAdminPortal);
   return `<!DOCTYPE html>
 <html lang="pt-AO" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RACHI — Portal Administrativo &amp; Área do Cliente</title>
-    <meta name="description" content="Autenticação segura e gestão integrada das unidades TEC, PRINT, ACADEMY e HUMAN CAPITAL — RACHI.">
+    ${adminMode ? '<meta name="robots" content="noindex, nofollow">' : ''}
+    <title>${adminMode ? 'RACHI — Acesso Administrativo' : 'RACHI — Área do Cliente'}</title>
+    <meta name="description" content="${adminMode ? 'Acesso restrito de gestão administrativa RACHI com 2FA obrigatório.' : 'Área do Cliente RACHI — acompanhe pedidos, solicitações, orçamentos e formações.'}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -12607,10 +12628,10 @@ function loginPage(register = false) {
                 <!-- Título e Subtítulo -->
                 <header class="mb-6">
                     <h1 class="login-title font-heading text-3xl font-bold leading-[1.2] tracking-tight">
-                        ${isRegister ? 'Ainda não tem<br>conta RACHI?' : 'Aceda ao seu<br>Portal RACHI'}
+                        ${adminMode ? 'Acesso<br>Administrativo' : (isRegister ? 'Ainda não tem<br>conta RACHI?' : 'Aceda à sua<br>Área do Cliente')}
                     </h1>
                     <p class="login-subtitle mt-2 text-xs leading-relaxed">
-                        ${isRegister ? 'Crie a sua conta para acompanhar solicitações, pedidos e orçamentos.' : 'Inicie sessão para aceder ao Painel Administrativo ou à Área do Cliente.'}
+                        ${adminMode ? 'Acesso exclusivo à equipa RACHI com verificação em dois fatores (2FA) obrigatória.' : (isRegister ? 'Crie a sua conta para acompanhar solicitações, pedidos e orçamentos.' : 'Inicie sessão para acompanhar solicitações, pedidos, faturas e cursos.')}
                     </p>
                 </header>
 
@@ -12618,7 +12639,7 @@ function loginPage(register = false) {
                 <div id="login-feedback" class="feedback-msg" role="alert"></div>
 
                 <!-- FORMULÁRIO DE LOGIN -->
-                <form id="admin-login-form" method="POST" action="/login" onsubmit="handleAdminLogin(event)" class="space-y-4" style="display:${isRegister ? 'none' : 'block'}">
+                <form id="admin-login-form" method="POST" action="${adminMode ? '/admin/login' : '/login'}" onsubmit="handleAdminLogin(event)" class="space-y-4" style="display:${isRegister ? 'none' : 'block'}">
                     <div>
                         <label for="login-email" class="login-label block text-xs font-semibold mb-1.5">
                             E-mail ou Utilizador
@@ -12671,8 +12692,8 @@ function loginPage(register = false) {
                         </button>
                     </div>
 
-                    <!-- Login Social (Clientes) -->
-                    <div class="pt-3 space-y-2">
+                    <!-- Login Social (Apenas Clientes) -->
+                    ${adminMode ? '' : `<div class="pt-3 space-y-2">
                         <div class="relative flex items-center justify-center">
                             <span class="px-2 text-[11px] text-slate-400">ou entrar como cliente com</span>
                         </div>
@@ -12684,7 +12705,7 @@ function loginPage(register = false) {
                                 <span>Facebook</span>
                             </a>
                         </div>
-                    </div>
+                    </div>`}
 
                     <!-- Esqueci a Palavra-passe e Lembrar-me -->
                     <div class="flex items-center justify-between pt-3 text-xs">
@@ -12874,10 +12895,10 @@ function loginPage(register = false) {
                     headers['X-CSRF-TOKEN'] = csrfMeta.content;
                 }
 
-                var response = await fetch('/login', {
+                var response = await fetch(${adminMode ? "'/admin/login'" : "'/login'"}, {
                     method: 'POST',
                     headers: headers,
-                    body: JSON.stringify({ email: email, password: password }),
+                    body: JSON.stringify({ email: email, password: password, portal: ${adminMode ? "'admin'" : "'customer'"} }),
                     credentials: 'same-origin'
                 });
 
@@ -13147,7 +13168,7 @@ app.get("/portal", (c) => c.redirect("/cliente/dashboard", 301));
 app.get("/_session-page/:page", async (c) => {
   const u = c.get("user"), page = c.req.param("page");
   if (!["admin-dashboard", "aluno-dashboard", "cliente-dashboard"].includes(page)) return c.notFound();
-  if (!u) return c.redirect("/login");
+  if (!u) return c.redirect(page === "admin-dashboard" ? "/admin/login" : "/login");
   if (page === "admin-dashboard" && !admin(u)) return c.redirect("/cliente/dashboard");
   if (page === "aluno-dashboard" && !admin(u) && !student(u)) return c.redirect("/academy/cursos");
   const asset = await c.env.ASSETS.fetch(new Request(new URL("/pages/" + page + ".html", c.req.url)));
@@ -13246,8 +13267,9 @@ var index_default = {
         return serveHtml("/pages/" + parts[1] + "-service-" + parts[3] + ".html");
       }
       if (portals[path]) return Response.redirect(new URL((path.startsWith("/admin") ? "/admin-dashboard#" : "/cliente/dashboard#") + portals[path], url).toString(), 302);
-      if (path === "/login") return html(loginPage());
-      if (path === "/registro") return html(loginPage(true));
+      if (path === "/admin/login") return html(loginPage(false, true));
+      if (path === "/login") return html(loginPage(false, url.hostname.startsWith("admin.")));
+      if (path === "/registro") return html(loginPage(true, false));
       if (path.startsWith("/loja/")) return Response.redirect(new URL("/loja", url).toString(), 302);
       if (path === "/academy/cursos") return html(catalogPage("courses"));
       if (["/carrinho", "/carrinho.html", "/checkout", "/checkout.html"].includes(path)) return html(cartPage());

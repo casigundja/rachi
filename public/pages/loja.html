@@ -3202,17 +3202,15 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                 
                 <div x-show="paymentTab === 'transfer'" class="space-y-3 text-left bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Contas Oficiais da RACHI em Angola:</p>
+                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Transferência Bancária (BAI / BFA):</p>
                     <div class="space-y-2 text-xs">
-                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
-                            <span class="font-bold text-[#0050f0] dark:text-[#38bdf8]">Banco BAI</span>
-                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0040 0000 1234 5678 9012 3</p>
+                        <div class="p-3 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-1">
+                            <span class="font-bold text-[#0050f0] dark:text-[#38bdf8]">Coordenadas Oficiais via Fatura Proforma</span>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Para sua segurança, o IBAN oficial (BAI ou BFA) é emitido diretamente na <strong>Fatura Proforma oficial</strong> após confirmação do pedido ou validado pelo nosso WhatsApp Oficial (<strong>+244 972 888 585</strong>).
+                            </p>
                         </div>
-                        <div class="p-2.5 bg-white dark:bg-[#0c1527] rounded-lg border border-slate-200 dark:border-white/10 space-y-0.5">
-                            <span class="font-bold text-[#d97706] dark:text-[#fbbf24]">Banco BFA</span>
-                            <p class="font-mono text-[11px] text-slate-800 dark:text-slate-200 select-all">AO06 0006 0000 9876 5432 1012 4</p>
-                        </div>
-                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Beneficiário: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
+                        <p class="text-[11px] text-slate-600 dark:text-slate-400">Beneficiário oficial: <strong>RACHI — SOLUÇÕES INTELIGENTES LDA</strong></p>
                     </div>
                 </div>
 
@@ -3249,45 +3247,26 @@ html:not(.dark) .btn-entrar-nav:hover {
     
     
     <div x-show="loginModalOpen" x-cloak style="z-index: 99999;" class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div @click.outside="loginModalOpen = false" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button @click="loginModalOpen = false" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+        <div @click.outside="loginModalOpen = false" class="bg-white dark:bg-[#0c1527] rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center space-y-4 border border-slate-200 dark:border-white/10">
+            <button type="button" @click="loginModalOpen = false" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-
-            
-            <div class="text-center mb-6">
-                <div class="w-12 h-12 rounded-full bg-amber-50 text-[#d97706] flex items-center justify-center mx-auto mb-3">
-                    <i data-lucide="user-check" class="w-6 h-6"></i>
-                </div>
-                <h3 class="text-xl font-extrabold text-slate-900 font-display">Aceder à Conta Corporativa</h3>
-                <p class="text-xs text-slate-500 mt-1">Entre com as credenciais da sua organização ou cliente</p>
+            <div class="w-12 h-12 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
             </div>
-
-            
-            <form @submit.prevent="submitLogin()" class="space-y-4 text-xs">
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">E-mail Corporativo ou NIF</label>
-                    <input type="text" x-model="loginForm.email" required placeholder="empresa@exemplo.ao ou 5400000000"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#f5a800] focus:ring-2 focus:ring-[#f5a800]/20 transition">
-                </div>
-                <div>
-                    <div class="flex justify-between items-center mb-1">
-                        <label class="font-bold text-slate-700">Palavra-passe</label>
-                        <a href="/contacto" class="text-[11px] text-[#d97706] hover:text-[#b45309] hover:underline">Esqueceu a palavra-passe?</a>
-                    </div>
-                    <input type="password" x-model="loginForm.password" required placeholder="••••••••"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#f5a800] focus:ring-2 focus:ring-[#f5a800]/20 transition">
-                </div>
-
-                <div class="flex items-center gap-2 text-slate-600">
-                    <input type="checkbox" id="rememberMe" x-model="loginForm.remember" class="rounded text-[#f5a800] focus:ring-[#f5a800]">
-                    <label for="rememberMe" class="text-xs cursor-pointer">Lembrar neste dispositivo</label>
-                </div>
-
-                <button type="submit" class="btn-comprar w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md mt-2">
-                    Aceder à minha conta
-                </button>
-            </form>
+            <div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white font-display">Área do Cliente RACHI</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A autenticação é unificada no portal oficial de login para garantir máxima segurança da sua conta.</p>
+            </div>
+            <div class="pt-2 space-y-2.5">
+                <a href="/login?redirect=/loja" class="w-full py-3 px-4 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs shadow-xs transition flex items-center justify-center gap-2">
+                    <span>Ir para o Login Seguro</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="/registro" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-bold text-xs transition block">
+                    Criar Nova Conta de Cliente
+                </a>
+            </div>
         </div>
     </div>
 
