@@ -10313,10 +10313,11 @@ Regras de segurança (não negociáveis):
         }
         const quote = data.quote;
         const formattedTotal = 'AOA ' + Number(quote.total || amount).toLocaleString('pt-AO', { minimumFractionDigits: 2 });
-        req.status = 'Orçamentada';
-        req.statusLabel = 'Orçamentada';
+        req.status = 'Orçamento';
+        req.statusLabel = 'Orçamento';
         req.status_key = 'quoted';
         req.sc = 's-analise';
+        this.opStatusSelect = 'Orçamento';
         req.detalhes = `Orçamento ${quote.number || ''} • ${formattedTotal}`;
         req.timeline = req.timeline || [];
         req.timeline.unshift({
@@ -10324,9 +10325,18 @@ Regras de segurança (não negociáveis):
           desc: `Orçamento ${quote.number || ''} emitido no valor de ${formattedTotal}.`,
           dot: 'bg-[#0050f0]'
         });
+        [this.allRequests, this.printRequests, this.capitalRequests, this.tecRequests].forEach(arr => {
+          if (!Array.isArray(arr)) return;
+          const idx = arr.findIndex(x => String(x.id) === String(req.id));
+          if (idx !== -1) {
+            arr[idx].status = 'Orçamento';
+            arr[idx].statusLabel = 'Orçamento';
+            arr[idx].status_key = 'quoted';
+          }
+        });
         this.requestQuoteForm.amount = '';
         this.requestQuoteForm.notes = '';
-        this.showAlert('success', 'Orçamento Emitido', `Proposta ${quote.number || ''} (${formattedTotal}) vinculada ao protocolo ${req.protocol}.`);
+        this.showAlert('success', 'Orçamento Emitido', `Proposta ${quote.number || ''} (${formattedTotal}) enviada — fase avançada automaticamente para Orçamento.`);
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Não foi possível enviar o orçamento.');

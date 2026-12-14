@@ -10110,7 +10110,7 @@ requests.post("/api/requests/:id/status", async (c) => {
   const statusAliasMap = {
     "new": "new", "novo": "new", "recebido": "new",
     "in_analysis": "in_analysis", "em análise": "in_analysis", "em analise": "in_analysis", "análise": "in_analysis", "analise": "in_analysis",
-    "quoted": "quoted", "orçamento": "quoted", "orcamento": "quoted", "orçamento enviado": "quoted", "orcamento enviado": "quoted", "orçamentado": "quoted",
+    "quoted": "quoted", "orçamento": "quoted", "orcamento": "quoted", "orçamento enviado": "quoted", "orcamento enviado": "quoted", "orçamentado": "quoted", "orçamentada": "quoted", "ag. cliente": "quoted", "aguardando cliente": "quoted", "waiting_customer": "quoted",
     "approved": "approved", "aprovado": "approved",
     "in_progress": "in_progress", "em execução": "in_progress", "em execucao": "in_progress", "execução": "in_progress", "execucao": "in_progress", "em andamento": "in_progress",
     "completed": "completed", "concluído": "completed", "concluido": "completed", "entregue": "completed",
@@ -12316,7 +12316,7 @@ commerce.post("/funcionario/orcamentos", async (c) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(valid)) return fail(422, "Data inv\xE1lida.");
     const q = await db.one(`INSERT INTO quotes(id,number,service_request_id,customer_id,business_unit_id,created_by,subtotal,discount,total,valid_until,status,notes,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'sent',$11,now(),now()) RETURNING *`, [seq.id, number, request?.id ?? null, cid, unit, u.id, (subtotal / 100).toFixed(2), (discount / 100).toFixed(2), ((subtotal - discount) / 100).toFixed(2), valid, text(d, "notes", 3e3, false)]);
     for (const item of items) await db.query("INSERT INTO quote_items(quote_id,description,quantity,unit_price,total,created_at,updated_at) VALUES($1,$2,$3,$4,$5,now(),now())", [q.id, item.description, item.quantity, (item.price / 100).toFixed(2), (item.price * item.quantity / 100).toFixed(2)]);
-    if (request && ["new", "in_analysis"].includes(request.status)) {
+    if (request && !["completed", "cancelled"].includes(request.status)) {
       await db.query("UPDATE service_requests SET status='quoted',updated_at=now() WHERE id=$1", [request.id]);
       await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at) VALUES($1,$2,$3,'quoted',$4,now())", [request.id, u.id, request.status, `Or\xE7amento ${number} emitido.`]);
     }
