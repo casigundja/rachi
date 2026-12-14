@@ -1172,7 +1172,9 @@
                 if (response.ok) {
                     const data = await response.json();
                     const replyText = data.reply || 'Olá! Como posso ajudar a sua empresa hoje?';
-                    const isTransbordoTrigger = data.isWhatsAppSuggested || /humano|atendente|falar com pessoa|pessoa real|whatsapp|ligar|reunião|proposta formal|diretoria|reclamação|urgente/i.test(text);
+                    const isTransbordoTrigger = Boolean(data.isWhatsAppSuggested)
+                        || /humano|atendente|técnico|tecnico|consultor|especialista|falar com|pessoa real|whatsapp|zap|ligar|reunião|proposta formal|diretoria|reclamação|urgente/i.test(text)
+                        || /botão verde|botão abaixo|clicar no botão|transferir.*whatsapp/i.test(replyText);
 
                     state.messages.push({
                         sender: 'bot',

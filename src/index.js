@@ -9904,7 +9904,7 @@ Instruções:
     } catch (err) { }
   }
 
-  const isWhatsAppSuggested = /humano|atendente|whatsapp|falar com pessoa|ligar|telefone|urgente/i.test(lastUserMsg);
+  const isWhatsAppSuggested = /humano|atendente|técnico|tecnico|consultor|especialista|whatsapp|zap|falar com|ligar|telefone|urgente/i.test(lastUserMsg) || /botão verde|botão abaixo|transferir.*whatsapp/i.test(aiReply);
 
   return c.json({
     success: true,
