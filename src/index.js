@@ -10106,15 +10106,30 @@ requests.post("/solicitacoes/:id/mensagem", async (c) => {
 requests.post("/api/requests/:id/status", async (c) => {
   const u = c.get("user"), d = await body(c), db = c.get("db");
   if (!u || !admin(u) && !staff(u)) return fail(403, "Apenas administradores ou colaboradores podem alterar o estado.");
-  const status = choice(d.status, Object.keys(labels)), comment = text(d, "comment", 3e3, false);
+  const rawStatus = String(d.status || "").trim();
+  const statusAliasMap = {
+    "new": "new", "novo": "new", "recebido": "new",
+    "in_analysis": "in_analysis", "em análise": "in_analysis", "em analise": "in_analysis", "análise": "in_analysis", "analise": "in_analysis",
+    "quoted": "quoted", "orçamento": "quoted", "orcamento": "quoted", "orçamento enviado": "quoted", "orcamento enviado": "quoted", "orçamentado": "quoted",
+    "approved": "approved", "aprovado": "approved",
+    "in_progress": "in_progress", "em execução": "in_progress", "em execucao": "in_progress", "execução": "in_progress", "execucao": "in_progress", "em andamento": "in_progress",
+    "completed": "completed", "concluído": "completed", "concluido": "completed", "entregue": "completed",
+    "cancelled": "cancelled", "cancelado": "cancelled", "rejeitado": "cancelled"
+  };
+  const mappedStatus = statusAliasMap[rawStatus.toLowerCase()] || rawStatus;
+  const status = choice(mappedStatus, Object.keys(labels)), comment = text(d, "comment", 3e3, false);
   const actorId = u ? u.id : 1;
+  let reqId = null;
   await db.transaction(async () => {
     const r = await accessible(c, c.req.param("id"), true);
+    reqId = r.id;
     if (r.status === "completed" && status === "new" && !admin(u)) return fail(403, "Apenas administradores podem reabrir uma solicita\xE7\xE3o conclu\xEDda.");
     await db.query(`UPDATE service_requests SET status=$1::text,updated_at=now(),completed_at=CASE WHEN $1::text='completed' THEN now() ELSE completed_at END,cancelled_at=CASE WHEN $1::text='cancelled' THEN now() ELSE cancelled_at END WHERE id=$2::integer`, [status, r.id]);
     await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at) VALUES($1,$2,$3,$4,$5,now())", [r.id, actorId, r.status, status, comment || `Estado alterado para ${labels[status]}.`]);
   });
-  return done(c, {});
+  const all = await list(c);
+  const updated = all.find((x) => Number(x.id) === Number(reqId)) || null;
+  return done(c, { status, statusLabel: labels[status], request: updated, message: `Estado atualizado para ${labels[status]}.` });
 });
 requests.post("/api/requests/:id/assign", async (c) => {
   const u = user(c, "staff"), db = c.get("db");
