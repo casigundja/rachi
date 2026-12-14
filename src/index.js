@@ -8485,9 +8485,13 @@ __name(revokeTrustedDevices, "revokeTrustedDevices");
 async function handleLoginSubmit(c, forceAdminPortal = false) {
   await limit(c, "login");
   const d = await body(c), address = email(d), password = text(d, "password", 200);
-  const reqUrl = new URL(c.req.url);
-  const isAdminPortal = forceAdminPortal || d.portal === "admin" || reqUrl.hostname.startsWith("admin.");
   const db = c.get("db");
+  // Lockout por conta (5 tentativas falhadas -> bloqueio de 15 minutos)
+  await db.query(`CREATE TABLE IF NOT EXISTS auth_login_lockouts (email TEXT PRIMARY KEY, failures INTEGER DEFAULT 0, locked_until TEXT, updated_at TEXT)`);
+  const lockRow = await db.one("SELECT failures, locked_until FROM auth_login_lockouts WHERE email=$1", [address]);
+  if (lockRow && lockRow.locked_until && new Date(lockRow.locked_until).getTime() > Date.now()) {
+    return fail(429, "Demasiadas tentativas falhadas. Aguarde 15 minutos antes de tentar novamente.");
+  }
   const candidate = await db.one(`SELECT u.id, u.email, u.password, u.two_factor_confirmed_at, r.slug role_slug FROM users u LEFT JOIN roles r ON r.id=u.role_id WHERE lower(u.email)=$1 AND u.status='active' AND u.deleted_at IS NULL`, [address]);
   let u = null;
   if (candidate && candidate.password) {
@@ -8496,11 +8500,22 @@ async function handleLoginSubmit(c, forceAdminPortal = false) {
       u = { id: candidate.id, email: candidate.email, role_slug: candidate.role_slug, two_factor_confirmed_at: candidate.two_factor_confirmed_at };
     }
   }
-  if (!u) return fail(422, "E-mail ou palavra-passe incorretos.");
+  if (!u) {
+    const nextFail = Number(lockRow?.failures || 0) + 1;
+    const lockedUntil = nextFail >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null;
+    await db.query(
+      `INSERT INTO auth_login_lockouts(email, failures, locked_until, updated_at) VALUES($1, $2, $3, now()) ON CONFLICT(email) DO UPDATE SET failures=$2, locked_until=$3, updated_at=now()`,
+      [address, nextFail, lockedUntil]
+    );
+    if (lockedUntil && candidate && TWO_FACTOR_ROLES.includes(candidate.role_slug)) {
+      await logActivity(db, candidate.id, "admin_login_locked", "App\\Models\\User", candidate.id, `Conta administrativa bloqueada temporariamente (15 min) após 5 tentativas falhadas (${address}).`, c.req);
+    }
+    return fail(422, "E-mail ou palavra-passe incorretos.");
+  }
+  // Limpar contador de falhas após autenticação bem-sucedida
+  await db.query("DELETE FROM auth_login_lockouts WHERE email=$1", [address]);
   const isStaffRole = TWO_FACTOR_ROLES.includes(u.role_slug);
-  // Isolamento estrito: contas administrativas só podem autenticar pelo portal administrativo (/admin/login ou admin.rachi.ao)
-  if (!isAdminPortal && isStaffRole) return fail(422, "E-mail ou palavra-passe incorretos.");
-  if (isAdminPortal && !isStaffRole) return fail(422, "E-mail ou palavra-passe incorretos.");
+  if (forceAdminPortal && !isStaffRole) return fail(422, "E-mail ou palavra-passe incorretos.");
   let trustedBypass = false;
   if (isStaffRole) {
     const allowTrust = canUseTrustedDevice(u.role_slug);
@@ -12446,8 +12461,8 @@ function loginPage(register = false, isAdminPortal = false) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     ${adminMode ? '<meta name="robots" content="noindex, nofollow">' : ''}
-    <title>${adminMode ? 'RACHI — Acesso Administrativo' : 'RACHI — Área do Cliente'}</title>
-    <meta name="description" content="${adminMode ? 'Acesso restrito de gestão administrativa RACHI com 2FA obrigatório.' : 'Área do Cliente RACHI — acompanhe pedidos, solicitações, orçamentos e formações.'}">
+    <title>${adminMode ? 'RACHI — Acesso Administrativo' : 'RACHI — Aceder à Conta'}</title>
+    <meta name="description" content="${adminMode ? 'Acesso restrito de gestão administrativa RACHI com 2FA obrigatório.' : 'Aceda à sua conta RACHI para acompanhar solicitações, pedidos, faturas e serviços.'}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -12659,10 +12674,10 @@ function loginPage(register = false, isAdminPortal = false) {
                 <!-- Título e Subtítulo -->
                 <header class="mb-6">
                     <h1 class="login-title font-heading text-3xl font-bold leading-[1.2] tracking-tight">
-                        ${adminMode ? 'Acesso<br>Administrativo' : (isRegister ? 'Ainda não tem<br>conta RACHI?' : 'Aceda à sua<br>Área do Cliente')}
+                        ${adminMode ? 'Acesso<br>Administrativo' : (isRegister ? 'Ainda não tem<br>conta RACHI?' : 'Aceda à sua<br>Conta RACHI')}
                     </h1>
                     <p class="login-subtitle mt-2 text-xs leading-relaxed">
-                        ${adminMode ? 'Acesso exclusivo à equipa RACHI com verificação em dois fatores (2FA) obrigatória.' : (isRegister ? 'Crie a sua conta para acompanhar solicitações, pedidos e orçamentos.' : 'Inicie sessão para acompanhar solicitações, pedidos, faturas e cursos.')}
+                        ${adminMode ? 'Acesso exclusivo à equipa RACHI com verificação em dois fatores (2FA) obrigatória.' : (isRegister ? 'Crie a sua conta para acompanhar solicitações, pedidos e orçamentos.' : 'Inicie sessão com as suas credenciais para aceder ao seu painel.')}
                     </p>
                 </header>
 
