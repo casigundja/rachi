@@ -7951,6 +7951,7 @@ var D1DB = class {
   normalize(sql) {
     let out = sql.replace(/\$(\d+)/g, '?$1');
     out = out.replace(/::[a-zA-Z0-9_]+/g, '');
+    out = out.replace(/\s+FOR\s+UPDATE(?:\s+OF\s+[a-zA-Z0-9_.,\s]+)?(?=\s*;?\s*$)/gi, '');
     out = out.replace(/\bnow\(\)\s*\+\s*interval\s+'([^']+)'/gi, "datetime('now', '+$1')");
     out = out.replace(/\bnow\(\)/gi, "datetime('now')");
     out = out.replace(/to_char\(([^,]+),\s*'[^']+'\)/gi, "$1");
