@@ -4255,10 +4255,10 @@
                 <div class="absolute bottom-0 left-10 w-80 h-80 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
                 <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                         
-                        <!-- Left Column: Sticky Editorial Header (lg:col-span-5) -->
-                        <div class="lg:col-span-5 lg:sticky lg:top-28">
+                        <!-- Left Column: Editorial Header (lg:col-span-5) -->
+                        <div class="lg:col-span-5">
                             <!-- Eyebrow Badge -->
                             <div class="inline-flex items-center gap-2 text-[#00a3e0] text-xs font-black uppercase tracking-wider mb-4">
                                 <span class="w-2 h-2 rounded-full bg-[#00a3e0] animate-pulse"></span>
@@ -4306,22 +4306,22 @@
                             </div>
                         </div>
 
-                        <!-- Right Column: Compact Partner Logo Grid (lg:col-span-7) -->
-                        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 items-stretch">
+                        <!-- Right Column: Compact Centered Partner Logo Grid (lg:col-span-7) -->
+                        <div class="lg:col-span-7 flex flex-wrap items-center justify-center gap-3.5">
                              <!-- CARD 1: INOV QUIMUA -->
-                            <div class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden">
+                            <div style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden">
                                 <img src="/images/inov-quimua-tight.png" onerror="this.onerror=null; this.src='/images/inov-quimua-clean.png'" alt="INOV QUIMUA" class="h-8 sm:h-9 w-auto max-w-[82%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300" loading="eager">
                                 <img src="/images/inov-quimua-dark-tight.png" onerror="this.onerror=null; this.src='/images/inov-quimua-dark.png'" alt="INOV QUIMUA" class="h-8 sm:h-9 w-auto max-w-[82%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300" loading="eager">
                             </div>
 
                             <!-- CARD 2: HELTON PLUS -->
-                            <div class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden">
+                            <div style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden">
                                 <img src="/images/helton-plus-tight.png" onerror="this.onerror=null; this.src='/images/helton-plus-clean.png'" alt="HELTON PLUS" class="h-11 sm:h-12 w-auto max-w-[82%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300" loading="eager">
                                 <img src="/images/helton-plus-dark.png" onerror="this.onerror=null; this.src='/images/helton-plus-clean.png'" alt="HELTON PLUS" class="h-11 sm:h-12 w-auto max-w-[82%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300" loading="eager">
                             </div>
 
                             <!-- CARD 3: GUNDJATECH -->
-                            <a href="https://gundjatech.com/" target="_blank" rel="noopener noreferrer" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden cursor-pointer">
+                            <a href="https://gundjatech.com/" target="_blank" rel="noopener noreferrer" style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden cursor-pointer">
                                 <div class="absolute top-2 right-2 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </div>
@@ -4330,18 +4330,18 @@
                             </a>
 
                             <!-- CARD 4: REDE DO REINO -->
-                            <div class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden">
+                            <div style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden">
                                 <img src="/images/rede-do-reino-clean.png" onerror="this.onerror=null; this.src='/images/rede-do-reino.png'" alt="REDE DO REINO" class="h-9 sm:h-10 w-auto max-w-[82%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300" loading="eager">
                                 <img src="/images/rede-do-reino-dark.png" onerror="this.onerror=null; this.src='/images/rede-do-reino-clean.png'" alt="REDE DO REINO" class="h-9 sm:h-10 w-auto max-w-[82%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300" loading="eager">
                             </div>
 
                             <!-- CARD 5: KUMOSI -->
-                            <div class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden">
+                            <div style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden">
                                 <img src="/images/kumosi-badge.png" alt="KUMOSI — Prestação de Serviços" class="h-11 sm:h-12 w-auto max-w-[82%] object-contain group-hover:scale-105 transition-transform duration-300" loading="eager">
                             </div>
 
                             <!-- CARD 6: KLASSE -->
-                            <a href="https://klasse.ao/" target="_blank" rel="noopener noreferrer" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[84px] sm:min-h-[92px] overflow-hidden cursor-pointer">
+                            <a href="https://klasse.ao/" target="_blank" rel="noopener noreferrer" style="flex: 1 1 175px; max-width: 225px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden cursor-pointer">
                                 <div class="absolute top-2 right-2 text-slate-400 group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </div>
@@ -4357,9 +4357,9 @@
                             </a>
 
                             <!-- CARD 7: REPALANGA -->
-                            <div class="col-span-2 sm:col-span-3 group relative bg-white dark:bg-[#0c1527] rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center min-h-[76px] sm:min-h-[82px] overflow-hidden">
-                                <img src="/images/repalanga-clean.png" onerror="this.onerror=null; this.src='/images/repalanga-tight.png'" alt="REPALANGA" class="h-8 sm:h-9 w-auto max-w-[70%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300" loading="eager">
-                                <img src="/images/repalanga-dark.png" onerror="this.onerror=null; this.src='/images/repalanga-clean.png'" alt="REPALANGA" class="h-8 sm:h-9 w-auto max-w-[70%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300" loading="eager">
+                            <div style="flex: 1 1 175px; max-width: 245px; min-height: 92px;" class="group relative bg-white dark:bg-[#0c1527] rounded-2xl p-4 border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center overflow-hidden">
+                                <img src="/images/repalanga-clean.png" onerror="this.onerror=null; this.src='/images/repalanga-tight.png'" alt="REPALANGA" class="h-8 sm:h-9 w-auto max-w-[82%] object-contain dark:hidden group-hover:scale-105 transition-transform duration-300" loading="eager">
+                                <img src="/images/repalanga-dark.png" onerror="this.onerror=null; this.src='/images/repalanga-clean.png'" alt="REPALANGA" class="h-8 sm:h-9 w-auto max-w-[82%] object-contain hidden dark:block group-hover:scale-105 transition-transform duration-300" loading="eager">
                             </div>
                         </div>
 
