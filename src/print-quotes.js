@@ -42,9 +42,10 @@ export async function receivePrintQuote(c, helpers) {
       `⏱️ Prazo Desejado: ${deadlines[data.prazo] || data.prazo}`,
       data.message && `📝 Especificações & Detalhes:\n${data.message}`,
     ].filter(Boolean).join('\n');
+    const estimatedDate = new Date(Date.now() + (urgent ? 2 : 5) * 86400000).toISOString().slice(0, 10);
     await db.query(`INSERT INTO service_requests(id,protocol,customer_id,business_unit_id,service_id,title,description,priority,status,requested_date,estimated_date,created_at,updated_at)
-      VALUES($1,$2,$3,$4,$5,$6,$7,$8,'new',CURRENT_DATE,CURRENT_DATE+$9::integer,now(),now())`,
-      [sequence.id, protocol, customer.id, unit.id, service?.id || null, ('Cotação Gráfica: ' + data.produto).slice(0,255), description, urgent ? 'urgent' : 'normal', urgent ? 2 : 5]);
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,'new',CURRENT_DATE,$9,now(),now())`,
+      [sequence.id, protocol, customer.id, unit.id, service?.id || null, ('Cotação Gráfica: ' + data.produto).slice(0,255), description, urgent ? 'urgent' : 'normal', estimatedDate]);
     await db.query(`INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at)
       VALUES($1,$2,NULL,'new',$3,now())`, [sequence.id, account.id, `Solicitação de cotação enviada pelo catálogo online (${data.produto})`]);
     return {protocol, request_id:sequence.id};

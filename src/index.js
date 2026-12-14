@@ -7958,9 +7958,33 @@ var D1DB = class {
     return out;
   }
   async query(sql, params = []) {
-    const s = this.normalize(sql);
+    // 1. PostgreSQL advisory lock -> no-op on Cloudflare D1 (SQLite)
+    if (/pg_advisory_xact_lock/i.test(sql)) {
+      return [];
+    }
+    // 2. PostgreSQL nextval(pg_get_serial_sequence('table','id')) -> SQLite COALESCE(MAX(id),0)+1
+    const seqMatch = sql.match(/nextval\(\s*pg_get_serial_sequence\(\s*'([a-zA-Z0-9_]+)'\s*,\s*'([a-zA-Z0-9_]+)'\s*\)\s*\)/i);
+    if (seqMatch) {
+      const tbl = seqMatch[1];
+      const col = seqMatch[2];
+      const res = await this.d1.prepare(`SELECT COALESCE(MAX(${col}), 0) + 1 AS id FROM ${tbl}`).all();
+      return res.results || [{ id: 1 }];
+    }
+    // 3. PostgreSQL extensions.crypt($N, extensions.gen_salt('bf', ...)) -> bcryptjs hash
+    let effectiveSql = sql;
+    let effectiveParams = Array.isArray(params) ? [...params] : [];
+    const cryptRe = /extensions\.crypt\(\s*\$(\d+)\s*,\s*extensions\.gen_salt\([^)]*\)\s*\)/gi;
+    let cm;
+    while ((cm = cryptRe.exec(sql)) !== null) {
+      const idx = Number(cm[1]) - 1;
+      if (idx >= 0 && idx < effectiveParams.length && effectiveParams[idx] !== null && effectiveParams[idx] !== undefined) {
+        effectiveParams[idx] = bcrypt.hashSync(String(effectiveParams[idx]), 8);
+      }
+    }
+    effectiveSql = effectiveSql.replace(/extensions\.crypt\(\s*\$(\d+)\s*,\s*extensions\.gen_salt\([^)]*\)\s*\)/gi, '$$$1');
+    const s = this.normalize(effectiveSql);
     const stmt = this.d1.prepare(s);
-    const bound = params.length > 0 ? stmt.bind(...params) : stmt;
+    const bound = effectiveParams.length > 0 ? stmt.bind(...effectiveParams) : stmt;
     const res = await bound.all();
     return res.results || [];
   }
