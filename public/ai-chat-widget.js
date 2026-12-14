@@ -896,6 +896,29 @@
                     _ts: Date.now()
                 }));
             } catch(e) {}
+
+            // Persistir no banco (D1 / Laravel) para aparecer no Painel Admin em qualquer navegador ou subdomínio (admin.rachi.ao)
+            try {
+                if (!payload || !payload.sessionId) return;
+                const isHandoff = payload.type === 'bot_transbordo';
+                const isBotReply = payload.type === 'bot_reply' || isHandoff;
+                const msgText = isBotReply ? (payload.replyText || payload.text || '') : (payload.text || '');
+                if (!msgText) return;
+                fetch('/api/live-chat/message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        sessionId: payload.sessionId,
+                        sender: isBotReply ? 'bot' : 'customer',
+                        text: msgText,
+                        name: payload.name || state.leadData?.name || (state.channel === 'portal' ? 'Cliente Portal RACHI' : 'Visitante do Site'),
+                        phone: payload.phone || state.leadData?.phone || null,
+                        channel: payload.channel || state.channel || 'livechat',
+                        handoff: isHandoff,
+                        handoffReason: payload.reason || null
+                    })
+                }).catch(() => {});
+            } catch(e) {}
         }
 
         function handleLiveEvent(data) {

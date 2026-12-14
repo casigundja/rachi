@@ -11397,15 +11397,17 @@ catalog.post("/api/live-chat/message", async (c) => {
   const channel = String(d.channel || "livechat").slice(0, 40);
   const company = channel === "portal" ? "Portal do Cliente" : (channel === "whatsapp" ? "WhatsApp Lead" : "Website Oficial RACHI");
   const existing = await db.one("SELECT id, unread_count FROM live_chat_sessions WHERE id=$1", [sessionId]);
+  const isHandoff = d.handoff ? 1 : 0;
+  const handoffReason = d.handoffReason ? String(d.handoffReason).slice(0, 255) : (isHandoff ? "Visitante solicitou atendimento humano" : null);
   if (!existing) {
     await db.query(
-      `INSERT INTO live_chat_sessions(id,visitor_name,company,channel,phone,ai_mode,status,unread_count,subject,last_time,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,'online',$7,'Atendimento em Tempo Real',$8,now(),now())`,
-      [sessionId, name, company, channel, d.phone || null, d.handoff ? "waiting_human" : "ai_handling", sender === "customer" ? 1 : 0, nowStr]
+      `INSERT INTO live_chat_sessions(id,visitor_name,company,channel,phone,ai_mode,handoff_reason,status,unread_count,subject,last_time,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,'online',$8,'Atendimento em Tempo Real',$9,now(),now())`,
+      [sessionId, name, company, channel, d.phone || null, isHandoff ? "waiting_human" : "ai_handling", handoffReason, sender === "customer" ? 1 : 0, nowStr]
     );
   } else {
     await db.query(
-      `UPDATE live_chat_sessions SET unread_count=unread_count+$1, ai_mode=CASE WHEN $2 THEN 'waiting_human' ELSE ai_mode END, last_time=$3, updated_at=now() WHERE id=$4`,
-      [sender === "customer" ? 1 : 0, Boolean(d.handoff), nowStr, sessionId]
+      `UPDATE live_chat_sessions SET unread_count=unread_count+$1, ai_mode=CASE WHEN $2=1 THEN 'waiting_human' ELSE ai_mode END, handoff_reason=COALESCE($3, handoff_reason), visitor_name=CASE WHEN $4!='' AND $4!='Visitante do Site' THEN $4 ELSE visitor_name END, phone=COALESCE($5, phone), last_time=$6, updated_at=now() WHERE id=$7`,
+      [sender === "customer" ? 1 : 0, isHandoff, handoffReason, name, d.phone || null, nowStr, sessionId]
     );
   }
   await db.query("INSERT INTO live_chat_messages(session_id,sender,text,time_label,created_at) VALUES($1,$2,$3,$4,now())", [sessionId, sender, textMsg, nowStr]);
