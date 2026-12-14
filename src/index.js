@@ -12939,7 +12939,6 @@ function loginPage(register = false, isAdminPortal = false) {
 
                 if (!response.ok || !data.success) {
                     var msg = data.message || 'Credenciais incorretas ou utilizador inativo.';
-                    if (window.RachiToast) RachiToast.error(msg);
                     feedback.className = 'feedback-msg error';
                     feedback.textContent = msg;
                     feedback.style.display = 'block';
@@ -12977,7 +12976,6 @@ function loginPage(register = false, isAdminPortal = false) {
 
             } catch (err) {
                 var msg = err.message || 'Falha na ligação com o servidor.';
-                if (window.RachiToast) RachiToast.error(msg);
                 feedback.className = 'feedback-msg error';
                 feedback.textContent = msg;
                 feedback.style.display = 'block';
@@ -13015,7 +13013,6 @@ function loginPage(register = false, isAdminPortal = false) {
                 var data = await response.json().catch(function() { return { success: false, message: 'Resposta inválida do servidor.' }; });
                 if (!response.ok || !data.success) {
                     var msg = data.message || 'Não foi possível criar a conta.';
-                    if (window.RachiToast) RachiToast.error(msg);
                     feedback.className = 'feedback-msg error';
                     feedback.textContent = msg;
                     feedback.style.display = 'block';
