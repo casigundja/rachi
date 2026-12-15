@@ -11822,8 +11822,6 @@ async function validatePromotion(db, rawCode, subtotal) {
   const code = String(rawCode || "").trim().toUpperCase();
   if (!code) return { valid: false, discount: 0, promo: null };
   const promo = await db.one("SELECT * FROM promotions WHERE upper(code)=$1 AND status='active'", [code]);
-  if (!promo) return { valid: false, discount: 0, reason: "Cupão inválido ou inativo." };
-  const nowMs = Date.now();
   if (promo.starts_at && new Date(promo.starts_at).getTime() > nowMs) return { valid: false, discount: 0, reason: "Promoção ainda não iniciada." };
   if (promo.ends_at && new Date(promo.ends_at).getTime() < nowMs) return { valid: false, discount: 0, reason: "Promoção expirada." };
   if (promo.max_uses !== null && promo.max_uses !== undefined && Number(promo.uses_count || 0) >= Number(promo.max_uses)) return { valid: false, discount: 0, reason: "Limite de utilizações atingido." };
