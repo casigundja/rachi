@@ -7215,8 +7215,8 @@ html.dark .panze-hdr-pill {
     </div>
 
     
-    <div x-show="deleteConfirm.open" x-cloak @keydown.escape.window="if(deleteConfirm.open && !deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
-      <div @click="if(!deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
+    <div x-show="deleteConfirm.open" x-cloak @keydown.escape.window="if(deleteConfirm.open && !deleteConfirm.isDeleting) closeDeleteConfirm(false)" class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div @click="closeDeleteConfirm(false)" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#f5a800] via-amber-400 to-[#f5a800]"></div>
         <div class="flex items-start gap-3.5 mt-1">
@@ -7231,12 +7231,12 @@ html.dark .panze-hdr-pill {
           </div>
         </div>
         <div class="flex items-center justify-end gap-2.5 mt-6 pt-4 border-t border-slate-100 dark:border-white/10">
-          <button type="button" :disabled="deleteConfirm.isDeleting" @click="deleteConfirm.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="closeDeleteConfirm(false)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition" x-text="deleteConfirm.cancelLabel || 'Cancelar'">
             Cancelar
           </button>
           <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-[#f5a800] hover:bg-[#df8b13] text-slate-950 text-xs font-extrabold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
             <i data-lucide="trash-2" class="w-3.5 h-3.5" x-show="!deleteConfirm.isDeleting"></i>
-            <span x-text="deleteConfirm.isDeleting ? 'A eliminar...' : 'Sim, Eliminar'"></span>
+            <span x-text="deleteConfirm.isDeleting ? 'A processar...' : (deleteConfirm.confirmLabel || 'Sim, Eliminar')"></span>
           </button>
         </div>
       </div>
@@ -9805,7 +9805,12 @@ Regras de segurança (não negociáveis):
     },
 
     async rejectEnrollment(item) {
-      if (!confirm('Deseja realmente recusar / cancelar esta solicitação de matrícula?')) return;
+      if (!(await this.askConfirm({
+        title: 'Recusar Solicitação de Matrícula',
+        message: 'Tem a certeza que deseja recusar e cancelar esta solicitação de matrícula na RACHI Academy?',
+        subtitle: item?.nome ? `${item.nome}${item.curso ? ' — ' + item.curso : ''}` : '',
+        confirmLabel: 'Sim, Recusar'
+      }))) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/admin/academy/enrollments/' + item.id + '/status', {
@@ -9831,7 +9836,12 @@ Regras de segurança (não negociáveis):
     },
 
     async deleteEnrollment(item) {
-      if (!confirm(`Deseja realmente eliminar a matrícula de ${item.nome}?`)) return;
+      if (!(await this.askConfirm({
+        title: 'Eliminar Matrícula',
+        message: 'Tem a certeza que deseja eliminar permanentemente esta matrícula da RACHI Academy?',
+        subtitle: item?.nome ? `${item.nome}${item.curso ? ' — ' + item.curso : ''}` : '',
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/admin/academy/enrollments/' + item.id + '/delete', {
@@ -10142,7 +10152,12 @@ Regras de segurança (não negociáveis):
 
     async resetUserTwoFactor(u) {
       if (!u || !u.id) return;
-      if (!window.confirm(`Limpar o 2FA de ${u.nome} (${u.email})? A sessão atual dele será encerrada e no próximo login terá de ler um novo QR Code.`)) return;
+      if (!(await this.askConfirm({
+        title: 'Redefinir Autenticação 2FA',
+        message: 'A sessão atual do utilizador será encerrada e no próximo login terá de configurar um novo QR Code.',
+        subtitle: `${u.nome || ''} (${u.email || ''})`,
+        confirmLabel: 'Sim, Limpar 2FA'
+      }))) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch(`/admin/users/${u.id}/reset-2fa`, {
@@ -10272,7 +10287,11 @@ Regras de segurança (não negociáveis):
         this.showAlert('info', '2FA Instantâneo', 'O perfil Super Admin não utiliza dispositivos confiáveis e solicita 2FA a cada login.');
         return;
       }
-      if (!window.confirm('Revogar todos os navegadores confiáveis (3 dias) da sua conta? No próximo login será pedido o código 2FA novamente.')) return;
+      if (!(await this.askConfirm({
+        title: 'Revogar Navegadores Confiáveis',
+        message: 'Todos os navegadores confiáveis (3 dias) da sua conta serão revogados e o código 2FA será pedido no próximo login.',
+        confirmLabel: 'Sim, Revogar'
+      }))) return;
       try {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
         const res = await fetch('/api/account/2fa/revoke-devices', {
@@ -11660,14 +11679,24 @@ Regras de segurança (não negociáveis):
       inv.raw_status = 'paid';
       this.showAlert('success', 'Fatura Liquidada', `Fatura ${inv.codigo} marcada como recebida com sucesso.`);
     },
-    cancelInvoice(inv) {
-      if (!confirm('Deseja cancelar o lançamento desta fatura?')) return;
+    async cancelInvoice(inv) {
+      if (!(await this.askConfirm({
+        title: 'Cancelar Fatura',
+        message: 'Tem a certeza que deseja cancelar o lançamento desta fatura?',
+        subtitle: inv?.codigo ? `${inv.codigo}${inv.cliente ? ' — ' + inv.cliente : ''}` : '',
+        confirmLabel: 'Sim, Cancelar'
+      }))) return;
       inv.status = 'CANCELADO';
       inv.raw_status = 'cancelled';
       this.showAlert('info', 'Fatura Cancelada', `A fatura ${inv.codigo} foi cancelada.`);
     },
-    deleteInvoice(inv) {
-      if (!confirm('Remover definitivamente este registo financeiro?')) return;
+    async deleteInvoice(inv) {
+      if (!(await this.askConfirm({
+        title: 'Eliminar Registo Financeiro',
+        message: 'Tem a certeza que deseja remover definitivamente este registo financeiro?',
+        subtitle: inv?.codigo ? `${inv.codigo}${inv.cliente ? ' — ' + inv.cliente : ''}` : '',
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       const idx = this.financialInvoices.findIndex(i => i.id === inv.id);
       if (idx !== -1) {
         this.financialInvoices.splice(idx, 1);
@@ -12040,7 +12069,12 @@ Regras de segurança (não negociáveis):
       }
     },
     async deleteComplaint(item) {
-      if (!item || !window.confirm(`Deseja excluir o registo de ouvidoria ${item.protocol}?`)) return;
+      if (!item || !(await this.askConfirm({
+        title: 'Eliminar Registo de Ouvidoria',
+        message: 'Tem a certeza que deseja eliminar permanentemente este registo do canal de ouvidoria?',
+        subtitle: item.protocol || `#${item.id || ''}`,
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const res = await fetch(`/admin/complaints/${item.id}/delete`, {
           method: 'POST',
@@ -12306,7 +12340,12 @@ Regras de segurança (não negociáveis):
       } catch (_) {}
     },
     async deleteOperation(op) {
-      if (!op || !window.confirm(`Deseja excluir "${op.title}"?`)) return;
+      if (!op || !(await this.askConfirm({
+        title: 'Eliminar Ordem Operacional',
+        message: 'Tem a certeza que deseja eliminar esta ordem da fila? Esta ação não pode ser desfeita.',
+        subtitle: `${op.title || ''}${op.client_name ? ' — ' + op.client_name : ''}`,
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const res = await fetch(`/admin/operations/${op.id}/delete`, {
           method: 'POST',
@@ -12462,7 +12501,12 @@ Regras de segurança (não negociáveis):
       } catch (_) {}
     },
     async deleteCourseLesson(mod, ls) {
-      if (!ls || !window.confirm(`Excluir a aula "${ls.title}"?`)) return;
+      if (!ls || !(await this.askConfirm({
+        title: 'Eliminar Aula',
+        message: 'Tem a certeza que deseja remover esta aula do módulo do curso?',
+        subtitle: ls.title || '',
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const res = await fetch(`/admin/academy/lessons/${ls.id}/delete`, {
           method: 'POST',
@@ -12477,7 +12521,12 @@ Regras de segurança (não negociáveis):
       } catch (_) {}
     },
     async deleteService(srv) {
-      if (!confirm(`Deseja excluir o serviço "${srv.nome}"?`)) return;
+      if (!srv || !(await this.askConfirm({
+        title: 'Eliminar Serviço do Catálogo',
+        message: 'Tem a certeza que deseja eliminar este serviço? Ele será removido do catálogo administrativo.',
+        subtitle: srv.nome || '',
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const res = await fetch(`/admin/services/${srv.id}/delete`, {
           method: 'POST',
@@ -12615,7 +12664,12 @@ Regras de segurança (não negociáveis):
     },
 
     async deleteJob(job) {
-      if (!job || !window.confirm(`Deseja excluir a vaga "${job.cargo}"?`)) return;
+      if (!job || !(await this.askConfirm({
+        title: 'Eliminar Vaga de Emprego',
+        message: 'Tem a certeza que deseja eliminar esta vaga da RACHI Human Capital?',
+        subtitle: `${job.cargo || ''}${job.empresa ? ' — ' + job.empresa : ''}`,
+        confirmLabel: 'Sim, Eliminar'
+      }))) return;
       try {
         const res = await fetch(`/admin/capital/jobs/${job.id}/delete`, {
           method: 'POST',
@@ -13279,9 +13333,45 @@ Regras de segurança (não negociáveis):
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
+    askConfirm({ title = 'Confirmar Ação', message = '', subtitle = '', confirmLabel = 'Confirmar', cancelLabel = 'Cancelar' } = {}) {
+      return new Promise(resolve => {
+        if (this.deleteConfirm && this.deleteConfirm._resolver) {
+          try { this.deleteConfirm._resolver(false); } catch (_) {}
+        }
+        this.deleteConfirm = {
+          open: true,
+          type: 'custom',
+          item: true,
+          title,
+          message,
+          subtitle,
+          confirmLabel,
+          cancelLabel,
+          isDeleting: false,
+          _resolver: resolve
+        };
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      });
+    },
+
+    closeDeleteConfirm(result = false) {
+      if (this.deleteConfirm && this.deleteConfirm.isDeleting) return;
+      const resolver = this.deleteConfirm ? this.deleteConfirm._resolver : null;
+      if (this.deleteConfirm) {
+        this.deleteConfirm._resolver = null;
+        this.deleteConfirm.open = false;
+      }
+      if (resolver) resolver(Boolean(result));
+    },
+
     async executeConfirmedDelete() {
       if (this.deleteConfirm.isDeleting || !this.deleteConfirm.item) return;
       const { type, item } = this.deleteConfirm;
+
+      if (type === 'custom') {
+        this.closeDeleteConfirm(true);
+        return;
+      }
 
       if (type === 'template') {
         this.deleteCustomProductTemplate(item.id);
