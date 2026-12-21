@@ -91,10 +91,13 @@ final class UnitsAndNotificationsTest extends TestCase
         ]);
         $mod = $this->actingAs($admin)->postJson("/admin/academy/courses/{$course->id}/modules/create", ['title' => 'Módulo 1: Tabelas Dinâmicas'])->assertOk();
         $modId = $mod->json('module.id');
-        $lesson = $this->actingAs($admin)->postJson("/admin/academy/modules/{$modId}/lessons/create", ['title' => 'Aula 1: Dashboard', 'video_url' => 'https://example.com/v1'])->assertOk();
+        $this->actingAs($admin)->postJson("/admin/academy/modules/{$modId}/update", ['title' => 'Módulo 1: Tabelas & Dashboards'])->assertOk()->assertJsonPath('module.title', 'Módulo 1: Tabelas & Dashboards');
+        $lesson = $this->actingAs($admin)->postJson("/admin/academy/modules/{$modId}/lessons/create", ['title' => 'Aula 1: Dashboard', 'video_url' => 'https://example.com/v1', 'duration_minutes' => 35])->assertOk();
         $lessonId = $lesson->json('lesson.id');
+        $this->actingAs($admin)->postJson("/admin/academy/lessons/{$lessonId}/update", ['title' => 'Aula 1: Dashboard Pro', 'duration_minutes' => 45, 'content' => 'https://rachi.ao/guia.pdf'])->assertOk()->assertJsonPath('lesson.duration_minutes', 45);
         $this->actingAs($admin)->getJson("/admin/academy/courses/{$course->id}/curriculum")->assertOk()->assertJsonCount(1, 'modules');
         $this->actingAs($admin)->postJson("/admin/academy/lessons/{$lessonId}/delete")->assertOk()->assertJsonPath('success', true);
+        $this->actingAs($admin)->postJson("/admin/academy/modules/{$modId}/delete")->assertOk()->assertJsonPath('success', true);
 
         // 4. Customer Notification with Official Attachment Upload/Download + Portal Read
         $fakePdf = UploadedFile::fake()->create('certidao-agt.pdf', 12, 'application/pdf');
@@ -137,6 +140,24 @@ final class UnitsAndNotificationsTest extends TestCase
         $this->actingAs($admin)->postJson('/admin/live-chat/sess_test_1/reply', ['text' => 'Olá, em que posso ajudar?'])->assertOk()->assertJsonPath('success', true);
         $this->actingAs($admin)->getJson('/admin/live-chat/conversations')->assertOk()->assertJsonCount(1, 'conversations');
         $this->actingAs($admin)->postJson('/admin/live-chat/sess_test_1/mode', ['ai_mode' => 'ai_handling', 'status' => 'online'])->assertOk()->assertJsonPath('success', true);
+        $this->actingAs($admin)->postJson('/admin/live-chat/sess_test_1/delete')->assertOk()->assertJsonPath('success', true);
+        $this->actingAs($admin)->getJson('/admin/live-chat/conversations')->assertOk()->assertJsonCount(0, 'conversations');
+
+        // 7. Print Production Queue -> Client Portal visibility, auto-notify & Prova Digital approval
+        $printOp = $this->actingAs($admin)->postJson('/admin/operations/create', [
+            'unit_slug' => 'print',
+            'module' => 'producao_print',
+            'title' => 'Cartões de Visita Corporativos',
+            'client_name' => 'Empresa Cliente Teste',
+            'service_type' => 'Impressão Offset',
+            'stage' => 'Briefing',
+            'meta' => ['client_email' => 'cliente.teste@rachi.ao', 'protocol' => 'PRT-2026-999'],
+        ])->assertOk()->assertJsonPath('success', true);
+        $printOpId = $printOp->json('operation.id');
+        $this->actingAs($admin)->postJson("/admin/operations/{$printOpId}/update", ['stage' => 'Prova Digital', 'notify_client' => true])->assertOk()->assertJsonPath('operation.stage', 'Prova Digital');
+        $this->actingAs($clientUser)->getJson('/api/my/operations')->assertOk()->assertJsonPath('operations.0.stage', 'Prova Digital');
+        $this->actingAs($clientUser)->postJson("/api/my/operations/{$printOpId}/proof-decision", ['decision' => 'approve'])->assertOk()->assertJsonPath('operation.stage', 'Aprovado');
+        $this->actingAs($admin)->postJson("/admin/operations/{$printOpId}/delete")->assertOk()->assertJsonPath('success', true);
 
         // Cleanup op
         $this->actingAs($admin)->postJson("/admin/operations/{$opId}/delete")->assertOk()->assertJsonPath('success', true);

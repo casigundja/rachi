@@ -64,6 +64,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/my/notifications/file/{id}', [CloudApiController::class,'downloadNotificationFile']);
     Route::post('/api/my/notifications/{id}/read', [CloudApiController::class,'markNotificationRead']);
     Route::post('/api/my/notifications/read-all', [CloudApiController::class,'markAllNotificationsRead']);
+    Route::get('/api/my/operations', [CloudApiController::class,'myOperations']);
+    Route::post('/api/my/operations/{id}/proof-decision', [CloudApiController::class,'myOperationProofDecision']);
     Route::post('/admin/notifications/upload', [CloudApiController::class,'uploadNotificationFile']);
     Route::post('/admin/notifications/send', [CloudApiController::class,'sendCustomerNotification']);
     Route::get('/api/lessons/{id}', [CloudApiController::class,'lesson']);
@@ -81,6 +83,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/cliente/orcamentos/{id}/aprovar', [CloudApiController::class,'approveQuote']);
     Route::get('/api/requests/{id}', [CloudApiController::class,'requestDetail']);
     Route::post('/api/requests/{id}/status', [CloudApiController::class,'requestStatus']);
+    Route::post('/api/requests/{id}/notes', [CloudApiController::class,'requestNote']);
     Route::post('/api/requests/{id}/assign', [CloudApiController::class,'requestAssign']);
     Route::post('/api/requests/{id}/files', [CloudApiController::class,'upload']);
     Route::get('/api/files/{id}', [CloudApiController::class,'file']);
@@ -119,7 +122,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/operations/{id}/delete', [CloudApiController::class, 'deleteAdminOperation']);
     Route::get('/admin/academy/courses/{id}/curriculum', [CloudApiController::class, 'courseCurriculum']);
     Route::post('/admin/academy/courses/{id}/modules/create', [CloudApiController::class, 'createCourseModule']);
+    Route::post('/admin/academy/modules/{id}/update', [CloudApiController::class, 'updateCourseModule']);
+    Route::post('/admin/academy/modules/{id}/delete', [CloudApiController::class, 'deleteCourseModule']);
     Route::post('/admin/academy/modules/{id}/lessons/create', [CloudApiController::class, 'createCourseLesson']);
+    Route::post('/admin/academy/lessons/{id}/update', [CloudApiController::class, 'updateCourseLesson']);
     Route::post('/admin/academy/lessons/{id}/delete', [CloudApiController::class, 'deleteCourseLesson']);
     Route::get('/admin/tec/products', [CloudApiController::class, 'adminTecProducts']);
     Route::post('/admin/tec/products/{id}/update', [CloudApiController::class, 'updateTecProduct']);
@@ -140,6 +146,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/live-chat/conversations', [CloudApiController::class, 'adminLiveChatConversations']);
     Route::post('/admin/live-chat/{sessionId}/reply', [CloudApiController::class, 'adminLiveChatReply']);
     Route::post('/admin/live-chat/{sessionId}/mode', [CloudApiController::class, 'adminLiveChatMode']);
+    Route::post('/admin/live-chat/{sessionId}/delete', [CloudApiController::class, 'adminLiveChatDelete']);
 
     // Aliases para mensagens e status de solicitações (paridade com o Worker)
     Route::get('/admin/solicitacoes/conversas', [\App\Http\Controllers\Public\SolicitacaoApiController::class, 'index']);

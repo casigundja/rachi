@@ -360,9 +360,23 @@ class CloudApiController extends Controller
     public function requestDetail(string|int $id)
     {
         $service = $this->accessible($id);
+        $isInternal = $this->staff();
+        $history = $service->statusHistories()->with('user')->orderByDesc('id')->get()
+            ->filter(fn ($h) => $isInternal || !preg_match('/^Nota interna:/i', trim((string) $h->comment)))
+            ->values()
+            ->map(fn ($h) => [
+                'id' => $h->id,
+                'service_request_id' => $h->service_request_id,
+                'user_id' => $h->user_id,
+                'actor_name' => $h->user?->name,
+                'old_status' => $h->old_status,
+                'new_status' => $h->new_status,
+                'comment' => $h->comment,
+                'created_at' => $h->created_at,
+            ]);
         return response()->json([
             'request' => $service,
-            'history' => $service->statusHistories()->orderBy('id')->get(),
+            'history' => $history,
             'messages' => $service->messages()->with('user')->orderBy('id')->get()->map(fn ($m) => ['id'=>$m->id,'name'=>$m->user?->name,'message'=>$m->message,'created_at'=>$m->created_at]),
             'files' => $service->files()->get()->map(fn ($f) => ['id'=>$f->id,'name'=>$f->original_name,'mime_type'=>$f->mime_type])
         ]);
@@ -393,8 +407,64 @@ class CloudApiController extends Controller
             'cancelado' => 'cancelled',
         ];
         $status = $statusMap[strtolower($data['status'])] ?? $data['status'];
-        app(ServiceRequestService::class)->updateStatus($this->accessible($id), $status, $data['comment'] ?? null, Auth::id());
-        return response()->json(['success' => true, 'message' => 'Estado atualizado.']);
+        $service = $this->accessible($id);
+        $stepRank = [
+            'cancelled' => 0,
+            'new' => 1,
+            'in_analysis' => 2,
+            'quoted' => 3,
+            'waiting_customer' => 3,
+            'approved' => 4,
+            'in_progress' => 5,
+            'in_review' => 5,
+            'completed' => 6,
+        ];
+        if ($service->status === 'completed' && $status !== 'completed' && !$this->admin()) {
+            return response()->json(['success' => false, 'message' => 'Apenas administradores podem reabrir uma solicitação concluída.'], 403);
+        }
+        $fromRank = $stepRank[$service->status] ?? 1;
+        $toRank = $stepRank[$status] ?? 1;
+        $isRegression = ($status === 'cancelled' && $service->status !== 'cancelled') || ($toRank < $fromRank);
+        if ($isRegression && mb_strlen(trim((string) ($data['comment'] ?? ''))) < 5) {
+            return response()->json(['success' => false, 'message' => 'Informe o motivo ou descrição (mín. 5 caracteres) para retroceder ou cancelar esta fase.'], 422);
+        }
+        app(ServiceRequestService::class)->updateStatus($service, $status, $data['comment'] ?? null, Auth::id());
+        $history = $service->statusHistories()->with('user')->orderByDesc('id')->get()->map(fn ($h) => [
+            'id' => $h->id,
+            'service_request_id' => $h->service_request_id,
+            'user_id' => $h->user_id,
+            'actor_name' => $h->user?->name,
+            'old_status' => $h->old_status,
+            'new_status' => $h->new_status,
+            'comment' => $h->comment,
+            'created_at' => $h->created_at,
+        ]);
+        return response()->json(['success' => true, 'history' => $history, 'message' => 'Estado atualizado.']);
+    }
+
+    public function requestNote(Request $request, string|int $id)
+    {
+        abort_unless($this->staff(), 403);
+        $data = $request->validate(['note' => 'required|string|max:2000']);
+        $service = $this->accessible($id);
+        $service->statusHistories()->create([
+            'user_id' => Auth::id(),
+            'old_status' => $service->status,
+            'new_status' => $service->status,
+            'comment' => 'Nota interna: ' . trim($data['note']),
+            'created_at' => now(),
+        ]);
+        $history = $service->statusHistories()->with('user')->orderByDesc('id')->get()->map(fn ($h) => [
+            'id' => $h->id,
+            'service_request_id' => $h->service_request_id,
+            'user_id' => $h->user_id,
+            'actor_name' => $h->user?->name,
+            'old_status' => $h->old_status,
+            'new_status' => $h->new_status,
+            'comment' => $h->comment,
+            'created_at' => $h->created_at,
+        ]);
+        return response()->json(['success' => true, 'history' => $history, 'message' => 'Nota interna registada no histórico.']);
     }
 
     public function requestAssign(string|int $id)
@@ -411,7 +481,24 @@ class CloudApiController extends Controller
         $service = $this->accessible($id);
         $request->validate(['file'=>'required|file|max:25600|mimes:jpg,jpeg,png,webp,pdf,docx,zip,ai,psd']);
         $file = app(FileService::class)->upload($request->file('file'),$service,Auth::id(),'local');
-        return response()->json(['success'=>true,'file'=>['id'=>$file->id,'name'=>$file->original_name]]);
+        $service->statusHistories()->create([
+            'user_id' => Auth::id(),
+            'old_status' => $service->status,
+            'new_status' => $service->status,
+            'comment' => 'Anexo enviado: ' . $file->original_name,
+            'created_at' => now(),
+        ]);
+        $history = $service->statusHistories()->with('user')->orderByDesc('id')->get()->map(fn ($h) => [
+            'id' => $h->id,
+            'service_request_id' => $h->service_request_id,
+            'user_id' => $h->user_id,
+            'actor_name' => $h->user?->name,
+            'old_status' => $h->old_status,
+            'new_status' => $h->new_status,
+            'comment' => $h->comment,
+            'created_at' => $h->created_at,
+        ]);
+        return response()->json(['success'=>true,'file'=>['id'=>$file->id,'name'=>$file->original_name],'history'=>$history]);
     }
 
     public function file(int $id)
@@ -672,6 +759,9 @@ class CloudApiController extends Controller
             ->latest('id')
             ->get()
             ->map(function ($e) {
+                $completedLessons = (int) $e->progress()->where('completed', true)->count();
+                $totalLessons = (int) CourseLesson::whereIn('course_module_id', \App\Models\CourseModule::where('course_id', $e->course_id)->pluck('id'))->count();
+                $progressPct = $totalLessons > 0 ? min(100, (int) round(($completedLessons / $totalLessons) * 100)) : 0;
                 return [
                     'id' => $e->id,
                     'aluno_id' => $e->customer_id,
@@ -683,6 +773,9 @@ class CloudApiController extends Controller
                     'curso_slug' => $e->course?->slug ?? '',
                     'curso_id' => $e->course_id,
                     'status' => $e->status,
+                    'completed_lessons' => $completedLessons,
+                    'total_lessons' => $totalLessons,
+                    'progress_pct' => $progressPct,
                     'data' => $e->created_at ? $e->created_at->format('d/m/Y H:i') : now()->format('d/m/Y H:i'),
                     'codigo' => 'RAC-' . str_pad($e->id, 5, '0', STR_PAD_LEFT),
                 ];
@@ -790,6 +883,21 @@ class CloudApiController extends Controller
 
         if ($enrollment->customer?->user && $status === 'active') {
             $enrollment->customer->user->update(['status' => 'active']);
+            $this->ensureCustomerNotificationsTable();
+            $u = $enrollment->customer->user;
+            $courseName = $enrollment->course?->name ?? 'Formação RACHI Academy';
+            DB::table('customer_notifications')->insert([
+                'user_id' => $u->id,
+                'client_email' => $u->email,
+                'client_phone' => $enrollment->customer->phone ?: $enrollment->customer->whatsapp,
+                'client_name' => $u->name,
+                'unit_slug' => 'academy',
+                'title' => "Matrícula Aprovada: {$courseName}",
+                'message' => "A sua matrícula no curso \"{$courseName}\" foi aprovada! Já pode aceder às aulas e materiais no seu Portal do Cliente.",
+                'is_read' => false,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
         }
 
         $this->logActivity('enrollment_status', CourseEnrollment::class, $enrollment->id, "Estado da matrícula #{$enrollment->id} alterado para {$status}.");
@@ -1210,6 +1318,33 @@ class CloudApiController extends Controller
         ]);
         $row = DB::table('unit_operations')->where('id', (int) $id)->first();
         $row->meta = $row->meta_json ? (json_decode($row->meta_json, true) ?: []) : [];
+        if ($request->boolean('notify_client') && $row->stage !== $existing->stage) {
+            $this->ensureCustomerNotificationsTable();
+            $m = is_array($row->meta) ? $row->meta : [];
+            $cEmail = trim((string) ($m['client_email'] ?? '')) ?: null;
+            $cPhone = trim((string) ($m['client_phone'] ?? '')) ?: null;
+            $cName = $row->client_name ?: null;
+            $uId = isset($m['user_id']) && is_numeric($m['user_id']) ? (int) $m['user_id'] : null;
+            if (!$uId && $cEmail) {
+                $uFound = User::whereRaw('LOWER(email) = ?', [strtolower($cEmail)])->first();
+                if ($uFound) $uId = $uFound->id;
+            }
+            if ($uId || $cEmail || $cName) {
+                DB::table('customer_notifications')->insert([
+                    'user_id' => $uId,
+                    'client_email' => $cEmail,
+                    'client_phone' => $cPhone,
+                    'client_name' => $cName,
+                    'unit_slug' => $row->unit_slug ?: 'print',
+                    'title' => "Produção atualizada: {$row->title}",
+                    'message' => "O seu trabalho \"{$row->title}\" avançou para a etapa \"{$row->stage}\"." . ($row->due_date ? " Prazo previsto: {$row->due_date}." : ''),
+                    'operation_id' => (int) $row->id,
+                    'is_read' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
         $this->logActivity('operation_updated', 'UnitOperation', (int) $id, "Operação '{$title}' atualizada.");
         return response()->json(['success' => true, 'operation' => $row, 'message' => "Registo '{$title}' atualizado!"]);
     }
@@ -1249,6 +1384,28 @@ class CloudApiController extends Controller
         return response()->json(['success' => true, 'module' => $mod, 'message' => "Módulo '{$title}' adicionado!"]);
     }
 
+    public function updateCourseModule(Request $request, $id)
+    {
+        $this->admin();
+        $mod = \App\Models\CourseModule::findOrFail((int) $id);
+        $title = trim((string) $request->input('title', $mod->title));
+        abort_if($title === '', 422, 'O título do módulo é obrigatório.');
+        $mod->update([
+            'title' => $title,
+            'description' => $request->has('description') ? (trim((string) $request->input('description', '')) ?: null) : $mod->description,
+        ]);
+        return response()->json(['success' => true, 'module' => $mod->fresh('lessons'), 'message' => "Módulo '{$title}' atualizado!"]);
+    }
+
+    public function deleteCourseModule($id)
+    {
+        $this->admin();
+        $mod = \App\Models\CourseModule::findOrFail((int) $id);
+        CourseLesson::where('course_module_id', $mod->id)->delete();
+        $mod->delete();
+        return response()->json(['success' => true, 'message' => 'Módulo e aulas removidos com sucesso.']);
+    }
+
     public function createCourseLesson(Request $request, $id)
     {
         $this->admin();
@@ -1265,6 +1422,21 @@ class CloudApiController extends Controller
             'sort_order' => $sort,
         ]);
         return response()->json(['success' => true, 'lesson' => $lesson, 'message' => "Aula '{$title}' adicionada!"]);
+    }
+
+    public function updateCourseLesson(Request $request, $id)
+    {
+        $this->admin();
+        $lesson = CourseLesson::findOrFail((int) $id);
+        $title = trim((string) $request->input('title', $lesson->title));
+        abort_if($title === '', 422, 'O título da aula é obrigatório.');
+        $lesson->update([
+            'title' => $title,
+            'content' => $request->has('content') ? (trim((string) $request->input('content', '')) ?: null) : $lesson->content,
+            'video_url' => $request->has('video_url') ? (trim((string) $request->input('video_url', '')) ?: null) : $lesson->video_url,
+            'duration_minutes' => $request->has('duration_minutes') ? ((int) $request->input('duration_minutes', 20) ?: 20) : $lesson->duration_minutes,
+        ]);
+        return response()->json(['success' => true, 'lesson' => $lesson->fresh(), 'message' => "Aula '{$title}' atualizada!"]);
     }
 
     public function deleteCourseLesson($id)
@@ -1457,6 +1629,79 @@ class CloudApiController extends Controller
             ->orWhereRaw('LOWER(client_email) = ?', [$email])
             ->update(['is_read' => true, 'updated_at' => now()]);
         return response()->json(['success' => true]);
+    }
+
+    public function myOperations(Request $request)
+    {
+        $this->ensureOperationsTable();
+        $u = $request->user();
+        $email = strtolower(trim((string) $u->email));
+        $name = strtolower(trim((string) $u->name));
+        $company = strtolower(trim((string) ($u->customer?->company_name ?? '')));
+        $rows = DB::table('unit_operations')->orderByDesc('id')->limit(300)->get();
+        $mine = $rows->filter(function ($r) use ($u, $email, $name, $company) {
+            $meta = $r->meta_json ? (json_decode($r->meta_json, true) ?: []) : [];
+            $mEmail = strtolower(trim((string) ($meta['client_email'] ?? '')));
+            $mUid = isset($meta['user_id']) ? (int) $meta['user_id'] : 0;
+            $cName = strtolower(trim((string) ($r->client_name ?? '')));
+            if ($mUid > 0 && $mUid === (int) $u->id) return true;
+            if ($email !== '' && $mEmail !== '' && $mEmail === $email) return true;
+            if ($name !== '' && $cName !== '' && $cName === $name) return true;
+            if ($company !== '' && $cName !== '' && $cName === $company) return true;
+            return false;
+        })->map(function ($r) {
+            $r->meta = $r->meta_json ? (json_decode($r->meta_json, true) ?: []) : [];
+            return $r;
+        })->values();
+        return response()->json(['success' => true, 'operations' => $mine]);
+    }
+
+    public function myOperationProofDecision(Request $request, $id)
+    {
+        $this->ensureOperationsTable();
+        $u = $request->user();
+        $op = DB::table('unit_operations')->where('id', (int) $id)->first();
+        abort_unless($op, 404, 'Ordem de produção não encontrada.');
+        $meta = $op->meta_json ? (json_decode($op->meta_json, true) ?: []) : [];
+        $email = strtolower(trim((string) $u->email));
+        $name = strtolower(trim((string) $u->name));
+        $company = strtolower(trim((string) ($u->customer?->company_name ?? '')));
+        $mEmail = strtolower(trim((string) ($meta['client_email'] ?? '')));
+        $mUid = isset($meta['user_id']) ? (int) $meta['user_id'] : 0;
+        $cName = strtolower(trim((string) ($op->client_name ?? '')));
+        $owns = ($mUid > 0 && $mUid === (int) $u->id)
+            || ($email !== '' && $mEmail !== '' && $mEmail === $email)
+            || ($name !== '' && $cName !== '' && $cName === $name)
+            || ($company !== '' && $cName !== '' && $cName === $company);
+        abort_unless($owns, 403, 'Sem permissão para responder a esta ordem.');
+
+        $decision = strtolower(trim((string) $request->input('decision', '')));
+        abort_unless(in_array($decision, ['approve', 'revision'], true), 422, 'Decisão inválida.');
+        $comment = trim((string) $request->input('comment', ''));
+        $newStage = $decision === 'approve' ? 'Aprovado' : 'Pré-Impressão';
+        $meta['proof_status'] = $decision === 'approve' ? 'approved' : 'revision_requested';
+        $meta['proof_comment'] = $comment !== '' ? $comment : null;
+        $meta['proof_decided_at'] = now()->toIso8601String();
+        $meta['proof_decided_by'] = $u->name ?: $u->email;
+
+        $notes = (string) ($op->notes ?? '');
+        $stamp = '[' . now()->format('d/m H:i') . ' • Cliente] ' . ($decision === 'approve' ? 'Prova Digital APROVADA.' : ('Ajuste solicitado: ' . ($comment ?: 'Rever arte')));
+        $notes = trim($notes !== '' ? ($notes . "\n" . $stamp) : $stamp);
+
+        DB::table('unit_operations')->where('id', (int) $id)->update([
+            'stage' => $newStage,
+            'notes' => $notes,
+            'meta_json' => json_encode($meta),
+            'updated_at' => now(),
+        ]);
+        $updated = DB::table('unit_operations')->where('id', (int) $id)->first();
+        $updated->meta = $meta;
+        $this->logActivity('proof_decision', 'UnitOperation', (int) $id, "Cliente respondeu à Prova Digital ({$decision}) em '{$op->title}'.");
+        return response()->json([
+            'success' => true,
+            'message' => $decision === 'approve' ? 'Prova digital aprovada! A equipa avançou para produção.' : 'Pedido de ajuste registado com sucesso.',
+            'operation' => $updated,
+        ]);
     }
 
     private function ensureTalentBankTable(): void
@@ -1683,6 +1928,16 @@ class CloudApiController extends Controller
             ]);
         }
         return response()->json(['success' => true]);
+    }
+
+    public function adminLiveChatDelete(Request $request, $sessionId)
+    {
+        $this->admin();
+        $this->ensureLiveChatTables();
+        $sid = substr((string) $sessionId, 0, 100);
+        DB::table('live_chat_messages')->where('session_id', $sid)->delete();
+        DB::table('live_chat_sessions')->where('id', $sid)->delete();
+        return response()->json(['success' => true, 'message' => 'Conversa eliminada com sucesso.']);
     }
 
     public function updateCapitalJob(Request $request, $id)

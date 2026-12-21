@@ -23,6 +23,7 @@
 <!-- Alpine.js & Lucide Icons -->
 <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" integrity="sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz" crossorigin="anonymous"></script>
 
 <!-- Bootstrap 5 CSS & JS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -503,6 +504,11 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       <span class="sl">Minhas Solicitações</span>
       <span class="sb2 badge bg-amber-500 text-slate-950 font-bold text-[10px] px-2 py-0.5 rounded-full ms-auto" x-text="stats.openRequests"></span>
     </div>
+    <div @click="setPage('producao')" :class="currentPage==='producao'?'active':''" class="sidebar-item" data-legend="Produção & Processos" title="Acompanhar Produção Gráfica e Processos">
+      <i data-lucide="layers" class="si"></i>
+      <span class="sl">Produção &amp; Processos</span>
+      <span x-show="operations.length > 0" class="sb2 badge bg-[#0050f0] text-white font-bold text-[10px] px-2 py-0.5 rounded-full ms-auto" x-text="operations.length"></span>
+    </div>
     <div @click="setPage('nova-solicitacao')" :class="currentPage==='nova-solicitacao'?'active':''" class="sidebar-item" data-legend="Solicitar Serviço" title="Nova Solicitação">
       <i data-lucide="plus-circle" class="si"></i>
       <span class="sl">Solicitar Serviço</span>
@@ -955,6 +961,143 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       </div>
     </div>
 
+    <div x-show="currentPage === 'producao'" x-cloak class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 shadow-xs flex items-center justify-center shrink-0 text-[#0050f0] dark:text-[#38bdf8]">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Produção Gráfica &amp; Processos</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Acompanhe em tempo real cada etapa dos seus trabalhos e aprove provas digitais.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <template x-for="op in operations" :key="op.id">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]" x-text="(op.unit_slug || 'print').toUpperCase()"></span>
+                  <span x-show="op.meta?.protocol" class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400" x-text="'• ' + op.meta?.protocol"></span>
+                </div>
+                <h3 class="text-base font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="op.title"></h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="op.service_type || 'Produção Gráfica RACHI'"></p>
+              </div>
+              <div class="flex flex-col sm:items-end gap-1 shrink-0">
+                <span class="text-xs font-bold"
+                      :class="op.stage === 'Prova Digital' ? 'text-[#b45309] dark:text-[#fbbf24]' : (op.stage === 'Entregue' || op.stage === 'Aprovado' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#0050f0] dark:text-[#38bdf8]')"
+                      x-text="op.stage"></span>
+                <span x-show="op.due_date" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" x-text="'Prazo previsto: ' + op.due_date"></span>
+              </div>
+            </div>
+
+            <template x-if="op.unit_slug === 'print'">
+              <div class="pt-1">
+                <div class="grid grid-cols-7 gap-1.5">
+                  <template x-for="(st, idx) in ['Briefing','Pré-Impressão','Prova Digital','Aprovado','Impressão','Acabamento','Entregue']" :key="st">
+                    <div class="space-y-1.5">
+                      <div class="h-2 rounded-full transition-all"
+                           :class="printStageIndex(op.stage) >= idx ? (st === 'Prova Digital' && op.stage === 'Prova Digital' ? 'bg-[#f5a800]' : 'bg-[#0050f0]') : 'bg-slate-200 dark:bg-white/10'"></div>
+                      <div class="text-[9.5px] font-bold truncate text-center"
+                           :class="printStageIndex(op.stage) >= idx ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'"
+                           x-text="st"></div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <div x-show="op.stage === 'Prova Digital'" class="p-4 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/30 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-black text-[#b45309] dark:text-[#fbbf24]">Prova Digital a aguardar a sua aprovação</div>
+                  <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">Verifique o ficheiro enviado em <strong>Avisos &amp; Notificações</strong> e confirme se podemos avançar para impressão.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" :disabled="proofSubmitting" @click="submitProofDecision(op, 'approve')"
+                          class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                    ✓ Aprovar Prova
+                  </button>
+                  <button type="button" :disabled="proofSubmitting" @click="proofRevisionId = (proofRevisionId === op.id ? null : op.id)"
+                          class="px-3.5 py-2 rounded-xl bg-[#f5a800] hover:bg-[#df8b13] text-slate-950 text-xs font-bold shadow-xs transition cursor-pointer">
+                    Solicitar Ajuste
+                  </button>
+                </div>
+              </div>
+              <div x-show="proofRevisionId === op.id" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#f5a800]/20">
+                <input type="text" x-model="proofRevisionComment" placeholder="Descreva o ajuste pretendido (ex: corrigir telefone, aumentar logótipo)..."
+                       class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+                <button type="button" :disabled="proofSubmitting" @click="submitProofDecision(op, 'revision')"
+                        class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer shrink-0">
+                  Enviar Pedido de Ajuste
+                </button>
+              </div>
+            </div>
+
+            <div x-show="op.module === 'certificado_academy'" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-[#0050f0]/5 border border-[#0050f0]/20">
+              <div class="text-xs text-slate-700 dark:text-slate-200">
+                <strong class="text-[#0050f0] dark:text-[#38bdf8]">Certificado Oficial RACHI Academy</strong> disponível para impressão e download em PDF.
+              </div>
+              <button type="button" @click="openClientCertificate(op)" class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0 inline-flex items-center gap-1.5">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span>Ver / Baixar Certificado</span>
+              </button>
+            </div>
+
+            <div x-show="op.notes" class="text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 rounded-xl p-3 whitespace-pre-line" x-text="op.notes"></div>
+          </div>
+        </template>
+
+        <div x-show="operations.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center text-xs text-slate-400">
+          Ainda não existem ordens de produção ou processos operacionais ativos para a sua conta.
+        </div>
+      </div>
+
+      <div x-show="clientCertModal.open" x-cloak class="fixed inset-0 z-[75] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div @click="clientCertModal.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-2xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#f5a800]"></div>
+          <div id="clientCertPrintArea" class="mt-2 p-6 sm:p-8 rounded-2xl border-2 border-[#0050f0]/25 bg-white text-slate-900 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#0050f0]">RACHI ACADEMY • CERTIFICADO OFICIAL</div>
+                <h3 class="text-2xl font-black text-slate-900 mt-1" style="font-family:Outfit">Certificado de Conclusão</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Código de Validação</div>
+                <div class="font-mono text-xs font-black text-[#0050f0]" x-text="clientCertModal.code"></div>
+              </div>
+            </div>
+            <div class="space-y-2 py-2">
+              <p class="text-xs text-slate-500">Certificamos para os devidos efeitos que</p>
+              <div class="text-2xl font-black text-slate-900" style="font-family:Outfit" x-text="clientCertModal.student"></div>
+              <p class="text-xs text-slate-600 leading-relaxed">concluiu com aproveitamento a formação <strong class="text-slate-900" x-text="clientCertModal.course"></strong> ministrada pela <strong>RACHI Academy</strong>.</p>
+            </div>
+            <div class="flex items-end justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="space-y-1 text-xs text-slate-500">
+                <div><strong>Data de Emissão:</strong> <span x-text="clientCertModal.date"></span></div>
+                <div><strong>Direção Académica:</strong> RACHI Angola</div>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="p-1.5 bg-white border border-slate-200 rounded-xl" x-html="clientCertModal.qrSvg"></div>
+                <span class="text-[9px] font-mono text-slate-400">Validar autenticidade</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 mt-5">
+            <button type="button" @click="clientCertModal.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Fechar</button>
+            <button type="button" @click="printClientCertificate()" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Imprimir / Guardar PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div x-show="currentPage === 'solicitacoes'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
@@ -1393,7 +1536,29 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       <!-- Descrição inicial -->
       <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/5 space-y-1">
         <span class="text-[10px] font-bold uppercase text-slate-400">Descrição do Pedido</span>
-        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed" x-text="activeRequest.request?.description"></p>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line" x-text="activeRequest.request?.description"></p>
+      </div>
+
+      <!-- Linha do Tempo Pública -->
+      <div class="space-y-2.5" x-show="publicRequestHistory.length > 0">
+        <div class="flex items-center justify-between">
+          <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Andamento do Pedido</h4>
+          <span class="text-[10px] font-bold text-slate-400" x-text="publicRequestHistory.length + ' atualização(ões)'"></span>
+        </div>
+        <div class="space-y-2.5 max-h-44 overflow-y-auto pr-1">
+          <template x-for="ev in publicRequestHistory" :key="ev.id">
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-[#0050f0] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&rarr;</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="statusLabels[ev.new_status] || ev.new_status || 'Atualização'"></span>
+                  <span class="text-[10px] text-slate-400 shrink-0 font-mono" x-text="formatDate(ev.created_at)"></span>
+                </div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5" x-show="ev.comment" x-text="ev.comment"></p>
+              </div>
+            </div>
+          </template>
+        </div>
       </div>
 
       <!-- Conversa Realtime -->
@@ -1472,6 +1637,11 @@ function clienteApp() {
     activeRequest: { request: {}, history: [], messages: [], files: [] },
     newMessage: '',
     notifications: [],
+    operations: [],
+    proofRevisionId: null,
+    proofRevisionComment: '',
+    proofSubmitting: false,
+    clientCertModal: { open: false, code: '', student: '', course: '', date: '', qrSvg: '' },
     unreadNotificationsCount: 0,
     clientPages: {},
     paginateClient(list, key, perPage = 10) {
@@ -1512,6 +1682,7 @@ function clienteApp() {
       const titles = {
         'dashboard': 'Visão Geral',
         'notificacoes': 'Avisos & Notificações',
+        'producao': 'Produção Gráfica & Processos',
         'solicitacoes': 'Minhas Solicitações',
         'nova-solicitacao': 'Abrir Solicitação',
         'pedidos': 'Meus Pedidos na Loja',
@@ -1688,8 +1859,79 @@ function clienteApp() {
             window.RachiToast.info('Nova atualização RACHI: ' + this.notifications[0].title);
           }
         }
+
+        // 7. Ordens de produção e processos ativos do cliente
+        const opRes = await fetch('/api/my/operations');
+        if (opRes.ok) {
+          const d = await opRes.json();
+          this.operations = d.operations || [];
+        }
       } catch (err) {
         console.error('Data load error', err);
+      }
+    },
+
+    printStageIndex(stage) {
+      const stages = ['Briefing','Pré-Impressão','Prova Digital','Aprovado','Impressão','Acabamento','Entregue'];
+      const idx = stages.indexOf(stage);
+      return idx >= 0 ? idx : 0;
+    },
+
+    openClientCertificate(op) {
+      if (!op) return;
+      const code = op.title || ('CERT-RACHI-' + op.id);
+      let qrSvg = '';
+      try {
+        if (window.qrcode) {
+          const qr = window.qrcode(0, 'M');
+          qr.addData('https://rachi.ao/academy?cert=' + encodeURIComponent(code));
+          qr.make();
+          qrSvg = qr.createSvgTag({ cellSize: 3, margin: 2 });
+        }
+      } catch (_) {}
+      this.clientCertModal = {
+        open: true,
+        code,
+        student: op.client_name || this.user?.name || 'Formando RACHI',
+        course: op.service_type || 'Formação Profissional RACHI Academy',
+        date: op.due_date || new Date().toISOString().slice(0, 10),
+        qrSvg
+      };
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    printClientCertificate() {
+      const el = document.getElementById('clientCertPrintArea');
+      if (!el) return;
+      const w = window.open('', '_blank', 'width=900,height=650');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html><head><title>${this.clientCertModal.code}</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-10 bg-white">${el.outerHTML}<script>setTimeout(function(){window.print();}, 450);<\/script></body></html>`);
+      w.document.close();
+    },
+
+    async submitProofDecision(op, decision) {
+      if (!op || this.proofSubmitting) return;
+      this.proofSubmitting = true;
+      try {
+        const res = await fetch('/api/my/operations/' + op.id + '/proof-decision', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ decision, comment: decision === 'revision' ? this.proofRevisionComment : '' })
+        });
+        const d = await res.json().catch(() => null);
+        if (res.ok && d?.success && d.operation) {
+          Object.assign(op, d.operation);
+          this.proofRevisionId = null;
+          this.proofRevisionComment = '';
+          if (window.RachiToast) window.RachiToast.success(d.message || 'Decisão registada!');
+        } else if (window.RachiToast) {
+          window.RachiToast.error((d && d.message) || 'Não foi possível registar a decisão.');
+        }
+      } catch (_) {
+        if (window.RachiToast) window.RachiToast.error('Falha de comunicação ao enviar decisão.');
+      } finally {
+        this.proofSubmitting = false;
       }
     },
 
@@ -1712,6 +1954,11 @@ function clienteApp() {
           this.unreadNotificationsCount = 0;
         }
       } catch (_) {}
+    },
+
+    get publicRequestHistory() {
+      const list = (this.activeRequest && Array.isArray(this.activeRequest.history)) ? this.activeRequest.history : [];
+      return list.filter(h => !/^Nota interna:/i.test(String(h.comment || '').trim()));
     },
 
     async openRequestDetail(id) {

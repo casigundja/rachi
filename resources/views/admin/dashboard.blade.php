@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="">
 <title>RACHI — Painel de Gestão & Administração</title>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('rachi_admin_theme');
+    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-bs-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-bs-theme', 'light');
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="description" content="Painel de controlo visual e intuitivo da RACHI: métricas, negócios, clientes, solicitações e relatórios.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -59,41 +74,43 @@ tailwind.config = {
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --bg-app: #f4f6fb;
+  color-scheme: light;
+  --bg-app: #eef2f8;
   --bg-sidebar: #ffffff;
-  --border-sidebar: #e2e8f0;
-  --bg-header: rgba(255, 255, 255, 0.92);
-  --border-header: #e2e8f0;
+  --border-sidebar: #dce4f0;
+  --bg-header: rgba(255, 255, 255, 0.95);
+  --border-header: #dce4f0;
   --bg-card: #ffffff;
-  --border-card: rgba(15, 23, 42, 0.08);
+  --border-card: rgba(15, 23, 42, 0.10);
   --text-main: #0f172a;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --text-sub: #334155;
   --bg-input: #ffffff;
   --border-input: #cbd5e1;
   --table-th-bg: #f1f5f9;
   --table-border: #e2e8f0;
   --table-hover: #f5f8ff;
-  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -6px rgba(15, 23, 42, 0.07);
 }
 
 html.dark {
-  --bg-app: #060b17;
+  color-scheme: dark;
+  --bg-app: #050a14;
   --bg-sidebar: #071326;
-  --border-sidebar: rgba(0, 80, 240, 0.16);
-  --bg-header: rgba(7, 19, 38, 0.92);
-  --border-header: rgba(0, 80, 240, 0.16);
-  --bg-card: #0c1527;
-  --border-card: rgba(0, 80, 240, 0.16);
-  --text-main: #f1f5f9;
+  --border-sidebar: rgba(148, 163, 184, 0.14);
+  --bg-header: rgba(7, 19, 38, 0.95);
+  --border-header: rgba(148, 163, 184, 0.14);
+  --bg-card: #0e182e;
+  --border-card: rgba(148, 163, 184, 0.16);
+  --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --text-sub: #cbd5e1;
-  --bg-input: #070f1e;
-  --border-input: rgba(0, 80, 240, 0.26);
-  --table-th-bg: #071122;
-  --table-border: rgba(0, 80, 240, 0.12);
-  --table-hover: rgba(0, 80, 240, 0.05);
-  --card-shadow: 0 10px 30px -5px rgba(2, 6, 18, 0.7), 0 0 16px -3px rgba(0, 80, 240, 0.08);
+  --bg-input: #091122;
+  --border-input: rgba(148, 163, 184, 0.22);
+  --table-th-bg: #0a1224;
+  --table-border: rgba(148, 163, 184, 0.12);
+  --table-hover: rgba(0, 80, 240, 0.10);
+  --card-shadow: 0 12px 32px -6px rgba(2, 6, 18, 0.78), 0 0 0 1px rgba(148, 163, 184, 0.08);
 }
 
 html {
@@ -147,6 +164,17 @@ html:not(.dark) ::-webkit-scrollbar { width: 6px; height: 6px; }
 html:not(.dark) ::-webkit-scrollbar-track { background: transparent; }
 html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+html.dark ::-webkit-scrollbar { width: 6px; height: 6px; }
+html.dark ::-webkit-scrollbar-track { background: #071326; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 9999px; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+
+html.dark select,
+html.dark option {
+  background-color: #0c1527;
+  color: #f8fafc;
+}
 
 html.dark body {
   background-color: var(--bg-app);
@@ -523,8 +551,8 @@ html.dark .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.08); }
   font-size: 12px;
   font-weight: 700;
 }
-.s-novo { color: #6366f1; }
-html.dark .s-novo { color: #a5b4fc; }
+.s-novo { color: #0050f0; }
+html.dark .s-novo { color: #38bdf8; }
 .s-analise { color: #b45309; }
 html.dark .s-analise { color: #fcd34d; }
 .s-exec { color: #0050f0; }
@@ -656,9 +684,18 @@ html.dark .bap:hover {
   box-shadow: 0 6px 24px rgba(0, 163, 224, 0.5);
 }
 
-/* Neutralizar sobrescrita !important do Bootstrap 5 no modo escuro */
+/* Neutralizar sobrescritas !important do Bootstrap 5 no modo escuro */
 html.dark .bg-white {
   background-color: var(--bg-card) !important;
+}
+html.dark .dark\:text-slate-900 {
+  color: #0f172a !important;
+}
+html.dark .dark\:text-slate-950 {
+  color: #020617 !important;
+}
+html.dark thead tr {
+  background-color: rgba(255, 255, 255, 0.025);
 }
 
 .hdr-btn {
@@ -1441,9 +1478,10 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
         </div>
-        <button type="button" @click="toggleTheme()" class="w-7 h-7 rounded-lg hover:bg-white dark:hover:bg-white/10 flex items-center justify-center text-slate-500 transition cursor-pointer" title="Alternar Tema">
+        <button type="button" @click="toggleTheme()" class="h-7 px-2 rounded-lg bg-white/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/15 border border-slate-200/80 dark:border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-200 transition cursor-pointer shadow-2xs" :title="theme==='dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'" :aria-label="theme==='dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'">
           <i data-lucide="sun" class="w-3.5 h-3.5 text-[#f5a800]" x-show="theme==='dark'"></i>
           <i data-lucide="moon" class="w-3.5 h-3.5 text-[#0050f0]" x-show="theme==='light'"></i>
+          <span class="hidden md:inline" x-text="theme==='dark' ? 'Claro' : 'Escuro'"></span>
         </button>
       </div>
 
@@ -1698,7 +1736,7 @@ html.dark .panze-hdr-pill {
 
           <div x-show="!collapseLatestRequests" x-transition class="mt-1.5 divide-y divide-slate-100 dark:divide-white/5">
             <template x-for="r in (allRequests || []).slice(0, 5)" :key="r.id">
-              <div @click="selectedRequest = r; setPage('solicitacoes')" class="py-2 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
+              <div @click="openReq(r)" class="py-2 flex items-center justify-between gap-3 hover:bg-slate-50/80 dark:hover:bg-white/[0.03] px-2 -mx-2 rounded-xl transition cursor-pointer">
                 <div class="min-w-0">
                   <div class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="r.titulo || r.title"></div>
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -1763,22 +1801,22 @@ html.dark .panze-hdr-pill {
       
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 rounded-2xl p-3 sm:px-5 shadow-xs">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs scrollbar-none">
-          <button @click="messengerFilter = 'all'" :class="messengerFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/5 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
+          <button @click="messengerFilter = 'all'" :class="messengerFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs border border-[#0050f0]' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/80 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
             <span>Todas</span>
-            <span class="px-1.5 py-0.2 rounded-full bg-black/15 text-[10px]" x-text="conversations.length"></span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="messengerFilter === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200/90 dark:bg-white/10 text-slate-700 dark:text-slate-200'" x-text="conversations.length"></span>
           </button>
-          <button @click="messengerFilter = 'open'" :class="messengerFilter === 'open' ? 'bg-[#f5a800] text-slate-950 font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/5 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
+          <button @click="messengerFilter = 'open'" :class="messengerFilter === 'open' ? 'bg-[#f5a800] text-slate-950 font-bold shadow-xs border border-[#f5a800]' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/80 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
             <span>Abertas</span>
-            <span class="px-1.5 py-0.2 rounded-full bg-black/15 text-[10px]" x-text="conversations.filter(c => c.status !== 'closed').length"></span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="messengerFilter === 'open' ? 'bg-black/15 text-slate-950' : 'bg-slate-200/90 dark:bg-white/10 text-slate-700 dark:text-slate-200'" x-text="conversations.filter(c => c.status !== 'closed').length"></span>
           </button>
-          <button @click="messengerFilter = 'waiting_human'" :class="messengerFilter === 'waiting_human' ? 'bg-[#f5a800] text-slate-950 font-bold shadow-xs' : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 hover:bg-amber-500/20'" class="px-3 py-1.5 rounded-xl font-bold transition shrink-0 flex items-center gap-1.5 cursor-pointer">
+          <button @click="messengerFilter = 'waiting_human'" :class="messengerFilter === 'waiting_human' ? 'bg-[#f5a800] text-slate-950 font-bold shadow-xs border border-[#f5a800]' : 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/25 hover:bg-amber-100 dark:hover:bg-amber-500/20'" class="px-3 py-1.5 rounded-xl font-bold transition shrink-0 flex items-center gap-1.5 cursor-pointer">
             <span class="w-1.5 h-1.5 rounded-full bg-[#f5a800] animate-ping"></span>
             <span>Aguardando Humano</span>
-            <span class="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-[10px]" x-text="waitingHumanCount"></span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="messengerFilter === 'waiting_human' ? 'bg-black/15 text-slate-950' : 'bg-amber-500/20 text-amber-800 dark:text-amber-300'" x-text="waitingHumanCount"></span>
           </button>
-          <button @click="messengerFilter = 'closed'" :class="messengerFilter === 'closed' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-white/5 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
+          <button @click="messengerFilter = 'closed'" :class="messengerFilter === 'closed' ? 'bg-[#0050f0] text-white font-bold shadow-xs border border-[#0050f0]' : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/80 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 cursor-pointer flex items-center gap-1.5">
             <span>Encerradas</span>
-            <span class="px-1.5 py-0.2 rounded-full bg-black/15 text-[10px]">0</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px]" :class="messengerFilter === 'closed' ? 'bg-white/20 text-white' : 'bg-slate-200/90 dark:bg-white/10 text-slate-700 dark:text-slate-200'">0</span>
           </button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -1820,18 +1858,18 @@ html.dark .panze-hdr-pill {
 
             
             <div class="flex items-center gap-1 overflow-x-auto pb-0.5 text-[11px] scrollbar-none">
-              <button @click="messengerChannelFilter = 'all'" :class="messengerChannelFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5 hover:bg-slate-100'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 cursor-pointer">
+              <button @click="messengerChannelFilter = 'all'" :class="messengerChannelFilter === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-2xs border border-[#0050f0]' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 cursor-pointer">
                 Todas
               </button>
-              <button @click="messengerChannelFilter = 'whatsapp'" :class="messengerChannelFilter === 'whatsapp' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5 hover:bg-slate-100'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
+              <button @click="messengerChannelFilter = 'whatsapp'" :class="messengerChannelFilter === 'whatsapp' ? 'bg-[#0050f0] text-white font-bold shadow-2xs border border-[#0050f0]' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
                 <i data-lucide="phone" class="w-2.5 h-2.5 text-emerald-500"></i>
                 WhatsApp
               </button>
-              <button @click="messengerChannelFilter = 'livechat'" :class="messengerChannelFilter === 'livechat' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5 hover:bg-slate-100'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
-                <i data-lucide="globe" class="w-2.5 h-2.5 text-[#0050f0]"></i>
+              <button @click="messengerChannelFilter = 'livechat'" :class="messengerChannelFilter === 'livechat' ? 'bg-[#0050f0] text-white font-bold shadow-2xs border border-[#0050f0]' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
+                <i data-lucide="globe" class="w-2.5 h-2.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
                 Site
               </button>
-              <button @click="messengerChannelFilter = 'portal'" :class="messengerChannelFilter === 'portal' ? 'bg-[#0050f0] text-white font-bold shadow-2xs' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/5 hover:bg-slate-100'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
+              <button @click="messengerChannelFilter = 'portal'" :class="messengerChannelFilter === 'portal' ? 'bg-[#0050f0] text-white font-bold shadow-2xs border border-[#0050f0]' : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10'" class="px-2 py-1 rounded-lg font-semibold transition shrink-0 flex items-center gap-1 cursor-pointer">
                 <i data-lucide="user-check" class="w-2.5 h-2.5 text-amber-500"></i>
                 Portal
               </button>
@@ -1863,7 +1901,12 @@ html.dark .panze-hdr-pill {
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1">
                     <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="c.name"></span>
-                    <span class="text-[10px] text-slate-400 shrink-0 font-medium" x-text="c.lastTime"></span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[10px] text-slate-400 font-medium" x-text="c.lastTime"></span>
+                      <button type="button" @click.stop="openDeleteConfirm('conversation', c)" title="Eliminar conversa" class="p-1 rounded-lg text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 opacity-0 group-hover:opacity-100 focus:opacity-100 transition cursor-pointer">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                      </button>
+                    </div>
                   </div>
                   
                   <div class="flex items-center gap-1.5 mt-1">
@@ -1944,7 +1987,7 @@ html.dark .panze-hdr-pill {
                 <i data-lucide="zap" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
                 <span>Gerir Agente IA</span>
               </button>
-              <a href="https://web.whatsapp.com" target="_blank" rel="noopener" class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
+              <a href="https://web.whatsapp.com" target="_blank" rel="noopener" class="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition">
                 <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-500"></i>
                 <span>Configurar WhatsApp</span>
               </a>
@@ -1962,13 +2005,13 @@ html.dark .panze-hdr-pill {
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight truncate" x-text="activeConversation?.name"></h3>
                     
                     
-                    <span x-show="activeConversation?.channel === 'whatsapp'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 flex items-center gap-1">
+                    <span x-show="activeConversation?.channel === 'whatsapp'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 flex items-center gap-1">
                       <i data-lucide="phone" class="w-3 h-3"></i> WhatsApp
                     </span>
-                    <span x-show="activeConversation?.channel === 'livechat'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-blue-950/40 dark:text-[#38bdf8] border border-blue-200 flex items-center gap-1">
+                    <span x-show="activeConversation?.channel === 'livechat'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#0050f0] dark:bg-[#0050f0]/15 dark:text-[#38bdf8] border border-blue-200 dark:border-[#0050f0]/35 flex items-center gap-1">
                       <i data-lucide="globe" class="w-3 h-3"></i> Chat do Site
                     </span>
-                    <span x-show="activeConversation?.channel === 'portal'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-300 flex items-center gap-1">
+                    <span x-show="activeConversation?.channel === 'portal'" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 flex items-center gap-1">
                       <i data-lucide="user-check" class="w-3 h-3"></i> Portal do Cliente
                     </span>
 
@@ -2027,7 +2070,7 @@ html.dark .panze-hdr-pill {
                   </button>
                 </template>
                 <template x-if="activeConversation?.aiMode === 'human_handling'">
-                  <button @click="releaseChatToAi(activeConversation)" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="Reativar respostas automáticas da IA">
+                  <button @click="releaseChatToAi(activeConversation)" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-white/10 dark:hover:bg-white/15 dark:border dark:border-white/15 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer" title="Reativar respostas automáticas da IA">
                     <i data-lucide="bot" class="w-3.5 h-3.5 text-[#00a3e0]"></i>
                     <span>Devolver para IA</span>
                   </button>
@@ -2044,14 +2087,20 @@ html.dark .panze-hdr-pill {
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">WhatsApp</span>
                 </a>
+
+                
+                <button type="button" @click="openDeleteConfirm('conversation', activeConversation)" class="px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-900/40 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-600 dark:text-amber-400 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-2xs" title="Eliminar conversa">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Eliminar</span>
+                </button>
               </div>
             </div>
 
             
-            <div id="chatMessagesScroll" class="flex-1 p-5 overflow-y-auto space-y-3.5 bg-slate-50/50 dark:bg-[#071326]/50">
+            <div id="chatMessagesScroll" class="flex-1 p-5 overflow-y-auto space-y-3.5 bg-[#f4f6fb] dark:bg-[#071326]">
               
               <div class="text-center my-2">
-                <span class="px-3 py-1 rounded-full text-[10.5px] font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-white/10 inline-flex items-center gap-1.5 shadow-2xs">
+                <span class="px-3 py-1 rounded-full text-[10.5px] font-semibold bg-white dark:bg-[#0c1527] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 inline-flex items-center gap-1.5 shadow-2xs">
                   <i data-lucide="shield-check" class="w-3 h-3 text-[#0050f0]"></i>
                   Atendimento conectado via <strong class="text-slate-700 dark:text-slate-200" x-text="activeConversation?.channel === 'whatsapp' ? 'WhatsApp Oficial RACHI' : (activeConversation?.channel === 'portal' ? 'Portal do Cliente RACHI' : 'Chat ao Vivo do Site')"></strong>
                 </span>
@@ -2469,7 +2518,7 @@ html.dark .panze-hdr-pill {
               <option value="employee">Equipa Operacional</option>
               <option value="customer">Cliente</option>
             </select>
-            <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
+            <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition shadow-xs cursor-pointer">Filtrar</button>
           </div>
         </div>
 
@@ -2492,7 +2541,7 @@ html.dark .panze-hdr-pill {
                   
                   <td class="py-3.5 px-4 sm:px-6">
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold flex items-center justify-center text-xs shrink-0 shadow-xs" x-text="u.ini || (u.nome ? u.nome.substring(0,2).toUpperCase() : 'US')"></div>
+                      <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 dark:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 font-bold flex items-center justify-center text-xs shrink-0 shadow-xs" x-text="u.ini || (u.nome ? u.nome.substring(0,2).toUpperCase() : 'US')"></div>
                       <div class="min-w-0">
                         <div class="font-bold text-slate-900 dark:text-white text-xs truncate" x-text="u.nome"></div>
                         <div class="text-[11px] text-slate-400 truncate" x-text="u.email"></div>
@@ -2865,31 +2914,49 @@ html.dark .panze-hdr-pill {
                 </div>
 
                 
-                <div class="pt-2.5 border-t border-slate-100 dark:border-white/10">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
-                    <span>Progresso no Pipeline</span>
-                    <span class="text-[#0050f0] dark:text-[#38bdf8]" x-text="'Etapa ' + getPipelineStep(selectedRequest) + ' de 6'">Etapa 1 de 6</span>
+                <div class="pt-3 border-t border-slate-100 dark:border-white/10">
+                  <div class="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-400">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#00a3e0]"></span>
+                      <span>Progresso no Pipeline</span>
+                    </span>
+                    <div class="flex items-center gap-2">
+                      <span x-show="selectedRequest?.status === 'Ag. Cliente' || selectedRequest?.status === 'Cancelado'"
+                            class="text-[10px] font-extrabold uppercase tracking-wider text-[#d97706] dark:text-[#fbbf24]"
+                            x-text="'• ' + selectedRequest?.status"></span>
+                      <span class="text-[11px] font-extrabold text-[#0050f0] dark:text-[#38bdf8]" style="font-family:Outfit"
+                            x-text="'Etapa ' + getPipelineStep(selectedRequest) + ' de 6'">Etapa 1 de 6</span>
+                    </div>
                   </div>
-                  <div class="relative flex items-center justify-between px-2">
-                    <div class="absolute left-6 right-6 top-3 h-0.5 bg-slate-200 dark:bg-white/10"></div>
+                  <div class="relative flex items-start justify-between px-1 sm:px-2">
+                    <div class="absolute left-7 right-7 top-4 h-1 rounded-full bg-slate-200/90 dark:bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0] transition-all duration-300"
+                           :style="'width:' + Math.min(100, Math.max(0, ((getPipelineStep(selectedRequest) - 1) / 5) * 100)) + '%'"></div>
+                    </div>
                     <template x-for="step in [
-                      { n: 1, label: 'Recebido', key: 'novo' },
-                      { n: 2, label: 'Análise', key: 'analise' },
+                      { n: 1, label: 'Novo', key: 'novo' },
+                      { n: 2, label: 'Em Análise', key: 'analise' },
                       { n: 3, label: 'Orçamento', key: 'orcamento' },
-                      { n: 4, label: 'Aprovado', key: 'aguardando' },
-                      { n: 5, label: 'Execução', key: 'execucao' },
+                      { n: 4, label: 'Aprovado', key: 'aprovado' },
+                      { n: 5, label: 'Em Execução', key: 'execucao' },
                       { n: 6, label: 'Concluído', key: 'concluido' }
                     ]" :key="step.n">
-                      <button type="button" @click="setPipelineStep(selectedRequest, step.key)" class="relative z-10 flex flex-col items-center gap-1 group cursor-pointer">
-                        <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black transition shadow-2xs"
+                      <button type="button" @click="setPipelineStep(selectedRequest, step.key)" class="relative z-10 flex flex-col items-center gap-1.5 group cursor-pointer min-w-[54px]">
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-black transition-all duration-200" style="font-family:Outfit"
                               :class="getPipelineStep(selectedRequest) > step.n
-                                ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
+                                ? 'bg-[#0050f0] text-white shadow-sm shadow-[#0050f0]/30'
                                 : (getPipelineStep(selectedRequest) === step.n
-                                    ? 'bg-[#f5a800] text-slate-950 ring-3 ring-[#f5a800]/20'
-                                    : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
+                                    ? ((selectedRequest?.status === 'Ag. Cliente' || selectedRequest?.status === 'Cancelado')
+                                        ? 'bg-[#f5a800] text-slate-950 ring-4 ring-[#f5a800]/25 shadow-md shadow-[#f5a800]/25 scale-105'
+                                        : 'bg-gradient-to-br from-[#0050f0] to-[#00a3e0] text-white ring-4 ring-[#0050f0]/25 shadow-md shadow-[#0050f0]/30 scale-105')
+                                    : 'bg-white dark:bg-[#071326] border-2 border-slate-200 dark:border-white/15 text-slate-400 dark:text-slate-500 group-hover:border-[#0050f0] group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8]')"
                               x-text="getPipelineStep(selectedRequest) > step.n ? '✓' : step.n"></span>
-                        <span class="text-[10px] font-bold"
-                              :class="getPipelineStep(selectedRequest) >= step.n ? 'text-slate-900 dark:text-white' : 'text-slate-400'"
+                        <span class="text-[10.5px] font-bold text-center leading-tight transition-colors"
+                              :class="getPipelineStep(selectedRequest) === step.n
+                                ? 'text-slate-900 dark:text-white'
+                                : (getPipelineStep(selectedRequest) > step.n
+                                    ? 'text-slate-700 dark:text-slate-300'
+                                    : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300')"
                               x-text="step.label"></span>
                       </button>
                     </template>
@@ -2901,38 +2968,61 @@ html.dark .panze-hdr-pill {
               <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
                 
                 <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
-                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Descrição da Demanda</div>
-                  <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 mb-2.5 pb-2.5 border-b border-slate-100 dark:border-white/10" x-show="parseRequestMeta(selectedRequest).fields.length > 0">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Descrição da Demanda</span>
+                    <span class="text-[10px] font-semibold text-slate-400" x-show="parseRequestMeta(selectedRequest).fields.length > 0" x-text="parseRequestMeta(selectedRequest).fields.length + ' detalhe(s)'"></span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" x-show="parseRequestMeta(selectedRequest).fields.length > 0">
                     <template x-for="(fld, fidx) in parseRequestMeta(selectedRequest).fields" :key="fidx">
-                      <div class="min-w-0">
+                      <div class="rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.07] px-3 py-2 min-w-0">
                         <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 truncate" x-text="fld.label"></div>
-                        <div class="text-[11.5px] font-semibold text-slate-800 dark:text-slate-200 truncate" :title="fld.value" x-text="fld.value"></div>
+                        <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 break-words leading-snug" :title="fld.value" x-text="fld.value"></div>
                       </div>
                     </template>
                   </div>
-                  <div class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed whitespace-pre-line break-words max-h-36 overflow-y-auto pr-1" x-text="parseRequestMeta(selectedRequest).details"></div>
+                  <div x-show="parseRequestMeta(selectedRequest).details"
+                       :class="parseRequestMeta(selectedRequest).fields.length > 0 ? 'mt-3 pt-3 border-t border-slate-100 dark:border-white/10' : ''">
+                    <div class="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-1.5" x-show="parseRequestMeta(selectedRequest).fields.length > 0">Especificações &amp; Observações</div>
+                    <div class="text-slate-700 dark:text-slate-300 text-xs leading-relaxed whitespace-pre-line break-words max-h-40 overflow-y-auto pr-1" x-text="parseRequestMeta(selectedRequest).details"></div>
+                  </div>
+                  <div x-show="parseRequestMeta(selectedRequest).fields.length === 0 && !parseRequestMeta(selectedRequest).details" class="text-xs text-slate-400 italic py-2">
+                    Sem detalhes adicionais registados.
+                  </div>
                 </div>
 
                 
                 <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col">
-                  <div class="flex items-center justify-between mb-2.5">
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Histórico de Atividades</span>
-                    <span class="text-[10.5px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="(selectedRequest.timeline || []).length + ' evento(s)'"></span>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Histórico de Atividades</span>
+                    <div class="flex items-center gap-1.5">
+                      <template x-for="hf in [{k:'all',l:'Todos'},{k:'status',l:'Estados'},{k:'note',l:'Notas'}]" :key="hf.k">
+                        <button type="button" @click="reqHistoryFilter = hf.k"
+                                :class="reqHistoryFilter === hf.k ? 'bg-[#0050f0] text-white' : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10'"
+                                class="px-2 py-0.5 rounded-lg text-[10px] font-bold transition cursor-pointer"
+                                x-text="hf.l"></button>
+                      </template>
+                      <span class="text-[10.5px] font-bold text-[#0050f0] dark:text-[#38bdf8] ml-1" x-text="loadingReqHistory ? 'A sincronizar...' : (filteredRequestTimeline(selectedRequest).length + ' evento(s)')"></span>
+                    </div>
                   </div>
-                  <div class="space-y-2.5 max-h-48 overflow-y-auto pr-1">
-                    <template x-for="(ev, idx) in (selectedRequest.timeline || [])" :key="idx">
+                  <div class="space-y-3 max-h-52 overflow-y-auto pr-1">
+                    <template x-for="(ev, idx) in filteredRequestTimeline(selectedRequest)" :key="ev.id || idx">
                       <div class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-[#071326] dark:bg-[#0050f0]/20 text-white dark:text-[#38bdf8] flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&rarr;</span>
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 text-white"
+                              :class="ev.kind === 'note' ? 'bg-[#00a3e0]' : (ev.kind === 'rollback' || ev.kind === 'file' ? 'bg-[#f5a800] text-slate-950' : (ev.kind === 'created' ? 'bg-[#071326] dark:bg-slate-700' : 'bg-[#0050f0]'))">
+                          <span x-text="ev.kind === 'note' ? '✎' : (ev.kind === 'rollback' ? '↩' : (ev.kind === 'file' ? '📎' : (ev.kind === 'created' ? '●' : '→')))"></span>
+                        </span>
                         <div class="flex-1 min-w-0">
                           <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="ev.title || ev.desc"></span>
-                            <span class="text-[10px] text-slate-400 shrink-0" x-text="ev.data || ev.date"></span>
+                            <span class="text-[10px] text-slate-400 shrink-0 font-mono" x-text="ev.data || ev.date"></span>
                           </div>
-                          <p class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug" x-text="ev.desc || ev.title"></p>
+                          <p class="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300 leading-snug break-words" x-show="ev.desc && ev.desc !== ev.title" x-text="ev.desc"></p>
+                          <div class="mt-0.5 text-[10px] text-slate-400" x-show="ev.actor" x-text="'Por ' + ev.actor"></div>
                         </div>
                       </div>
                     </template>
-                    <p x-show="!selectedRequest.timeline || selectedRequest.timeline.length === 0" class="text-xs text-slate-400 italic">Nenhum evento registado ainda.</p>
+                    <p x-show="loadingReqHistory && (!selectedRequest.timeline || selectedRequest.timeline.length === 0)" class="text-xs text-slate-400 italic">A carregar histórico do banco de dados...</p>
+                    <p x-show="!loadingReqHistory && filteredRequestTimeline(selectedRequest).length === 0" class="text-xs text-slate-400 italic" x-text="reqHistoryFilter === 'all' ? 'Nenhum evento registado ainda.' : 'Nenhum evento encontrado neste filtro.'"></p>
                   </div>
                 </div>
               </div>
@@ -3047,13 +3137,36 @@ html.dark .panze-hdr-pill {
                   <p class="text-[11px] text-slate-400">Registe o avanço no pipeline comercial.</p>
                 </div>
 
-                <div>
+                <div x-data="{ openStatusMenu: false }" @click.away="openStatusMenu = false" class="relative">
                   <label class="block text-[9.5px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Novo Status</label>
-                  <select x-model="opStatusSelect" class="ia w-full text-xs font-semibold">
+                  <button type="button" @click="openStatusMenu = !openStatusMenu"
+                          :class="openStatusMenu ? 'border-[#0050f0] ring-2 ring-[#0050f0]/20' : 'border-slate-200 dark:border-white/10 hover:border-[#0050f0]/50'"
+                          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border text-xs font-bold text-slate-800 dark:text-white flex items-center justify-between gap-2 transition cursor-pointer">
+                    <span class="inline-flex items-center gap-2 truncate">
+                      <span class="w-2 h-2 rounded-full shrink-0"
+                            :class="(opStatusSelect === 'Ag. Cliente' || opStatusSelect === 'Cancelado') ? 'bg-[#f5a800]' : (opStatusSelect === 'Concluído' ? 'bg-emerald-500' : 'bg-[#0050f0] dark:bg-[#38bdf8]')"></span>
+                      <span x-text="opStatusSelect || 'Selecionar status'"></span>
+                    </span>
+                    <svg class="w-4 h-4 text-slate-400 transition-transform duration-150 shrink-0" :class="openStatusMenu ? 'rotate-180 text-[#0050f0] dark:text-[#38bdf8]' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <div x-show="openStatusMenu" x-transition.opacity.duration.120ms x-cloak
+                       class="absolute left-0 right-0 mt-1.5 z-40 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/15 shadow-xl shadow-slate-900/15 dark:shadow-black/50 p-1.5 space-y-0.5 max-h-64 overflow-y-auto">
                     <template x-for="s in wfStatuses" :key="s.key">
-                      <option :value="s.label" x-text="s.label"></option>
+                      <button type="button"
+                              @click="opStatusSelect = s.label; openStatusMenu = false"
+                              :class="opStatusSelect === s.label
+                                ? 'bg-[#0050f0]/10 dark:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] font-bold'
+                                : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] font-semibold'"
+                              class="w-full px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2 transition cursor-pointer text-left">
+                        <span class="inline-flex items-center gap-2.5 truncate">
+                          <span class="w-2 h-2 rounded-full shrink-0"
+                                :class="(s.key === 'aguardando' || s.key === 'cancelado') ? 'bg-[#f5a800]' : (s.key === 'concluido' ? 'bg-emerald-500' : 'bg-[#0050f0] dark:bg-[#38bdf8]')"></span>
+                          <span x-text="s.label"></span>
+                        </span>
+                        <span x-show="opStatusSelect === s.label" class="text-[11px] font-black text-[#0050f0] dark:text-[#38bdf8]">✓</span>
+                      </button>
                     </template>
-                  </select>
+                  </div>
                 </div>
 
                 <div>
@@ -3153,7 +3266,7 @@ html.dark .panze-hdr-pill {
                 <option value="Concluído">Concluída</option>
                 <option value="Cancelado">Cancelada</option>
               </select>
-              <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
+              <button type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition shadow-xs cursor-pointer">Filtrar</button>
             </div>
 
             
@@ -3375,12 +3488,16 @@ html.dark .panze-hdr-pill {
           </div>
           <p class="text-slate-500 text-sm mt-0.5">Recebimento em tempo real de pré-matrículas pelo formulário do site e gestão de criação de alunos.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" @click="exportEnrollmentsCsv()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer" title="Exportar lista de matrículas em CSV">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Exportar CSV</span>
+          </button>
           <button type="button" @click="refreshEnrollments()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer" title="Atualizar dados">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5" :class="isRefreshing ? 'animate-spin' : ''"></i>
             <span>Atualizar</span>
           </button>
-          <button type="button" @click="showCreateStudentModal = true" class="bap flex items-center gap-1.5">
+          <button type="button" @click="openCreateStudentModal()" class="bap flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
             <span>Matricular Aluno</span>
           </button>
@@ -3434,7 +3551,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="item in filteredEnrollments" :key="item.id">
+              <template x-for="item in paginateList(filteredEnrollments, 'academy_enrollments', 10)" :key="item.id">
                 <tr class="hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors">
                   
                   <td class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400" x-text="item.codigo"></td>
@@ -3479,10 +3596,18 @@ html.dark .panze-hdr-pill {
                       <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
                       Pendente
                     </span>
-                    <span x-show="item.status === 'active'" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                      <i data-lucide="check" class="w-3 h-3"></i>
-                      Aluno Ativo
-                    </span>
+                    <div x-show="item.status === 'active' || item.status === 'completed'" class="space-y-1">
+                      <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                        <i data-lucide="check" class="w-3 h-3"></i>
+                        <span x-text="item.status === 'completed' ? 'Concluído' : 'Aluno Ativo'"></span>
+                      </span>
+                      <div class="flex items-center gap-2">
+                        <div class="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                          <div class="h-full rounded-full bg-[#0050f0]" :style="'width:' + (Number(item.progress_pct) || 0) + '%'"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400 tabular-nums" x-text="(Number(item.progress_pct) || 0) + '% (' + (Number(item.completed_lessons) || 0) + '/' + (Number(item.total_lessons) || 0) + ')'"></span>
+                      </div>
+                    </div>
                     <span x-show="item.status === 'cancelled'" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
                       Cancelado
                     </span>
@@ -3507,14 +3632,22 @@ html.dark .panze-hdr-pill {
                       </button>
 
                       
-                      <button x-show="item.status === 'active'" type="button" @click="selectedEnrollmentDetail = item"
+                      <button x-show="item.status === 'active' || item.status === 'completed'" type="button" @click="issueCertificateFromEnrollment(item)"
+                        class="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-400 hover:text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                        title="Emitir Certificado Oficial para este aluno">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span>Certificado</span>
+                      </button>
+
+                      
+                      <button x-show="item.status === 'active' || item.status === 'completed'" type="button" @click="selectedEnrollmentDetail = item"
                         class="px-3 py-1.5 rounded-xl bg-[#0050f0]/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#00a3e0] text-xs font-bold transition flex items-center gap-1 cursor-pointer">
                         <i data-lucide="key" class="w-3.5 h-3.5"></i>
                         <span>Ver Acesso</span>
                       </button>
 
                       
-                      <button type="button" @click="deleteEnrollment(item)"
+                      <button type="button" @click="openDeleteConfirm('enrollment', item)"
                         class="p-1.5 rounded-xl text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition cursor-pointer"
                         title="Eliminar matrícula">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -3545,7 +3678,12 @@ html.dark .panze-hdr-pill {
             <span class="font-bold text-slate-800 dark:text-slate-200" x-text="academyEnrollments.length"></span>
             <span>inscrições</span>
           </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <div x-show="filteredEnrollments.length > 10" class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('academy_enrollments', pageInfo(filteredEnrollments, 'academy_enrollments', 10).page - 1, pageInfo(filteredEnrollments, 'academy_enrollments', 10).totalPages)" :disabled="pageInfo(filteredEnrollments, 'academy_enrollments', 10).page <= 1" :class="pageInfo(filteredEnrollments, 'academy_enrollments', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredEnrollments, 'academy_enrollments', 10).page + ' de ' + pageInfo(filteredEnrollments, 'academy_enrollments', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('academy_enrollments', pageInfo(filteredEnrollments, 'academy_enrollments', 10).page + 1, pageInfo(filteredEnrollments, 'academy_enrollments', 10).totalPages)" :disabled="pageInfo(filteredEnrollments, 'academy_enrollments', 10).page >= pageInfo(filteredEnrollments, 'academy_enrollments', 10).totalPages" :class="pageInfo(filteredEnrollments, 'academy_enrollments', 10).page >= pageInfo(filteredEnrollments, 'academy_enrollments', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
+          <div x-show="filteredEnrollments.length <= 10" class="flex items-center gap-1.5 text-[11px] text-slate-400">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-blue-500"></i>
             <span>RACHI Academy</span>
           </div>
@@ -4305,7 +4443,7 @@ html.dark .panze-hdr-pill {
               <option value="receita">Receita / Contrato</option>
               <option value="multicaixa">Multicaixa</option>
             </select>
-            <button type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold transition hover:opacity-90">Filtrar</button>
+            <button type="button" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition shadow-xs cursor-pointer">Filtrar</button>
           </div>
         </div>
 
@@ -4372,7 +4510,7 @@ html.dark .panze-hdr-pill {
                         <div class="flex items-center gap-1.5">
                           <button @click="receiveInvoice(inv)" 
                                   type="button"
-                                  class="px-3 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-bold flex items-center gap-1 hover:opacity-90 transition cursor-pointer">
+                                  class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer">
                             <span>✓ Receber</span>
                           </button>
                           <button @click="cancelInvoice(inv)" 
@@ -4993,7 +5131,7 @@ html.dark .panze-hdr-pill {
                     </td>
                     <td class="max-w-[280px]">
                       <div class="font-semibold text-slate-800 dark:text-slate-200 text-xs truncate" :title="r.titulo || r.servico" x-text="r.titulo || r.servico"></div>
-                      <div class="text-[11px] text-slate-400 truncate" :title="parseRequestMeta(r).details" x-text="parseRequestMeta(r).details"></div>
+                      <div class="text-[11px] text-slate-400 truncate" :title="parseRequestMeta(r).summary" x-text="parseRequestMeta(r).summary"></div>
                     </td>
                     <td class="whitespace-nowrap max-w-[180px]">
                       <div class="text-xs font-mono font-bold text-slate-700 dark:text-slate-300" x-text="parseRequestMeta(r).phone !== '—' ? parseRequestMeta(r).phone : 'Não informado'"></div>
@@ -5414,6 +5552,24 @@ html.dark .panze-hdr-pill {
             <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Gestão de propostas comerciais gráficas, cotações de brindes e impressão corporativa.</p>
           </div>
         </div>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <button type="button" @click="exportPrintQuotesCsv()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer" title="Exportar orçamentos filtrados em CSV">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Exportar CSV</span>
+          </button>
+          <button type="button" @click="refreshAdminRequests(true)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer" title="Sincronizar orçamentos com o banco">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Atualizar</span>
+          </button>
+          <button type="button" @click="setPage('grafica-producao')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+            <span>Fila de Produção</span>
+          </button>
+          <button type="button" @click="openManualPrintQuoteModal()" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Novo Orçamento</span>
+          </button>
+        </div>
       </div>
 
       
@@ -5496,7 +5652,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody>
-              <template x-for="r in filteredPrintQuotes" :key="r.id">
+              <template x-for="r in paginateList(filteredPrintQuotes, 'print_quotes', 10)" :key="r.id">
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <span class="font-mono text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="r.protocol"></span>
@@ -5530,14 +5686,23 @@ html.dark .panze-hdr-pill {
                     </div>
                   </td>
                   <td>
-                    <span class="text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
-                          :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'text-emerald-700 dark:text-emerald-400' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'text-[#d97706] dark:text-[#fbbf24]' : (r.status==='Cancelada' ? 'text-amber-600 dark:text-amber-400' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
-                      <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-amber-500' : 'bg-[#0050f0]'))"></span>
-                      <span x-text="r.status || 'Novo'"></span>
-                    </span>
+                    <div class="flex flex-col items-start gap-1">
+                      <span class="text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap"
+                            :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'text-emerald-700 dark:text-emerald-400' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'text-[#d97706] dark:text-[#fbbf24]' : (r.status==='Cancelada' ? 'text-amber-600 dark:text-amber-400' : 'text-[#0050f0] dark:text-[#38bdf8]'))">
+                        <span class="w-1.5 h-1.5 rounded-full" :class="(r.status==='Concluída' || r.status==='Aprovada' || r.status==='Aprovado') ? 'bg-emerald-500' : ((r.status==='Novo' || r.status==='Nova' || r.status==='Aguardando Cliente') ? 'bg-[#f5a800]' : (r.status==='Cancelada' ? 'bg-amber-500' : 'bg-[#0050f0]'))"></span>
+                        <span x-text="r.status || 'Novo'"></span>
+                      </span>
+                      <button x-show="getProductionOrderForProtocol(r.protocol)" type="button" @click="setPage('grafica-producao')" class="text-[10.5px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer" x-text="'Na Oficina • ' + (getProductionOrderForProtocol(r.protocol)?.stage || '')"></button>
+                    </div>
                   </td>
                   <td class="text-right">
                     <div class="inline-flex items-center justify-end gap-1.5">
+                      <button type="button" @click="sendPrintRequestToProduction(r)"
+                              class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-[#0050f0] dark:bg-white/5 dark:hover:bg-[#0050f0] text-slate-700 hover:text-white dark:text-slate-200 dark:hover:text-white border border-slate-200 dark:border-white/10 text-xs font-bold transition cursor-pointer inline-flex items-center gap-1"
+                              :title="getProductionOrderForProtocol(r.protocol) ? 'Abrir ordem na Fila de Produção Gráfica' : 'Enviar orçamento diretamente para a Fila de Produção Gráfica'">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span class="hidden xl:inline" x-text="getProductionOrderForProtocol(r.protocol) ? 'Ver Oficina' : 'Produção'"></span>
+                      </button>
                       <button type="button" @click="openReq(r)"
                               class="bap cursor-pointer text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
                         <i data-lucide="eye" class="w-3.5 h-3.5"></i>
@@ -5552,8 +5717,98 @@ html.dark .panze-hdr-pill {
                   </td>
                 </tr>
               </template>
+              <tr x-show="filteredPrintQuotes.length === 0">
+                <td colspan="6" class="text-center py-12 text-slate-400">
+                  <div class="w-11 h-11 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mx-auto mb-2.5">
+                    <i data-lucide="printer" class="w-5 h-5"></i>
+                  </div>
+                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200">Nenhum orçamento gráfico encontrado</div>
+                  <p class="text-[11px] text-slate-400 mt-1">Os pedidos enviados pelo site (RACHI Print) e pelo Portal do Cliente aparecem automaticamente aqui.</p>
+                </td>
+              </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredPrintQuotes.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredPrintQuotes, 'print_quotes', 10).from + '–' + pageInfo(filteredPrintQuotes, 'print_quotes', 10).to + ' de ' + filteredPrintQuotes.length + ' orçamentos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('print_quotes', pageInfo(filteredPrintQuotes, 'print_quotes', 10).page - 1, pageInfo(filteredPrintQuotes, 'print_quotes', 10).totalPages)" :disabled="pageInfo(filteredPrintQuotes, 'print_quotes', 10).page <= 1" :class="pageInfo(filteredPrintQuotes, 'print_quotes', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredPrintQuotes, 'print_quotes', 10).page + ' de ' + pageInfo(filteredPrintQuotes, 'print_quotes', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('print_quotes', pageInfo(filteredPrintQuotes, 'print_quotes', 10).page + 1, pageInfo(filteredPrintQuotes, 'print_quotes', 10).totalPages)" :disabled="pageInfo(filteredPrintQuotes, 'print_quotes', 10).page >= pageInfo(filteredPrintQuotes, 'print_quotes', 10).totalPages" :class="pageInfo(filteredPrintQuotes, 'print_quotes', 10).page >= pageInfo(filteredPrintQuotes, 'print_quotes', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
+        </div>
+      </div>
+
+      <div x-show="showManualPrintQuoteModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+        <div @click="showManualPrintQuoteModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+        <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden z-10 text-left">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-white/10">
+            <div>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit">Novo Orçamento Manual — RACHI Print</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Registe pedidos recebidos por WhatsApp, telefone ou balcão com protocolo oficial.</p>
+            </div>
+            <button type="button" @click="showManualPrintQuoteModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form @submit.prevent="submitManualPrintQuote()" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Preencher a partir de Cliente Cadastrado (opcional)</label>
+              <select @change="selectClientForManualPrintQuote($event.target.value)" class="ia w-full">
+                <option value="">— Selecionar cliente da base —</option>
+                <template x-for="cl in (clients || [])" :key="cl.id">
+                  <option :value="cl.id" x-text="(cl.nome || cl.contato || 'Cliente') + (cl.email ? ' (' + cl.email + ')' : '')"></option>
+                </template>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome do Solicitante *</label>
+                <input type="text" x-model="manualPrintQuote.name" required placeholder="Nome completo" class="ia w-full">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Empresa (opcional)</label>
+                <input type="text" x-model="manualPrintQuote.empresa" placeholder="Nome da empresa" class="ia w-full">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail *</label>
+                <input type="email" x-model="manualPrintQuote.email" required placeholder="cliente@empresa.ao" class="ia w-full">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefone / WhatsApp *</label>
+                <input type="tel" x-model="manualPrintQuote.phone" required placeholder="+244 9XX XXX XXX" class="ia w-full">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Produto / Serviço *</label>
+                <input type="text" x-model="manualPrintQuote.produto" required placeholder="Ex: Roll-up, Cartões, Camisetas" class="ia w-full">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Quantidade</label>
+                <input type="text" x-model="manualPrintQuote.quantidade" placeholder="Ex: 500 unid." class="ia w-full">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Prazo Desejado</label>
+                <select x-model="manualPrintQuote.prazo" class="ia w-full">
+                  <option value="padrao">Normal (3–5 dias)</option>
+                  <option value="urgente">Urgente (24–48h)</option>
+                  <option value="programado">Programado</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Especificações &amp; Detalhes</label>
+              <textarea x-model="manualPrintQuote.message" rows="3" placeholder="Papel, acabamento, dimensões, cores, local de entrega..." class="ia w-full"></textarea>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/10">
+              <button type="button" @click="showManualPrintQuoteModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
+              <button type="submit" :disabled="manualPrintQuote.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer">
+                <span x-text="manualPrintQuote.isSubmitting ? 'A registar...' : 'Registar Orçamento'"></span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -5586,7 +5841,7 @@ html.dark .panze-hdr-pill {
               <template x-for="user in matchingAcademyUsers" :key="user.id">
                 <button type="button" @click="selectRegisteredAcademyUser(user)" class="w-full text-left px-3 py-2.5 border-b last:border-b-0 border-slate-100 dark:border-white/5 hover:bg-blue-50 dark:hover:bg-white/5 transition">
                   <span class="block text-xs font-bold text-slate-800 dark:text-white" x-text="user.nome"></span>
-                  <span class="block text-[11px] text-slate-500" x-text="user.email + (user.telefone ? ' Â· ' + user.telefone : '')"></span>
+                  <span class="block text-[11px] text-slate-500" x-text="user.email + (user.telefone ? ' · ' + user.telefone : '')"></span>
                 </button>
               </template>
               <p x-show="matchingAcademyUsers.length === 0" class="px-3 py-3 text-xs text-slate-500">Nenhum utilizador disponível encontrado.</p>
@@ -5620,8 +5875,8 @@ html.dark .panze-hdr-pill {
             <select x-model="newStudentForm.course_id" required
               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070f1e] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
               <option value="">Selecione o curso...</option>
-              <template x-for="c in coursesList" :key="c.id">
-                <option :value="c.id" x-text="c.name"></option>
+              <template x-for="c in (aCourses && aCourses.length ? aCourses : coursesList)" :key="c.id">
+                <option :value="c.id" x-text="c.titulo || c.name"></option>
               </template>
             </select>
           </div>
@@ -6960,27 +7215,86 @@ html.dark .panze-hdr-pill {
     </div>
 
     
-    <div x-show="deleteConfirm.open" x-cloak class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div x-show="deleteConfirm.open" x-cloak @keydown.escape.window="if(deleteConfirm.open && !deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div @click="if(!deleteConfirm.isDeleting) deleteConfirm.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
       <div class="relative w-full max-w-md bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-[#f5a800] to-amber-500"></div>
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#f5a800] via-amber-400 to-[#f5a800]"></div>
         <div class="flex items-start gap-3.5 mt-1">
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#f5a800]/15 border border-[#f5a800]/30 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-5 h-5"></i>
           </div>
           <div class="flex-1 min-w-0">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-[#d97706] dark:text-[#fbbf24] mb-0.5">Confirmação de Ação</span>
             <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="deleteConfirm.title">Confirmar Exclusão</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" x-text="deleteConfirm.message"></p>
-            <div x-show="deleteConfirm.subtitle" class="mt-2.5 px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-slate-100 truncate" x-text="deleteConfirm.subtitle"></div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed" x-text="deleteConfirm.message"></p>
+            <div x-show="deleteConfirm.subtitle" class="mt-3 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-slate-100 truncate" x-text="deleteConfirm.subtitle"></div>
           </div>
         </div>
         <div class="flex items-center justify-end gap-2.5 mt-6 pt-4 border-t border-slate-100 dark:border-white/10">
-          <button type="button" :disabled="deleteConfirm.isDeleting" @click="deleteConfirm.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white text-xs font-bold cursor-pointer transition">
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="deleteConfirm.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition">
             Cancelar
           </button>
-          <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
+          <button type="button" :disabled="deleteConfirm.isDeleting" @click="executeConfirmedDelete()" class="px-5 py-2 rounded-xl bg-[#f5a800] hover:bg-[#df8b13] text-slate-950 text-xs font-extrabold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
             <i data-lucide="trash-2" class="w-3.5 h-3.5" x-show="!deleteConfirm.isDeleting"></i>
             <span x-text="deleteConfirm.isDeleting ? 'A eliminar...' : 'Sim, Eliminar'"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div x-show="stageRollbackModal.open" x-cloak class="fixed inset-0 z-[72] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div @click="if(!stageRollbackModal.isSubmitting) cancelStageRollback()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#f5a800] via-amber-400 to-[#f5a800]"></div>
+        <div class="flex items-start gap-3.5 mt-1">
+          <div class="w-11 h-11 rounded-2xl bg-[#f5a800]/15 border border-[#f5a800]/30 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="stageRollbackModal.isCancel ? 'Justificar Cancelamento' : 'Justificar Retrocesso de Fase'">Justificar Retrocesso de Fase</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+              Para manter a rastreabilidade no Histórico de Atividades, informe o motivo antes de alterar esta etapa.
+            </p>
+            <div class="mt-3 flex items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200" x-text="stageRollbackModal.fromLabel"></span>
+              <span class="text-[#f5a800] font-black">&rarr;</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800]" x-text="stageRollbackModal.toLabel"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Motivos rápidos (opcional)</div>
+          <div class="flex flex-wrap gap-1.5">
+            <template x-for="preset in stageRollbackPresets" :key="preset">
+              <button type="button" @click="stageRollbackModal.reason = preset"
+                      :class="stageRollbackModal.reason === preset ? 'bg-[#0050f0] text-white border-[#0050f0]' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                      class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition cursor-pointer"
+                      x-text="preset"></button>
+            </template>
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Motivo / Descrição Obrigatória *</label>
+            <textarea x-model="stageRollbackModal.reason" rows="3" maxlength="500"
+                      placeholder="Descreva claramente por que a solicitação está a retroceder de fase..."
+                      class="ia w-full resize-none text-xs"></textarea>
+            <div class="flex items-center justify-between mt-1 text-[10px]">
+              <span class="text-[#d97706] dark:text-[#f5a800]" x-show="stageRollbackModal.reason.trim().length > 0 && stageRollbackModal.reason.trim().length < 5">Escreva pelo menos 5 caracteres.</span>
+              <span class="text-slate-400 ml-auto" x-text="stageRollbackModal.reason.trim().length + '/500'"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-white/10">
+          <button type="button" :disabled="stageRollbackModal.isSubmitting" @click="cancelStageRollback()"
+                  class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white text-xs font-bold cursor-pointer transition">
+            Cancelar
+          </button>
+          <button type="button" :disabled="stageRollbackModal.isSubmitting || stageRollbackModal.reason.trim().length < 5"
+                  @click="confirmStageRollback()"
+                  class="px-5 py-2 rounded-xl bg-[#f5a800] hover:bg-[#e09800] disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5 shadow-xs">
+            <span x-text="stageRollbackModal.isSubmitting ? 'A registar...' : (stageRollbackModal.isCancel ? 'Confirmar Cancelamento' : 'Confirmar Retrocesso')"></span>
           </button>
         </div>
       </div>
@@ -7378,113 +7692,38 @@ html.dark .panze-hdr-pill {
         
         <div class="px-5 py-3 bg-slate-50/80 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between shrink-0">
           <span class="text-[11px] text-slate-400 font-medium">Cancelamentos repõem automaticamente o stock na loja.</span>
-          <button type="button" @click="selectedOrderModal = null" class="px-4 py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-bold transition cursor-pointer">
-            Fechar
-          </button>
+          <button type="button" @click="selectedOrderModal = null" class="px-4 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white text-xs font-bold cursor-pointer transition">Fechar</button>
         </div>
       </div>
     </div>
 
-    
-    <div class="fixed top-5 right-5 z-[999999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0" x-cloak>
-      <template x-for="al in alerts" :key="al.id">
-        <div class="pointer-events-auto w-full rounded-2xl p-4 shadow-2xl border backdrop-blur-xl transition-all duration-300 transform translate-y-0 relative overflow-hidden"
-             :class="{
-               'bg-white dark:bg-[#0c1527] border-emerald-500/40 text-slate-800 dark:text-white shadow-emerald-500/10': al.type === 'success',
-               'bg-white dark:bg-[#0c1527] border-amber-500/40 text-slate-800 dark:text-white shadow-rose-500/10': al.type === 'error' || al.type === 'danger',
-               'bg-white dark:bg-[#0c1527] border-amber-500/40 text-slate-800 dark:text-white shadow-amber-500/10': al.type === 'warning',
-               'bg-white dark:bg-[#0c1527] border-blue-500/40 text-slate-800 dark:text-white shadow-blue-500/10': al.type === 'info'
-             }">
-          
-          <div class="absolute top-0 left-0 right-0 h-1"
-               :class="{
-                 'bg-gradient-to-r from-emerald-500 to-teal-400': al.type === 'success',
-                 'bg-gradient-to-r from-amber-500 to-red-600': al.type === 'error' || al.type === 'danger',
-                 'bg-gradient-to-r from-amber-500 to-yellow-400': al.type === 'warning',
-                 'bg-gradient-to-r from-blue-500 to-cyan-400': al.type === 'info'
-               }"></div>
-
-          <div class="flex items-start gap-3">
-            
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
-                 :class="{
-                   'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400': al.type === 'success',
-                   'bg-amber-500/15 text-amber-600 dark:text-amber-400': al.type === 'error' || al.type === 'danger',
-                   'bg-amber-500/15 text-amber-600 dark:text-amber-400': al.type === 'warning',
-                   'bg-blue-500/15 text-blue-600 dark:text-blue-400': al.type === 'info'
-                 }">
-              <template x-if="al.type === 'success'">
-                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-              </template>
-              <template x-if="al.type === 'error' || al.type === 'danger'">
-                <i data-lucide="alert-circle" class="w-5 h-5"></i>
-              </template>
-              <template x-if="al.type === 'warning'">
-                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-              </template>
-              <template x-if="al.type === 'info'">
-                <i data-lucide="info" class="w-5 h-5"></i>
-              </template>
-            </div>
-
-            
-            <div class="flex-1 min-w-0 pr-2">
-              <h4 class="text-xs font-black tracking-tight" style="font-family:Outfit" x-text="al.title"></h4>
-              <p class="text-[11px] text-slate-500 dark:text-slate-300 mt-0.5 leading-snug break-words" x-text="al.message"></p>
-            </div>
-
-            
-            <button type="button" @click="closeAlert(al.id)" class="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition shrink-0 cursor-pointer">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-      </template>
-    </div>
-
-
-    
-    
-
-    
-    
-
-    
-    
-
-    
-    
     <section x-show="currentPage==='rh-processos'" x-cloak class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
-            <img src="/images/areas/rachi-human-capital.png" alt="RACHI Human Capital" class="h-9 w-auto object-contain">
+            <img src="/images/areas/rachi-capital.png" alt="RACHI Human Capital" class="h-9 w-auto object-contain">
           </div>
           <div>
-            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Human Capital — Processos &amp; Obrigações</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Legalização (GUE/AGT), Contabilidade, INSS, Regularização Documental e Cedência Temporária.</p>
+            <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Human Capital — Processos &amp; Licenciamentos</h1>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Acompanhamento de legalizações empresariais, GUE, AGT, INSS, alvarás e processos de RH.</p>
           </div>
         </div>
-        <button type="button" @click="openNewOperationModal('capital', rhOpTab === 'all' ? 'processo_rh' : rhOpTab)"
+        <button type="button" @click="openNewOperationModal('capital', 'processo_rh')"
                 class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
           <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Novo Processo / Contrato</span>
+          <span>Novo Processo RH / Legalização</span>
         </button>
       </div>
 
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-          <button type="button" @click="rhOpTab = 'all'" :class="rhOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos (<span x-text="getUnitOperations('capital','all').length"></span>)</button>
-          <button type="button" @click="rhOpTab = 'processo_rh'" :class="rhOpTab === 'processo_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Legalização &amp; Documentos</button>
-          <button type="button" @click="rhOpTab = 'obrigacao_rh'" :class="rhOpTab === 'obrigacao_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Contabilidade &amp; INSS Mensal</button>
-          <button type="button" @click="rhOpTab = 'cedencia'" :class="rhOpTab === 'cedencia' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Cedência Temporária</button>
+          <button type="button" @click="rhOpTab = 'all'" :class="rhOpTab === 'all' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Todos</button>
+          <button type="button" @click="rhOpTab = 'processo_rh'" :class="rhOpTab === 'processo_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Legalizações &amp; GUE</button>
+          <button type="button" @click="rhOpTab = 'outsourcing_rh'" :class="rhOpTab === 'outsourcing_rh' ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold'" class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0">Outsourcing &amp; Folha</button>
         </div>
-        <div class="flex items-center gap-2.5 w-full md:w-auto">
-          <div class="relative w-full md:w-64">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="text" x-model="opSearch" placeholder="Buscar empresa, serviço ou etapa..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-          </div>
-          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('capital', rhOpTab).length + ' registos'"></span>
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" x-model="opSearch" placeholder="Buscar processo, cliente ou etapa..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
         </div>
       </div>
 
@@ -7493,10 +7732,10 @@ html.dark .panze-hdr-pill {
           <table class="at">
             <thead>
               <tr>
-                <th>Processo / Serviço</th>
-                <th>Empresa Cliente</th>
+                <th>Processo / Referência</th>
+                <th>Cliente / Empresa</th>
                 <th>Etapa Atual</th>
-                <th>Prazo / Vencimento</th>
+                <th>Prazo</th>
                 <th>Valor</th>
                 <th class="text-right">Ações</th>
               </tr>
@@ -7506,28 +7745,26 @@ html.dark .panze-hdr-pill {
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
-                    <div class="text-[11px] text-slate-500" x-text="op.service_type || op.module"></div>
+                    <div class="text-[11px] text-slate-500" x-text="op.service_type || 'Human Capital'"></div>
                   </td>
                   <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
                   <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.stage"></span>
+                    <span class="text-xs font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="op.stage"></span>
                   </td>
-                  <td class="py-3.5 px-4">
-                    <span class="text-xs font-semibold" :class="isDueSoon(op.due_date) ? 'text-[#d97706] dark:text-[#fbbf24] font-bold' : 'text-slate-600 dark:text-slate-300'" x-text="op.due_date || 'Sem prazo'"></span>
-                  </td>
+                  <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="op.due_date || 'A definir'"></td>
                   <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
-                      <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer" title="Avançar para próxima etapa">Avançar →</button>
-                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
+                      <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] dark:text-[#38bdf8] hover:text-white text-[11px] font-bold transition cursor-pointer">Avançar →</button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] dark:text-[#fbbf24] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
-                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" @click="openDeleteConfirm('operation', op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </td>
                 </tr>
               </template>
               <tr x-show="getUnitOperations('capital', rhOpTab).length === 0">
-                <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">Nenhum processo registado nesta categoria. Clique em "Novo Processo / Contrato" para iniciar.</td>
+                <td colspan="6" class="text-center py-10 text-slate-400 text-xs italic">Nenhum processo de RH ou legalização registado.</td>
               </tr>
             </tbody>
           </table>
@@ -7551,31 +7788,97 @@ html.dark .panze-hdr-pill {
           </div>
           <div>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Print — Fila de Produção Gráfica</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Controlo de oficina: Briefing → Pré-Impressão → Prova Digital → Impressão → Acabamento → Entrega.</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Controlo de oficina: Briefing → Pré-Impressão → Prova Digital → Aprovado → Impressão → Acabamento → Entregue.</p>
           </div>
         </div>
-        <button type="button" @click="openNewOperationModal('print', 'producao_print')"
-                class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Nova Ordem de Produção</span>
-        </button>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[11px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none" title="Enviar notificação automática para o Portal do Cliente ao avançar etapa">
+            <input type="checkbox" x-model="autoNotifyOnStageAdvance" class="rounded border-slate-300 text-[#0050f0] focus:ring-[#0050f0]">
+            <span>Avisar cliente ao avançar</span>
+          </label>
+          <button type="button" @click="openNewOperationModal('print', 'producao_print')"
+                  class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-xs transition cursor-pointer shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Nova Ordem de Produção</span>
+          </button>
+        </div>
       </div>
 
-      <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-          <template x-for="st in ['all','Briefing','Pré-Impressão','Prova Digital','Impressão','Acabamento','Entregue']" :key="st">
-            <button type="button" @click="printProdStage = st"
-                    :class="printProdStage === st ? 'bg-[#0050f0] text-white font-bold shadow-xs' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold'"
-                    class="px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer shrink-0"
-                    x-text="st === 'all' ? 'Todas Etapas' : st"></button>
-          </template>
-        </div>
-        <div class="flex items-center gap-2.5 w-full md:w-auto">
-          <div class="relative w-full md:w-64">
-            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input type="text" x-model="opSearch" placeholder="Buscar trabalho, cliente ou serviço..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+      <div class="sc2 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00a3e0]"></span>
+              <span>Pipeline da Oficina</span>
+            </span>
+            <button type="button" @click="printProdStage = 'all'; setTablePage('print_ops', 1)"
+                    :class="printProdStage === 'all'
+                      ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                      : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer">
+              <span>Todas Etapas</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold leading-none" style="font-family:Outfit"
+                    :class="printProdStage === 'all' ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300'"
+                    x-text="getUnitOperations('print', 'all', 'all').length"></span>
+            </button>
+            <span x-show="printProdStage !== 'all'" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              A mostrar: <strong class="text-slate-800 dark:text-white" x-text="printProdStage"></strong>
+              (<span x-text="getUnitOperations('print', 'all', printProdStage).length"></span>)
+            </span>
           </div>
-          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('print', 'all', printProdStage).length + ' ordens'"></span>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" x-model="opSearch" @input="setTablePage('print_ops', 1)" placeholder="Buscar trabalho, cliente ou serviço..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#071326]/70 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <template x-for="st in [
+            { num: '01', key: 'Briefing', sub: 'Entrada' },
+            { num: '02', key: 'Pré-Impressão', sub: 'Arte & Prep.' },
+            { num: '03', key: 'Prova Digital', sub: 'Validação', attention: true },
+            { num: '04', key: 'Aprovado', sub: 'Liberado' },
+            { num: '05', key: 'Impressão', sub: 'Em máquina' },
+            { num: '06', key: 'Acabamento', sub: 'Finalização' },
+            { num: '07', key: 'Entregue', sub: 'Concluído' }
+          ]" :key="st.key">
+            <button type="button"
+                    @click="printProdStage = (printProdStage === st.key ? 'all' : st.key); setTablePage('print_ops', 1)"
+                    :class="printProdStage === st.key
+                      ? 'bg-gradient-to-br from-[#0050f0] to-[#003cb8] border-[#0050f0] text-white shadow-md shadow-[#0050f0]/25 -translate-y-0.5'
+                      : 'bg-slate-50/80 hover:bg-white dark:bg-[#071326]/80 dark:hover:bg-white/[0.05] border-slate-200/80 dark:border-white/[0.08] hover:border-[#0050f0]/40 text-slate-800 dark:text-slate-100'"
+                    class="group relative text-left rounded-xl p-3 border transition-all duration-200 cursor-pointer overflow-hidden">
+              <div class="flex items-center justify-between gap-1">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-wider" style="font-family:Outfit"
+                      :class="printProdStage === st.key ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'">
+                  <span class="w-1.5 h-1.5 rounded-full transition"
+                        :class="printProdStage === st.key
+                          ? (st.attention ? 'bg-[#f5a800]' : 'bg-[#38bdf8]')
+                          : (getUnitOperations('print', 'all', st.key).length > 0
+                              ? (st.attention ? 'bg-[#f5a800]' : 'bg-[#0050f0] dark:bg-[#38bdf8]')
+                              : 'bg-slate-300 dark:bg-white/15')"></span>
+                  <span x-text="st.num"></span>
+                </span>
+                <span class="text-base font-black leading-none" style="font-family:Outfit"
+                      :class="printProdStage === st.key
+                        ? 'text-white'
+                        : (getUnitOperations('print', 'all', st.key).length > 0
+                            ? (st.attention ? 'text-[#d97706] dark:text-[#fbbf24]' : 'text-[#0050f0] dark:text-[#38bdf8]')
+                            : 'text-slate-400 dark:text-slate-600')"
+                      x-text="getUnitOperations('print', 'all', st.key).length"></span>
+              </div>
+              <div class="mt-2 text-xs font-bold leading-tight truncate" x-text="st.key"></div>
+              <div class="mt-0.5 text-[10px] font-medium leading-tight truncate"
+                   :class="printProdStage === st.key ? 'text-blue-100/85' : 'text-slate-400 dark:text-slate-500'"
+                   x-text="st.sub"></div>
+              <div class="absolute bottom-0 left-0 right-0 h-[3px] transition-all"
+                   :class="printProdStage === st.key
+                     ? (st.attention ? 'bg-[#f5a800]' : 'bg-gradient-to-r from-[#38bdf8] to-white/80')
+                     : (getUnitOperations('print', 'all', st.key).length > 0
+                         ? (st.attention ? 'bg-[#f5a800]/65' : 'bg-[#0050f0]/35 dark:bg-[#38bdf8]/35')
+                         : 'bg-transparent group-hover:bg-[#0050f0]/20')"></div>
+            </button>
+          </template>
         </div>
       </div>
 
@@ -7597,22 +7900,34 @@ html.dark .panze-hdr-pill {
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
-                    <div class="text-[11px] text-slate-500" x-text="op.service_type || 'Produção Gráfica'"></div>
+                    <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400" x-text="op.service_type || 'Produção Gráfica'"></span>
+                      <span x-show="op.meta?.protocol" class="font-mono text-[10px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="'• ' + op.meta?.protocol"></span>
+                    </div>
                   </td>
-                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
                   <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold"
-                          :class="op.stage === 'Prova Digital' ? 'bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border border-[#f5a800]/30' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20'"
-                          x-text="op.stage"></span>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></div>
+                    <div x-show="op.meta?.client_email" class="text-[10.5px] text-slate-400 truncate max-w-[180px]" x-text="op.meta?.client_email"></div>
                   </td>
-                  <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="op.due_date || 'A definir'"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col items-start gap-1">
+                      <span class="text-xs font-bold"
+                            :class="op.stage === 'Prova Digital' ? 'text-[#b45309] dark:text-[#fbbf24]' : (op.stage === 'Entregue' || op.stage === 'Aprovado' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#0050f0] dark:text-[#38bdf8]')"
+                            x-text="op.stage"></span>
+                      <span x-show="op.meta?.proof_status === 'approved'" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">✓ Prova aprovada pelo cliente</span>
+                      <span x-show="op.meta?.proof_status === 'revision_requested'" class="text-[10px] font-bold text-[#d97706] dark:text-[#fbbf24]" :title="op.meta?.proof_comment || ''">⚠ Ajuste pedido pelo cliente</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4 font-semibold">
+                    <span :class="op.due_date && op.stage !== 'Entregue' && isDueSoon(op.due_date) ? 'text-[#b45309] dark:text-[#fbbf24] font-bold' : 'text-slate-600 dark:text-slate-300'" x-text="op.due_date || 'A definir'"></span>
+                  </td>
                   <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
-                      <button type="button" @click="advanceOperationStage(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white text-[11px] font-bold transition cursor-pointer">Avançar →</button>
-                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
+                      <button type="button" @click="advanceOperationStage(op)" :disabled="op.stage === 'Entregue'" :class="op.stage === 'Entregue' ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#0050f0] hover:text-white cursor-pointer'" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-bold transition">Avançar →</button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] dark:text-[#fbbf24] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
-                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" @click="openDeleteConfirm('operation', op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Eliminar ordem"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </td>
                 </tr>
@@ -7745,7 +8060,7 @@ html.dark .panze-hdr-pill {
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Selecione o Curso para editar Módulos e Aulas</label>
             <select x-model="curriculumCourseId" @change="loadCourseCurriculum()" class="ia w-full">
               <option value="">— Escolha um curso —</option>
-              <template x-for="c in (academyCourses || [])" :key="c.id">
+              <template x-for="c in (aCourses || [])" :key="c.id">
                 <option :value="c.id" x-text="c.titulo || c.name"></option>
               </template>
             </select>
@@ -7759,25 +8074,60 @@ html.dark .panze-hdr-pill {
         <div x-show="curriculumCourseId" class="space-y-3">
           <template x-for="mod in curriculumModules" :key="mod.id">
             <div class="rounded-2xl border border-slate-200/80 dark:border-white/10 p-4 bg-slate-50/50 dark:bg-white/[0.02] space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="font-bold text-sm text-slate-900 dark:text-white" x-text="mod.title"></div>
-                <span class="text-[11px] font-semibold text-slate-500" x-text="(mod.lessons || []).length + ' aula(s)'"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <template x-if="!mod._editing">
+                    <div class="font-bold text-sm text-slate-900 dark:text-white truncate" x-text="mod.title"></div>
+                  </template>
+                  <template x-if="mod._editing">
+                    <div class="flex items-center gap-2">
+                      <input type="text" x-model="mod._editTitle" class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs font-semibold">
+                      <button type="button" @click="saveCourseModuleEdit(mod)" class="px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer">Guardar</button>
+                      <button type="button" @click="mod._editing = false" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer">Cancelar</button>
+                    </div>
+                  </template>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-semibold text-slate-500 mr-1" x-text="(mod.lessons || []).length + ' aula(s)'"></span>
+                  <button type="button" @click="mod._editTitle = mod.title; mod._editing = !mod._editing" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold cursor-pointer">Editar</button>
+                  <button type="button" @click="openDeleteConfirm('course_module', mod)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-400 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 cursor-pointer" title="Eliminar módulo"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
               </div>
               <div class="space-y-1.5">
                 <template x-for="ls in (mod.lessons || [])" :key="ls.id">
-                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/70 dark:border-white/10 text-xs">
-                    <div class="min-w-0">
-                      <span class="font-bold text-slate-800 dark:text-slate-100" x-text="ls.title"></span>
-                      <span class="text-[11px] text-slate-400 ml-2" x-text="(ls.duration_minutes || 20) + ' min'"></span>
+                  <div class="px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/70 dark:border-white/10 text-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="min-w-0 flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-slate-800 dark:text-slate-100" x-text="ls.title"></span>
+                        <span class="text-[11px] text-slate-400" x-text="(ls.duration_minutes || 20) + ' min'"></span>
+                        <a x-show="ls.video_url" :href="ls.video_url" target="_blank" rel="noopener" class="text-[10.5px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline">Vídeo ↗</a>
+                        <span x-show="ls.content" class="text-[10.5px] text-slate-500 dark:text-slate-400 truncate max-w-[200px]" :title="ls.content" x-text="'• ' + ls.content"></span>
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" @click="ls._editTitle = ls.title; ls._editDuration = ls.duration_minutes || 20; ls._editVideo = ls.video_url || ''; ls._editContent = ls.content || ''; ls._editing = !ls._editing" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 text-[10.5px] font-semibold cursor-pointer">Editar</button>
+                        <button type="button" @click="openDeleteConfirm('course_lesson', { mod, ls })" class="p-1 rounded-lg text-slate-400 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 cursor-pointer" title="Eliminar aula"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
                     </div>
-                    <button type="button" @click="deleteCourseLesson(mod, ls)" class="p-1 rounded-lg text-slate-400 hover:text-[#b45309] hover:bg-[#f5a800]/10 cursor-pointer" title="Excluir aula"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    <div x-show="ls._editing" class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
+                      <input type="text" x-model="ls._editTitle" placeholder="Título da aula" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+                      <input type="number" min="1" x-model="ls._editDuration" placeholder="Duração (min)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+                      <input type="text" x-model="ls._editVideo" placeholder="URL do vídeo" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+                      <div class="flex gap-1.5">
+                        <input type="text" x-model="ls._editContent" placeholder="Material / PDF / Notas" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+                        <button type="button" @click="saveCourseLessonEdit(ls)" class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer shrink-0">OK</button>
+                      </div>
+                    </div>
                   </div>
                 </template>
               </div>
-              <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">
-                <input type="text" x-model="mod._newLessonTitle" placeholder="Título da nova aula..." class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
-                <input type="text" x-model="mod._newLessonVideo" placeholder="URL do vídeo (opcional)" class="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
-                <button type="button" @click="addCourseLesson(mod)" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer shrink-0">+ Aula</button>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-slate-200/60 dark:border-white/10">
+                <input type="text" x-model="mod._newLessonTitle" placeholder="Título da nova aula..." class="sm:col-span-4 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                <input type="number" min="1" x-model="mod._newLessonDuration" placeholder="Min (ex: 25)" class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                <input type="text" x-model="mod._newLessonVideo" placeholder="URL do vídeo (opcional)" class="sm:col-span-3 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                <div class="sm:col-span-3 flex gap-1.5">
+                  <input type="text" x-model="mod._newLessonContent" placeholder="Material/PDF (opc.)" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 text-xs">
+                  <button type="button" @click="addCourseLesson(mod)" class="px-3.5 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs cursor-pointer shrink-0">+ Aula</button>
+                </div>
               </div>
             </div>
           </template>
@@ -7805,22 +8155,26 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
-              <template x-for="op in getUnitOperations('academy', 'all')" :key="op.id">
+              <template x-for="op in paginateList(getUnitOperations('academy', 'all'), 'academy_ops', 10)" :key="op.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
                     <div class="text-[11px] text-slate-500" x-text="op.service_type || 'RACHI Academy'"></div>
                   </td>
-                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
                   <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.module === 'certificado_academy' ? 'Certificado' : 'Turma'"></span>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></div>
+                    <div x-show="op.meta?.client_email" class="text-[10.5px] text-slate-400 truncate max-w-[180px]" x-text="op.meta?.client_email"></div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="text-xs font-bold" :class="op.module === 'certificado_academy' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#0050f0] dark:text-[#38bdf8]'" x-text="op.module === 'certificado_academy' ? 'Certificado' : 'Turma'"></span>
                   </td>
                   <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-semibold" x-text="(op.due_date || '—') + ' • ' + (op.stage || 'Ativo')"></td>
                   <td class="py-3.5 px-4 text-right">
                     <div class="flex items-center justify-end gap-1.5">
-                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
+                      <button x-show="op.module === 'certificado_academy'" type="button" @click="openCertificatePreview(op)" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] dark:text-[#38bdf8] hover:text-white text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Ver e imprimir Certificado Oficial com QR Code"><i data-lucide="award" class="w-3 h-3"></i><span>Certificado</span></button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] dark:text-[#fbbf24] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
                       <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
-                      <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      <button type="button" @click="openDeleteConfirm('operation', op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] dark:hover:text-[#fbbf24] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </td>
                 </tr>
@@ -7830,6 +8184,56 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="getUnitOperations('academy', 'all').length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).from + '–' + pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).to + ' de ' + getUnitOperations('academy', 'all').length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('academy_ops', pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page - 1, pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page <= 1" :class="pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page + ' de ' + pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('academy_ops', pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page + 1, pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).totalPages)" :disabled="pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page >= pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).totalPages" :class="pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).page >= pageInfo(getUnitOperations('academy', 'all'), 'academy_ops', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
+        </div>
+      </div>
+
+      
+      <div x-show="certificatePreview.open" x-cloak class="fixed inset-0 z-[75] flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div @click="certificatePreview.open = false" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs"></div>
+        <div class="relative w-full max-w-2xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#f5a800]"></div>
+          <div id="rachiCertPrintArea" class="mt-2 p-6 sm:p-8 rounded-2xl border-2 border-[#0050f0]/25 bg-white text-slate-900 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#0050f0]">RACHI ACADEMY • CERTIFICADO OFICIAL</div>
+                <h3 class="text-2xl font-black text-slate-900 mt-1" style="font-family:Outfit">Certificado de Conclusão</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Código de Validação</div>
+                <div class="font-mono text-xs font-black text-[#0050f0]" x-text="certificatePreview.code"></div>
+              </div>
+            </div>
+            <div class="space-y-2 py-2">
+              <p class="text-xs text-slate-500">Certificamos para os devidos efeitos que</p>
+              <div class="text-2xl font-black text-slate-900" style="font-family:Outfit" x-text="certificatePreview.student"></div>
+              <p class="text-xs text-slate-600 leading-relaxed">concluiu com aproveitamento a formação <strong class="text-slate-900" x-text="certificatePreview.course"></strong> ministrada pela <strong>RACHI Academy</strong>.</p>
+            </div>
+            <div class="flex items-end justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="space-y-1 text-xs text-slate-500">
+                <div><strong>Data de Emissão:</strong> <span x-text="certificatePreview.date"></span></div>
+                <div><strong>Direção Académica:</strong> RACHI Angola</div>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="p-1.5 bg-white border border-slate-200 rounded-xl" x-html="certificatePreview.qrSvg"></div>
+                <span class="text-[9px] font-mono text-slate-400">Validar autenticidade</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 mt-5">
+            <button type="button" @click="certificatePreview.open = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Fechar</button>
+            <button type="button" @click="printCertificatePreview()" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Imprimir / Guardar PDF</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -7846,14 +8250,38 @@ html.dark .panze-hdr-pill {
           <button type="button" @click="showOperationModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
         <form @submit.prevent="saveOperationForm()" class="space-y-3.5">
+          <div x-show="operationForm.module === 'certificado_academy'" class="p-3 rounded-2xl bg-[#0050f0]/5 border border-[#0050f0]/20">
+            <label class="block text-xs font-bold text-[#0050f0] dark:text-[#38bdf8] mb-1">Emitir a partir de Matrícula (preenchimento automático)</label>
+            <select @change="selectEnrollmentForCertificate($event.target.value)" class="ia w-full">
+              <option value="">— Selecionar aluno matriculado —</option>
+              <template x-for="enr in (academyEnrollments || [])" :key="enr.id">
+                <option :value="enr.id" x-text="(enr.nome || enr.student_name || 'Aluno') + ' — ' + (enr.curso || enr.course_name || 'Curso') + ((enr.email || enr.student_email) ? ' (' + (enr.email || enr.student_email) + ')' : '')"></option>
+              </template>
+            </select>
+          </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Título / Referência *</label>
             <input type="text" x-model="operationForm.title" required placeholder="Ex: Legalização GUE — Empresa XYZ / CERT-RACHI-2026" class="ia w-full">
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Vincular Cliente Cadastrado (opcional)</label>
+              <select @change="selectClientForOperation($event.target.value)" class="ia w-full">
+                <option value="">— Selecionar cliente da base —</option>
+                <template x-for="cl in (clients || [])" :key="cl.id">
+                  <option :value="cl.id" x-text="(cl.nome || cl.contato || 'Cliente') + (cl.email ? ' (' + cl.email + ')' : '')"></option>
+                </template>
+              </select>
+            </div>
+            <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Cliente / Colaborador / Aluno</label>
               <input type="text" x-model="operationForm.client_name" placeholder="Nome do cliente ou empresa" class="ia w-full">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail do Cliente (para Portal &amp; Avisos)</label>
+              <input type="email" x-model="operationForm.meta.client_email" placeholder="cliente@empresa.ao" class="ia w-full">
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Serviço Associado</label>
@@ -8777,7 +9205,7 @@ Regras de segurança (não negociáveis):
     notifDropdownOpen: false,
     mobileMenuOpen: false,
     selectedRequest: null,
-    theme: localStorage.getItem('rachi_admin_theme') || 'light',
+    theme: localStorage.getItem('rachi_admin_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     openMenus: { academy: false, loja: false, rh: false, grafica: false },
     adminUser: {
       id: null,
@@ -8794,6 +9222,14 @@ Regras de segurança (não negociáveis):
     showChangeMyPassModal: false,
     myPassForm: { loading: false, error: '', current_password: '', password: '', password_confirmation: '' },
     academyEnrollments: [],
+    enrollmentFilter: 'all',
+    enrollmentSearch: '',
+    showCreateStudentModal: false,
+    selectedEnrollmentDetail: null,
+    academyUserSearch: '',
+    selectedAcademyUser: null,
+    newStudentForm: { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' },
+    isSavingStudent: false,
     coursesList: [],
     users: [],
     rolesList: [{"id":1,"name":"Super Administrador","slug":"super_admin","description":"Acesso irrestrito a todo o sistema e configura\u00e7\u00f5es"},{"id":2,"name":"Administrador","slug":"admin","description":"Gest\u00e3o geral da plataforma e relat\u00f3rios"},{"id":3,"name":"Gestor de Unidade","slug":"manager","description":"Gest\u00e3o operacional de uma unidade de neg\u00f3cio"},{"id":4,"name":"Funcion\u00e1rio \/ T\u00e9cnico","slug":"employee","description":"Atendimento, execu\u00e7\u00e3o de servi\u00e7os e pedidos"},{"id":5,"name":"Atendente","slug":"attendant","description":"Triagem e primeiro contacto com clientes"},{"id":6,"name":"Cliente","slug":"customer","description":"Acesso ao portal de autoatendimento e pedidos"},{"id":7,"name":"Aluno","slug":"student","description":"Acesso aos cursos da RACHI Academy"},{"id":8,"name":"Instrutor Academy","slug":"instructor","description":"Gest\u00e3o de cursos, m\u00f3dulos e turmas"},{"id":9,"name":"Especialista RH","slug":"rh_specialist","description":"Recrutamento, vagas e candidatos"}],
@@ -8865,13 +9301,17 @@ Regras de segurança (não negociáveis):
     rhOpTab: 'all',
     tecOpTab: 'all',
     printProdStage: 'all',
+    autoNotifyOnStageAdvance: true,
+    showManualPrintQuoteModal: false,
+    manualPrintQuote: { name: '', empresa: '', email: '', phone: '', produto: '', quantidade: '', prazo: 'padrao', message: '', isSubmitting: false },
     academyLmsTab: 'conteudo',
     showOperationModal: false,
     editingOperationId: null,
-    operationForm: { unit_slug: 'capital', module: 'processo_rh', title: '', client_name: '', service_type: '', stage: 'Em Andamento', due_date: '', amount: '', status: 'Ativo', notes: '', isSubmitting: false },
+    operationForm: { unit_slug: 'capital', module: 'processo_rh', title: '', client_name: '', service_type: '', stage: 'Em Andamento', due_date: '', amount: '', status: 'Ativo', notes: '', meta: { client_email: '', client_phone: '', protocol: '', request_id: null }, isSubmitting: false },
     curriculumCourseId: '',
     curriculumModules: [],
     newModuleTitle: '',
+    certificatePreview: { open: false, code: '', student: '', course: '', date: '', qrSvg: '' },
     showNotifyClientModal: false,
     notifyClientForm: { unit_slug: 'geral', client_name: '', client_email: '', client_phone: '', title: '', message: '', attachment_url: '', attachment_name: '', uploading: false, open_whatsapp: true, operation_id: null, isSubmitting: false },
     showJobCandidatesModal: false,
@@ -9191,6 +9631,52 @@ Regras de segurança (não negociáveis):
       this.academyUserSearch = '';
     },
 
+    openCreateStudentModal() {
+      this.selectedAcademyUser = null;
+      this.academyUserSearch = '';
+      this.newStudentForm = { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' };
+      this.showCreateStudentModal = true;
+      if (!this.aCourses || this.aCourses.length === 0) this.refreshAdminCourses();
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+
+    async saveNewStudent() {
+      if (this.isSavingStudent || this.selectedAcademyUserAlreadyEnrolled) return;
+      if (!this.newStudentForm.email || !this.newStudentForm.course_id) {
+        this.showAlert('warning', 'Campos obrigatórios', 'Preencha o e-mail e selecione o curso.');
+        return;
+      }
+      this.isSavingStudent = true;
+      try {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const res = await fetch('/admin/academy/enrollments/create', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+          body: JSON.stringify({
+            user_id: this.newStudentForm.user_id || undefined,
+            name: (this.newStudentForm.name || '').trim(),
+            email: (this.newStudentForm.email || '').trim(),
+            phone: (this.newStudentForm.phone || '').trim(),
+            course_id: Number(this.newStudentForm.course_id),
+            status: this.newStudentForm.status || 'active'
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Não foi possível matricular', (data && data.message) || 'Verifique os dados ou selecione um utilizador registado.');
+          return;
+        }
+        this.closeCreateStudentModal();
+        await this.refreshEnrollments(true);
+        this.showAlert('success', 'Aluno Matriculado', data.message || 'Matrícula confirmada com sucesso na RACHI Academy!');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor para criar a matrícula.');
+      } finally {
+        this.isSavingStudent = false;
+      }
+    },
+
     closeCreateStudentModal() {
       this.showCreateStudentModal = false;
       this.selectedAcademyUser = null;
@@ -9204,6 +9690,85 @@ Regras de segurança (não negociáveis):
       this.newStudentForm.name = '';
       this.newStudentForm.email = '';
       this.newStudentForm.phone = '';
+    },
+
+    get pendingEnrollmentsCount() {
+      return (this.academyEnrollments || []).filter(e => e.status === 'pending').length;
+    },
+
+    get activeEnrollmentsCount() {
+      return (this.academyEnrollments || []).filter(e => e.status === 'active' || e.status === 'completed').length;
+    },
+
+    get filteredEnrollments() {
+      let list = this.academyEnrollments || [];
+      if (this.enrollmentFilter === 'pending') {
+        list = list.filter(e => e.status === 'pending');
+      } else if (this.enrollmentFilter === 'active') {
+        list = list.filter(e => e.status === 'active' || e.status === 'completed');
+      } else if (this.enrollmentFilter === 'cancelled') {
+        list = list.filter(e => e.status === 'cancelled');
+      }
+      const q = (this.enrollmentSearch || '').trim().toLowerCase();
+      if (q) {
+        list = list.filter(e =>
+          `${e.codigo || ''} ${e.nome || ''} ${e.email || ''} ${e.telefone || ''} ${e.curso || ''}`.toLowerCase().includes(q)
+        );
+      }
+      return list;
+    },
+
+    async refreshEnrollments(silent = false) {
+      try {
+        const res = await fetch('/admin/academy/enrollments', { credentials: 'same-origin', headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && Array.isArray(data.enrollments)) {
+          this.academyEnrollments = data.enrollments;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+          if (!silent) this.showAlert('success', 'Atualizado', `${data.enrollments.length} matrícula(s) sincronizada(s) com o banco.`);
+        }
+      } catch (_) {
+        if (!silent) this.showAlert('error', 'Erro de ligação', 'Não foi possível atualizar as matrículas.');
+      }
+    },
+
+    issueCertificateFromEnrollment(item) {
+      if (!item) return;
+      this.openNewOperationModal('academy', 'certificado_academy');
+      this.operationForm.client_name = item.nome || '';
+      this.operationForm.service_type = item.curso || '';
+      this.operationForm.due_date = new Date().toISOString().slice(0, 10);
+      this.operationForm.meta = {
+        ...(this.operationForm.meta || {}),
+        client_email: item.email || '',
+        client_phone: item.telefone || '',
+        user_id: item.user_id || null
+      };
+    },
+
+    exportEnrollmentsCsv() {
+      const list = this.filteredEnrollments || [];
+      if (!list.length) {
+        this.showAlert('info', 'Sem dados', 'Não existem matrículas para exportar neste filtro.');
+        return;
+      }
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const header = ['Código', 'Aluno', 'E-mail', 'Telefone', 'Curso', 'Data', 'Status', 'Progresso (%)', 'Aulas Concluídas'];
+      const rows = list.map(e => [
+        e.codigo || '', e.nome || '', e.email || '', e.telefone || '', e.curso || '', e.data || '', e.status || '',
+        Number(e.progress_pct || 0) + '%', `${Number(e.completed_lessons || 0)}/${Number(e.total_lessons || 0)}`
+      ].map(esc).join(','));
+      const csv = '\uFEFF' + [header.map(esc).join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rachi-academy-matriculas-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      this.showAlert('success', 'CSV Exportado', `${list.length} matrícula(s) exportada(s) com sucesso.`);
     },
 
     async approveEnrollment(item) {
@@ -9993,6 +10558,9 @@ Regras de segurança (não negociáveis):
         if (p === 'rh-candidatos') this.loadTalentBank();
         if (p === 'messenger') this.loadLiveChatConversations();
         if (['rh-processos', 'grafica-producao', 'tec-operacoes', 'academy-lms'].includes(p)) this.loadOperations();
+        if (p === 'academy-lms') this.refreshAdminCourses();
+        if (p === 'academy-alunos' || p === 'academy-matriculas') this.refreshEnrollments(true);
+        if (p === 'grafica-orcamentos') { this.refreshAdminRequests(false); this.loadOperations(); }
         if (window.lucide) lucide.createIcons();
       });
     },
@@ -10024,17 +10592,22 @@ Regras de segurança (não negociáveis):
     reqDetailTab: 'orcamento',
     parseRequestMeta(req) {
       const raw = String((req && (req.description || req.descricao)) || '');
-      const stripEmoji = (s) => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim();
+      const stripEmoji = (s) => String(s || '')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\uFE0F\u200D\u20E3]/gu, '')
+        .trim();
       const lines = raw.split(/\r?\n/).map(l => stripEmoji(l)).filter(Boolean);
       const fields = [];
+      const seenLabels = new Set();
       let email = (req && req.email) || '';
       let phone = (req && (req.phone || req.telefone)) || '';
+      let empresa = (req && req.empresa) || '';
+      const clientName = String((req && req.cliente) || '').trim().toLowerCase();
       const detailLines = [];
       let inDetails = false;
       for (const line of lines) {
-        if (/^(Detalhes da Demanda|Especifica[çc][õo]es\s*&\s*Detalhes)\s*:?/i.test(line)) {
+        if (/^(Detalhes da Demanda|Especifica[çc][õo]es\s*(&|e)\s*Detalhes|Observa[çc][õo]es)\s*:?/i.test(line)) {
           inDetails = true;
-          const rest = line.replace(/^(Detalhes da Demanda|Especifica[çc][õo]es\s*&\s*Detalhes)\s*:?\s*/i, '').trim();
+          const rest = line.replace(/^(Detalhes da Demanda|Especifica[çc][õo]es\s*(&|e)\s*Detalhes|Observa[çc][õo]es)\s*:?\s*/i, '').trim();
           if (rest) detailLines.push(rest);
           continue;
         }
@@ -10042,53 +10615,165 @@ Regras de segurança (não negociáveis):
           detailLines.push(line);
           continue;
         }
-        const m = line.match(/^([^:]{2,32}):\s*(.+)$/);
+        const m = line.match(/^([^:]{2,36}):\s*(.+)$/);
         if (m) {
-          const k = m[1].trim();
+          const k = m[1].replace(/^[^\p{L}\p{N}]+/u, '').trim();
           const v = m[2].trim();
-          if (!email && /email/i.test(k)) email = v;
-          if (!phone && /(contacto|telefone|whatsapp)/i.test(k)) phone = v;
-          if (!/^(unidade|servi[çc]o\s*\/\s*assunto|empresa|email|contacto|telefone\s*\/\s*whatsapp)$/i.test(k)) {
+          const normK = k.toLowerCase();
+          if (!email && /email/i.test(normK)) email = v;
+          if (!phone && /(contacto|telefone|whatsapp)/i.test(normK)) phone = v;
+          if (!empresa && /^empresa$/i.test(normK)) empresa = v;
+          const isHeaderDuplicate = /^(unidade|servi[çc]o\s*\/\s*assunto|email|e-mail|contacto|telefone|whatsapp|telefone\s*\/\s*whatsapp)$/i.test(normK);
+          const isRedundantCompany = /^empresa$/i.test(normK) && clientName && v.toLowerCase() === clientName;
+          if (!isHeaderDuplicate && !isRedundantCompany && k && v && !seenLabels.has(normK)) {
+            seenLabels.add(normK);
             fields.push({ label: k, value: v });
           }
         } else {
           detailLines.push(line);
         }
       }
+      const cleanDetails = detailLines.join('\n').trim();
+      const summary = cleanDetails || fields.map(f => f.label + ': ' + f.value).join(' • ') || 'Sem descrição adicional.';
       return {
-        emailOrCompany: email || (req && req.empresa) || '—',
+        emailOrCompany: email || empresa || '—',
         phone: phone || '—',
-        fields: fields.slice(0, 4),
-        details: detailLines.join('\n') || raw || 'Sem descrição adicional.'
+        fields: fields.slice(0, 8),
+        details: cleanDetails,
+        summary
       };
     },
-    opStatusSelect: 'Nova',
+    opStatusSelect: 'Novo',
+    reqHistoryFilter: 'all',
+    resolveStatusLabelForSelect(req) {
+      if (!req) return 'Novo';
+      const k = String(req.status_key || '').toLowerCase();
+      const s = String(req.status || '').toLowerCase();
+      if (k === 'completed' || s.includes('conclu')) return 'Concluído';
+      if (k === 'cancelled' || s.includes('cancel')) return 'Cancelado';
+      if (k === 'in_progress' || s.includes('execu')) return 'Em Execução';
+      if (k === 'approved' || s.includes('aprov')) return 'Aprovado';
+      if (k === 'waiting_customer' || s.includes('aguard') || s.includes('ag. cliente')) return 'Ag. Cliente';
+      if (k === 'quoted' || s.includes('orçam') || s.includes('orcam')) return 'Orçamento';
+      if (k === 'in_analysis' || s.includes('anál') || s.includes('anal')) return 'Em Análise';
+      return 'Novo';
+    },
+    filteredRequestTimeline(req) {
+      const list = (req && Array.isArray(req.timeline)) ? req.timeline : [];
+      if (this.reqHistoryFilter === 'note') return list.filter(ev => ev.kind === 'note');
+      if (this.reqHistoryFilter === 'status') return list.filter(ev => ev.kind !== 'note');
+      return list;
+    },
     getPipelineStep(req) {
       if (!req) return 1;
       const k = String(req.status_key || '').toLowerCase();
       const s = String(req.status || '').toLowerCase();
       if (k === 'completed' || s.includes('conclu')) return 6;
       if (k === 'in_progress' || s.includes('execu')) return 5;
-      if (k === 'waiting_customer' || s.includes('aguard') || s.includes('aprov')) return 4;
-      if (k === 'quoted' || s.includes('orçam')) return 3;
-      if (k === 'in_analysis' || s.includes('anál')) return 2;
+      if (k === 'approved' || s.includes('aprov')) return 4;
+      if (k === 'quoted' || k === 'waiting_customer' || s.includes('orçam') || s.includes('orcam') || s.includes('aguard') || s.includes('ag. cliente')) return 3;
+      if (k === 'in_analysis' || s.includes('anál') || s.includes('anal')) return 2;
       return 1;
+    },
+    stageRollbackPresets: [
+      'Ajuste de especificações solicitado pelo cliente',
+      'Revisão de orçamento / valores',
+      'Correção de arte / prova digital',
+      'Falta de informações técnicas',
+      'Alteração registada por engano'
+    ],
+    stageRollbackModal: {
+      open: false,
+      req: null,
+      target: null,
+      fromLabel: '',
+      toLabel: '',
+      isCancel: false,
+      reason: '',
+      isSubmitting: false
+    },
+    getStatusStepByKey(key) {
+      const k = String(key || '').toLowerCase();
+      if (k === 'concluido' || k === 'completed') return 6;
+      if (k === 'execucao' || k === 'in_progress') return 5;
+      if (k === 'aprovado' || k === 'approved') return 4;
+      if (k === 'orcamento' || k === 'quoted' || k === 'aguardando' || k === 'waiting_customer') return 3;
+      if (k === 'analise' || k === 'in_analysis') return 2;
+      if (k === 'novo' || k === 'new') return 1;
+      if (k === 'cancelado' || k === 'cancelled') return 0;
+      return 1;
+    },
+    isStageRegression(req, target) {
+      if (!req || !target) return false;
+      const fromStep = this.getPipelineStep(req);
+      const toStep = this.getStatusStepByKey(target.key);
+      if (target.key === 'cancelado') return true;
+      return toStep < fromStep;
+    },
+    openStageRollbackModal(req, target, initialReason = '') {
+      this.stageRollbackModal = {
+        open: true,
+        req,
+        target,
+        fromLabel: this.resolveStatusLabelForSelect(req),
+        toLabel: target.label,
+        isCancel: target.key === 'cancelado',
+        reason: String(initialReason || '').trim(),
+        isSubmitting: false
+      };
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    cancelStageRollback() {
+      const req = this.stageRollbackModal.req;
+      this.stageRollbackModal.open = false;
+      if (req) this.opStatusSelect = this.resolveStatusLabelForSelect(req);
+    },
+    async confirmStageRollback() {
+      const m = this.stageRollbackModal;
+      const reason = String(m.reason || '').trim();
+      if (!m.req || !m.target || reason.length < 5 || m.isSubmitting) return;
+      m.isSubmitting = true;
+      try {
+        const prefix = m.isCancel ? `Cancelamento (${m.fromLabel} → ${m.toLabel}): ` : `Retrocesso de fase (${m.fromLabel} → ${m.toLabel}): `;
+        this.opStatusSelect = m.target.label;
+        await this.updReqStatus(m.req, m.target, prefix + reason);
+        this.internalNoteDraft = '';
+        m.open = false;
+      } finally {
+        m.isSubmitting = false;
+      }
     },
     setPipelineStep(req, wfKey) {
       const target = (this.wfStatuses || []).find(w => w.key === wfKey);
-      if (req && target) {
-        this.opStatusSelect = target.label;
-        this.updReqStatus(req, target);
+      if (!req || !target) return;
+      if (this.resolveStatusLabelForSelect(req) === target.label) return;
+      if (this.isStageRegression(req, target)) {
+        this.openStageRollbackModal(req, target, this.internalNoteDraft);
+        return;
       }
+      this.opStatusSelect = target.label;
+      this.updReqStatus(req, target);
     },
     async applyOperationalStatusUpdate(req) {
       if (!req) return;
       const target = (this.wfStatuses || []).find(w => w.label === this.opStatusSelect);
-      if (target && req.status !== target.label) {
+      const currentLbl = this.resolveStatusLabelForSelect(req);
+      if (target && currentLbl !== target.label) {
+        if (this.isStageRegression(req, target)) {
+          const draft = String(this.internalNoteDraft || '').trim();
+          if (draft.length >= 5) {
+            const prefix = target.key === 'cancelado' ? `Cancelamento (${currentLbl} → ${target.label}): ` : `Retrocesso de fase (${currentLbl} → ${target.label}): `;
+            await this.updReqStatus(req, target, prefix + draft);
+            this.internalNoteDraft = '';
+          } else {
+            this.openStageRollbackModal(req, target, draft);
+          }
+          return;
+        }
         await this.updReqStatus(req, target);
       }
       if (this.internalNoteDraft && this.internalNoteDraft.trim()) {
-        this.saveInternalRequestNote(req);
+        await this.saveInternalRequestNote(req);
       }
     },
     copyRequestTrackingLink(req) {
@@ -10098,39 +10783,98 @@ Regras de segurança (não negociáveis):
       }
       this.showAlert('success', 'Link Copiado', 'Link de rastreio copiado para a área de transferência.');
     },
-    async deleteAdminRequest(req) {
-      if (!req || !confirm('Deseja realmente eliminar esta solicitação (' + (req.protocol || req.id) + ')?')) return;
+    deleteAdminRequest(req) {
+      if (!req) return;
+      this.openDeleteConfirm('request', req);
+    },
+    loadingReqHistory: false,
+    formatRequestTimeline(history) {
+      if (!Array.isArray(history)) return [];
+      const stLabels = {
+        new: 'Nova',
+        in_analysis: 'Em Análise',
+        quoted: 'Orçamentada',
+        waiting_customer: 'Ag. Cliente',
+        approved: 'Aprovada',
+        in_progress: 'Em Execução',
+        in_review: 'Em Revisão',
+        completed: 'Concluída',
+        cancelled: 'Cancelada'
+      };
+      const fmtDate = (iso) => {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('pt-AO') + ' ' + d.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+      };
+      return history.map((h) => {
+        const comment = String(h.comment || '').trim();
+        const isNote = /^Nota interna:/i.test(comment);
+        const isFile = /^Anexo enviado:/i.test(comment);
+        const isRollback = /^(Retrocesso de fase|Cancelamento)/i.test(comment);
+        const newLbl = stLabels[h.new_status] || h.new_status || 'Atualizado';
+        const oldLbl = stLabels[h.old_status] || h.old_status || '';
+        let kind = 'status';
+        let title = 'Estado → ' + newLbl;
+        let desc = comment || (oldLbl ? `Alterado de ${oldLbl} para ${newLbl}.` : `Estado definido como ${newLbl}.`);
+        if (isNote) {
+          kind = 'note';
+          title = 'Nota Interna';
+          desc = comment.replace(/^Nota interna:\s*/i, '').trim() || comment;
+        } else if (isRollback) {
+          kind = 'rollback';
+          title = /^Cancelamento/i.test(comment) ? 'Cancelamento Justificado' : ('Retrocesso → ' + newLbl);
+          desc = comment;
+        } else if (isFile) {
+          kind = 'file';
+          title = 'Anexo Enviado';
+          desc = comment.replace(/^Anexo enviado:\s*/i, '').trim() || comment;
+        } else if (!h.old_status) {
+          kind = 'created';
+          title = 'Solicitação Registada';
+          desc = comment || 'Solicitação criada no sistema.';
+        }
+        return {
+          id: h.id,
+          kind,
+          title,
+          desc,
+          actor: h.actor_name || '',
+          data: fmtDate(h.created_at),
+          date: fmtDate(h.created_at)
+        };
+      });
+    },
+    async saveInternalRequestNote(req) {
+      const note = String(this.internalNoteDraft || '').trim();
+      if (!req || !req.id || !note) return;
       try {
-        const res = await fetch(`/admin/requests/${req.id}/delete`, {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch(`/api/requests/${req.id}/notes`, {
           method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          credentials: 'same-origin'
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': token || ''
+          },
+          body: JSON.stringify({ note })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) throw new Error(data.message || 'Falha ao eliminar.');
-        this.allRequests = (this.allRequests || []).filter(r => r.id !== req.id);
-        this.tecRequests = (this.tecRequests || []).filter(r => r.id !== req.id);
-        this.printRequests = (this.printRequests || []).filter(r => r.id !== req.id);
-        this.capitalRequests = (this.capitalRequests || []).filter(r => r.id !== req.id);
-        this.selectedRequest = null;
-        this.showAlert('success', 'Solicitação Eliminada', 'A solicitação foi removida da base de dados.');
+        if (!res.ok || data.success === false) {
+          throw new Error(data.message || 'Falha ao guardar nota interna no banco.');
+        }
+        const timeline = Array.isArray(data.history) ? this.formatRequestTimeline(data.history) : (req.timeline || []);
+        req.timeline = timeline;
+        if (this.selectedRequest && this.selectedRequest.id === req.id) {
+          this.selectedRequest = Object.assign({}, this.selectedRequest, { timeline });
+        }
+        this.internalNoteDraft = '';
+        this.showAlert('success', 'Nota Guardada', 'A nota técnica interna foi gravada no histórico.');
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (err) {
-        this.showAlert('error', 'Erro ao Eliminar', err.message || 'Não foi possível eliminar a solicitação.');
+        this.showAlert('error', 'Erro ao Guardar Nota', err.message || 'Não foi possível guardar a nota.');
       }
-    },
-    saveInternalRequestNote(req) {
-      const note = String(this.internalNoteDraft || '').trim();
-      if (!req || !note) return;
-      const now = new Date();
-      req.timeline = req.timeline || [];
-      req.timeline.unshift({
-        data: now.toLocaleDateString('pt-AO') + ' ' + now.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' }),
-        desc: 'Nota interna: ' + note,
-        dot: 'bg-[#00a3e0]'
-      });
-      this.internalNoteDraft = '';
-      this.showAlert('success', 'Nota Guardada', 'A nota técnica interna foi adicionada ao histórico.');
-      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
     async openReq(r, pushHistory = true) {
@@ -10142,7 +10886,8 @@ Regras de segurança (não negociáveis):
         try { window.history.pushState({ page: 'solicitacoes', requestId: r.id, fromPage: this.prevPageBeforeReq }, '', '#solicitacoes/' + r.id); } catch (_) {}
       }
       this.selectedRequest = r;
-      this.opStatusSelect = r.status || 'Nova';
+      this.opStatusSelect = this.resolveStatusLabelForSelect(r);
+      this.reqHistoryFilter = 'all';
       this.reqDetailTab = 'orcamento';
       this.adminReplyDraft = '';
       this.internalNoteDraft = '';
@@ -10153,19 +10898,41 @@ Regras de segurança (não negociáveis):
         isSubmitting: false
       };
       this.currentPage = 'solicitacoes';
+      this.loadingReqHistory = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       try {
         const res = await fetch(`/api/requests/${r.id}`, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
         if (res.ok) {
           const data = await res.json();
+          const patch = {};
           if (Array.isArray(data.files)) {
             r.files = data.files;
-            if (this.selectedRequest && this.selectedRequest.id === r.id) {
-              this.selectedRequest = Object.assign({}, this.selectedRequest, { files: data.files });
-            }
+            patch.files = data.files;
+          }
+          if (Array.isArray(data.history)) {
+            const timeline = this.formatRequestTimeline(data.history);
+            r.timeline = timeline;
+            patch.timeline = timeline;
+          }
+          if (Array.isArray(data.messages) && data.messages.length > 0 && (!Array.isArray(r.messages) || r.messages.length === 0)) {
+            const mappedMsgs = data.messages.map((m) => ({
+              id: m.id,
+              sender: m.name || 'Utilizador',
+              text: m.message,
+              created_at: m.created_at,
+              fromUser: false
+            }));
+            r.messages = mappedMsgs;
+            patch.messages = mappedMsgs;
+          }
+          if (this.selectedRequest && this.selectedRequest.id === r.id && Object.keys(patch).length > 0) {
+            this.selectedRequest = Object.assign({}, this.selectedRequest, patch);
           }
         }
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        this.loadingReqHistory = false;
+      }
     },
 
     async uploadRequestFile(req, evt) {
@@ -10191,8 +10958,14 @@ Regras de segurança (não negociáveis):
         }
         const nextFiles = [...(req.files || []), data.file];
         req.files = nextFiles;
+        const patch = { files: nextFiles };
+        if (Array.isArray(data.history)) {
+          const nextTimeline = this.formatRequestTimeline(data.history);
+          req.timeline = nextTimeline;
+          patch.timeline = nextTimeline;
+        }
         if (this.selectedRequest && this.selectedRequest.id === req.id) {
-          this.selectedRequest = Object.assign({}, this.selectedRequest, { files: nextFiles });
+          this.selectedRequest = Object.assign({}, this.selectedRequest, patch);
         }
         this.showAlert('success', 'Ficheiro Anexado', `'${file.name}' foi anexado à solicitação.`);
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
@@ -10380,7 +11153,15 @@ Regras de segurança (não negociáveis):
           }
         }
         if (this.selectedRequest) {
-          this.selectedRequest = [...this.allRequests, ...this.printRequests, ...this.capitalRequests, ...this.tecRequests].find(item => item.id === this.selectedRequest.id) || this.selectedRequest;
+          const prev = this.selectedRequest;
+          const fresh = [...this.allRequests, ...this.printRequests, ...this.capitalRequests, ...this.tecRequests].find(item => item.id === prev.id);
+          if (fresh) {
+            this.selectedRequest = Object.assign({}, fresh, {
+              timeline: (Array.isArray(fresh.timeline) && fresh.timeline.length > 0) ? fresh.timeline : (prev.timeline || []),
+              files: (Array.isArray(fresh.files) && fresh.files.length > 0) ? fresh.files : (prev.files || []),
+              messages: (Array.isArray(fresh.messages) && fresh.messages.length > 0) ? fresh.messages : (prev.messages || [])
+            });
+          }
         }
         if (showToast) this.showAlert('success', 'Solicitações atualizadas', 'As conversas e pedidos foram sincronizados.');
       } catch (error) {
@@ -10428,14 +11209,18 @@ Regras de segurança (não negociáveis):
       }
     },
 
-    async updReqStatus(req, s) {
+    async updReqStatus(req, s, customComment = '') {
+      const commentText = String(customComment || '').trim() || ('Status alterado para "' + s.label + '" pelo administrador.');
       req.status = s.label;
       req.status_key = s.key;
       req.sc = s.sc;
       const now = new Date();
-      req.timeline.push({
+      req.timeline = req.timeline || [];
+      req.timeline.unshift({
         data: now.toLocaleDateString('pt-AO') + ' ' + now.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' }),
-        desc: 'Status alterado para "' + s.label + '" pelo administrador.',
+        title: /^(Retrocesso de fase|Cancelamento)/i.test(commentText) ? ('Retrocesso → ' + s.label) : ('Estado → ' + s.label),
+        kind: /^(Retrocesso de fase|Cancelamento)/i.test(commentText) ? 'rollback' : 'status',
+        desc: commentText,
         dot: s.dot || 'bg-blue-500'
       });
       this.showAlert('info', 'Status Atualizado', `A solicitação #${req.id} foi alterada para "${s.label}".`);
@@ -10451,21 +11236,33 @@ Regras de segurança (não negociáveis):
             'Accept': 'application/json',
             'X-CSRF-TOKEN': token || ''
           },
-          body: JSON.stringify({ status: s.label, comment: 'Status alterado para "' + s.label + '" pelo administrador.' })
+          body: JSON.stringify({ status: s.label, comment: commentText })
         });
         const data = await res.json();
-        if (data && data.success && data.request) {
+        if (data && data.success) {
+          const nextTimeline = Array.isArray(data.history)
+            ? this.formatRequestTimeline(data.history)
+            : (req.timeline || []);
+          const mergedReq = data.request
+            ? Object.assign({}, data.request, {
+                timeline: nextTimeline,
+                files: req.files || data.request.files || [],
+                messages: (req.messages && req.messages.length) ? req.messages : (data.request.messages || [])
+              })
+            : Object.assign({}, req, { timeline: nextTimeline });
+          req.timeline = nextTimeline;
           const syncList = (arr) => {
             if (!Array.isArray(arr)) return;
             const i = arr.findIndex(r => r.id === req.id);
-            if (i !== -1) arr[i] = data.request;
+            if (i !== -1) arr[i] = mergedReq;
           };
           syncList(this.allRequests);
           syncList(this.printRequests);
           syncList(this.capitalRequests);
           syncList(this.tecRequests);
           if (this.selectedRequest && this.selectedRequest.id === req.id) {
-            this.selectedRequest = data.request;
+            this.selectedRequest = mergedReq;
+            this.opStatusSelect = this.resolveStatusLabelForSelect(mergedReq);
           }
         }
 
@@ -10683,6 +11480,7 @@ Regras de segurança (não negociáveis):
       { key: 'analise', label: 'Em Análise', count: 18, color: 'text-amber-600 dark:text-yellow-400', sc: 's-analise', dot: 'bg-amber-500' },
       { key: 'orcamento', label: 'Orçamento', count: 7, color: 'text-blue-600 dark:text-blue-400', sc: 's-exec', dot: 'bg-blue-500' },
       { key: 'aguardando', label: 'Ag. Cliente', count: 10, color: 'text-orange-600 dark:text-orange-400', sc: 's-wait', dot: 'bg-orange-500' },
+      { key: 'aprovado', label: 'Aprovado', count: 0, color: 'text-emerald-600 dark:text-emerald-400', sc: 's-done', dot: 'bg-emerald-500' },
       { key: 'execucao', label: 'Em Execução', count: 21, color: 'text-cyan-600 dark:text-cyan-400', sc: 's-exec', dot: 'bg-cyan-500' },
       { key: 'concluido', label: 'Concluído', count: 13, color: 'text-emerald-600 dark:text-emerald-400', sc: 's-done', dot: 'bg-emerald-500' },
       { key: 'cancelado', label: 'Cancelado', count: 3, color: 'text-amber-600 dark:text-red-400', sc: 's-cancel', dot: 'bg-amber-500' }
@@ -10807,12 +11605,8 @@ Regras de segurança (não negociáveis):
       };
     },
     confirmDeleteReq(req) {
-      if (!confirm('Deseja realmente remover a solicitação #' + (req.protocol || req.id) + '?')) return;
-      const idx = this.allRequests.findIndex(r => r.id === req.id);
-      if (idx !== -1) {
-        this.allRequests.splice(idx, 1);
-        this.showAlert('success', 'Solicitação Removida', 'A solicitação foi removida do pipeline.');
-      }
+      if (!req) return;
+      this.openDeleteConfirm('request', req);
     },
 
     // FINANÇAS (PRINT 2)
@@ -10987,12 +11781,15 @@ Regras de segurança (não negociáveis):
     },
     openNotifyClientModal(op) {
       if (!op) return;
-      const clientMatch = (this.clients || []).find(c => (c.nome || '').toLowerCase() === String(op.client_name || '').toLowerCase());
+      const clientMatch = (this.clients || []).find(c =>
+        (op.meta?.client_email && (c.email || '').toLowerCase() === String(op.meta.client_email).toLowerCase()) ||
+        (c.nome || '').toLowerCase() === String(op.client_name || '').toLowerCase()
+      );
       this.notifyClientForm = {
         unit_slug: op.unit_slug || 'geral',
         client_name: op.client_name || '',
-        client_email: clientMatch?.email || '',
-        client_phone: (clientMatch?.tel && clientMatch.tel !== '—') ? clientMatch.tel : '',
+        client_email: op.meta?.client_email || clientMatch?.email || '',
+        client_phone: op.meta?.client_phone || ((clientMatch?.tel && clientMatch.tel !== '—') ? clientMatch.tel : ''),
         title: `Atualização: ${op.title}`,
         message: `Olá${op.client_name ? ' ' + op.client_name : ''}! O seu serviço "${op.title}" (${op.service_type || 'RACHI'}) avançou para a etapa "${op.stage || 'Em Andamento'}".${op.due_date ? ' Prazo previsto: ' + op.due_date + '.' : ''}`,
         attachment_url: '',
@@ -11293,17 +12090,144 @@ Regras de segurança (não negociáveis):
       const diffDays = (d.getTime() - Date.now()) / 86400000;
       return diffDays <= 15;
     },
+    selectClientForOperation(clientId) {
+      if (!clientId) return;
+      const cl = (this.clients || []).find(c => String(c.id) === String(clientId));
+      if (!cl) return;
+      this.operationForm.client_name = cl.nome || cl.contato || '';
+      if (!this.operationForm.meta) this.operationForm.meta = {};
+      this.operationForm.meta.client_email = cl.email || '';
+      this.operationForm.meta.client_phone = (cl.tel && cl.tel !== '—') ? cl.tel : '';
+    },
+    getProductionOrderForProtocol(protocol) {
+      if (!protocol) return null;
+      return (this.operationsList || []).find(o => o.unit_slug === 'print' && o.meta?.protocol === protocol) || null;
+    },
+    openManualPrintQuoteModal() {
+      this.manualPrintQuote = { name: '', empresa: '', email: '', phone: '', produto: '', quantidade: '', prazo: 'padrao', message: '', isSubmitting: false };
+      this.showManualPrintQuoteModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    selectClientForManualPrintQuote(clientId) {
+      if (!clientId) return;
+      const cl = (this.clients || []).find(c => String(c.id) === String(clientId));
+      if (!cl) return;
+      this.manualPrintQuote.name = cl.contato || cl.nome || '';
+      this.manualPrintQuote.empresa = cl.empresa || cl.nome || '';
+      this.manualPrintQuote.email = cl.email || '';
+      this.manualPrintQuote.phone = (cl.tel && cl.tel !== '—') ? cl.tel : '';
+    },
+    async submitManualPrintQuote() {
+      if (this.manualPrintQuote.isSubmitting) return;
+      this.manualPrintQuote.isSubmitting = true;
+      try {
+        const res = await fetch('/api/print/solicitar-cotacao', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({
+            name: (this.manualPrintQuote.name || '').trim(),
+            empresa: (this.manualPrintQuote.empresa || '').trim(),
+            email: (this.manualPrintQuote.email || '').trim(),
+            phone: (this.manualPrintQuote.phone || '').trim(),
+            produto: (this.manualPrintQuote.produto || '').trim(),
+            quantidade: (this.manualPrintQuote.quantidade || '').trim(),
+            prazo: this.manualPrintQuote.prazo || 'padrao',
+            message: (this.manualPrintQuote.message || '').trim()
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao registar', (data && data.message) || 'Verifique os campos obrigatórios.');
+          return;
+        }
+        this.showManualPrintQuoteModal = false;
+        await this.refreshAdminRequests(false);
+        this.showAlert('success', 'Orçamento Registado', `Protocolo ${data.protocol || ''} criado e sincronizado com o banco!`);
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível registar o orçamento manual.');
+      } finally {
+        this.manualPrintQuote.isSubmitting = false;
+      }
+    },
+    exportPrintQuotesCsv() {
+      const list = this.filteredPrintQuotes || [];
+      if (!list.length) {
+        this.showAlert('info', 'Sem dados', 'Não existem orçamentos gráficos para exportar neste filtro.');
+        return;
+      }
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const header = ['Protocolo', 'Cliente', 'E-mail', 'Produto / Título', 'Data', 'Estado', 'Etapa na Oficina'];
+      const rows = list.map(r => {
+        const op = this.getProductionOrderForProtocol(r.protocol);
+        return [r.protocol || '', r.cliente || '', r.email || '', r.title || r.produto || '', r.data || '', r.status || 'Novo', op ? op.stage : '—'].map(esc).join(',');
+      });
+      const csv = '\uFEFF' + [header.map(esc).join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rachi-print-orcamentos-' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      this.showAlert('success', 'CSV Exportado', `${list.length} orçamento(s) exportado(s) com sucesso.`);
+    },
+    async sendPrintRequestToProduction(req) {
+      if (!req) return;
+      const existing = (this.operationsList || []).find(o => o.unit_slug === 'print' && o.meta?.protocol && req.protocol && o.meta.protocol === req.protocol);
+      if (existing) {
+        this.showAlert('info', 'Já em Produção', `O protocolo ${req.protocol} já se encontra na Fila de Produção Gráfica.`);
+        this.setPage('grafica-producao');
+        return;
+      }
+      try {
+        const res = await fetch('/admin/operations/create', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({
+            unit_slug: 'print',
+            module: 'producao_print',
+            title: req.title || req.produto || ('Ordem ' + (req.protocol || '#' + req.id)),
+            client_name: req.cliente || 'Cliente Web',
+            service_type: req.produto || 'Produção Gráfica',
+            stage: 'Briefing',
+            status: 'Ativo',
+            notes: `Originado do orçamento web ${req.protocol || ''}. ${req.description || ''}`.trim(),
+            meta: {
+              request_id: req.id || null,
+              protocol: req.protocol || '',
+              client_email: req.email || '',
+              client_phone: req.tel || req.phone || ''
+            }
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.operation) {
+          this.showAlert('error', 'Erro', (data && data.message) || 'Não foi possível enviar para produção.');
+          return;
+        }
+        this.operationsList.unshift(data.operation);
+        this.showAlert('success', 'Enviado para Produção', `Ordem criada na Fila de Produção Gráfica (${req.protocol || data.operation.title}).`);
+        this.setPage('grafica-producao');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao enviar orçamento para produção.');
+      }
+    },
     openNewOperationModal(unitSlug, mod) {
       this.editingOperationId = null;
       const defaultStage = unitSlug === 'print' ? 'Briefing' : (mod === 'certificado_academy' ? 'Emitido' : (mod === 'processo_rh' ? 'GUE / Admissibilidade' : 'Em Andamento'));
       const defaultTitle = mod === 'certificado_academy' ? ('CERT-RACHI-' + Math.floor(10000 + Math.random() * 90000)) : '';
-      this.operationForm = { unit_slug: unitSlug, module: mod || 'geral', title: defaultTitle, client_name: '', service_type: '', stage: defaultStage, due_date: '', amount: '', status: 'Ativo', notes: '', isSubmitting: false };
+      this.operationForm = { unit_slug: unitSlug, module: mod || 'geral', title: defaultTitle, client_name: '', service_type: '', stage: defaultStage, due_date: '', amount: '', status: 'Ativo', notes: '', meta: { client_email: '', client_phone: '', protocol: '', request_id: null }, isSubmitting: false };
       this.showOperationModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
     openEditOperationModal(op) {
       if (!op) return;
       this.editingOperationId = op.id;
+      const m = (op.meta && typeof op.meta === 'object') ? { ...op.meta } : {};
       this.operationForm = {
         unit_slug: op.unit_slug || 'capital',
         module: op.module || 'geral',
@@ -11315,6 +12239,7 @@ Regras de segurança (não negociáveis):
         amount: op.amount != null ? String(op.amount) : '',
         status: op.status || 'Ativo',
         notes: op.notes || '',
+        meta: { client_email: m.client_email || '', client_phone: m.client_phone || '', protocol: m.protocol || '', request_id: m.request_id || null, ...m },
         isSubmitting: false
       };
       this.showOperationModal = true;
@@ -11371,12 +12296,12 @@ Regras de segurança (não negociáveis):
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
-          body: JSON.stringify({ stage: nextStage })
+          body: JSON.stringify({ stage: nextStage, notify_client: Boolean(this.autoNotifyOnStageAdvance) })
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.success && data.operation) {
           Object.assign(op, data.operation);
-          this.showAlert('success', 'Etapa Avançada', `"${op.title}" movido para: ${nextStage}.`);
+          this.showAlert('success', 'Etapa Avançada', `"${op.title}" movido para: ${nextStage}.` + (this.autoNotifyOnStageAdvance ? ' Cliente notificado no Portal.' : ''));
         }
       } catch (_) {}
     },
@@ -11396,13 +12321,54 @@ Regras de segurança (não negociáveis):
         }
       } catch (_) {}
     },
+    selectEnrollmentForCertificate(enrollmentId) {
+      if (!enrollmentId) return;
+      const enr = (this.academyEnrollments || []).find(e => String(e.id) === String(enrollmentId));
+      if (!enr) return;
+      this.operationForm.client_name = enr.nome || enr.student_name || '';
+      this.operationForm.service_type = enr.curso || enr.course_name || '';
+      if (!this.operationForm.meta) this.operationForm.meta = {};
+      this.operationForm.meta.client_email = enr.email || enr.student_email || '';
+      this.operationForm.meta.client_phone = enr.telefone || enr.student_phone || '';
+      this.operationForm.due_date = new Date().toISOString().slice(0, 10);
+    },
+    openCertificatePreview(op) {
+      if (!op) return;
+      const code = op.title || ('CERT-RACHI-' + op.id);
+      let qrSvg = '';
+      try {
+        if (window.qrcode) {
+          const qr = window.qrcode(0, 'M');
+          qr.addData('https://rachi.ao/academy?cert=' + encodeURIComponent(code));
+          qr.make();
+          qrSvg = qr.createSvgTag({ cellSize: 3, margin: 2 });
+        }
+      } catch (_) {}
+      this.certificatePreview = {
+        open: true,
+        code,
+        student: op.client_name || 'Formando RACHI',
+        course: op.service_type || 'Formação Profissional RACHI Academy',
+        date: op.due_date || new Date().toISOString().slice(0, 10),
+        qrSvg
+      };
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    printCertificatePreview() {
+      const el = document.getElementById('rachiCertPrintArea');
+      if (!el) return;
+      const w = window.open('', '_blank', 'width=900,height=650');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html><head><title>${this.certificatePreview.code}</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-10 bg-white">${el.outerHTML}<script>setTimeout(function(){window.print();}, 450);<\/script></body></html>`);
+      w.document.close();
+    },
     async loadCourseCurriculum() {
       if (!this.curriculumCourseId) { this.curriculumModules = []; return; }
       try {
         const res = await fetch(`/admin/academy/courses/${this.curriculumCourseId}/curriculum`, { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.success && Array.isArray(data.modules)) {
-          this.curriculumModules = data.modules.map(m => ({ ...m, _newLessonTitle: '', _newLessonVideo: '' }));
+          this.curriculumModules = data.modules.map(m => ({ ...m, _editing: false, _editTitle: m.title, _newLessonTitle: '', _newLessonDuration: 20, _newLessonVideo: '', _newLessonContent: '' }));
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         }
       } catch (_) {}
@@ -11419,9 +12385,28 @@ Regras de segurança (não negociáveis):
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.success && data.module) {
-          this.curriculumModules.push({ ...data.module, _newLessonTitle: '', _newLessonVideo: '' });
+          this.curriculumModules.push({ ...data.module, _editing: false, _editTitle: data.module.title, _newLessonTitle: '', _newLessonDuration: 20, _newLessonVideo: '', _newLessonContent: '' });
           this.newModuleTitle = '';
           this.showAlert('success', 'Módulo Criado', data.message || 'Módulo adicionado ao curso!');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    async saveCourseModuleEdit(mod) {
+      const title = (mod?._editTitle || '').trim();
+      if (!mod || !title) return;
+      try {
+        const res = await fetch(`/admin/academy/modules/${mod.id}/update`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ title })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success) {
+          mod.title = title;
+          mod._editing = false;
+          this.showAlert('success', 'Módulo Atualizado', data.message || 'Módulo renomeado.');
         }
       } catch (_) {}
     },
@@ -11433,16 +12418,46 @@ Regras de segurança (não negociáveis):
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
-          body: JSON.stringify({ title, video_url: (mod._newLessonVideo || '').trim() })
+          body: JSON.stringify({
+            title,
+            duration_minutes: Number(mod._newLessonDuration || 20) || 20,
+            video_url: (mod._newLessonVideo || '').trim(),
+            content: (mod._newLessonContent || '').trim()
+          })
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data?.success && data.lesson) {
           if (!Array.isArray(mod.lessons)) mod.lessons = [];
           mod.lessons.push(data.lesson);
           mod._newLessonTitle = '';
+          mod._newLessonDuration = 20;
           mod._newLessonVideo = '';
+          mod._newLessonContent = '';
           this.showAlert('success', 'Aula Adicionada', data.message || 'Aula gravada no módulo!');
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
+    },
+    async saveCourseLessonEdit(ls) {
+      const title = (ls?._editTitle || '').trim();
+      if (!ls || !title) return;
+      try {
+        const res = await fetch(`/admin/academy/lessons/${ls.id}/update`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({
+            title,
+            duration_minutes: Number(ls._editDuration || 20) || 20,
+            video_url: (ls._editVideo || '').trim(),
+            content: (ls._editContent || '').trim()
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.success && data.lesson) {
+          Object.assign(ls, data.lesson);
+          ls._editing = false;
+          this.showAlert('success', 'Aula Atualizada', data.message || 'Alterações guardadas.');
         }
       } catch (_) {}
     },
@@ -12199,13 +13214,65 @@ Regras de segurança (não negociáveis):
           isDeleting: false
         };
       } else if (type === 'request') {
+        const reqCode = item.protocol ? `#${item.protocol}` : `#${item.id || ''}`;
+        const reqClient = item.cliente || item.client_name || item.nome || '';
         this.deleteConfirm = {
           open: true,
           type: 'request',
           item,
-          title: 'Eliminar Solicitação / Orçamento',
-          message: 'Tem a certeza que deseja eliminar esta solicitação? Esta ação remove-a da fila de atendimento.',
-          subtitle: `${item.protocol || ''} — ${item.cliente || ''}`,
+          title: 'Remover Solicitação do Pipeline',
+          message: 'Tem a certeza que deseja remover esta solicitação? Ela será eliminada da fila de atendimento e do histórico operacional.',
+          subtitle: reqClient ? `${reqCode} — ${reqClient}` : reqCode,
+          isDeleting: false
+        };
+      } else if (type === 'conversation') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'conversation',
+          item,
+          title: 'Eliminar Conversa',
+          message: 'Tem a certeza que deseja eliminar permanentemente esta conversa e todo o seu histórico de mensagens? Esta ação não pode ser desfeita.',
+          subtitle: `${item.name || 'Visitante'}${item.company ? ' — ' + item.company : ''}`,
+          isDeleting: false
+        };
+      } else if (type === 'operation') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'operation',
+          item,
+          title: 'Eliminar Ordem / Registo Operacional',
+          message: 'Tem a certeza que deseja eliminar esta ordem da fila? Esta ação não pode ser desfeita.',
+          subtitle: `${item.title || ''}${item.client_name ? ' — ' + item.client_name : ''}`,
+          isDeleting: false
+        };
+      } else if (type === 'course_module') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'course_module',
+          item,
+          title: 'Eliminar Módulo do Curso',
+          message: 'Tem a certeza que deseja eliminar este módulo e todas as aulas associadas?',
+          subtitle: item.title || '',
+          isDeleting: false
+        };
+      } else if (type === 'course_lesson') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'course_lesson',
+          item,
+          title: 'Eliminar Aula',
+          message: 'Tem a certeza que deseja remover esta aula do módulo?',
+          subtitle: item.ls?.title || '',
+          isDeleting: false
+        };
+      } else if (type === 'enrollment') {
+        this.deleteConfirm = {
+          open: true,
+          type: 'enrollment',
+          item,
+          title: 'Eliminar Matrícula',
+          message: 'Tem a certeza que deseja eliminar permanentemente esta matrícula da RACHI Academy?',
+          subtitle: `${item.nome || 'Aluno'}${item.curso ? ' — ' + item.curso : ''}`,
           isDeleting: false
         };
       }
@@ -12345,6 +13412,141 @@ Regras de segurança (não negociáveis):
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         } catch (err) {
           this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar a solicitação.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'conversation') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const sid = item.sessionId || item.id;
+          const res = await fetch(`/admin/live-chat/${encodeURIComponent(sid)}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({})
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok || !data || !data.success) {
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar a conversa (HTTP ' + res.status + ').');
+            return;
+          }
+          this.conversations = (this.conversations || []).filter(c => (c.sessionId || c.id) !== sid && c.id !== item.id);
+          if (this.activeChatId === item.id || this.activeChatId === sid) {
+            this.activeChatId = this.conversations.length > 0 ? this.conversations[0].id : null;
+          }
+          this.messengerStats.today = this.conversations.length;
+          this.messengerStats.livechat = this.conversations.filter(c => c.channel === 'livechat').length;
+          this.messengerStats.whatsapp = this.conversations.filter(c => c.channel === 'whatsapp').length;
+          this.messengerStats.portal = this.conversations.filter(c => c.channel === 'portal').length;
+          this.deleteConfirm.open = false;
+          this.showAlert('success', 'Conversa Eliminada', data.message || `Conversa com '${item.name || 'Visitante'}' eliminada com sucesso.`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } catch (err) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor para eliminar a conversa.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'operation') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/operations/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json',
+              'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+            },
+            body: JSON.stringify({})
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok || !data || !data.success) {
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar a ordem.');
+            return;
+          }
+          this.operationsList = (this.operationsList || []).filter(o => o.id !== item.id);
+          this.deleteConfirm.open = false;
+          this.showAlert('success', 'Ordem Eliminada', data.message || `Registo '${item.title}' removido.`);
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        } catch (err) {
+          this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor para eliminar a ordem.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'course_module') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/academy/modules/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+            body: JSON.stringify({})
+          });
+          if (res.ok) {
+            this.curriculumModules = (this.curriculumModules || []).filter(m => m.id !== item.id);
+            this.deleteConfirm.open = false;
+            this.showAlert('success', 'Módulo Eliminado', 'Módulo e respetivas aulas removidos.');
+          }
+        } catch (_) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível eliminar o módulo.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'course_lesson') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/academy/lessons/${item.ls.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+            body: JSON.stringify({})
+          });
+          if (res.ok) {
+            item.mod.lessons = (item.mod.lessons || []).filter(l => l.id !== item.ls.id);
+            this.deleteConfirm.open = false;
+            this.showAlert('success', 'Aula Eliminada', 'Aula removida do módulo.');
+          }
+        } catch (_) {
+          this.showAlert('error', 'Erro de ligação', 'Não foi possível eliminar a aula.');
+        } finally {
+          this.deleteConfirm.isDeleting = false;
+        }
+      }
+
+      if (type === 'enrollment') {
+        this.deleteConfirm.isDeleting = true;
+        try {
+          const res = await fetch(`/admin/academy/enrollments/${item.id}/delete`, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+            body: JSON.stringify({})
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.success) {
+            this.academyEnrollments = (this.academyEnrollments || []).filter(e => e.id !== item.id);
+            this.deleteConfirm.open = false;
+            this.showAlert('success', 'Matrícula Eliminada', data.message || `A matrícula de ${item.nome} foi eliminada.`);
+            this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+          } else {
+            this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível eliminar a matrícula.');
+          }
+        } catch (_) {
+          this.showAlert('error', 'Erro de ligação', 'Falha ao eliminar matrícula.');
         } finally {
           this.deleteConfirm.isDeleting = false;
         }
@@ -12952,7 +14154,7 @@ Regras de segurança (não negociáveis):
           'new': ['new', 'novo', 'nova'],
           'in_analysis': ['in_analysis', 'em análise', 'em analise'],
           'waiting_customer': ['waiting_customer', 'aguardando cliente', 'ag. cliente'],
-          'quoted': ['quoted', 'orçamentada', 'orcamentada', 'orçamentado'],
+          'quoted': ['quoted', 'orçamentada', 'orcamentada', 'orçamentado', 'orçamento', 'orcamento'],
           'approved': ['approved', 'aprovada', 'aprovado'],
           'in_progress': ['in_progress', 'em execução', 'em execucao', 'em produção', 'em producao'],
           'completed': ['completed', 'concluída', 'concluida', 'concluído'],

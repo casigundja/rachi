@@ -401,7 +401,14 @@
             var password = document.getElementById('login-password').value;
 
             if (!email || !password) {
-                if (window.RachiToast) RachiToast.error('Por favor, informe o e-mail e a palavra-passe.');
+                var emptyMsg = 'Por favor, informe o e-mail e a palavra-passe.';
+                if (feedback) {
+                    feedback.className = 'feedback-msg error';
+                    feedback.textContent = emptyMsg;
+                    feedback.style.display = 'block';
+                } else if (window.RachiToast) {
+                    RachiToast.error(emptyMsg);
+                }
                 return;
             }
 
@@ -434,10 +441,13 @@
 
                 if (!response.ok || !data.success) {
                     var msg = data.message || 'Credenciais incorretas ou utilizador inativo.';
-                    if (window.RachiToast) RachiToast.error(msg);
-                    feedback.className = 'feedback-msg error';
-                    feedback.textContent = msg;
-                    feedback.style.display = 'block';
+                    if (feedback) {
+                        feedback.className = 'feedback-msg error';
+                        feedback.textContent = msg;
+                        feedback.style.display = 'block';
+                    } else if (window.RachiToast) {
+                        RachiToast.error(msg);
+                    }
                     return;
                 }
 
@@ -466,10 +476,13 @@
 
             } catch (err) {
                 var msg = err.message || 'Falha na ligação com o servidor.';
-                if (window.RachiToast) RachiToast.error(msg);
-                feedback.className = 'feedback-msg error';
-                feedback.textContent = msg;
-                feedback.style.display = 'block';
+                if (feedback) {
+                    feedback.className = 'feedback-msg error';
+                    feedback.textContent = msg;
+                    feedback.style.display = 'block';
+                } else if (window.RachiToast) {
+                    RachiToast.error(msg);
+                }
             } finally {
                 btn.disabled = false;
                 btnText.textContent = 'ENTRAR NO PORTAL';
