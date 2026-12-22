@@ -20,6 +20,73 @@
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function normKey(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' e ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  var slugAliases = {
+    'digitalizacao-processos-empresariais': 'digitalizacao-processos',
+    'formalizacao-legalizacao-empresas': 'constituicao-legalizacao-empresas',
+    'recrutamento-gestao-pessoas': 'consultoria-recursos-humanos'
+  };
+
+  function buildServiceCard(unitSlug, s) {
+    var cardEl = document.createElement('a');
+    cardEl.setAttribute('data-dynamic-service-id', String(s.id));
+    cardEl.href = unitSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar';
+
+    var defaultImg = unitSlug === 'capital'
+      ? '/images/services/service-consultoria-rh.jpg'
+      : '/images/services/service-digitalizacao-processos.jpg';
+    var badgeLabel = unitSlug === 'capital' ? 'RACHI Human Capital' : 'RACHI Tec';
+    var desc = s.short_description || s.description || 'Serviço especializado disponibilizado pela RACHI.';
+    var arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+    if (unitSlug === 'tec') {
+      cardEl.className = 'service-card card-accent-blue group text-decoration-none';
+      cardEl.innerHTML =
+        '<div>' +
+          '<div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800/80 shadow-xs">' +
+            '<img src="' + defaultImg + '" alt="' + esc(s.name) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>' +
+          '</div>' +
+          '<span class="badge-category badge-cat-blue mb-2">' + badgeLabel + '</span>' +
+          '<h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] transition-colors">' + esc(s.name) + '</h3>' +
+          '<p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">' + esc(desc) + '</p>' +
+        '</div>' +
+        '<div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80">' +
+          '<div class="w-full py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]">' +
+            '<span>Ver Detalhes &amp; Solicitar Proposta</span>' + arrowSvg +
+          '</div>' +
+        '</div>';
+      return cardEl;
+    }
+
+    cardEl.className = 'flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 shadow-xs hover:shadow-xl transition-all duration-300 group text-decoration-none';
+    cardEl.innerHTML =
+      '<div>' +
+        '<div class="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-slate-100 dark:bg-[#071326] border border-slate-200/60 dark:border-white/10">' +
+          '<img src="' + defaultImg + '" alt="' + esc(s.name) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#071326]/65 via-transparent to-transparent"></div>' +
+        '</div>' +
+        '<span class="inline-flex items-center text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-wider mb-2">' + badgeLabel + '</span>' +
+        '<h3 class="text-xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" style="font-family: \'Outfit\', sans-serif;">' + esc(s.name) + '</h3>' +
+        '<p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed min-h-[44px]">' + esc(desc) + '</p>' +
+      '</div>' +
+      '<div class="mt-6 pt-4 border-t border-slate-100 dark:border-white/10">' +
+        '<div class="w-full py-3 px-4 rounded-xl bg-[#071326] dark:bg-white/10 text-white font-bold text-xs transition-all duration-300 flex items-center justify-center gap-2 group-hover:bg-[#0050f0]">' +
+          '<span>Ver Detalhes &amp; Solicitar Proposta</span>' + arrowSvg +
+        '</div>' +
+      '</div>';
+    return cardEl;
+  }
+
   async function syncUnitCatalog() {
     try {
       var res = await fetch('/api/catalog', { cache: 'no-store', headers: { Accept: 'application/json' } });
@@ -29,28 +96,37 @@
         return Number(s.business_unit_id) === unitId;
       });
 
-      if (services.length > 0 && unitSlug !== 'academy') {
+      // Print tem a sua própria secção dedicada (#catalogo-print-dinamico) com filtros e paginação
+      if (services.length > 0 && unitSlug !== 'academy' && unitSlug !== 'print') {
         var existingLinks = Array.prototype.slice.call(document.querySelectorAll('a[href*="/' + unitSlug + '/servicos/"]'));
         var bySlug = {};
-        services.forEach(function (s) { bySlug[String(s.slug || '')] = s; });
+        services.forEach(function (s) {
+          var sSlug = String(s.slug || '').toLowerCase().trim();
+          if (sSlug) bySlug[sSlug] = s;
+        });
 
         var matchedSlugs = {};
+        var existingTitles = {};
         var gridContainer = null;
 
         existingLinks.forEach(function (link) {
           var href = link.getAttribute('href') || '';
           var m = href.match(/\/servicos\/([^/?#]+)/);
           if (!m) return;
-          var slug = m[1];
+          var slug = m[1].toLowerCase().trim();
           var card = link.closest('article, .service-card, .group, .rounded-2xl, .rounded-3xl');
           if (!gridContainer && card && card.parentElement) gridContainer = card.parentElement;
 
-          if (bySlug[slug]) {
-            matchedSlugs[slug] = true;
-            var dbItem = bySlug[slug];
-            if (card) {
-              var h = card.querySelector('h2, h3, h4');
-              if (h && dbItem.name) h.textContent = dbItem.name;
+          matchedSlugs[slug] = true;
+          if (card) {
+            var h = card.querySelector('h2, h3, h4');
+            if (h && h.textContent) existingTitles[normKey(h.textContent)] = true;
+            if (bySlug[slug]) {
+              var dbItem = bySlug[slug];
+              if (h && dbItem.name) {
+                h.textContent = dbItem.name;
+                existingTitles[normKey(dbItem.name)] = true;
+              }
               var p = card.querySelector('p');
               if (p && (dbItem.short_description || dbItem.description)) {
                 p.textContent = dbItem.short_description || dbItem.description;
@@ -59,25 +135,18 @@
           }
         });
 
-        // Append newly created services from Admin Panel that are not yet in static HTML
+        // Append ONLY genuinely new services created in Admin Panel (skip legacy duplicate slugs & duplicate titles)
         if (gridContainer) {
+          var seenDynamicTitles = {};
           services.forEach(function (s) {
-            if (matchedSlugs[s.slug]) return;
+            var rawSlug = String(s.slug || '').toLowerCase().trim();
+            var canonicalSlug = slugAliases[rawSlug] || rawSlug;
+            var titleKey = normKey(s.name);
+            if (matchedSlugs[rawSlug] || matchedSlugs[canonicalSlug]) return;
+            if (titleKey && (existingTitles[titleKey] || seenDynamicTitles[titleKey])) return;
             if (gridContainer.querySelector('[data-dynamic-service-id="' + s.id + '"]')) return;
-            var cardEl = document.createElement('div');
-            cardEl.setAttribute('data-dynamic-service-id', String(s.id));
-            cardEl.className = 'rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4';
-            cardEl.innerHTML =
-              '<div class="space-y-2.5">' +
-                '<span class="inline-flex items-center text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Serviço Oficial RACHI</span>' +
-                '<h3 class="text-lg font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">' + esc(s.name) + '</h3>' +
-                '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(s.short_description || s.description || 'Serviço especializado disponibilizado pela RACHI.') + '</p>' +
-              '</div>' +
-              '<div class="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">' +
-                '<div><div class="text-[10px] uppercase font-bold text-slate-400">A partir de</div><div class="text-base font-black text-[#0050f0] dark:text-[#38bdf8]" style="font-family:Outfit">' + esc(fmtKz(s.base_price)) + '</div></div>' +
-                '<a href="' + (unitSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar') + '" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition">Solicitar Proposta</a>' +
-              '</div>';
-            gridContainer.appendChild(cardEl);
+            if (titleKey) seenDynamicTitles[titleKey] = true;
+            gridContainer.appendChild(buildServiceCard(unitSlug, s));
           });
         }
       }
