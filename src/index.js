@@ -12820,12 +12820,14 @@ management.post("/admin/print/products/sync-catalog", async (c) => {
     { slug: "print-prod-balcao-promocional", name: "Balc\xE3o Promocional Port\xE1til / Degusta\xE7\xE3o", mat: "Estrutura Desmont\xE1vel + Testeira A\xE9rea", desc: "Balc\xE3o port\xE1til personalizado com prateleira interna e bolsa de transporte.", price: 55e3, days: 3 },
     { slug: "print-prod-lonas-grande-formato", name: "Lonas de Grande Formato & Banners com Ilh\xF3s", mat: "Lona Frontlight 440g \u2022 Impress\xE3o UV", desc: "Lonas publicit\xE1rias externas de alta resist\xEAncia com bainha refor\xE7ada e ilh\xF3s.", price: 25e3, days: 2 },
     { slug: "print-prod-vinil-adesivo-fachadas", name: "Vinil Adesivo, Sinal\xE9tica & Fachadas 3D", mat: "ACM / Acr\xEDlico / LED / Vinil Jateado", desc: "Letras caixa 3D retroiluminadas, placas direcionais e vinil fosco para escrit\xF3rios.", price: 85e3, days: 5 },
-    { slug: "print-prod-decoracao-frotas", name: "Decora\xE7\xE3o de Frotas, Outdoors & MUPIs", mat: "Vinil Automotivo Polim\xE9rico + Lamina\xE7\xE3o UV", desc: "Envelopamento t\xE9cnico de carrinhas e viaturas comerciais com durabilidade externa.", price: 12e4, days: 5 },
     { slug: "print-prod-flyers-folhetos", name: "Flyers, Folhetos & Folders Promocionais", mat: "Couch\xE9 150g/170g \u2022 Impress\xE3o Offset HD", desc: "Materiais promocionais para campanhas, lan\xE7amentos e distribui\xE7\xE3o em feiras.", price: 18e3, days: 2 }
   ];
   let added = 0;
   for (const item of catalogItems) {
-    const exists = await db.one("SELECT id FROM services WHERE slug=$1 LIMIT 1", [item.slug]);
+    const exists = await db.one(
+      "SELECT id FROM services WHERE slug=$1 OR (business_unit_id=$2 AND LOWER(TRIM(name))=LOWER(TRIM($3))) LIMIT 1",
+      [item.slug, buId, item.name]
+    );
     if (!exists) {
       await db.query(
         `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, status, featured, created_at, updated_at)

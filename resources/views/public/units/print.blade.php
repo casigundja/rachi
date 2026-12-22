@@ -1546,7 +1546,7 @@
         }
         html.dark .rprint-service-card:hover {
             background-color: #111e35 !important;
-            border-color: rgba(244, 63, 142, 0.42) !important;
+            border-color: rgba(0, 163, 224, 0.42) !important;
             box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.55);
         }
 
@@ -1559,6 +1559,22 @@
         }
         html.dark .rprint-service-media {
             background-color: #08101e;
+        }
+        .rprint-service-media--contain {
+            background: linear-gradient(180deg, #f4f6fb 0%, #eef2f9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+        html.dark .rprint-service-media--contain {
+            background: linear-gradient(180deg, #0b162a 0%, #07101f 100%) !important;
+        }
+        .rprint-service-media--contain img {
+            object-fit: contain !important;
+            max-width: 100%;
+            max-height: 100%;
+            filter: drop-shadow(0 10px 18px rgba(7, 19, 38, 0.14));
         }
 
         .rprint-service-media picture {
@@ -2315,6 +2331,168 @@
                 quoteProtocol: '',
                 quoteErrorMsg: '',
                 dynamicPrintCatalog: [],
+                catalogCategory: 'Todos',
+                catalogSearch: '',
+                catalogPage: 1,
+                catalogPerPage: 6,
+
+                get catalogCategories() {
+                    const order = [
+                        'Editorial & Folhetos',
+                        'Estacionário Executivo',
+                        'Brindes & Kits VIP',
+                        'Eventos & Stands',
+                        'Sinalética & Letras 3D',
+                        'Packaging & Cartonagem',
+                        'Fardamento & Têxtil',
+                        'Branding & Marcas',
+                        'Frotas & Mídia Exterior',
+                        'Produção Gráfica'
+                    ];
+                    const present = new Set(this.dynamicPrintCatalog.map(i => (i._meta && i._meta.category) || 'Produção Gráfica'));
+                    const sorted = order.filter(c => present.has(c));
+                    for (const c of present) {
+                        if (!sorted.includes(c)) sorted.push(c);
+                    }
+                    return ['Todos', ...sorted];
+                },
+
+                get filteredPrintCatalog() {
+                    const q = this.normalizeCatalogKey(this.catalogSearch);
+                    return this.dynamicPrintCatalog.filter(item => {
+                        const cat = (item._meta && item._meta.category) || 'Produção Gráfica';
+                        if (this.catalogCategory !== 'Todos' && cat !== this.catalogCategory) return false;
+                        if (!q) return true;
+                        const haystack = this.normalizeCatalogKey(
+                            (item.name || '') + ' ' + (item.short_description || '') + ' ' + (item.description || '') + ' ' + cat
+                        );
+                        return haystack.includes(q);
+                    });
+                },
+
+                get catalogTotalPages() {
+                    return Math.max(1, Math.ceil(this.filteredPrintCatalog.length / this.catalogPerPage));
+                },
+
+                get paginatedPrintCatalog() {
+                    const page = Math.min(Math.max(1, this.catalogPage), this.catalogTotalPages);
+                    const start = (page - 1) * this.catalogPerPage;
+                    return this.filteredPrintCatalog.slice(start, start + this.catalogPerPage);
+                },
+
+                get catalogPageNumbers() {
+                    const total = this.catalogTotalPages;
+                    const cur = Math.min(Math.max(1, this.catalogPage), total);
+                    if (total <= 7) {
+                        return Array.from({ length: total }, (_, i) => i + 1);
+                    }
+                    const pages = [1];
+                    if (cur > 3) pages.push('...');
+                    for (let p = Math.max(2, cur - 1); p <= Math.min(total - 1, cur + 1); p++) {
+                        pages.push(p);
+                    }
+                    if (cur < total - 2) pages.push('...');
+                    pages.push(total);
+                    return pages;
+                },
+
+                goToCatalogPage(page) {
+                    if (page === '...' || page < 1 || page > this.catalogTotalPages) return;
+                    this.catalogPage = page;
+                    const sec = document.getElementById('catalogo-print-dinamico');
+                    if (sec) {
+                        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                },
+
+                normalizeCatalogKey(val) {
+                    return String(val || '')
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .toLowerCase()
+                        .replace(/&/g, ' e ')
+                        .replace(/[^a-z0-9]+/g, ' ')
+                        .trim();
+                },
+
+                buildCatalogItemMeta(item) {
+                    const key = this.normalizeCatalogKey((item.slug || '') + ' ' + (item.name || ''));
+                    const icons = {
+                        'file-text': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+                        'gift': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
+                        'credit-card': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>',
+                        'shirt': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>',
+                        'calendar-range': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/></svg>',
+                        'package': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/></svg>',
+                        'building-2': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
+                        'palette': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+                        'layers': '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>'
+                    };
+
+                    const rules = [
+                        { test: /relatorio/, img: '/images/print-products/relatorio-gestao.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /brochura|catalogo/, img: '/images/print-products/brochura-institucional.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /manual de identidade|brandbook/, img: '/images/services/service-print-identidade-branding.jpg', cat: 'Branding & Marcas', icon: 'palette' },
+                        { test: /manual|guia tecnico/, img: '/images/print-products/manual-tecnico.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /certificado|diploma/, img: '/images/print-products/certificado-oficial.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /proposta|concurso/, img: '/images/print-products/proposta-comercial.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /livro|publicac/, img: '/images/print-products/livro-corporativo.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /flyer|folheto|folder/, img: '/images/print-products/flyers-folhetos.png', cat: 'Editorial & Folhetos', icon: 'file-text' },
+                        { test: /caneta/, img: '/images/print-products/canetas-executivas.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /agenda|moleskine|caderno/, img: '/images/print-products/agenda-executiva.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /caneca/, img: '/images/print-products/caneca-ceramica.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /garrafa|termica/, img: '/images/print-products/garrafa-termica-led.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /sacola.*eco|sustentav|cortica|bambu/, img: '/images/print-products/sacola-ecologica.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /lanyard|porta cart/, img: '/images/print-products/fita-lanyard.png', cat: 'Brindes & Kits VIP', icon: 'gift' },
+                        { test: /pasta|envelope/, img: '/images/print-products/pastas-envelopes.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /timbrado/, img: '/images/print-products/papel-timbrado.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /cracha|pvc/, img: '/images/print-products/cracha-pvc.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /bloco|autocopiativ|facturac/, img: '/images/print-products/bloco-autocopiativo.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /cart.*visita/, img: '/images/print-products/cartoes-visita.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /carimbo|trodat/, img: '/images/print-products/carimbo-automatico.png', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /estacionario|papelaria/, img: '/images/portfolio-print/papelaria-corporativa.jpg', cat: 'Estacionário Executivo', icon: 'credit-card' },
+                        { test: /bone|trucker/, img: '/images/portfolio-print/bones-corporativos-rachi.jpg', cat: 'Fardamento & Têxtil', icon: 'shirt' },
+                        { test: /prancha|uniformiz/, img: '/images/portfolio-print/prancha-vestuario-branding.jpg', cat: 'Fardamento & Têxtil', icon: 'shirt' },
+                        { test: /polo|camisa|colete|vestuario|t shirt/, img: '/images/portfolio-print/vestuario-corporativo.jpg', cat: 'Fardamento & Têxtil', icon: 'shirt' },
+                        { test: /roll up|rollup/, img: '/images/print-products/rollup-publicitario.png', cat: 'Eventos & Stands', icon: 'calendar-range' },
+                        { test: /backdrop|palco/, img: '/images/print-products/backdrop-painel.png', cat: 'Eventos & Stands', icon: 'calendar-range' },
+                        { test: /balcao|degustac/, img: '/images/print-products/balcao-promocional.png', cat: 'Eventos & Stands', icon: 'calendar-range' },
+                        { test: /lona|ilhos/, img: '/images/print-products/lona-banner-ilhos.png', cat: 'Eventos & Stands', icon: 'calendar-range' },
+                        { test: /caixa|cartonagem|embalag/, img: '/images/services/service-print-embalagens-rotulos.jpg', cat: 'Packaging & Cartonagem', icon: 'package' },
+                        { test: /sacola/, img: '/images/portfolio-print/kit-corporativo-vip.jpg', cat: 'Packaging & Cartonagem', icon: 'package' },
+                        { test: /rotulo|etiqueta|bopp/, img: '/images/print-products/vinil-adesivo.png', cat: 'Packaging & Cartonagem', icon: 'package' },
+                        { test: /vinil|adesivo/, img: '/images/print-products/vinil-adesivo.png', cat: 'Sinalética & Letras 3D', icon: 'building-2' },
+                        { test: /totem|totens/, img: '/images/services/service-print-sinaletica-comunicacao.jpg', cat: 'Sinalética & Letras 3D', icon: 'building-2' },
+                        { test: /fachada|recepcao|jateado|sinaletica/, img: '/images/portfolio-print/sinaletica-fachada-recepcao.jpg', cat: 'Sinalética & Letras 3D', icon: 'building-2' },
+                        { test: /frota|outdoor|mupi/, img: '/images/portfolio-print/comunicacao-externa-frotas.jpg', cat: 'Frotas & Mídia Exterior', icon: 'layers' },
+                        { test: /merchandising|submarca/, img: '/images/portfolio-print/kit-merchandising-completo.jpg', cat: 'Branding & Marcas', icon: 'palette' },
+                        { test: /academia|formac/, img: '/images/portfolio-print/kit-formacao-academy.jpg', cat: 'Branding & Marcas', icon: 'palette' },
+                        { test: /identidade|branding|logotipo|marca/, img: '/images/services/service-print-identidade-branding.jpg', cat: 'Branding & Marcas', icon: 'palette' }
+                    ];
+
+                    const match = rules.find(r => r.test.test(key)) || {
+                        img: '/images/services/service-print-producao-corporativa.jpg',
+                        cat: 'Produção Gráfica',
+                        icon: 'layers'
+                    };
+
+                    const rawShort = String(item.short_description || '').trim();
+                    const chips = rawShort
+                        ? rawShort
+                            .split(/\s*[•|;]\s*/)
+                            .map(part => part.replace(/^[^:]{2,20}:\s*/, '').trim())
+                            .filter(part => part.length >= 2 && part.length <= 42)
+                            .slice(0, 3)
+                        : [];
+
+                    return {
+                        image: match.img,
+                        isContain: match.img.includes('/print-products/'),
+                        category: match.cat,
+                        iconSvg: icons[match.icon] || icons['layers'],
+                        chips
+                    };
+                },
                 quoteForm: {
                     name: '',
                     empresa: '',
@@ -2494,7 +2672,46 @@
                             const printUnit = units.find(u => u.slug === 'print');
                             const printUnitId = printUnit ? Number(printUnit.id) : 2;
                             const svcs = Array.isArray(data.services) ? data.services : [];
-                            this.dynamicPrintCatalog = svcs.filter(s => Number(s.business_unit_id) === printUnitId);
+                            const duplicateLineSlugs = new Set([
+                                'design-identidade-visual',
+                                'producao-grafica-promocional',
+                                'producao-grafica-corporativa',
+                                'documentos-institucionais',
+                                'embalagens-cartonagem-rotulos',
+                                'materiais-promocionais',
+                                'vestuario-bordados-textil',
+                                'sinaletica-comunicacao-visual',
+                                'grafica-eventos',
+                                'print-prod-decoracao-frotas',
+                                'print-prod-decoracao-de-frotas-outdoors-mupis'
+                            ]);
+                            const duplicateLineTitles = new Set([
+                                'design de identidade visual e logotipo',
+                                'design de identidade visual e branding',
+                                'producao grafica banners roll ups e brindes',
+                                'cartoes de visita e papelaria corporativa',
+                                'impressao institucional catalogos e folhetos',
+                                'embalagens cartonagem sacolas e rotulos',
+                                'materiais promocionais brindes e kits vip',
+                                'vestuario corporativo bordados e estampagem',
+                                'sinaletica corporativa fachadas e letras 3d',
+                                'decoracao de frotas lonas outdoors e mupis',
+                                'decoracao de frotas outdoors e mupis',
+                                'cenografia para eventos feiras e stands'
+                            ]);
+                            const seenNames = new Set();
+                            this.dynamicPrintCatalog = svcs
+                                .filter(s => {
+                                    if (Number(s.business_unit_id) !== printUnitId) return false;
+                                    const slug = String(s.slug || '').toLowerCase().trim();
+                                    if (duplicateLineSlugs.has(slug)) return false;
+                                    const key = this.normalizeCatalogKey(s.name);
+                                    if (!key || duplicateLineTitles.has(key) || seenNames.has(key)) return false;
+                                    seenNames.add(key);
+                                    return true;
+                                })
+                                .map(item => ({ ...item, _meta: this.buildCatalogItemMeta(item) }));
+                            this.catalogPage = 1;
                             this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
                         } catch (e) {}
                     })();
@@ -3327,39 +3544,116 @@
         </section>
 
         <!-- CATÁLOGO DINÂMICO SINCRONIZADO COM D1 / ADMIN -->
-        <section x-show="dynamicPrintCatalog.length > 0" x-cloak class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                <div>
-                    <span class="rprint-pill">Catálogo Atualizado em Tempo Real</span>
-                    <h2 class="rprint-sec-title" style="text-align:left; margin-top:0.6rem;">
-                        Produtos &amp; Serviços <span class="rprint-gradient-text">Disponíveis</span>
-                    </h2>
-                </div>
-                <span class="text-xs font-bold text-slate-500" x-text="dynamicPrintCatalog.length + ' item(ns) no catálogo'"></span>
+        <section id="catalogo-print-dinamico" style="scroll-margin-top: 6rem;" x-show="dynamicPrintCatalog.length > 0" x-cloak class="pb-20 pt-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rprint-sec-header">
+                <span class="rprint-pill">Catálogo Atualizado em Tempo Real</span>
+                <h2 class="rprint-sec-title">
+                    Catálogo de <span class="rprint-gradient-text">Produtos Gráficos</span>
+                </h2>
+                <p class="rprint-sec-sub">
+                    Filtre por categoria ou pesquise um item específico pronto para produção sob medida e cotação directa para a sua organização.
+                </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <template x-for="item in dynamicPrintCatalog" :key="item.id">
-                    <div class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs hover:shadow-md hover:border-[#0050f0]/40 transition flex flex-col justify-between gap-4">
-                        <div>
-                            <div class="flex items-start justify-between gap-3 mb-2">
-                                <span class="inline-flex items-center text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="item.short_description || 'RACHI Print'"></span>
-                                <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap" x-text="item.estimated_days ? (item.estimated_days + (item.estimated_days == 1 ? ' dia' : ' dias')) : 'Sob consulta'"></span>
-                            </div>
-                            <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5" style="font-family:Outfit" x-text="item.name"></h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3" x-text="item.description || item.short_description || 'Produção gráfica corporativa com padrão RACHI Print.'"></p>
+
+            <!-- Filtros por Categoria & Pesquisa Rápida -->
+            <div class="mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <template x-for="cat in catalogCategories" :key="cat">
+                        <button type="button"
+                                @click="catalogCategory = cat; catalogPage = 1"
+                                :class="catalogCategory === cat
+                                    ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs'
+                                    : 'bg-white dark:bg-[#0d1729] hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'"
+                                class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer"
+                                x-text="cat"></button>
+                    </template>
+                </div>
+                <div class="relative w-full lg:w-72 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search"
+                           x-model="catalogSearch"
+                           @input="catalogPage = 1"
+                           placeholder="Pesquisar produto gráfico..."
+                           class="w-full pl-10 pr-9 py-2.5 rounded-xl text-xs font-medium bg-white dark:bg-[#0d1729] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
+                    <button type="button"
+                            x-show="catalogSearch.trim().length > 0"
+                            @click="catalogSearch = ''; catalogPage = 1"
+                            aria-label="Limpar pesquisa"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="filteredPrintCatalog.length > 0" class="rprint-services-grid">
+                <template x-for="item in paginatedPrintCatalog" :key="item.id">
+                    <div role="button"
+                         tabindex="0"
+                         @click="openQuoteModal(item.name, item._meta.category, item.slug)"
+                         @keydown.enter="openQuoteModal(item.name, item._meta.category, item.slug)"
+                         class="rprint-service-card">
+                        <div class="rprint-service-media" :class="item._meta.isContain ? 'rprint-service-media--contain' : ''">
+                            <img :src="item._meta.image"
+                                 :alt="item.name"
+                                 loading="lazy">
                         </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-white/10">
-                            <div>
-                                <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Orçamento</div>
-                                <div class="font-bold text-xs text-slate-700 dark:text-slate-200" style="font-family:Outfit">Sob Proposta</div>
+                        <div class="rprint-service-body">
+                            <span class="rprint-service-badge" x-text="item._meta.category"></span>
+                            <div class="rprint-service-icon" x-html="item._meta.iconSvg"></div>
+                            <h3 class="rprint-service-title" x-text="item.name"></h3>
+                            <p class="rprint-service-desc line-clamp-3" x-text="item.description || item.short_description || 'Produção gráfica corporativa com padrão RACHI Print.'"></p>
+                            <div class="rprint-service-tags" x-show="item._meta.chips.length > 0">
+                                <template x-for="(chip, cIdx) in item._meta.chips" :key="cIdx">
+                                    <span class="rprint-service-chip" x-text="chip"></span>
+                                </template>
                             </div>
-                            <button type="button" @click="openQuoteModal(item.name, item.short_description || 'RACHI Print', item.slug)"
-                                    class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">
-                                Solicitar Cotação
-                            </button>
+                            <span class="rprint-service-more">
+                                <span>Solicitar cotação</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </span>
                         </div>
                     </div>
                 </template>
+            </div>
+
+            <!-- Estado Vazio de Filtro/Pesquisa -->
+            <div x-show="filteredPrintCatalog.length === 0" class="bg-white dark:bg-[#0d1729] border border-slate-200 dark:border-white/10 rounded-2xl p-10 text-center">
+                <p class="text-sm font-bold text-slate-800 dark:text-white mb-1" style="font-family:Outfit">Nenhum produto encontrado</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Tente ajustar a pesquisa ou selecionar outra categoria do catálogo.</p>
+                <button type="button"
+                        @click="catalogCategory = 'Todos'; catalogSearch = ''; catalogPage = 1"
+                        class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                    Limpar filtros
+                </button>
+            </div>
+
+            <!-- Paginação do Catálogo Dinâmico -->
+            <div x-show="filteredPrintCatalog.length > 0 && catalogTotalPages > 1" class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200/80 dark:border-white/10">
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    A mostrar <span class="font-bold text-slate-900 dark:text-white" x-text="((catalogPage - 1) * catalogPerPage + 1) + '–' + Math.min(catalogPage * catalogPerPage, filteredPrintCatalog.length)"></span> de <span class="font-bold text-slate-900 dark:text-white" x-text="filteredPrintCatalog.length"></span> itens
+                </p>
+                <div class="flex items-center flex-wrap justify-center gap-2">
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage - 1)"
+                            :disabled="catalogPage <= 1"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Anterior
+                    </button>
+                    <template x-for="(pg, idx) in catalogPageNumbers" :key="idx">
+                        <button type="button"
+                                @click="goToCatalogPage(pg)"
+                                :disabled="pg === '...'"
+                                :class="pg === catalogPage ? 'bg-[#0050f0] text-white shadow-xs border-[#0050f0]' : (pg === '...' ? 'border-transparent text-slate-400 cursor-default' : 'bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 cursor-pointer')"
+                                class="w-9 h-9 rounded-xl text-xs font-bold border transition"
+                                x-text="pg"></button>
+                    </template>
+                    <button type="button"
+                            @click="goToCatalogPage(catalogPage + 1)"
+                            :disabled="catalogPage >= catalogTotalPages"
+                            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Seguinte
+                    </button>
+                </div>
             </div>
         </section>
 

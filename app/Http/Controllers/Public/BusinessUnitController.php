@@ -1037,9 +1037,9 @@ class BusinessUnitController extends Controller
                     [
                         'name' => 'Canecas de Cerâmica Corporativas VIP',
                         'image' => 'images/print-products/caneca-ceramica.png',
-                        'tag' => 'Cores da Marca & Gravação VIP',
-                        'desc' => 'Coleção de cadernos corporativos tipo Moleskine com capa dura resistente, cantos arredondados, bolsa interior para notas e fita em cetim.',
-                        'specs' => ['Paleta: Branco, Preto, Azul corporativo e Vermelho', 'Formato: A5 (14x21cm) com 160 páginas pautadas', 'Gravação: Serigrafia de alta resistência ou laser', 'Utilidade: Reuniões de direção e convenções de vendas']
+                        'tag' => 'Cerâmica Premium & Sublimação HD',
+                        'desc' => 'Canecas corporativas em cerâmica AAA de alto brilho com personalização durável nas cores da sua marca para equipas, reuniões e campanhas institucionais.',
+                        'specs' => ['Material: Cerâmica AAA de 325ml resistente a micro-ondas', 'Personalização: Sublimação HD ou decalque vitrificado', 'Acabamento: Interior/alça brancos ou na cor institucional', 'Embalagem: Caixa individual protetora opcional']
                     ],
                     [
                         'name' => 'Garrafas Térmicas Inteligentes com Display LED',
@@ -1058,9 +1058,9 @@ class BusinessUnitController extends Controller
                     [
                         'name' => 'Fitas Lanyard Executivas & Porta-Cartões',
                         'image' => 'images/print-products/fita-lanyard.png',
-                        'tag' => 'Kit Boas-Vindas & Caixa VIP',
-                        'desc' => 'Kit institucional composto por garrafa térmica inox personalizada, caneca de porcelana de alta definição, saco ecológico TNT reforçado e caneta.',
-                        'specs' => ['Composição: Garrafa térmica + Caneca cerâmica + Saco TNT + Caneta', 'Embalagem: Caixa rígida personalizada com berço', 'Acolhimento: Fortalecimento imediato da cultura da empresa', 'Tiragens: Disponível a partir de 10 unidades']
+                        'tag' => 'Cetim Sublimado HD & Mosquetão',
+                        'desc' => 'Fitas lanyard personalizadas frente e verso em cetim acetinado de alta definição com mosquetão metálico giratório e porta-crachá rígido para equipas e eventos.',
+                        'specs' => ['Fita: Poliéster acetinado 20mm com sublimação HD', 'Fecho: Mosquetão metálico giratório + trava de segurança', 'Acessório: Porta-cartão rígido vertical ou horizontal', 'Tiragens: Disponível a partir de 20 unidades']
                     ]
                 ],
                 'whatsapp_msg' => 'Olá! Gostaria de solicitar cotação para Materiais Promocionais e Brindes Corporativos da RACHI Print.'
@@ -1138,30 +1138,23 @@ class BusinessUnitController extends Controller
                     [
                         'name' => 'Papel Timbrado Oficial A4',
                         'image' => 'images/print-products/papel-timbrado.png',
-                        'tag' => 'Caixa Rígida & Tecnologia',
-                        'desc' => 'Caixa rígida magnética de luxo, garrafa térmica fosca, powerbank 10.000mAh, pen drive 64GB em metal, chaveiro e caneta com estojo nobre.',
-                        'specs' => ['Estrutura: Caixa rígida com fecho magnético', 'Itens: Garrafa térmica + Powerbank + Pen drive + Caneta VIP', 'Personalização: Gravação laser de alta precisão e baixo-relevo', 'Apresentação: Berço em EVA recortado sob medida']
+                        'tag' => 'Offset 90g/100g & Fidelidade CMYK',
+                        'desc' => 'Papel de carta institucional A4 impresso em alta definição com fidelidade cromática ao manual de marca para correspondência oficial, contratos e propostas.',
+                        'specs' => ['Papel: Offset 90g, 100g ou 120g de alta alvura', 'Formato: A4 (210x297mm) compatível com laser e jacto de tinta', 'Impressão: Offset ou digital HD com fidelidade CMYK/Pantone', 'Apresentação: Embalado em resmas protegidas de 100 ou 500 fls']
                     ],
                     [
                         'name' => 'Crachás Executivos em PVC Rígido',
                         'image' => 'images/print-products/cracha-pvc.png',
-                        'tag' => 'Polos, Camisas & Coletes',
-                        'desc' => 'Linha de vestuário institucional: coletes acolchoados bordados, polos em piquê nobre, camisas sociais de manga comprida e t-shirts corporativas.',
-                        'specs' => ['Tecidos: 100% Algodão penteado, Piquê nobre e Microfibra térmica', 'Bordado: Computadorizado de alta definição', 'Estampa: DTF têxtil de ultra-durabilidade sem desbotar', 'Modelagem: Regular e Slim fit feminina e masculina']
+                        'tag' => 'PVC Rígido 0.76mm & Frente e Verso',
+                        'desc' => 'Cartões de identificação corporativa e controlo de acessos em PVC rígido padrão bancário com impressão fotográfica HD, foto variável e QR Code/código de barras.',
+                        'specs' => ['Material: PVC rígido 0.76mm (padrão ISO CR80)', 'Impressão: Termotransferência HD frente e verso com dados variáveis', 'Acabamento: Furo ovóide para fita lanyard ou suporte retrátil', 'Opcional: Chip RFID/NFC de proximidade para controlo de acessos']
                     ],
                     [
                         'name' => 'Blocos & Facturação Autocopiativa',
                         'image' => 'images/print-products/bloco-autocopiativo.png',
-                        'tag' => 'Letras 3D & Interiores',
-                        'desc' => 'Placas externas de fachada, balcão de receção com logótipo 3D retroiluminado, sinalética interna direcional e vinil fosco jateado em vidro.',
-                        'specs' => ['Letras Caixa: Aço inox polido, Acrílico cristal ou PVC expandido', 'Iluminação: LED embutido de baixo consumo e alta durabilidade', 'Vidros: Película fosca jateada com recorte computadorizado', 'Instalação: Equipa técnica especializada em Luanda']
-                    ],
-                    [
-                        'name' => 'Decoração de Frotas, Outdoors & MUPIs',
-                        'image' => 'images/portfolio-print/comunicacao-externa-frotas.jpg',
-                        'tag' => 'Viaturas, Lonas & MUPIs',
-                        'desc' => 'Vinil automotivo de alta conformabilidade para frotas de carrinhas, lonas com ilhós de grande resistência, painéis de outdoor e MUPIs urbanos.',
-                        'specs' => ['Vinil: Automotivo polimérico com laminação UV anti-risco', 'Remoção: Sem resíduos nem danos na pintura original', 'Impressão: Tintas solventes resistentes a sol e intempéries', 'Garantia: Durabilidade de 2 a 5 anos']
+                        'tag' => 'Papel Químico 2/3 Vias & Numerado',
+                        'desc' => 'Blocos de guias de remessa, recibos, requisições e folhas de obra em papel autocopiativo químico (2 ou 3 vias) com numeração sequencial e picote de destaque.',
+                        'specs' => ['Vias: 2 vias (original + cópia) ou 3 vias coloridas diferenciadas', 'Numeração: Sequencial tipográfica sem saltos nem duplicações', 'Acabamento: Picote/serrilha de destaque e capa protetora colada', 'Formatos: A4, A5 ou formato personalizado conforme modelo']
                     ],
                     [
                         'name' => 'Bonés Corporativos Trucker Premium',
@@ -1253,16 +1246,16 @@ class BusinessUnitController extends Controller
                     [
                         'name' => 'Vinil Adesivo, Sinalética & Fachadas',
                         'image' => 'images/print-products/vinil-adesivo.png',
-                        'tag' => 'Painéis Neon & Balcão Curvo',
-                        'desc' => 'Cenografia completa com iluminação spotlight, letreiros neon 3D, telas informativas, balcão curvo com iluminação frontal e tapete institucional.',
-                        'specs' => ['Iluminação: Fita LED e Neon 3D de alta luminosidade', 'Mobiliário: Balcão curvo com acabamento premium', 'Piso: Tapete institucional de tráfego intenso', 'Cenografia: Painéis modulares com personalização integral']
+                        'tag' => 'Vinil Polimérico, Recorte & Jateado',
+                        'desc' => 'Vinil autocolante de alta aderência para montras, divisórias de vidro jateado, sinalética direcional, stands e ambientação corporativa com recorte electrónico.',
+                        'specs' => ['Substratos: Vinil branco brilho/mate, transparente, perfurado e jateado', 'Impressão: Eco-solvente e UV de alta definição com laminação protectora', 'Acabamento: Recorte de contorno computadorizado de alta precisão', 'Aplicação: Montras, paredes lisas, placas PVC/ACM e divisórias de vidro']
                     ],
                     [
                         'name' => 'Lonas de Grande Formato & Banners com Ilhós',
                         'image' => 'images/print-products/lona-banner-ilhos.png',
-                        'tag' => 'Roll-ups & Balcão QR Code',
-                        'desc' => 'Estrutura metálica preta modular, balcão expositor com QR Code dinâmico, roll-ups verticais informativos de alta nitidez e folhetos.',
-                        'specs' => ['Estrutura: Modular em perfis metálicos pintados', 'Comunicação: QR Code promocional e sinalética de balcão', 'Banners: Roll-ups de montagem instantânea', 'Portabilidade: Fácil transporte e remontagem']
+                        'tag' => 'Lona Frontlight 440g & Ilhós Metálicos',
+                        'desc' => 'Lonas publicitárias de grande formato em alta definição com tintas UV resistentes ao sol e chuva, acabamento com bainha termossoldada e ilhós metálicos.',
+                        'specs' => ['Material: Lona Frontlight 440g, Backlight ou Microperfurada (Mesh)', 'Impressão: Grande formato UV/Solvente de cores vivas e alta nitidez', 'Acabamento: Bainha dupla reforçada, ilhós metálicos ou bolsa para vara', 'Dimensões: Qualquer medida sob encomenda para fachadas e eventos']
                     ],
                     [
                         'name' => 'Balcão Promocional Portátil / Degustação',
@@ -1288,9 +1281,9 @@ class BusinessUnitController extends Controller
                     [
                         'name' => 'Flyers, Folhetos & Folders Promocionais',
                         'image' => 'images/print-products/flyers-folhetos.png',
-                        'tag' => 'PVC Rígido & Fitas Sublimadas',
-                        'desc' => 'Sistema completo de identificação e controlo de acessos para congressos, com cartões rígidos em PVC resistentes e fitas lanyard sublimadas com logótipo.',
-                        'specs' => ['Cartão: PVC rígido 0.76mm tipo cartão de crédito ou A6', 'Furo: Ovóide ou redondo de segurança', 'Fita: Cetim acetinado 20mm com impressão em sublimação HD', 'Acessório: Gancho mosquetão metálico giratório']
+                        'tag' => 'Couché 150g/170g & Impressão Offset HD',
+                        'desc' => 'Materiais impressos de alto impacto comercial para campanhas promocionais, lançamentos de produtos, feiras e distribuição directa com cores vivas e corte preciso.',
+                        'specs' => ['Papel: Couché brilho ou mate de 115g, 150g ou 170g', 'Formatos: A6, A5, A4 ou desdobrável DL com 2 ou 3 dobras', 'Impressão: Frente ou frente e verso a cores em alta resolução', 'Tiragens: Lotes rápidos digitais ou grandes escalas em offset']
                     ]
                 ],
                 'whatsapp_msg' => 'Olá! Gostaria de solicitar cotação para Produção Gráfica de Eventos e Sinalética da RACHI Print.'

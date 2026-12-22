@@ -2081,7 +2081,15 @@ class CloudApiController extends Controller
                 $name = trim((string) ($prod['name'] ?? ''));
                 if ($name === '') continue;
                 $slug = 'print-prod-' . \Illuminate\Support\Str::slug($name);
-                if (Service::withTrashed()->where('slug', $slug)->exists()) continue;
+                if (in_array($slug, ['print-prod-decoracao-de-frotas-outdoors-mupis', 'print-prod-decoracao-frotas'], true)) continue;
+                $exists = Service::withTrashed()
+                    ->where('slug', $slug)
+                    ->orWhere(function ($q) use ($buId, $name) {
+                        $q->where('business_unit_id', $buId)
+                          ->whereRaw('LOWER(TRIM(name)) = ?', [mb_strtolower($name)]);
+                    })
+                    ->exists();
+                if ($exists) continue;
                 $specs = is_array($prod['specs'] ?? null) ? implode(' | ', $prod['specs']) : ($prod['tag'] ?? 'Acabamento Premium');
                 Service::create([
                     'business_unit_id' => $buId,
