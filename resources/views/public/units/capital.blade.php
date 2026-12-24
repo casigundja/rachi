@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt" class="scroll-smooth">
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
