@@ -15619,105 +15619,324 @@ function html(value) {
 }
 __name(html, "html");
 __name2(html, "html");
-var index_default = {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url), path = url.pathname.replace(/\/$/, "") || "/", get = ["GET", "HEAD"].includes(request.method);
-    if (url.hostname.startsWith("admin.") && path === "/") {
-      return Response.redirect(new URL("/admin-dashboard", url).toString(), 302);
+var CANONICAL_PATH_MAP = {
+  "/": "/",
+  "/home": "/",
+  "/home.html": "/",
+  "/index.html": "/",
+  "/sobre": "/sobre",
+  "/sobre.html": "/sobre",
+  "/about": "/sobre",
+  "/about.html": "/sobre",
+  "/sobre-nos": "/sobre",
+  "/sobre-nos.html": "/sobre",
+  "/privacidade": "/privacidade",
+  "/privacidade.html": "/privacidade",
+  "/privacy": "/privacidade",
+  "/termos": "/termos",
+  "/termos.html": "/termos",
+  "/terms": "/termos",
+  "/cookies": "/cookies",
+  "/cookies.html": "/cookies",
+  "/reclamacoes-e-denuncia": "/reclamacoes-e-denuncia",
+  "/reclamacoes-e-denuncia.html": "/reclamacoes-e-denuncia",
+  "/contacto": "/contacto",
+  "/contacto.html": "/contacto",
+  "/contato": "/contacto",
+  "/contato.html": "/contacto",
+  "/contact": "/contacto",
+  "/contact.html": "/contacto",
+  "/tec": "/tec",
+  "/tec.html": "/tec",
+  "/print": "/print",
+  "/print.html": "/print",
+  "/academy": "/academy",
+  "/academy.html": "/academy",
+  "/capital": "/capital",
+  "/capital.html": "/capital",
+  "/loja": "/loja",
+  "/loja.html": "/loja"
+};
+var SITEMAP_STATIC_ROUTES = [
+  { path: "/", priority: "1.0", changefreq: "weekly" },
+  { path: "/sobre", priority: "0.8", changefreq: "monthly" },
+  { path: "/contacto", priority: "0.8", changefreq: "monthly" },
+  { path: "/tec", priority: "0.9", changefreq: "weekly" },
+  { path: "/print", priority: "0.9", changefreq: "weekly" },
+  { path: "/academy", priority: "0.9", changefreq: "weekly" },
+  { path: "/capital", priority: "0.9", changefreq: "weekly" },
+  { path: "/loja", priority: "0.9", changefreq: "daily" },
+  { path: "/tec/servicos/consultoria-transformacao-digital", priority: "0.8", changefreq: "monthly" },
+  { path: "/tec/servicos/criacao-websites", priority: "0.8", changefreq: "monthly" },
+  { path: "/tec/servicos/digitalizacao-processos", priority: "0.8", changefreq: "monthly" },
+  { path: "/tec/servicos/implementacao-sistemas-gestao", priority: "0.8", changefreq: "monthly" },
+  { path: "/tec/servicos/suporte-tecnico-especializado", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/cedencia-temporaria", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/constituicao-legalizacao-empresas", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/consultoria-recursos-humanos", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/organizacao-contabilidade", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/registo-inss", priority: "0.8", changefreq: "monthly" },
+  { path: "/capital/servicos/regularizacao-documental", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/design-identidade-visual", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/documentos-institucionais", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/materiais-promocionais", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/producao-grafica-corporativa", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/grafica-eventos", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/embalagens-cartonagem-rotulos", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/vestuario-bordados-textil", priority: "0.8", changefreq: "monthly" },
+  { path: "/print/servicos/sinaletica-comunicacao-visual", priority: "0.8", changefreq: "monthly" },
+  { path: "/reclamacoes-e-denuncia", priority: "0.5", changefreq: "yearly" },
+  { path: "/privacidade", priority: "0.4", changefreq: "yearly" },
+  { path: "/termos", priority: "0.4", changefreq: "yearly" },
+  { path: "/cookies", priority: "0.4", changefreq: "yearly" }
+];
+var NOINDEX_PATH_PREFIXES = [
+  "/admin",
+  "/cliente",
+  "/aluno",
+  "/dashboard",
+  "/alunodashboard",
+  "/funcionario",
+  "/login",
+  "/registro",
+  "/academy/login",
+  "/academy-login",
+  "/academy/matricula",
+  "/academy/dashboard",
+  "/academy-dashboard",
+  "/carrinho",
+  "/checkout",
+  "/api/",
+  "/_session-page/",
+  "/up",
+  "/health/"
+];
+function isNoIndexPath(path) {
+  return NOINDEX_PATH_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix.endsWith("/") ? prefix : prefix + "/") || path.startsWith(prefix + "."));
+}
+function applySeoResponse(res, host, path) {
+  const isProdApex = host === "rachi.ao";
+  const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+  const isHtmlRes = ct.includes("text/html");
+  const h = new Headers(res.headers);
+  if (!isProdApex) {
+    h.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    let wrapped = new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    if (isHtmlRes && res.status === 200 && typeof HTMLRewriter !== "undefined") {
+      wrapped = new HTMLRewriter().on("head", {
+        element(el) {
+          el.prepend('<meta name="robots" content="noindex, nofollow, noarchive">', { html: true });
+        }
+      }).transform(wrapped);
     }
-    if (url.hostname.startsWith("api.") && path === "/") {
-      return Response.json({ status: "ok", name: "RACHI API", version: "1.0" });
-    }
-    if (get) {
-      if (["/toast.js", "/toast.css"].includes(path)) return env.ASSETS.fetch(request);
-      if (path === "/up") return Response.json({ status: "ok", runtime: "cloudflare-worker" });
-      if (["/etica", "/etica.html", "/ethics", "/ethics.html"].includes(path)) {
-        return Response.redirect(new URL("/#etica", url).toString(), 301);
-      }
-      if (path.startsWith("/pages/")) {
-        const clean = path.slice(7).replace(/\.html$/, "");
-        if (["home", "index"].includes(clean)) return Response.redirect(new URL("/", url).toString(), 301);
-        if (clean === "about") return Response.redirect(new URL("/sobre", url).toString(), 301);
-        if (clean === "ethics") return Response.redirect(new URL("/#etica", url).toString(), 301);
-        if (["contact", "contacto", "contato"].includes(clean)) return Response.redirect(new URL("/contacto", url).toString(), 301);
-        if (clean.startsWith("tec-service-")) return Response.redirect(new URL("/tec/servicos/" + clean.slice(12), url).toString(), 301);
-        if (clean.startsWith("capital-service-")) return Response.redirect(new URL("/capital/servicos/" + clean.slice(16), url).toString(), 301);
-        if (clean.startsWith("print-service-")) return Response.redirect(new URL("/print/servicos/" + clean.slice(14), url).toString(), 301);
-        return Response.redirect(new URL("/" + clean, url).toString(), 301);
-      }
-      if (/^\/(tec|capital|print)-service-[^/]+(\.html)?$/.test(path)) {
-        const m = path.match(/^\/(tec|capital|print)-service-([^/]+?)(\.html)?$/);
-        if (m) {
-          return Response.redirect(new URL(`/${m[1]}/servicos/${m[2]}`, url).toString(), 301);
+    return wrapped;
+  }
+  if (isNoIndexPath(path)) {
+    h.set("X-Robots-Tag", "noindex, nofollow");
+  } else if (isHtmlRes && res.status === 200) {
+    const canonicalPath = CANONICAL_PATH_MAP[path] || path;
+    h.set("Link", `<https://rachi.ao${canonicalPath}>; rel="canonical"`);
+  }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+async function buildSitemapResponse(env) {
+  const urls = SITEMAP_STATIC_ROUTES.map((r) => ({ loc: "https://rachi.ao" + r.path, priority: r.priority, changefreq: r.changefreq }));
+  try {
+    if (env && env.DB) {
+      const db = new D1DB(env.DB);
+      const courses = await db.query("SELECT slug, updated_at FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id");
+      for (const c of courses || []) {
+        if (c && c.slug) {
+          urls.push({
+            loc: "https://rachi.ao/academy/cursos/" + encodeURIComponent(String(c.slug)),
+            priority: "0.7",
+            changefreq: "monthly",
+            lastmod: c.updated_at ? String(c.updated_at).slice(0, 10) : ""
+          });
         }
       }
-      if (["admin-dashboard", "aluno-dashboard", "cliente-dashboard"].includes(pages[path])) {
-        url.pathname = "/_session-page/" + pages[path];
-        return app.fetch(new Request(url, request), env, ctx);
-      }
-      const serveHtml = /* @__PURE__ */ __name(async (assetPath) => {
-        const res = await env.ASSETS.fetch(new Request(new URL(assetPath, url), request));
-        if (!res.ok) return res;
-        const h = applySecurityHeaders(new Headers(res.headers), true);
-        h.set("Content-Type", "text/html; charset=utf-8");
-        return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
-      }, "serveHtml");
-      if (pages[path]) return serveHtml("/pages/" + pages[path] + ".html");
-      if (/^\/(tec|capital|print)\/servicos\/[^/]+$/.test(path)) {
-        const parts = path.split("/");
-        return serveHtml("/pages/" + parts[1] + "-service-" + parts[3] + ".html");
-      }
-      if (portals[path]) return Response.redirect(new URL((path.startsWith("/admin") ? "/admin-dashboard#" : "/cliente/dashboard#") + portals[path], url).toString(), 302);
-      if (path === "/admin/login") return html(loginPage(false, true));
-      if (path === "/login") return html(loginPage(false, url.hostname.startsWith("admin.")));
-      if (path === "/registro") return html(loginPage(true, false));
-      if (path.startsWith("/loja/")) return Response.redirect(new URL("/loja", url).toString(), 302);
-      if (path === "/academy/cursos") return html(catalogPage("courses"));
-      if (["/carrinho", "/carrinho.html", "/checkout", "/checkout.html"].includes(path)) return html(cartPage());
-      if (/^\/(tec|print|capital)\/(servicos|produtos)$/.test(path)) return html(catalogPage(path.endsWith("produtos") ? "products" : "services"));
-      if (/^\/solucoes\/(tec|print|academy|capital)$/.test(path)) return Response.redirect(new URL("/" + path.split("/")[2], url).toString(), 302);
-      if (path.startsWith("/servicos/")) {
-        const slug = path.slice(10);
-        const serviceUnits = {
-          "consultoria-transformacao-digital": "tec",
-          "criacao-websites": "tec",
-          "digitalizacao-processos": "tec",
-          "implementacao-sistemas-gestao": "tec",
-          "suporte-tecnico-especializado": "tec",
-          "cedencia-temporaria": "capital",
-          "constituicao-legalizacao-empresas": "capital",
-          "consultoria-recursos-humanos": "capital",
-          "organizacao-contabilidade": "capital",
-          "registo-inss": "capital",
-          "regularizacao-documental": "capital",
-          "design-identidade-visual": "print",
-          "documentos-institucionais": "print",
-          "materiais-promocionais": "print",
-          "producao-grafica-corporativa": "print",
-          "grafica-eventos": "print",
-          "embalagens-cartonagem-rotulos": "print",
-          "vestuario-bordados-textil": "print",
-          "sinaletica-comunicacao-visual": "print"
-        };
-        if (serviceUnits[slug]) return Response.redirect(new URL(`/${serviceUnits[slug]}/servicos/${slug}`, url).toString(), 302);
-      }
-      if (["/formacoes", "/formacao", "/cursos", "/curso"].includes(path)) return Response.redirect(new URL("/academy", url).toString(), 302);
-      if (path === "/reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia", url).toString(), 302);
-      if (path === "/livro-de-reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=reclamacao", url).toString(), 302);
-      if (["/denuncia", "/denuncias", "/canal-de-denuncia"].includes(path)) return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=denuncia", url).toString(), 302);
-      if (/^\/cliente\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/solicitacoes", url).toString(), 302);
-      if (/^\/cliente\/pedidos\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/pedidos", url).toString(), 302);
-      if (/^\/funcionario\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/dashboard#solicitacoes", url).toString(), 302);
-      if (/^\/(images|css|build|libs|uploads)\//.test(path) || path.startsWith("/favicon") || path === "/apple-touch-icon.png" || path === "/site.webmanifest" || ["/auth-session.js", "/capital-requests.js", "/catalog-live-sync.js", "/toast.js", "/worker.css", "/worker-marketing.css", "/worker-ui.js", "/worker-public.js", "/ai-chat-widget.js", "/robots.txt"].includes(path)) return env.ASSETS.fetch(request);
     }
-    const aliases = { "/cliente/solicitacoes": "/solicitacoes/nova", "/admin/solicitacoes/conversas": "/solicitacoes/conversas" };
-    let rewritten = aliases[path] ?? path;
-    rewritten = rewritten.replace(/^\/(cliente|funcionario|admin)\/solicitacoes\/(\d+)\/mensage(?:m|ns)$/, "/solicitacoes/$2/mensagem").replace(/^\/(funcionario|admin)\/solicitacoes\/(\d+)\/status$/, "/api/requests/$2/status").replace(/^\/funcionario\/solicitacoes\/(\d+)\/assumir$/, "/api/requests/$1/assign");
-    if (rewritten !== url.pathname) {
-      url.pathname = rewritten;
-      request = new Request(url, request);
+  } catch (e) {}
+  const bodyXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u) => {
+      const mod = u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : "";
+      return `  <url><loc>${u.loc}</loc>${mod}<changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`;
+    }).join("\n") + "\n</urlset>\n";
+  return new Response(bodyXml, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=3600"
     }
-    return app.fetch(request, env, ctx);
+  });
+}
+function buildRobotsResponse(isProdApex) {
+  if (!isProdApex) {
+    return new Response(
+      "# Ambiente nao-canonico: rastreamento permitido para leitura do cabecalho X-Robots-Tag: noindex\nUser-agent: *\nAllow: /\n",
+      {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "X-Robots-Tag": "noindex, nofollow, noarchive"
+        }
+      }
+    );
+  }
+  const prodRobots = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /admin-dashboard",
+    "Disallow: /cliente",
+    "Disallow: /cliente-dashboard",
+    "Disallow: /aluno",
+    "Disallow: /aluno-dashboard",
+    "Disallow: /dashboard",
+    "Disallow: /funcionario",
+    "Disallow: /login",
+    "Disallow: /registro",
+    "Disallow: /academy/login",
+    "Disallow: /academy-login",
+    "Disallow: /academy/matricula",
+    "Disallow: /carrinho",
+    "Disallow: /checkout",
+    "Disallow: /api/",
+    "Disallow: /_session-page/",
+    "",
+    "Sitemap: https://rachi.ao/sitemap.xml",
+    ""
+  ].join("\n");
+  return new Response(prodRobots, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600"
+    }
+  });
+}
+var index_default = {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url), host = url.hostname.toLowerCase(), path = url.pathname.replace(/\/$/, "") || "/", get = ["GET", "HEAD"].includes(request.method);
+    if (host === "www.rachi.ao" && get) {
+      const target = new URL(url.toString());
+      target.hostname = "rachi.ao";
+      target.protocol = "https:";
+      return Response.redirect(target.toString(), 301);
+    }
+    if (get && path === "/robots.txt") {
+      return buildRobotsResponse(host === "rachi.ao");
+    }
+    if (get && path === "/sitemap.xml") {
+      if (host !== "rachi.ao") {
+        return new Response("Not Found", {
+          status: 404,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow, noarchive" }
+        });
+      }
+      return buildSitemapResponse(env);
+    }
+    const handleRequest = async () => {
+      if (host.startsWith("admin.") && path === "/") {
+        return Response.redirect(new URL("/admin-dashboard", url).toString(), 302);
+      }
+      if (host.startsWith("api.") && path === "/") {
+        return Response.json({ status: "ok", name: "RACHI API", version: "1.0" });
+      }
+      if (get) {
+        if (["/toast.js", "/toast.css"].includes(path)) return env.ASSETS.fetch(request);
+        if (path === "/up") return Response.json({ status: "ok", runtime: "cloudflare-worker" });
+        if (["/etica", "/etica.html", "/ethics", "/ethics.html"].includes(path)) {
+          return Response.redirect(new URL("/#etica", url).toString(), 301);
+        }
+        if (path.startsWith("/pages/")) {
+          const clean = path.slice(7).replace(/\.html$/, "");
+          if (["home", "index"].includes(clean)) return Response.redirect(new URL("/", url).toString(), 301);
+          if (clean === "about") return Response.redirect(new URL("/sobre", url).toString(), 301);
+          if (clean === "ethics") return Response.redirect(new URL("/#etica", url).toString(), 301);
+          if (["contact", "contacto", "contato"].includes(clean)) return Response.redirect(new URL("/contacto", url).toString(), 301);
+          if (clean.startsWith("tec-service-")) return Response.redirect(new URL("/tec/servicos/" + clean.slice(12), url).toString(), 301);
+          if (clean.startsWith("capital-service-")) return Response.redirect(new URL("/capital/servicos/" + clean.slice(16), url).toString(), 301);
+          if (clean.startsWith("print-service-")) return Response.redirect(new URL("/print/servicos/" + clean.slice(14), url).toString(), 301);
+          return Response.redirect(new URL("/" + clean, url).toString(), 301);
+        }
+        if (/^\/(tec|capital|print)-service-[^/]+(\.html)?$/.test(path)) {
+          const m = path.match(/^\/(tec|capital|print)-service-([^/]+?)(\.html)?$/);
+          if (m) {
+            return Response.redirect(new URL(`/${m[1]}/servicos/${m[2]}`, url).toString(), 301);
+          }
+        }
+        if (["admin-dashboard", "aluno-dashboard", "cliente-dashboard"].includes(pages[path])) {
+          url.pathname = "/_session-page/" + pages[path];
+          return app.fetch(new Request(url, request), env, ctx);
+        }
+        const serveHtml = /* @__PURE__ */ __name(async (assetPath) => {
+          const res = await env.ASSETS.fetch(new Request(new URL(assetPath, url), request));
+          if (!res.ok) return res;
+          const h = applySecurityHeaders(new Headers(res.headers), true);
+          h.set("Content-Type", "text/html; charset=utf-8");
+          return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+        }, "serveHtml");
+        if (pages[path]) return serveHtml("/pages/" + pages[path] + ".html");
+        if (/^\/(tec|capital|print)\/servicos\/[^/]+$/.test(path)) {
+          const parts = path.split("/");
+          return serveHtml("/pages/" + parts[1] + "-service-" + parts[3] + ".html");
+        }
+        if (portals[path]) return Response.redirect(new URL((path.startsWith("/admin") ? "/admin-dashboard#" : "/cliente/dashboard#") + portals[path], url).toString(), 302);
+        if (path === "/admin/login") return html(loginPage(false, true));
+        if (path === "/login") return html(loginPage(false, host.startsWith("admin.")));
+        if (path === "/registro") return html(loginPage(true, false));
+        if (path.startsWith("/loja/")) return Response.redirect(new URL("/loja", url).toString(), 302);
+        if (path === "/academy/cursos") return html(catalogPage("courses"));
+        if (["/carrinho", "/carrinho.html", "/checkout", "/checkout.html"].includes(path)) return html(cartPage());
+        if (/^\/(tec|print|capital)\/(servicos|produtos)$/.test(path)) return html(catalogPage(path.endsWith("produtos") ? "products" : "services"));
+        if (/^\/solucoes\/(tec|print|academy|capital)$/.test(path)) return Response.redirect(new URL("/" + path.split("/")[2], url).toString(), 302);
+        if (path.startsWith("/servicos/")) {
+          const slug = path.slice(10);
+          const serviceUnits = {
+            "consultoria-transformacao-digital": "tec",
+            "criacao-websites": "tec",
+            "digitalizacao-processos": "tec",
+            "implementacao-sistemas-gestao": "tec",
+            "suporte-tecnico-especializado": "tec",
+            "cedencia-temporaria": "capital",
+            "constituicao-legalizacao-empresas": "capital",
+            "consultoria-recursos-humanos": "capital",
+            "organizacao-contabilidade": "capital",
+            "registo-inss": "capital",
+            "regularizacao-documental": "capital",
+            "design-identidade-visual": "print",
+            "documentos-institucionais": "print",
+            "materiais-promocionais": "print",
+            "producao-grafica-corporativa": "print",
+            "grafica-eventos": "print",
+            "embalagens-cartonagem-rotulos": "print",
+            "vestuario-bordados-textil": "print",
+            "sinaletica-comunicacao-visual": "print"
+          };
+          if (serviceUnits[slug]) return Response.redirect(new URL(`/${serviceUnits[slug]}/servicos/${slug}`, url).toString(), 302);
+        }
+        if (["/formacoes", "/formacao", "/cursos", "/curso"].includes(path)) return Response.redirect(new URL("/academy", url).toString(), 302);
+        if (path === "/reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia", url).toString(), 302);
+        if (path === "/livro-de-reclamacoes") return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=reclamacao", url).toString(), 302);
+        if (["/denuncia", "/denuncias", "/canal-de-denuncia"].includes(path)) return Response.redirect(new URL("/reclamacoes-e-denuncia?tipo=denuncia", url).toString(), 302);
+        if (/^\/cliente\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/solicitacoes", url).toString(), 302);
+        if (/^\/cliente\/pedidos\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/pedidos", url).toString(), 302);
+        if (/^\/funcionario\/solicitacoes\/\d+$/.test(path)) return Response.redirect(new URL("/cliente/dashboard#solicitacoes", url).toString(), 302);
+        if (/^\/(images|css|build|libs|uploads)\//.test(path) || path.startsWith("/favicon") || path === "/apple-touch-icon.png" || path === "/site.webmanifest" || ["/auth-session.js", "/capital-requests.js", "/catalog-live-sync.js", "/toast.js", "/worker.css", "/worker-marketing.css", "/worker-ui.js", "/worker-public.js", "/ai-chat-widget.js", "/robots.txt"].includes(path)) return env.ASSETS.fetch(request);
+      }
+      const aliases = { "/cliente/solicitacoes": "/solicitacoes/nova", "/admin/solicitacoes/conversas": "/solicitacoes/conversas" };
+      let rewritten = aliases[path] ?? path;
+      rewritten = rewritten.replace(/^\/(cliente|funcionario|admin)\/solicitacoes\/(\d+)\/mensage(?:m|ns)$/, "/solicitacoes/$2/mensagem").replace(/^\/(funcionario|admin)\/solicitacoes\/(\d+)\/status$/, "/api/requests/$2/status").replace(/^\/funcionario\/solicitacoes\/(\d+)\/assumir$/, "/api/requests/$1/assign");
+      if (rewritten !== url.pathname) {
+        url.pathname = rewritten;
+        request = new Request(url, request);
+      }
+      return app.fetch(request, env, ctx);
+    };
+    const response = await handleRequest();
+    return applySeoResponse(response, host, path);
   }
 };
 export {
