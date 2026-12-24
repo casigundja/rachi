@@ -15736,6 +15736,7 @@ function applySeoResponse(res, host, path) {
   } else if (isHtmlRes && res.status === 200) {
     const canonicalPath = CANONICAL_PATH_MAP[path] || path;
     h.set("Link", `<https://rachi.ao${canonicalPath}>; rel="canonical"`);
+    h.set("Cache-Control", "public, max-age=300, must-revalidate");
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
@@ -16081,7 +16082,7 @@ function stagingGatePage(nextPath, errorMsg = "", status = 200) {
 var index_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), host = url.hostname.toLowerCase(), path = url.pathname.replace(/\/$/, "") || "/", get = ["GET", "HEAD"].includes(request.method);
-    if (host === "www.rachi.ao" && get) {
+    if ((host === "www.rachi.ao" || (host === "rachi.ao" && url.protocol === "http:")) && get) {
       const target = new URL(url.toString());
       target.hostname = "rachi.ao";
       target.protocol = "https:";
