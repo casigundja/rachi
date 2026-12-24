@@ -15816,6 +15816,268 @@ function buildRobotsResponse(isProdApex) {
     }
   });
 }
+function isStagingHost(host) {
+  return host === "hom.rachi.ao" || host.includes("rachi-staging");
+}
+function readCookieValue(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    if (part.slice(0, idx).trim() === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
+  }
+  return "";
+}
+function timingSafeStrEq(a, b) {
+  const sa = String(a || ""), sb = String(b || "");
+  if (sa.length !== sb.length || sa.length === 0) return false;
+  let diff = 0;
+  for (let i = 0; i < sa.length; i++) {
+    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  }
+  return diff === 0;
+}
+async function signStagingToken(secret, expHex) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("rachi-hom-gate:" + expHex));
+  return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function hasValidStagingGate(request, secret) {
+  if (!secret) return false;
+  const cookieVal = readCookieValue(request, "rachi_hom_gate");
+  if (!cookieVal || !cookieVal.includes(".")) return false;
+  const [expHex, sigHex] = cookieVal.split(".");
+  if (!expHex || !sigHex) return false;
+  const exp = parseInt(expHex, 16);
+  if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1e3)) return false;
+  const expected = await signStagingToken(secret, expHex);
+  return timingSafeStrEq(sigHex, expected);
+}
+function sanitizeNextPath(raw) {
+  const val = String(raw || "/").trim();
+  if (!val.startsWith("/") || val.startsWith("//") || val.startsWith("/_hom-gate")) return "/";
+  return val;
+}
+function stagingGatePage(nextPath, errorMsg = "", status = 200) {
+  const safeNext = sanitizeNextPath(nextPath);
+  const prodUrl = "https://rachi.ao" + safeNext;
+  const escHtml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const errBlock = errorMsg
+    ? `<div class="err" role="alert">${escHtml(errorMsg)}</div>`
+    : "";
+  const pageHtml = `<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Ambiente de Homologação • RACHI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 18% 18%, rgba(0, 80, 240, 0.22), transparent 48%),
+                  radial-gradient(circle at 82% 80%, rgba(0, 163, 224, 0.14), transparent 48%),
+                  #071326;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #0c1527;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0050f0, #00a3e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f5a800;
+      margin: 0 0 10px 0;
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 12px 0;
+      color: #ffffff;
+    }
+    .lead {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #94a3b8;
+      margin: 0 0 24px 0;
+    }
+    .cta-prod {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: #0050f0;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .cta-prod:hover { background: #0040d0; transform: translateY(-1px); }
+    .divider {
+      margin: 26px 0 20px 0;
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .team-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #38bdf8;
+      margin: 0 0 12px 0;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .field-row {
+      display: flex;
+      gap: 8px;
+    }
+    input[type="password"] {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #071326;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="password"]:focus {
+      border-color: #0050f0;
+      box-shadow: 0 0 0 3px rgba(0, 80, 240, 0.25);
+    }
+    button[type="submit"] {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    button[type="submit"]:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .err {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245, 168, 0, 0.12);
+      border: 1px solid rgba(245, 168, 0, 0.35);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    @media (max-width: 480px) {
+      .card { padding: 28px 22px; }
+      .field-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div class="brand-name">RACHI</div>
+    </div>
+    <p class="eyebrow">Ambiente de Homologação • Acesso Restrito</p>
+    <h1>Este é o portal interno de testes da RACHI</h1>
+    <p class="lead">
+      Esta página é reservada à validação técnica da equipa. Para consultar serviços, cursos, loja online ou aceder à sua área de cliente, utilize o nosso portal oficial.
+    </p>
+    <a class="cta-prod" href="${escHtml(prodUrl)}">
+      <span>Aceder ao site oficial (rachi.ao)</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <hr class="divider">
+    <p class="team-title">Acesso da Equipa Técnica</p>
+    <form method="POST" action="/_hom-gate/unlock">
+      <input type="hidden" name="next" value="${escHtml(safeNext)}">
+      <label for="hom-key">Chave de homologação</label>
+      <div class="field-row">
+        <input id="hom-key" name="key" type="password" autocomplete="current-password" required placeholder="Introduza a chave...">
+        <button type="submit">Entrar</button>
+      </div>
+      ${errBlock}
+    </form>
+  </main>
+</body>
+</html>`;
+  const h = applySecurityHeaders(new Headers({ "Content-Type": "text/html; charset=utf-8" }), true);
+  h.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  return new Response(pageHtml, { status, headers: h });
+}
 var index_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), host = url.hostname.toLowerCase(), path = url.pathname.replace(/\/$/, "") || "/", get = ["GET", "HEAD"].includes(request.method);
@@ -15836,6 +16098,61 @@ var index_default = {
         });
       }
       return buildSitemapResponse(env);
+    }
+    if (isStagingHost(host)) {
+      const secret = String(env && env.STAGING_ACCESS_KEY ? env.STAGING_ACCESS_KEY : "").trim();
+      if (path === "/_hom-gate/logout") {
+        const h = new Headers({
+          Location: "/",
+          "Set-Cookie": "rachi_hom_gate=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+          "X-Robots-Tag": "noindex, nofollow, noarchive"
+        });
+        return new Response(null, { status: 302, headers: h });
+      }
+      if (path === "/_hom-gate/unlock" && request.method === "POST") {
+        let submittedKey = "";
+        let nextPath = "/";
+        const ct = (request.headers.get("content-type") || "").toLowerCase();
+        if (ct.includes("application/json")) {
+          const parsed = await request.json().catch(() => ({}));
+          submittedKey = String(parsed.key || parsed.pin || parsed.password || "").trim();
+          nextPath = sanitizeNextPath(parsed.next);
+        } else {
+          const fd = await request.formData().catch(() => null);
+          submittedKey = fd ? String(fd.get("key") || "").trim() : "";
+          nextPath = sanitizeNextPath(fd ? fd.get("next") : "/");
+        }
+        if (secret && timingSafeStrEq(submittedKey, secret)) {
+          const expHex = (Math.floor(Date.now() / 1e3) + 604800).toString(16);
+          const sigHex = await signStagingToken(secret, expHex);
+          const h = new Headers({
+            Location: nextPath,
+            "Set-Cookie": `rachi_hom_gate=${expHex}.${sigHex}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`,
+            "X-Robots-Tag": "noindex, nofollow, noarchive"
+          });
+          return new Response(null, { status: 303, headers: h });
+        }
+        return stagingGatePage(nextPath, "Chave de homologação inválida. Verifique com a equipa técnica RACHI.", 401);
+      }
+      const isPublicGateAsset = get && (path.startsWith("/favicon") || path === "/apple-touch-icon.png");
+      if (!isPublicGateAsset) {
+        const unlocked = await hasValidStagingGate(request, secret);
+        if (!unlocked) {
+          if (path.startsWith("/api/") || (request.headers.get("accept") || "").includes("application/json")) {
+            return new Response(JSON.stringify({ success: false, message: "Ambiente de homologação restrito." }), {
+              status: 403,
+              headers: { "Content-Type": "application/json; charset=utf-8", "X-Robots-Tag": "noindex, nofollow, noarchive" }
+            });
+          }
+          if (!get || /^\/(images|css|build|libs|uploads)\//.test(path) || /\.(js|css|png|jpg|jpeg|webp|svg|woff2?|ico)$/i.test(path)) {
+            return new Response("Forbidden", {
+              status: 403,
+              headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow, noarchive" }
+            });
+          }
+          return stagingGatePage(url.pathname + url.search, "", 200);
+        }
+      }
     }
     const handleRequest = async () => {
       if (host.startsWith("admin.") && path === "/") {
