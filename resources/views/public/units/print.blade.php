@@ -2666,7 +2666,7 @@
 
                     (async () => {
                         try {
-                            const res = await fetch('/api/catalog', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+                            const res = await fetch('/api/catalog?t=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/json' } });
                             if (!res.ok) return;
                             const data = await res.json();
                             const units = Array.isArray(data.units) ? data.units : [];

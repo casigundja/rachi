@@ -11385,7 +11385,7 @@ function renderCourseShow(course, modules = [], relatedCourses = [], matriculaSu
 
                         <!-- Imagem do Curso -->
                         <div class="h-44 w-full rounded-2xl overflow-hidden mb-5 relative border border-slate-200/80 dark:border-white/10 shadow-sm">
-                            <img src="/images/courses/${esc(course.slug)}.jpg" onerror="this.src='/images/areas/rachi-academy.png'" alt="${esc(course.name)}" class="w-full h-full object-cover">
+                            <img src="${esc(course.thumbnail || '/images/courses/' + course.slug + '.jpg')}" onerror="this.src='/images/areas/rachi-academy.png'" alt="${esc(course.name)}" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0c1527]/80 via-transparent to-transparent"></div>
                             <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-bold bg-[#071326]/90 text-[#00a3e0] border border-[#00a3e0]/40 backdrop-blur-md">
                                 \u2605 Forma\xE7\xE3o Oficial RACHI
@@ -11703,9 +11703,40 @@ catalog.get("/api/catalog", async (c) => {
   const products = await db.query(`SELECT p.id,p.name,p.slug,p.sku,p.brand,p.badge,p.discount_percent,p.specs,p.rating,p.reviews_count,p.description,p.short_description,p.price,p.cost_price,p.stock_quantity,p.minimum_stock,p.featured,p.status,p.business_unit_id,p.category_id,p.created_at,p.updated_at,
     c2.name category_name,
     (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id WHERE p.status='active' AND p.deleted_at IS NULL ORDER BY p.featured DESC,p.id DESC`);
-  const courses = await db.query("SELECT id,name,slug,description,short_description,price,duration_hours,level,thumbnail,business_unit_id FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id DESC");
-  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,estimated_days,image,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL ORDER BY id");
-  return c.json({ products, courses, services, units: await db.query("SELECT id,name,slug FROM business_units WHERE status='active' AND deleted_at IS NULL"), categories: await db.query("SELECT id,name,slug,type,business_unit_id FROM categories WHERE deleted_at IS NULL") });
+  const courses = await db.query("SELECT c2.id,c2.name,c2.slug,c2.description,c2.short_description,c2.price,c2.duration_hours,c2.level,c2.thumbnail,c2.business_unit_id,cat.name category_name FROM courses c2 LEFT JOIN categories cat ON cat.id=c2.category_id WHERE c2.status='published' AND c2.deleted_at IS NULL ORDER BY c2.id DESC");
+  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,estimated_days,image,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL AND COALESCE(pricing_type,'fixed')<>'job' AND slug NOT LIKE 'vaga-%' ORDER BY id DESC");
+  const jobRows = await db.query("SELECT id,name,slug,description,short_description,base_price,estimated_days,status,created_at FROM services WHERE status='active' AND deleted_at IS NULL AND (pricing_type='job' OR slug LIKE 'vaga-%') ORDER BY id DESC");
+  const jobs = jobRows.map((j) => {
+    let meta = {};
+    try { if (j.description && String(j.description).startsWith("{")) meta = JSON.parse(j.description); } catch (_) {}
+    return {
+      id: j.id,
+      cargo: j.name,
+      slug: j.slug,
+      empresa: meta.empresa || "RACHI Human Capital",
+      local: meta.local || "Luanda",
+      mod: meta.mod || "Presencial",
+      sal: meta.sal || (j.base_price ? "AOA " + Number(j.base_price).toLocaleString("pt-AO") : "Sob Proposta"),
+      prazo: meta.prazo || (j.estimated_days ? `${j.estimated_days} dias` : "30 dias"),
+      req: j.short_description || "Consultoria & Aloca\xE7\xE3o Especializada"
+    };
+  });
+  const inactiveServiceRows = await db.query("SELECT slug FROM services WHERE (status<>'active' OR deleted_at IS NOT NULL) AND COALESCE(pricing_type,'fixed')<>'job' AND slug NOT LIKE 'vaga-%'");
+  const inactiveCourseRows = await db.query("SELECT slug FROM courses WHERE status<>'published' OR deleted_at IS NOT NULL");
+  const activeServiceSlugs = new Set(services.map((s) => String(s.slug || "").toLowerCase()));
+  const activeCourseSlugs = new Set(courses.map((cr) => String(cr.slug || "").toLowerCase()));
+  const inactive_service_slugs = [...new Set(inactiveServiceRows.map((r) => String(r.slug || "").toLowerCase()).filter((s) => s && !activeServiceSlugs.has(s)))];
+  const inactive_course_slugs = [...new Set(inactiveCourseRows.map((r) => String(r.slug || "").toLowerCase()).filter((s) => s && !activeCourseSlugs.has(s)))];
+  return c.json({
+    products,
+    courses,
+    services,
+    jobs,
+    inactive_service_slugs,
+    inactive_course_slugs,
+    units: await db.query("SELECT id,name,slug FROM business_units WHERE status='active' AND deleted_at IS NULL"),
+    categories: await db.query("SELECT id,name,slug,type,business_unit_id FROM categories WHERE deleted_at IS NULL")
+  });
 });
 catalog.get("/api/academy/enrollments", async (c) => {
   user(c, "admin");
@@ -13029,6 +13060,29 @@ management.post("/admin/requests/create", async (c) => {
   });
   return c.json({ success: true, message: `Ordem ${r.protocol} registada com sucesso!`, request: r });
 });
+management.get("/admin/capital/jobs", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  const rows = await db.query("SELECT * FROM services WHERE deleted_at IS NULL AND (pricing_type='job' OR slug LIKE 'vaga-%') ORDER BY id DESC");
+  const jobs = rows.map((j) => {
+    let meta = {};
+    try { if (j.description && String(j.description).startsWith("{")) meta = JSON.parse(j.description); } catch (_) {}
+    return {
+      id: j.id,
+      cargo: j.name,
+      empresa: meta.empresa || "RACHI Human Capital",
+      local: meta.local || "Luanda",
+      mod: meta.mod || "Presencial",
+      modelo: meta.mod || "Presencial",
+      sal: meta.sal || (j.base_price ? "AOA " + Number(j.base_price).toLocaleString("pt-AO") : "Sob Proposta"),
+      cands: Number(meta.cands || 0),
+      prazo: meta.prazo || (j.estimated_days ? `${j.estimated_days} dias` : "30 dias"),
+      req: j.short_description || "Consultoria & Aloca\xE7\xE3o Especializada",
+      status: j.status === "active" ? "Aberta" : "Encerrada"
+    };
+  });
+  return c.json({ success: true, jobs });
+});
 management.post("/admin/capital/jobs/create", async (c) => {
   const currentUser = user(c, "admin");
   const d = await body(c), db = c.get("db");
@@ -13040,8 +13094,10 @@ management.post("/admin/capital/jobs/create", async (c) => {
   const req = text(d, "req", 1e3, false) || "Consultoria & Aloca\xE7\xE3o Especializada";
   const prazo = text(d, "prazo", 80, false) || "30 dias";
   const numPrice = Number(String(sal).replace(",", ".").replace(/[^0-9.]/g, ""));
-  const slug = cargo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
-  const s = await db.one("INSERT INTO services(business_unit_id,name,slug,short_description,base_price,estimated_days,status,created_at,updated_at) VALUES(4,$1,$2,$3,$4,30,'active',now(),now()) RETURNING id", [cargo, slug, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : null]);
+  const estDays = Number(String(prazo).replace(/[^0-9]/g, "")) || 30;
+  const slug = "vaga-" + cargo.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Math.floor(100 + Math.random() * 900);
+  const metaJson = JSON.stringify({ empresa, local, mod, sal, prazo });
+  const s = await db.one("INSERT INTO services(business_unit_id,name,slug,description,short_description,base_price,estimated_days,pricing_type,status,created_at,updated_at) VALUES(4,$1,$2,$3,$4,$5,$6,'job','active',now(),now()) RETURNING id", [cargo, slug, metaJson, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : null, estDays]);
   await logActivity(db, currentUser.id, "job_created", "App\\Models\\Service", s.id, `Vaga '${cargo}' publicada no Human Capital.`, c.req);
   return c.json({
     success: true,
@@ -13065,9 +13121,10 @@ management.post("/admin/capital/jobs/:id/update", async (c) => {
   const dbStatus = statusStr === "encerrada" || statusStr === "inactive" || statusStr === "inativo" ? "inactive" : "active";
   const numPrice = Number(String(sal).replace(",", ".").replace(/[^0-9.]/g, ""));
   const estDays = Number(String(prazo).replace(/[^0-9]/g, "")) || existing.estimated_days || 30;
+  const metaJson = JSON.stringify({ empresa, local, mod, sal, prazo });
   await db.query(
-    "UPDATE services SET name=$1, short_description=$2, base_price=$3, estimated_days=$4, status=$5, updated_at=now() WHERE id=$6",
-    [cargo, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : existing.base_price, estDays, dbStatus, id]
+    "UPDATE services SET name=$1, description=$2, short_description=$3, base_price=$4, estimated_days=$5, pricing_type='job', status=$6, updated_at=now() WHERE id=$7",
+    [cargo, metaJson, req, Number.isFinite(numPrice) && numPrice > 0 ? numPrice : existing.base_price, estDays, dbStatus, id]
   );
   await logActivity(db, currentUser.id, "job_updated", "App\\Models\\Service", id, `Vaga '${cargo}' atualizada no Human Capital.`, c.req);
   return c.json({
@@ -13106,7 +13163,7 @@ management.get("/admin/services", async (c) => {
   const rows = await c.get("db").query(
     `SELECT s.id, s.name, s.slug, s.description, s.short_description, s.base_price, s.pricing_type, s.estimated_days, s.status, s.image, s.business_unit_id, bu.name unit_name
      FROM services s LEFT JOIN business_units bu ON bu.id=s.business_unit_id
-     WHERE s.deleted_at IS NULL ORDER BY s.id DESC`
+     WHERE s.deleted_at IS NULL AND COALESCE(s.pricing_type,'fixed')<>'job' AND s.slug NOT LIKE 'vaga-%' ORDER BY s.id DESC`
   );
   const fmt = rows.map((s) => {
     const priceNum = Number(s.base_price || 0);
@@ -15555,7 +15612,8 @@ function applySecurityHeaders(headers, isHtml = false) {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   if (isHtml) {
-    headers.set("Cache-Control", "private, no-store");
+    headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");
+    headers.set("Pragma", "no-cache");
     headers.set("Content-Security-Policy", RACHI_CSP);
   }
   return headers;
@@ -15911,7 +15969,7 @@ function applySeoResponse(res, host, path) {
     const canonicalUrl = `https://rachi.ao${canonicalPath}`;
     const safeCanonicalAttr = canonicalUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
-    h.set("Cache-Control", "public, max-age=300, must-revalidate");
+    h.set("Cache-Control", "public, max-age=30, must-revalidate");
     let wrapped = new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     if (typeof HTMLRewriter !== "undefined") {
       wrapped = new HTMLRewriter()

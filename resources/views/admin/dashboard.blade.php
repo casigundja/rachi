@@ -3423,8 +3423,13 @@ html.dark .panze-hdr-pill {
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30">
-                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                      <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30 overflow-hidden">
+                        <template x-if="c.image || c.thumbnail">
+                          <img :src="c.image || c.thumbnail" :alt="c.titulo" class="w-full h-full object-cover">
+                        </template>
+                        <template x-if="!c.image && !c.thumbnail">
+                          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        </template>
                       </div>
                       <div>
                         <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="c.titulo"></div>
@@ -4191,8 +4196,13 @@ html.dark .panze-hdr-pill {
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30">
-                        <i data-lucide="printer" class="w-4 h-4"></i>
+                      <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 border border-blue-100 dark:border-blue-900/30 overflow-hidden">
+                        <template x-if="g.image">
+                          <img :src="g.image" :alt="g.nome" class="w-full h-full object-cover">
+                        </template>
+                        <template x-if="!g.image">
+                          <i data-lucide="printer" class="w-4 h-4"></i>
+                        </template>
                       </div>
                       <div>
                         <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="g.nome"></div>
@@ -8868,6 +8878,7 @@ function adminApp() {
           this.refreshAdminCourses(),
           this.refreshAdminPrintProducts(),
           this.loadFinancialInvoices(),
+          this.loadCapitalJobs(),
           this.loadOperations(),
           this.loadComplaints()
         ]);
@@ -11662,6 +11673,7 @@ Regras de segurança (não negociáveis):
       this.refreshAdminPrintProducts();
       this.refreshAdminServices();
       this.loadFinancialInvoices();
+      this.loadCapitalJobs();
       this.loadOperations();
       this.loadComplaints();
       this.loadTalentBank();
@@ -11896,6 +11908,21 @@ Regras de segurança (não negociáveis):
         const data = await res.json();
         if (data && data.success && Array.isArray(data.invoices)) {
           this.financialInvoices = data.invoices;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (e) {}
+    },
+    async loadCapitalJobs() {
+      try {
+        const res = await fetch('/admin/capital/jobs', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.jobs)) {
+          this.rhJobs = data.jobs;
           this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
         }
       } catch (e) {}

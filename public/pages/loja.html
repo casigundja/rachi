@@ -4921,7 +4921,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     // Sincronização em tempo real com catálogo D1/API (cadastrados, editados e excluídos/pausados no Admin)
                     (async () => {
                         try {
-                            const res = await fetch('/api/catalog', { cache: 'no-store', headers: { 'Accept': 'application/json' } });
+                            const res = await fetch('/api/catalog?t=' + Date.now(), { cache: 'no-store', headers: { 'Accept': 'application/json' } });
                             if (!res.ok) return;
                             const data = await res.json();
                             if (!Array.isArray(data.products)) return;
