@@ -10420,6 +10420,7 @@ auth.get("/api/session", async (c) => {
   }
   if (!u) return c.json({ user: null, csrf_token: csrf });
   let enrollments = [];
+  let custMeta = null;
   try {
     enrollments = await c.get("db").query(
       `SELECT e.course_id, c2.slug course_slug, c2.name course_name, e.status
@@ -10429,9 +10430,23 @@ auth.get("/api/session", async (c) => {
        WHERE cu.user_id=$1 AND c2.deleted_at IS NULL`,
       [u.id]
     );
+    custMeta = await c.get("db").one(
+      "SELECT company_name, trade_name, tax_id, phone FROM customers WHERE user_id=$1 AND deleted_at IS NULL LIMIT 1",
+      [u.id]
+    );
   } catch (e) {
   }
-  return c.json({ user: { ...publicUser(u), enrollments }, csrf_token: csrf });
+  const baseUser = publicUser(u);
+  return c.json({
+    user: {
+      ...baseUser,
+      phone: baseUser.phone || custMeta?.phone || "",
+      empresa: custMeta?.company_name || custMeta?.trade_name || "",
+      nif: custMeta?.tax_id || "",
+      enrollments
+    },
+    csrf_token: csrf
+  });
 });
 auth.get("/academy/login", async (c, next) => {
   if (c.get("user")) return c.redirect("/aluno-dashboard");
@@ -10891,6 +10906,32 @@ auth.post("/logout", async (c) => {
 auth.get("/logout", async (c) => {
   await logout(c);
   return c.redirect("/");
+});
+auth.post("/api/account/profile", async (c) => {
+  const u = user(c), d = await body(c), db = c.get("db");
+  const name = text({ name: d.name ?? u.name }, "name", 180);
+  const phone = String(d.phone ?? "").trim().slice(0, 40);
+  const empresa = String(d.empresa ?? d.company_name ?? "").trim().slice(0, 180);
+  const nif = String(d.nif ?? d.tax_id ?? "").trim().slice(0, 40);
+  await db.query("UPDATE users SET name=$1, phone=$2, updated_at=now() WHERE id=$3", [name, phone || null, u.id]);
+  const existingCust = await db.one("SELECT id FROM customers WHERE user_id=$1 AND deleted_at IS NULL LIMIT 1", [u.id]);
+  if (existingCust) {
+    await db.query(
+      "UPDATE customers SET company_name=$1, trade_name=$2, tax_id=$3, phone=$4, type=$5, updated_at=now() WHERE id=$6",
+      [empresa || null, empresa || null, nif || null, phone || null, empresa ? "company" : "individual", existingCust.id]
+    );
+  } else {
+    await db.query(
+      "INSERT INTO customers(user_id, type, company_name, trade_name, tax_id, phone, status, created_at, updated_at) VALUES($1, $2, $3, $4, $5, $6, 'active', now(), now())",
+      [u.id, empresa ? "company" : "individual", empresa || null, empresa || null, nif || null, phone || null]
+    );
+  }
+  await logActivity(db, u.id, "profile_updated", "App\\Models\\User", u.id, `Dados cadastrais atualizados pelo utilizador (${u.email}).`, c.req);
+  return c.json({
+    success: true,
+    message: "Dados cadastrais atualizados com sucesso!",
+    user: { ...publicUser({ ...u, name, phone }), empresa, nif }
+  });
 });
 auth.post("/api/account/password", async (c) => {
   const u = user(c), d = await body(c);

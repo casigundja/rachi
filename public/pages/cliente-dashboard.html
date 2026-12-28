@@ -1761,54 +1761,208 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
     <!-- ========================================== -->
     <!-- 7. ABA: PERFIL & PALAVRA-PASSE             -->
     <!-- ========================================== -->
-    <div x-show="currentPage === 'perfil'" x-cloak class="max-w-2xl mx-auto space-y-6">
-      <!-- Dados Cadastrais -->
-      <div class="card-box space-y-4">
-        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-white/5 pb-3">Dados Cadastrais</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div>
-            <span class="text-slate-400 font-semibold">Nome Completo:</span>
-            <p class="font-bold text-slate-900 dark:text-white text-sm" x-text="user.name || '—'"></p>
-          </div>
-          <div>
-            <span class="text-slate-400 font-semibold">E-mail:</span>
-            <p class="font-bold text-slate-900 dark:text-white text-sm" x-text="user.email || '—'"></p>
-          </div>
-          <div>
-            <span class="text-slate-400 font-semibold">Empresa / Razão Social:</span>
-            <p class="font-bold text-slate-900 dark:text-white text-sm" x-text="user.empresa || 'Conta Particular'"></p>
-          </div>
-          <div>
-            <span class="text-slate-400 font-semibold">Telefone de Contacto:</span>
-            <p class="font-bold text-slate-900 dark:text-white text-sm" x-text="user.phone || '—'"></p>
-          </div>
+    <div x-show="currentPage === 'perfil'" x-cloak class="space-y-6">
+      <!-- Cabeçalho da Secção -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] mb-1">Definições &amp; Segurança</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">Minha Conta &amp; Palavra-passe</h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Gira os seus dados cadastrais, informações empresariais e credenciais de acesso seguro.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Sessão protegida • TLS/HTTPS</span>
         </div>
       </div>
 
-      <!-- Alteração de Senha Segura -->
-      <div class="card-box space-y-5">
-        <h2 class="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-white/5 pb-3">Segurança da Conta</h2>
-        
-        <form @submit.prevent="updatePassword()" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Palavra-passe Atual *</label>
-            <input type="password" x-model="pwd.current_password" required class="input-box text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nova Palavra-passe (Mínimo 10 caracteres) *</label>
-            <input type="password" x-model="pwd.password" required minlength="10" class="input-box text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Confirmar Nova Palavra-passe *</label>
-            <input type="password" x-model="pwd.password_confirmation" required minlength="10" class="input-box text-sm">
+      <!-- Grelha Executiva 12 Colunas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Coluna Esquerda (5 cols): Cartão de Identidade + Dados Cadastrais Editáveis -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Cartão de Identidade -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+            <div class="relative bg-[#071326] px-6 pt-6 pb-8 overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
+              <div class="flex items-center gap-4 relative z-10">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0050f0] to-[#00a3e0] text-white font-black flex items-center justify-center text-xl shadow-lg shrink-0" style="font-family:Outfit" x-text="user.name ? user.name.charAt(0).toUpperCase() : 'C'"></div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-base font-black text-white truncate" style="font-family:Outfit" x-text="user.name || 'Cliente RACHI'"></div>
+                  <div class="text-xs text-slate-300 truncate mt-0.5" x-text="user.email || '—'"></div>
+                  <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#38bdf8]">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                    <span class="truncate" x-text="user.empresa || 'Conta Particular'"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 divide-x divide-slate-100 dark:divide-white/10 bg-white dark:bg-[#0c1527]">
+              <div class="p-3.5 text-center">
+                <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(requests || []).length">0</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Solicitações</div>
+              </div>
+              <div class="p-3.5 text-center">
+                <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(orders || []).length">0</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pedidos</div>
+              </div>
+              <div class="p-3.5 text-center">
+                <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(courses || []).length">0</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cursos</div>
+              </div>
+            </div>
           </div>
 
-          <div class="flex justify-end pt-2">
-            <button type="submit" :disabled="submittingPwd" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-extrabold text-xs transition">
-              <span x-text="submittingPwd ? 'A atualizar...' : 'Atualizar Palavra-passe'"></span>
+          <!-- Formulário de Dados Cadastrais -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-xs space-y-5">
+            <div class="flex items-center gap-3 pb-3.5 border-b border-slate-100 dark:border-white/10">
+              <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="user-pen" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-black text-slate-900 dark:text-white" style="font-family:Outfit">Dados Cadastrais</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Mantenha o seu contacto e dados fiscais atualizados.</p>
+              </div>
+            </div>
+
+            <form @submit.prevent="updateProfile()" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nome Completo *</label>
+                <input type="text" x-model="profileForm.name" required placeholder="O seu nome completo" class="input-box text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">E-mail de Acesso</label>
+                <div class="relative">
+                  <input type="email" :value="user.email || ''" disabled class="input-box text-sm opacity-70 cursor-not-allowed pr-9">
+                  <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Telefone / WhatsApp</label>
+                  <input type="tel" x-model="profileForm.phone" placeholder="+244 9XX XXX XXX" class="input-box text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">NIF (Opcional)</label>
+                  <input type="text" x-model="profileForm.nif" placeholder="Ex: 5417000000" class="input-box text-sm font-mono">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Empresa / Razão Social</label>
+                <input type="text" x-model="profileForm.empresa" placeholder="Deixe vazio para Conta Particular" class="input-box text-sm">
+              </div>
+              <div class="pt-2 flex justify-end">
+                <button type="submit" :disabled="submittingProfile"
+                        class="px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white font-bold text-xs shadow-xs transition cursor-pointer inline-flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4" x-show="!submittingProfile"></i>
+                  <span x-text="submittingProfile ? 'A guardar...' : 'Guardar Dados'"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Coluna Direita (7 cols): Segurança & Palavra-passe + Proteção -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-xs space-y-5">
+            <div class="flex items-center gap-3 pb-3.5 border-b border-slate-100 dark:border-white/10">
+              <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="text-sm font-black text-slate-900 dark:text-white" style="font-family:Outfit">Segurança da Conta &amp; Palavra-passe</h2>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Ao atualizar a palavra-passe, outras sessões ativas são encerradas automaticamente.</p>
+              </div>
+            </div>
+
+            <form @submit.prevent="updatePassword()" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Palavra-passe Atual *</label>
+                <div class="relative">
+                  <input :type="showPwd.current ? 'text' : 'password'" x-model="pwd.current_password" required placeholder="Introduza a sua palavra-passe atual" class="input-box text-sm pr-10">
+                  <button type="button" @click="showPwd.current = !showPwd.current" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer" :aria-label="showPwd.current ? 'Ocultar' : 'Mostrar'">
+                    <i :data-lucide="showPwd.current ? 'eye-off' : 'eye'" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nova Palavra-passe *</label>
+                  <div class="relative">
+                    <input :type="showPwd.next ? 'text' : 'password'" x-model="pwd.password" required minlength="10" placeholder="Mínimo 10 caracteres" class="input-box text-sm pr-10">
+                    <button type="button" @click="showPwd.next = !showPwd.next" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer" :aria-label="showPwd.next ? 'Ocultar' : 'Mostrar'">
+                      <i :data-lucide="showPwd.next ? 'eye-off' : 'eye'" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Confirmar Nova Palavra-passe *</label>
+                  <div class="relative">
+                    <input :type="showPwd.confirm ? 'text' : 'password'" x-model="pwd.password_confirmation" required minlength="10" placeholder="Repita a nova palavra-passe" class="input-box text-sm pr-10">
+                    <button type="button" @click="showPwd.confirm = !showPwd.confirm" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0050f0] dark:hover:text-[#38bdf8] cursor-pointer" :aria-label="showPwd.confirm ? 'Ocultar' : 'Mostrar'">
+                      <i :data-lucide="showPwd.confirm ? 'eye-off' : 'eye'" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Indicador de Requisitos em Tempo Real -->
+              <div class="rounded-xl bg-[#f4f6fb] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 p-4 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-600 dark:text-slate-300">Força da nova palavra-passe</span>
+                  <span class="font-extrabold"
+                        :class="passwordStrength.color"
+                        x-text="passwordStrength.label"></span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" :class="passwordStrength.bar" :style="'width:' + passwordStrength.pct + '%'"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px] font-semibold">
+                  <div class="flex items-center gap-1.5" :class="(pwd.password || '').length >= 10 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Mínimo 10 caracteres</span>
+                  </div>
+                  <div class="flex items-center gap-1.5" :class="/[A-Za-z]/.test(pwd.password || '') && /\d/.test(pwd.password || '') ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Letras e números</span>
+                  </div>
+                  <div class="flex items-center gap-1.5" :class="pwd.password && pwd.password === pwd.password_confirmation ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Palavras-passe coincidem</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-white/10">
+                <button type="button" @click="pwd = { current_password: '', password: '', password_confirmation: '' }"
+                        class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-bold text-xs transition cursor-pointer">
+                  Limpar
+                </button>
+                <button type="submit" :disabled="submittingPwd"
+                        class="px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white font-bold text-xs shadow-xs transition cursor-pointer inline-flex items-center gap-2">
+                  <i data-lucide="key-round" class="w-4 h-4" x-show="!submittingPwd"></i>
+                  <span x-text="submittingPwd ? 'A atualizar...' : 'Atualizar Palavra-passe'"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Cartão de Proteção & Apoio de Conta -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#f5a800]/15 text-[#d97706] dark:text-[#fbbf24] flex items-center justify-center shrink-0">
+                <i data-lucide="life-buoy" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-slate-900 dark:text-white">Precisa de alterar o e-mail ou encerrar esta sessão?</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Para alteração do e-mail principal de faturação, fale com a equipa via <span class="font-semibold text-[#0050f0] dark:text-[#38bdf8]">geral@rachi.ao</span> ou WhatsApp <span class="font-semibold">+244 972 888 585</span>.</p>
+              </div>
+            </div>
+            <button type="button" @click="logout()"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-bold text-xs whitespace-nowrap transition cursor-pointer shrink-0">
+              Terminar Sessão
             </button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
 
@@ -1937,6 +2091,22 @@ function clienteApp() {
       current_password: '',
       password: '',
       password_confirmation: ''
+    },
+    showPwd: { current: false, next: false, confirm: false },
+    profileForm: { name: '', phone: '', empresa: '', nif: '' },
+    submittingProfile: false,
+    get passwordStrength() {
+      const p = String(this.pwd.password || '');
+      if (!p) return { pct: 0, label: 'Aguardando', color: 'text-slate-400', bar: 'bg-slate-300' };
+      let score = 0;
+      if (p.length >= 10) score += 40;
+      else score += Math.min(30, p.length * 3);
+      if (/[A-Z]/.test(p) && /[a-z]/.test(p)) score += 20;
+      if (/\d/.test(p)) score += 20;
+      if (/[^A-Za-z0-9]/.test(p)) score += 20;
+      if (score >= 80) return { pct: 100, label: 'Forte', color: 'text-emerald-600 dark:text-emerald-400', bar: 'bg-emerald-500' };
+      if (score >= 55) return { pct: 68, label: 'Média', color: 'text-[#0050f0] dark:text-[#38bdf8]', bar: 'bg-[#0050f0]' };
+      return { pct: 35, label: 'Fraca', color: 'text-[#d97706] dark:text-[#f5a800]', bar: 'bg-[#f5a800]' };
     },
 
     activeRequest: { request: {}, history: [], messages: [], files: [] },
@@ -2121,6 +2291,12 @@ function clienteApp() {
         if (res.ok) {
           const d = await res.json();
           this.user = d.user || {};
+          this.profileForm = {
+            name: this.user.name || '',
+            phone: this.user.phone || '',
+            empresa: this.user.empresa || '',
+            nif: this.user.nif || ''
+          };
           if (!this.user.id) {
             location.href = '/login';
           }
@@ -2499,6 +2675,32 @@ function clienteApp() {
         }
       } catch (err) {
         RachiToast.error('Falha de rede.');
+      }
+    },
+
+    async updateProfile() {
+      if (!(this.profileForm.name || '').trim()) {
+        RachiToast.error('O nome completo é obrigatório.');
+        return;
+      }
+      this.submittingProfile = true;
+      try {
+        const res = await fetch('/api/account/profile', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(this.profileForm)
+        });
+        const d = await res.json().catch(() => ({}));
+        if (res.ok && d.success) {
+          this.user = Object.assign({}, this.user, d.user || this.profileForm);
+          RachiToast.success(d.message || 'Dados cadastrais guardados com sucesso!');
+        } else {
+          RachiToast.error(d.message || 'Não foi possível atualizar os dados.');
+        }
+      } catch (_) {
+        RachiToast.error('Erro de ligação ao guardar os dados.');
+      } finally {
+        this.submittingProfile = false;
       }
     },
 
