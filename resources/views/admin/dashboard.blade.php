@@ -2248,7 +2248,7 @@ html.dark .panze-hdr-pill {
               <span class="text-xs font-bold text-slate-900 dark:text-white">WhatsApp 2 - Diretor</span>
               <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">PAUSADO</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-0.5 font-mono">+244 923 000 000</p>
+            <p class="text-[11px] text-slate-500 mt-0.5 font-mono">+244 972 888 585</p>
           </div>
           <button @click="showAlert('info', 'WhatsApp Diretor', 'Canal VIP Diretor ativado.')" type="button" class="px-3 py-1 text-xs font-bold rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white transition cursor-pointer shadow-xs">
             Ativar
@@ -8732,8 +8732,8 @@ function adminApp() {
       fallbackEngine: 'Cloudflare Workers AI (@cf/meta/llama-3.1-8b-instruct)',
       channels: {
         site: { name: 'Chat do Site - Leads', active: true, desc: 'Captação e qualificação de leads no site' },
-        whatsapp1: { name: 'WhatsApp 1 - Atendimento', active: false, desc: 'Linha comercial principal (+244 923 000 000)' },
-        whatsapp2: { name: 'WhatsApp 2 - Diretor', active: false, desc: 'Linha executiva da diretoria (+244 923 888 777)' }
+        whatsapp1: { name: 'WhatsApp 1 - Atendimento', active: false, desc: 'Linha comercial principal (+244 972 888 585)' },
+        whatsapp2: { name: 'WhatsApp 2 - Diretor', active: false, desc: 'Linha telefónica comercial (+244 972 888 583)' }
       },
       stats: {
         activePilot: 1,

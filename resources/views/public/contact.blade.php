@@ -958,8 +958,8 @@
                                         </div>
                                         <div class="min-w-0">
                                             <div class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Telefone &amp; WhatsApp</div>
-                                            <a href="tel:+244972888585" class="text-sm font-bold text-slate-900 dark:text-white hover:text-emerald-500 transition truncate block">+244 972 888 585</a>
-                                            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Atendimento telefónico e mensagens</div>
+                                            <a href="tel:+244972888583" class="text-sm font-bold text-slate-900 dark:text-white hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition truncate block">Tel: +244 972 888 583</a>
+                                            <a href="https://wa.me/244972888585" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition truncate block mt-0.5">WhatsApp: +244 972 888 585</a>
                                         </div>
                                     </div>
                                     <a href="https://wa.me/244972888585" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs transition-all shadow-sm cursor-pointer shrink-0 ml-2 hover:scale-105 flex items-center gap-1.5">

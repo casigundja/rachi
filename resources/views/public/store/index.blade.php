@@ -3055,10 +3055,10 @@
                             <strong class="font-bold text-slate-900">WhatsApp Oficial</strong>
                             <span class="text-[10px] text-slate-600 mt-0.5">+244 972 888 585</span>
                         </a>
-                        <a href="tel:+244972888585" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
+                        <a href="tel:+244972888583" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
                             <i data-lucide="phone-call" class="w-6 h-6 text-slate-700 mb-1.5"></i>
                             <strong class="font-bold text-slate-900">Linha de Suporte</strong>
-                            <span class="text-[10px] text-slate-600 mt-0.5">+244 972 888 585</span>
+                            <span class="text-[10px] text-slate-600 mt-0.5">+244 972 888 583</span>
                         </a>
                         <a href="mailto:geral@rachi.ao" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
                             <i data-lucide="mail" class="w-6 h-6 text-slate-700 mb-1.5"></i>
@@ -4390,7 +4390,7 @@
                         } else if (lower.includes('laptop') || lower.includes('computador') || lower.includes('cabo') || lower.includes('tv box') || lower.includes('equipamento') || lower.includes('produto')) {
                             reply = 'Todos os nossos equipamentos informáticos contam com garantia oficial corporativa RACHI. Se desejar uma cotação para lotes empresariais, podemos preparar uma proposta formal de imediato.';
                         } else if (lower.includes('humano') || lower.includes('atendente') || lower.includes('falar') || lower.includes('whatsapp') || lower.includes('ligar')) {
-                            reply = 'Com certeza! Pode falar diretamente com um dos nossos consultores pelo WhatsApp ou telefone: +244 972 888 585. Estamos disponíveis de Seg. a Sex. das 08h às 17h.';
+                            reply = 'Com certeza! Pode falar diretamente com um dos nossos consultores pelo WhatsApp: +244 972 888 585 ou por telefone: +244 972 888 583. Estamos disponíveis de Seg. a Sex. das 08h às 17h.';
                         } else {
                             reply = 'Obrigado pelo seu contacto! A sua solicitação foi registada na nossa central RACHI. Se preferir atendimento imediato em tempo real com o consultor de plantão, pode utilizar o nosso WhatsApp: +244 972 888 585.';
                         }

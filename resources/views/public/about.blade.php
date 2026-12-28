@@ -907,7 +907,8 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">Miramar • Luanda, Angola</p>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Por detrás do BFA</p>
                 <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">geral@rachi.ao</p>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">+244 972 888 585</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Tel: <a href="tel:+244972888583" class="hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition">+244 972 888 583</a></p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">WhatsApp: <a href="https://wa.me/244972888585" target="_blank" rel="noopener noreferrer" class="hover:text-[#0050f0] dark:hover:text-[#38bdf8] transition">+244 972 888 585</a></p>
             </div>
         </div>
         <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row justify-between items-center gap-4">
