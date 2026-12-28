@@ -14469,10 +14469,57 @@ commerce.get("/api/orders", async (c) => {
       itemsByOrder[item.order_id].push(item);
     }
   }
+  const proofsByOrder = {};
+  if (orderIds.length > 0) {
+    try {
+      const proofs = await db.query(`SELECT id, order_id, name, created_at FROM order_payment_proofs WHERE order_id IN (${orderIds.join(",")}) ORDER BY id DESC`);
+      for (const pr of proofs || []) {
+        proofsByOrder[pr.order_id] = proofsByOrder[pr.order_id] || [];
+        proofsByOrder[pr.order_id].push(pr);
+      }
+    } catch {}
+  }
   for (const o of orders) {
     o.items = itemsByOrder[o.id] || [];
+    o.proofs = proofsByOrder[o.id] || [];
   }
   return c.json({ orders });
+});
+commerce.post("/api/orders/:id/proof", async (c) => {
+  const u = user(c), db = c.get("db"), id = integer(c.req.param("id"));
+  const ord = await db.one("SELECT o.id, o.number, cu.user_id FROM orders o LEFT JOIN customers cu ON cu.id=o.customer_id WHERE o.id=$1", [id]);
+  if (!ord) return fail(404, "Pedido n\xE3o encontrado.");
+  if (!admin(u) && Number(ord.user_id) !== Number(u.id)) return fail(403, "Acesso n\xE3o autorizado.");
+  const data = await c.req.formData();
+  const file = data.get("file");
+  if (!file || typeof file === "string" || file.size > 15 * 1024 * 1024 || file.size === 0) return fail(422, "Anexe um comprovativo de at\xE9 15 MB.");
+  const ext = file.name.split(".").pop()?.toLowerCase();
+  if (!ext || !["jpg", "jpeg", "png", "webp", "pdf"].includes(ext)) return fail(422, "Formato n\xE3o permitido. Use PDF, JPG, PNG ou WEBP.");
+  await db.query("CREATE TABLE IF NOT EXISTS order_payment_proofs (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL, user_id INTEGER NOT NULL, name TEXT NOT NULL, mime_type TEXT, content BLOB NOT NULL, created_at TEXT DEFAULT (datetime('now')))");
+  const row = await db.one(
+    "INSERT INTO order_payment_proofs(order_id,user_id,name,mime_type,content) VALUES($1,$2,$3,$4,$5) RETURNING id,order_id,name,created_at",
+    [ord.id, u.id, file.name.slice(0, 255), file.type || "application/octet-stream", Buffer.from(await file.arrayBuffer())]
+  );
+  try {
+    await logActivity(db, u.id, "order_payment_proof_uploaded", "App\\Models\\Order", ord.id, `Comprovativo '${row.name}' enviado para o pedido ${ord.number}.`, c.req);
+  } catch {}
+  return c.json({ success: true, proof: row, message: "Comprovativo enviado com sucesso! A equipa financeira irá validar em breve." });
+});
+commerce.get("/api/orders/:id/proof/:proofId", async (c) => {
+  const u = user(c), db = c.get("db"), id = integer(c.req.param("id")), proofId = integer(c.req.param("proofId"));
+  const ord = await db.one("SELECT o.id, cu.user_id FROM orders o LEFT JOIN customers cu ON cu.id=o.customer_id WHERE o.id=$1", [id]);
+  if (!ord) return fail(404, "Pedido n\xE3o encontrado.");
+  if (!admin(u) && Number(ord.user_id) !== Number(u.id)) return fail(403, "Acesso n\xE3o autorizado.");
+  const proof = await db.one("SELECT id, name, content FROM order_payment_proofs WHERE id=$1 AND order_id=$2", [proofId, ord.id]);
+  if (!proof) return fail(404, "Comprovativo n\xE3o encontrado.");
+  return new Response(new Uint8Array(proof.content), {
+    headers: {
+      "Content-Type": "application/octet-stream",
+      "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(proof.name)}`,
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
 });
 commerce.post("/api/orders/:id/paid", async (c) => {
   user(c, "admin");

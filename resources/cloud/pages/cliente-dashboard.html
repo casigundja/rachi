@@ -1287,6 +1287,25 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             <textarea x-model="newReq.description" required rows="5" placeholder="Explique os objetivos, prazos esperados, tecnologias ou especificações do projeto..." class="input-box text-xs resize-none"></textarea>
           </div>
 
+          <!-- Anexo Opcional -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Anexar Briefing, Logótipo ou Documento <span class="text-slate-400 font-normal">(opcional · até 25 MB)</span></label>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50/60 dark:bg-white/[0.02]">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition shrink-0">
+                <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                <span x-text="newReqFile ? 'Trocar ficheiro' : 'Selecionar ficheiro'">Selecionar ficheiro</span>
+                <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.zip,.ai,.psd" @change="handleNewReqFile($event)">
+              </label>
+              <div class="flex-1 min-w-0 text-xs text-slate-500 dark:text-slate-400 truncate" x-show="!newReqFile">
+                PDF, JPG, PNG, WEBP, DOCX, ZIP, AI ou PSD
+              </div>
+              <div class="flex-1 min-w-0 flex items-center justify-between gap-2" x-show="newReqFile" x-cloak>
+                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate" x-text="newReqFile ? (newReqFile.name + ' (' + formatFileSize(newReqFile.size) + ')') : ''"></span>
+                <button type="button" @click="newReqFile = null" class="text-[11px] font-bold text-[#d97706] dark:text-[#fbbf24] hover:underline cursor-pointer shrink-0">Remover</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Botões -->
           <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
             <button type="button" @click="setPage('solicitacoes')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition cursor-pointer">Cancelar</button>
@@ -1319,8 +1338,27 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </a>
       </div>
 
-      <div x-show="orders.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <template x-for="ord in paginateClient(orders, 'orders', 10)" :key="ord.id">
+      <!-- Filtros Rápidos de Pedidos -->
+      <div x-show="orders.length > 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0">
+          <button type="button" @click="filterOrderStatus = 'all'" :class="filterOrderStatus === 'all' ? 'bg-[#0050f0] text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap">
+            Todos (<span x-text="orders.length">0</span>)
+          </button>
+          <button type="button" @click="filterOrderStatus = 'unpaid'" :class="filterOrderStatus === 'unpaid' ? 'bg-[#0050f0] text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap">
+            Aguardando Pagamento (<span x-text="orders.filter(o => o.payment_status !== 'paid' && o.status !== 'cancelled').length">0</span>)
+          </button>
+          <button type="button" @click="filterOrderStatus = 'in_delivery'" :class="filterOrderStatus === 'in_delivery' ? 'bg-[#0050f0] text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap">
+            Em Entrega (<span x-text="orders.filter(o => ['confirmed','processing','shipped'].includes(o.status)).length">0</span>)
+          </button>
+          <button type="button" @click="filterOrderStatus = 'delivered'" :class="filterOrderStatus === 'delivered' ? 'bg-[#0050f0] text-white shadow-xs' : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10'" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer whitespace-nowrap">
+            Entregues (<span x-text="orders.filter(o => o.status === 'delivered').length">0</span>)
+          </button>
+        </div>
+        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0" x-text="filteredOrders.length + ' pedido(s) encontrado(s)'"></span>
+      </div>
+
+      <div x-show="filteredOrders.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <template x-for="ord in paginateClient(filteredOrders, 'orders', 10)" :key="ord.id">
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col justify-between gap-3">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -1380,23 +1418,54 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                 <span class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="formatMoney(ord.total)"></span>
               </div>
 
-              <!-- Instruções Multicaixa se Pendente -->
-              <div x-show="ord.payment_status !== 'paid'" class="px-3 py-2.5 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/30 text-[11px] text-[#92400e] dark:text-[#fbbf24]">
-                <p class="font-bold">Pagamento Multicaixa Express ou Transferência Bancária</p>
-                <p class="text-[10px] opacity-90 mt-0.5">Envie o comprovativo via WhatsApp (+244 972 888 585) para processamento imediato.</p>
+              <!-- Comprovativos já anexados -->
+              <div x-show="ord.proofs && ord.proofs.length > 0" class="px-3 py-2 rounded-xl bg-[#0050f0]/5 border border-[#0050f0]/20 space-y-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Comprovativo Enviado</div>
+                <template x-for="pr in (ord.proofs || []).slice(0, 2)" :key="pr.id">
+                  <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span class="truncate text-slate-700 dark:text-slate-200 font-medium" x-text="pr.name"></span>
+                    <a :href="'/api/orders/' + ord.id + '/proof/' + pr.id" target="_blank" class="text-[#0050f0] dark:text-[#38bdf8] font-bold hover:underline shrink-0">Baixar</a>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Instruções Multicaixa + Ações diretas se Pendente -->
+              <div x-show="ord.payment_status !== 'paid' && ord.status !== 'cancelled'" class="p-3 rounded-xl bg-[#f5a800]/10 border border-[#f5a800]/30 space-y-2.5">
+                <div class="text-[11px] text-[#92400e] dark:text-[#fbbf24]">
+                  <p class="font-bold">Pagamento Multicaixa Express ou Transferência Bancária</p>
+                  <p class="text-[10px] opacity-90 mt-0.5">Anexe o comprovativo aqui ou envie diretamente pelo WhatsApp (+244 972 888 585).</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-[11px] transition cursor-pointer shadow-xs"
+                         :class="uploadingProofOrderId === ord.id ? 'opacity-60 pointer-events-none' : ''">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span x-text="uploadingProofOrderId === ord.id ? 'A enviar...' : 'Anexar Comprovativo'">Anexar Comprovativo</span>
+                    <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp" @change="uploadOrderProof(ord, $event)">
+                  </label>
+                  <a :href="orderWhatsappProofUrl(ord)" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-[11px] transition shadow-xs !no-underline">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Enviar no WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </template>
       </div>
 
-      <div x-show="orders.length > 10" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xs">
-        <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(orders, 'orders', 10).from + '–' + clientPageInfo(orders, 'orders', 10).to + ' de ' + orders.length + ' pedidos'"></span>
+      <div x-show="filteredOrders.length > 10" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xs">
+        <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(filteredOrders, 'orders', 10).from + '–' + clientPageInfo(filteredOrders, 'orders', 10).to + ' de ' + filteredOrders.length + ' pedidos'"></span>
         <div class="flex items-center gap-1.5">
-          <button type="button" @click="setClientPage('orders', clientPageInfo(orders, 'orders', 10).page - 1, clientPageInfo(orders, 'orders', 10).totalPages)" :disabled="clientPageInfo(orders, 'orders', 10).page <= 1" :class="clientPageInfo(orders, 'orders', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
-          <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(orders, 'orders', 10).page + ' de ' + clientPageInfo(orders, 'orders', 10).totalPages"></span>
-          <button type="button" @click="setClientPage('orders', clientPageInfo(orders, 'orders', 10).page + 1, clientPageInfo(orders, 'orders', 10).totalPages)" :disabled="clientPageInfo(orders, 'orders', 10).page >= clientPageInfo(orders, 'orders', 10).totalPages" :class="clientPageInfo(orders, 'orders', 10).page >= clientPageInfo(orders, 'orders', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          <button type="button" @click="setClientPage('orders', clientPageInfo(filteredOrders, 'orders', 10).page - 1, clientPageInfo(filteredOrders, 'orders', 10).totalPages)" :disabled="clientPageInfo(filteredOrders, 'orders', 10).page <= 1" :class="clientPageInfo(filteredOrders, 'orders', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+          <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(filteredOrders, 'orders', 10).page + ' de ' + clientPageInfo(filteredOrders, 'orders', 10).totalPages"></span>
+          <button type="button" @click="setClientPage('orders', clientPageInfo(filteredOrders, 'orders', 10).page + 1, clientPageInfo(filteredOrders, 'orders', 10).totalPages)" :disabled="clientPageInfo(filteredOrders, 'orders', 10).page >= clientPageInfo(filteredOrders, 'orders', 10).totalPages" :class="clientPageInfo(filteredOrders, 'orders', 10).page >= clientPageInfo(filteredOrders, 'orders', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
         </div>
+      </div>
+
+      <div x-show="filteredOrders.length === 0 && orders.length > 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-8 text-center space-y-2 shadow-xs">
+        <p class="text-xs text-slate-500">Nenhum pedido corresponde aos filtros ou pesquisa atual.</p>
+        <button type="button" @click="filterOrderStatus = 'all'; searchGlobal = ''" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold cursor-pointer">Limpar Filtros</button>
       </div>
 
       <div x-show="orders.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center space-y-3 shadow-xs">
@@ -1422,8 +1491,8 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </div>
       </div>
 
-      <div x-show="quotes.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-        <template x-for="q in paginateClient(quotes, 'quotes', 10)" :key="q.id">
+      <div x-show="filteredQuotes.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <template x-for="q in paginateClient(filteredQuotes, 'quotes', 10)" :key="q.id">
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col justify-between gap-3">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -1460,17 +1529,17 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </template>
       </div>
 
-      <div x-show="quotes.length > 10" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xs">
-        <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(quotes, 'quotes', 10).from + '–' + clientPageInfo(quotes, 'quotes', 10).to + ' de ' + quotes.length + ' orçamentos'"></span>
+      <div x-show="filteredQuotes.length > 10" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xs">
+        <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + clientPageInfo(filteredQuotes, 'quotes', 10).from + '–' + clientPageInfo(filteredQuotes, 'quotes', 10).to + ' de ' + filteredQuotes.length + ' orçamentos'"></span>
         <div class="flex items-center gap-1.5">
-          <button type="button" @click="setClientPage('quotes', clientPageInfo(quotes, 'quotes', 10).page - 1, clientPageInfo(quotes, 'quotes', 10).totalPages)" :disabled="clientPageInfo(quotes, 'quotes', 10).page <= 1" :class="clientPageInfo(quotes, 'quotes', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
-          <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(quotes, 'quotes', 10).page + ' de ' + clientPageInfo(quotes, 'quotes', 10).totalPages"></span>
-          <button type="button" @click="setClientPage('quotes', clientPageInfo(quotes, 'quotes', 10).page + 1, clientPageInfo(quotes, 'quotes', 10).totalPages)" :disabled="clientPageInfo(quotes, 'quotes', 10).page >= clientPageInfo(quotes, 'quotes', 10).totalPages" :class="clientPageInfo(quotes, 'quotes', 10).page >= clientPageInfo(quotes, 'quotes', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          <button type="button" @click="setClientPage('quotes', clientPageInfo(filteredQuotes, 'quotes', 10).page - 1, clientPageInfo(filteredQuotes, 'quotes', 10).totalPages)" :disabled="clientPageInfo(filteredQuotes, 'quotes', 10).page <= 1" :class="clientPageInfo(filteredQuotes, 'quotes', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+          <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + clientPageInfo(filteredQuotes, 'quotes', 10).page + ' de ' + clientPageInfo(filteredQuotes, 'quotes', 10).totalPages"></span>
+          <button type="button" @click="setClientPage('quotes', clientPageInfo(filteredQuotes, 'quotes', 10).page + 1, clientPageInfo(filteredQuotes, 'quotes', 10).totalPages)" :disabled="clientPageInfo(filteredQuotes, 'quotes', 10).page >= clientPageInfo(filteredQuotes, 'quotes', 10).totalPages" :class="clientPageInfo(filteredQuotes, 'quotes', 10).page >= clientPageInfo(filteredQuotes, 'quotes', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
         </div>
       </div>
 
-      <div x-show="quotes.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center text-slate-400 text-xs shadow-xs">
-        Nenhum orçamento pendente para aprovação no momento.
+      <div x-show="filteredQuotes.length === 0" class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-10 text-center text-slate-400 text-xs shadow-xs">
+        <span x-text="quotes.length > 0 ? 'Nenhum orçamento corresponde à sua pesquisa.' : 'Nenhum orçamento pendente para aprovação no momento.'"></span>
       </div>
     </div>
 
@@ -1494,8 +1563,8 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </a>
       </div>
 
-      <div x-show="courses.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <template x-for="c in courses" :key="c.id">
+      <div x-show="filteredCourses.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <template x-for="c in filteredCourses" :key="c.id">
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs flex flex-col justify-between gap-3">
             <div class="space-y-2">
               <span class="inline-flex items-center text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="c.enrollment_status === 'active' ? 'Matrícula Ativa' : c.enrollment_status"></span>
@@ -1666,6 +1735,9 @@ function clienteApp() {
     currentPage: 'dashboard',
     searchGlobal: '',
     filterUnit: 'all',
+    filterOrderStatus: 'all',
+    newReqFile: null,
+    uploadingProofOrderId: null,
     submitting: false,
     submittingPwd: false,
     sendingMessage: false,
@@ -1760,16 +1832,53 @@ function clienteApp() {
       return this.requests.filter(r => {
         const matchesUnit = this.filterUnit === 'all' || 
           (r.unit && r.unit.toLowerCase().includes(this.filterUnit));
-        const matchesSearch = !this.searchGlobal || 
-          (r.title && r.title.toLowerCase().includes(this.searchGlobal.toLowerCase())) ||
-          (r.protocol && r.protocol.toLowerCase().includes(this.searchGlobal.toLowerCase()));
+        const q = (this.searchGlobal || '').trim().toLowerCase();
+        const matchesSearch = !q || 
+          (r.title && r.title.toLowerCase().includes(q)) ||
+          (r.protocol && r.protocol.toLowerCase().includes(q)) ||
+          (r.description && r.description.toLowerCase().includes(q));
         return matchesUnit && matchesSearch;
       });
+    },
+
+    get filteredOrders() {
+      const q = (this.searchGlobal || '').trim().toLowerCase();
+      return (this.orders || []).filter(o => {
+        const st = String(o.status || 'pending').toLowerCase();
+        const pay = String(o.payment_status || 'pending').toLowerCase();
+        let matchesStatus = true;
+        if (this.filterOrderStatus === 'unpaid') matchesStatus = pay !== 'paid' && st !== 'cancelled';
+        else if (this.filterOrderStatus === 'in_delivery') matchesStatus = ['confirmed', 'processing', 'shipped'].includes(st);
+        else if (this.filterOrderStatus === 'delivered') matchesStatus = st === 'delivered';
+        const itemMatch = Array.isArray(o.items) && o.items.some(it => String(it.name || '').toLowerCase().includes(q));
+        const matchesSearch = !q || String(o.number || '').toLowerCase().includes(q) || this.orderStatusLabel(st).toLowerCase().includes(q) || itemMatch;
+        return matchesStatus && matchesSearch;
+      });
+    },
+
+    get filteredQuotes() {
+      const q = (this.searchGlobal || '').trim().toLowerCase();
+      return (this.quotes || []).filter(qt => {
+        if (!q) return true;
+        const itemMatch = Array.isArray(qt.items) && qt.items.some(it => String(it.description || '').toLowerCase().includes(q));
+        return String(qt.number || '').toLowerCase().includes(q) || itemMatch;
+      });
+    },
+
+    get filteredCourses() {
+      const q = (this.searchGlobal || '').trim().toLowerCase();
+      return (this.courses || []).filter(c => !q || String(c.name || '').toLowerCase().includes(q));
     },
 
     async init() {
       this.applyTheme();
       this.$watch('sidebarCollapsed', () => {
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      });
+      this.$watch('searchGlobal', () => { this.clientPages = {}; });
+      this.$watch('filterUnit', () => { this.clientPages = { ...this.clientPages, reqs: 1 }; });
+      this.$watch('filterOrderStatus', () => {
+        this.clientPages = { ...this.clientPages, orders: 1 };
         this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       });
 
@@ -2064,6 +2173,62 @@ function clienteApp() {
       }
     },
 
+    formatFileSize(bytes) {
+      const n = Number(bytes || 0);
+      if (n < 1024) return n + ' B';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+      return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    },
+
+    handleNewReqFile(evt) {
+      const file = evt?.target?.files?.[0] || null;
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        if (window.RachiToast) RachiToast.error('O ficheiro excede o limite máximo de 25 MB.');
+        evt.target.value = '';
+        return;
+      }
+      this.newReqFile = file;
+    },
+
+    orderWhatsappProofUrl(ord) {
+      const msg = `Olá! Segue o comprovativo de pagamento do pedido ${ord?.number || ''} (${this.formatMoney(ord?.total || 0)}).`;
+      return 'https://wa.me/244972888585?text=' + encodeURIComponent(msg);
+    },
+
+    async uploadOrderProof(ord, evt) {
+      const file = evt?.target?.files?.[0];
+      if (!file || !ord?.id) return;
+      if (file.size > 15 * 1024 * 1024) {
+        if (window.RachiToast) RachiToast.error('O comprovativo deve ter no máximo 15 MB.');
+        evt.target.value = '';
+        return;
+      }
+      this.uploadingProofOrderId = ord.id;
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const res = await fetch('/api/orders/' + ord.id + '/proof', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: fd
+        });
+        const d = await res.json().catch(() => null);
+        if (res.ok && d?.success) {
+          ord.proofs = [d.proof, ...(ord.proofs || [])];
+          if (window.RachiToast) RachiToast.success(d.message || 'Comprovativo anexado com sucesso!');
+        } else if (window.RachiToast) {
+          RachiToast.error((d && d.message) || 'Não foi possível enviar o comprovativo.');
+        }
+      } catch (_) {
+        if (window.RachiToast) RachiToast.error('Falha de conexão ao enviar comprovativo.');
+      } finally {
+        this.uploadingProofOrderId = null;
+        if (evt?.target) evt.target.value = '';
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      }
+    },
+
     async submitNewRequest() {
       this.submitting = true;
       try {
@@ -2074,9 +2239,26 @@ function clienteApp() {
         });
         const d = await res.json();
         if (res.ok && d.success) {
-          RachiToast.success('Solicitação criada com sucesso! Protocolo: ' + (d.request?.protocol || ''));
+          let fileUploaded = false;
+          if (this.newReqFile && d.request?.id) {
+            try {
+              const fd = new FormData();
+              fd.append('file', this.newReqFile);
+              const upRes = await fetch('/api/requests/' + d.request.id + '/files', {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: fd
+              });
+              fileUploaded = upRes.ok;
+            } catch (_) {}
+          }
+          RachiToast.success(
+            (fileUploaded ? 'Solicitação e anexo enviados! Protocolo: ' : 'Solicitação criada com sucesso! Protocolo: ') +
+            (d.request?.protocol || '')
+          );
           this.newReq.title = '';
           this.newReq.description = '';
+          this.newReqFile = null;
           await this.loadData();
           this.setPage('solicitacoes');
         } else {
