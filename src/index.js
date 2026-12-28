@@ -11666,6 +11666,134 @@ function renderCourseShow(course, modules = [], relatedCourses = [], matriculaSu
 }
 __name(renderCourseShow, "renderCourseShow");
 __name2(renderCourseShow, "renderCourseShow");
+function renderServiceShow(unitSlug, srv, related = []) {
+  const unitMeta = {
+    tec: { name: "RACHI Tec", back: "/tec", label: "TECNOLOGIA & SOFTWARE", defaultImg: "/images/services/service-digitalizacao-processos.jpg", buId: 1 },
+    print: { name: "RACHI Print", back: "/print", label: "PRODU\xC7\xC3O GR\xC1FICA & BRANDING", defaultImg: "/images/print/branding-hero.jpg", buId: 2 },
+    capital: { name: "RACHI Human Capital", back: "/capital", label: "PESSOAS, GEST\xC3O & APOIO EMPRESARIAL", defaultImg: "/images/services/service-consultoria-rh.jpg", buId: 4 }
+  }[unitSlug] || { name: "RACHI", back: "/", label: "SOLU\xC7\xD5ES EMPRESARIAIS", defaultImg: "/images/services/service-digitalizacao-processos.jpg", buId: 1 };
+  const priceNum = Number(srv.base_price || 0);
+  const priceFmt = priceNum > 0 ? "AOA " + priceNum.toLocaleString("pt-AO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Sob Cotação Personalizada";
+  const imgSrc = String(srv.image || "").trim() || unitMeta.defaultImg;
+  const fullDesc = String(srv.description || srv.short_description || "Solu\xE7\xE3o especializada disponibilizada pela RACHI para empresas em Angola.").trim();
+  const waMsg = encodeURIComponent(`Ol\xE1 ${unitMeta.name}! Gostaria de solicitar uma proposta para o servi\xE7o "${srv.name}".`);
+  const relHtml = (related || []).map((r) => `
+    <a href="/${esc(unitSlug)}/servicos/${esc(r.slug)}" class="block p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/50 transition">
+      <div class="text-sm font-extrabold text-slate-900 dark:text-white" style="font-family:'Outfit',sans-serif">${esc(r.name)}</div>
+      <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${esc(r.short_description || "")}</div>
+    </a>
+  `).join("");
+  return `<!DOCTYPE html>
+<html lang="pt-AO" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(srv.name)} | ${esc(unitMeta.name)}</title>
+  <meta name="description" content="${esc(fullDesc.slice(0, 160))}">
+  <link rel="canonical" href="https://rachi.ao/${esc(unitSlug)}/servicos/${esc(srv.slug)}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f6fb;color:#0f172a}h1,h2,h3{font-family:'Outfit',sans-serif}</style>
+</head>
+<body class="min-h-screen bg-[#f4f6fb] text-slate-900">
+  <header class="bg-[#071326] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight"><img src="/images/logo-rachi-light.png" alt="RACHI" class="h-8 w-auto"></a>
+      <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+        <a href="${esc(unitMeta.back)}" class="text-slate-300 hover:text-white transition">\u2190 Voltar a ${esc(unitMeta.name)}</a>
+        <a href="/cliente/dashboard" class="px-3.5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold transition">Portal do Cliente</a>
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="block text-xs font-extrabold uppercase tracking-wider text-[#0050f0]">${esc(unitMeta.label)} \u2022 ${esc(unitMeta.name)}</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[#071326] tracking-tight leading-tight">${esc(srv.name)}</h1>
+        <div class="rounded-3xl overflow-hidden bg-white border border-slate-200/80 shadow-sm">
+          <img src="${esc(imgSrc)}" alt="${esc(srv.name)}" class="w-full h-72 sm:h-80 object-cover">
+        </div>
+        <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-4">
+          <h2 class="text-xl font-black text-[#071326]">Sobre este servi\xE7o</h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">${esc(fullDesc)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+            <div class="p-4 rounded-2xl bg-[#f4f6fb] border border-slate-200/70">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Investimento Base</div>
+              <div class="text-xl font-black text-[#0050f0] mt-1" style="font-family:'Outfit',sans-serif">${esc(priceFmt)}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#f4f6fb] border border-slate-200/70">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Prazo Estimado</div>
+              <div class="text-xl font-black text-[#071326] mt-1" style="font-family:'Outfit',sans-serif">${srv.estimated_days ? esc(String(srv.estimated_days) + " dias \xFAteis") : "Sob consulta"}</div>
+            </div>
+          </div>
+        </div>
+        ${relHtml ? `<div class="space-y-3"><h3 class="text-lg font-black text-[#071326]">Outros servi\xE7os em ${esc(unitMeta.name)}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${relHtml}</div></div>` : ""}
+      </div>
+      <div class="lg:col-span-5 lg:sticky lg:top-8">
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-xl space-y-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+          <div>
+            <span class="block text-xs font-extrabold uppercase tracking-wider text-[#0050f0]">ATENDIMENTO CONSULTIVO</span>
+            <h2 class="text-2xl font-black text-[#071326] mt-1">Solicitar Proposta</h2>
+            <p class="text-xs text-slate-500 mt-1">Receba o enquadramento t\xE9cnico e comercial da nossa equipa em Luanda.</p>
+          </div>
+          <form id="srvQuoteForm" class="space-y-3.5">
+            <input type="text" name="name" required placeholder="O seu nome completo *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f6fb] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            <input type="text" name="company" placeholder="Empresa / Institui\xE7\xE3o" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f6fb] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="email" name="email" required placeholder="E-mail *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f6fb] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+              <input type="tel" name="phone" required placeholder="Telefone / WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f6fb] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+            </div>
+            <textarea name="message" rows="3" placeholder="Descreva os seus objetivos ou requisitos..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f6fb] border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]"></textarea>
+            <div id="srvQuoteFeedback" class="hidden text-xs font-bold p-3 rounded-xl"></div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm shadow-xs transition cursor-pointer">Enviar Pedido de Proposta</button>
+          </form>
+          <a href="https://wa.me/244972888585?text=${waMsg}" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 transition">Falar pelo WhatsApp (+244 972 888 585)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>\xA9 ${new Date().getFullYear()} RACHI \u2014 Solu\xE7\xF5es Inteligentes. Luanda, Angola.</span>
+      <span>geral@rachi.ao \u2022 +244 972 888 585 (WhatsApp) \u2022 +244 972 888 583</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('srvQuoteForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      var f = e.target, fb = document.getElementById('srvQuoteFeedback'), btn = f.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'A enviar...';
+      try {
+        var r = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            name: f.name.value,
+            email: f.email.value,
+            phone: f.phone.value,
+            subject: '[${esc(unitMeta.name)}] Proposta: ${esc(srv.name)}',
+            message: 'Empresa: ' + (f.company.value || 'N/A') + '\\nServi\\u00e7o: ${esc(srv.name)}\\n\\n' + (f.message.value || '')
+          })
+        });
+        var d = await r.json().catch(function(){ return {}; });
+        fb.className = 'text-xs font-bold p-3 rounded-xl ' + (r.ok ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200');
+        fb.textContent = r.ok ? 'Pedido enviado com sucesso! A nossa equipa entrar\\u00e1 em contacto em breve.' : (d.message || 'N\\u00e3o foi poss\\u00edvel enviar o pedido.');
+        if (r.ok) f.reset();
+      } catch(_) {
+        fb.className = 'text-xs font-bold p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+        fb.textContent = 'Erro de liga\\u00e7\\u00e3o. Tente novamente ou fale connosco no WhatsApp.';
+      } finally { btn.disabled = false; btn.textContent = 'Enviar Pedido de Proposta'; }
+    });
+  <\/script>
+</body>
+</html>`;
+}
+__name(renderServiceShow, "renderServiceShow");
+__name2(renderServiceShow, "renderServiceShow");
 var catalog = new Hono2();
 catalog.get("/api/product-images/:id", async (c) => {
   const id = integer(c.req.param("id"));
@@ -12828,7 +12956,7 @@ management.get("/admin/print/products", async (c) => {
   const db = c.get("db");
   const unit = await db.one("SELECT id FROM business_units WHERE slug='print' LIMIT 1");
   const buId = unit ? unit.id : 2;
-  const rows = await db.query("SELECT * FROM services WHERE business_unit_id=$1 AND deleted_at IS NULL ORDER BY id DESC", [buId]);
+  const rows = await db.query("SELECT * FROM services WHERE business_unit_id=$1 AND deleted_at IS NULL AND (slug LIKE 'print-prod-%' OR pricing_type='print_item') ORDER BY id DESC", [buId]);
   return c.json({ items: rows.map(formatPrintItem) });
 });
 management.post("/admin/print/products/sync-catalog", async (c) => {
@@ -12901,7 +13029,8 @@ management.post("/admin/print/orders/create", async (c) => {
   const rawImg = String(d.image ?? "").trim();
   const image = rawImg ? await persistProductImage(db, currentUser.id, rawImg, nome) : null;
   const slugify = /* @__PURE__ */ __name((s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "print-item", "slugify");
-  const baseSlug = slugify(nome);
+  const rawBaseSlug = slugify(nome);
+  const baseSlug = rawBaseSlug.startsWith("print-prod-") ? rawBaseSlug : "print-prod-" + rawBaseSlug;
   const created = await db.transaction(async () => {
     const unit = await db.one("SELECT id FROM business_units WHERE slug='print' LIMIT 1");
     const buId = unit ? unit.id : 2;
@@ -12909,7 +13038,7 @@ management.post("/admin/print/orders/create", async (c) => {
     const finalSlug = existingSlug ? baseSlug + "-" + Math.floor(100 + Math.random() * 900) : baseSlug;
     return db.one(
       `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, image, status, featured, created_at, updated_at)
-       VALUES($1, $2, $3, $4, $5, $6, 'fixed', $7, $8, $9, 0, now(), now()) RETURNING *`,
+       VALUES($1, $2, $3, $4, $5, $6, 'print_item', $7, $8, $9, 0, now(), now()) RETURNING *`,
       [buId, nome, finalSlug, desc || mat, mat, preco, prazoDias, image, dbStatus]
     );
   });
@@ -13163,13 +13292,14 @@ management.get("/admin/services", async (c) => {
   const rows = await c.get("db").query(
     `SELECT s.id, s.name, s.slug, s.description, s.short_description, s.base_price, s.pricing_type, s.estimated_days, s.status, s.image, s.business_unit_id, bu.name unit_name
      FROM services s LEFT JOIN business_units bu ON bu.id=s.business_unit_id
-     WHERE s.deleted_at IS NULL AND COALESCE(s.pricing_type,'fixed')<>'job' AND s.slug NOT LIKE 'vaga-%' ORDER BY s.id DESC`
+     WHERE s.deleted_at IS NULL AND COALESCE(s.pricing_type,'fixed') NOT IN ('job','print_item') AND s.slug NOT LIKE 'vaga-%' AND NOT (s.business_unit_id=2 AND s.slug LIKE 'print-prod-%') ORDER BY s.id DESC`
   );
   const fmt = rows.map((s) => {
     const priceNum = Number(s.base_price || 0);
     return {
       id: s.id,
       nome: s.name,
+      slug: s.slug || "",
       codigo: s.slug ? s.slug.toUpperCase().slice(0, 18) : `SRV-${s.id}`,
       descricao: s.short_description || s.description || "Servi\xE7o profissional disponibilizado pela RACHI.",
       categoria: (s.unit_name || "TECNOLOGIA & SOFTWARE").toUpperCase(),
@@ -13221,6 +13351,7 @@ management.post("/admin/services/create", async (c) => {
     service: {
       id: created.id,
       nome: created.name,
+      slug: created.slug || "",
       codigo: created.slug.toUpperCase().slice(0, 18),
       descricao: created.short_description || created.description,
       categoria: (buRow?.name || cat).toUpperCase(),
@@ -13265,6 +13396,7 @@ management.post("/admin/services/:id/update", async (c) => {
     service: {
       id: updated.id,
       nome: updated.name,
+      slug: updated.slug || "",
       codigo: updated.slug ? updated.slug.toUpperCase().slice(0, 18) : `SRV-${updated.id}`,
       categoria: (buRow?.name || "RACHI").toUpperCase(),
       business_unit_id: Number(updated.business_unit_id || 1),
@@ -13286,12 +13418,15 @@ function formatFinancialInvoice(r) {
     titulo: r.title || "Lan\xE7amento Financeiro",
     cliente: r.client_name || "Cliente RACHI",
     email: r.client_email || "",
+    nif: r.client_nif || "",
     metodo: r.payment_method || "MULTICAIXA",
     tipo: r.invoice_type || "Receita",
     valor: Number(r.amount || 0),
     vencimento: r.due_date || "",
     status: st === "paid" ? "RECEBIDO" : st === "cancelled" ? "CANCELADO" : "A RECEBER",
     raw_status: st,
+    source_type: r.source_type || null,
+    source_id: r.source_id ? Number(r.source_id) : null,
     paid_at: r.paid_at || null,
     created_at: r.created_at || null
   };
@@ -13308,6 +13443,7 @@ management.post("/admin/finance/invoices/create", async (c) => {
   const titulo = text({ titulo: d.titulo ?? d.title }, "titulo", 255);
   const cliente = text({ cliente: d.cliente ?? d.client_name ?? "Cliente RACHI" }, "cliente", 200);
   const email = String(d.email ?? d.client_email ?? "").trim().slice(0, 180);
+  const nif = String(d.nif ?? d.client_nif ?? "").trim().slice(0, 40);
   const metodo = String(d.metodo ?? d.payment_method ?? "MULTICAIXA").trim().toUpperCase().slice(0, 60) || "MULTICAIXA";
   const tipo = String(d.tipo ?? d.invoice_type ?? "Receita").trim().slice(0, 60) || "Receita";
   const rawVal = String(d.valor ?? d.amount ?? "0").replace(/[^\d.,-]/g, "").replace(/\./g, "").replace(",", ".");
@@ -13318,9 +13454,9 @@ management.post("/admin/finance/invoices/create", async (c) => {
   const status = rawSt === "paid" || rawSt === "recebido" ? "paid" : "pending";
   const code = String(d.codigo ?? d.code ?? "").trim() || `NF #ORC-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10).replace(/-/g, "")}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
   const created = await db.one(
-    `INSERT INTO financial_invoices(code, title, client_name, client_email, payment_method, invoice_type, amount, due_date, status, paid_at, created_at, updated_at)
-     VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, ${status === "paid" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
-    [code, titulo, cliente, email, metodo, tipo, valor, vencimento, status]
+    `INSERT INTO financial_invoices(code, title, client_name, client_email, client_nif, payment_method, invoice_type, amount, due_date, status, paid_at, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, ${status === "paid" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
+    [code, titulo, cliente, email, nif, metodo, tipo, valor, vencimento, status]
   );
   await logActivity(db, currentUser.id, "invoice_created", "FinancialInvoice", created.id, `Fatura '${created.code}' criada (${valor} AOA).`, c.req);
   return c.json({ success: true, invoice: formatFinancialInvoice(created) });
@@ -13335,8 +13471,49 @@ management.post("/admin/finance/invoices/:id/receive", async (c) => {
     "UPDATE financial_invoices SET status='paid', paid_at=now(), updated_at=now() WHERE id=$1 RETURNING *",
     [id]
   );
+  if (updated.source_type === "order" && updated.source_id) {
+    try {
+      await db.query("UPDATE orders SET payment_status='paid', status=CASE WHEN status='pending' THEN 'confirmed' ELSE status END, updated_at=now() WHERE id=$1 AND status<>'cancelled'", [Number(updated.source_id)]);
+    } catch (_) {}
+  }
+  if (updated.client_email) {
+    try {
+      await ensureCustomerNotificationsTable(db);
+      const uRow = await db.one("SELECT id FROM users WHERE lower(email)=lower($1) AND deleted_at IS NULL LIMIT 1", [updated.client_email]);
+      const valFmt = "AOA " + Number(updated.amount || 0).toLocaleString("pt-AO", { minimumFractionDigits: 2 });
+      await db.query(
+        `INSERT INTO customer_notifications(user_id,client_email,client_name,unit_slug,title,message,is_read,created_at,updated_at)
+         VALUES($1,$2,$3,'geral',$4,$5,0,now(),now())`,
+        [uRow?.id || null, updated.client_email, updated.client_name || null, `Pagamento Confirmado: ${updated.code}`, `O seu pagamento de ${valFmt} referente a "${updated.title}" foi confirmado pela equipa financeira RACHI.`]
+      );
+    } catch (_) {}
+  }
   await logActivity(db, currentUser.id, "invoice_received", "FinancialInvoice", id, `Fatura '${updated.code}' liquidada (${updated.amount} AOA).`, c.req);
   return c.json({ success: true, invoice: formatFinancialInvoice(updated) });
+});
+management.get("/admin/notifications/live", async (c) => {
+  user(c, "admin");
+  const db = c.get("db");
+  const items = [];
+  try {
+    const newReqs = await db.query("SELECT id, protocol, title, created_at FROM service_requests WHERE status='new' AND deleted_at IS NULL ORDER BY id DESC LIMIT 5");
+    for (const r of newReqs || []) {
+      items.push({ id: "req-" + r.id, icon: "clipboard-list", page: "solicitacoes", titulo: `Nova Solicita\xE7\xE3o ${r.protocol}`, msg: r.title || "Nova demanda de cliente.", data: r.created_at ? new Date(r.created_at).toLocaleString("pt-PT") : "Recente", lida: false });
+    }
+    const proofs = await db.query("SELECT p.id, p.name, p.created_at, o.number FROM order_payment_proofs p JOIN orders o ON o.id=p.order_id WHERE o.payment_status<>'paid' ORDER BY p.id DESC LIMIT 4").catch(() => []);
+    for (const pr of proofs || []) {
+      items.push({ id: "proof-" + pr.id, icon: "receipt", page: "tec-pedidos", titulo: `Comprovativo Enviado (${pr.number})`, msg: `Ficheiro "${pr.name}" aguarda valida\xE7\xE3o financeira.`, data: pr.created_at ? new Date(pr.created_at).toLocaleString("pt-PT") : "Recente", lida: false });
+    }
+    const lowStock = await db.query("SELECT id, name, stock_quantity, minimum_stock FROM products WHERE status='active' AND deleted_at IS NULL AND stock_quantity <= minimum_stock ORDER BY stock_quantity ASC LIMIT 4");
+    for (const p of lowStock || []) {
+      items.push({ id: "stk-" + p.id, icon: "alert-triangle", page: "tec-stock", titulo: "Alerta de Stock Baixo", msg: `${p.name} \u2014 apenas ${p.stock_quantity} un. (m\xEDnimo ${p.minimum_stock}).`, data: "Stock", lida: false });
+    }
+    const handoffs = await db.query("SELECT session_id, customer_name, updated_at FROM chat_conversations WHERE mode='human' AND status<>'closed' ORDER BY updated_at DESC LIMIT 3").catch(() => []);
+    for (const ch of handoffs || []) {
+      items.push({ id: "chat-" + ch.session_id, icon: "message-circle", page: "chat", titulo: "Transbordo Humano Pendente", msg: `${ch.customer_name || "Visitante"} aguarda resposta no Chat ao Vivo.`, data: ch.updated_at ? new Date(ch.updated_at).toLocaleString("pt-PT") : "Agora", lida: false });
+    }
+  } catch (_) {}
+  return c.json({ success: true, notifications: items });
 });
 management.post("/admin/finance/invoices/:id/cancel", async (c) => {
   const currentUser = user(c, "admin");
@@ -14525,6 +14702,15 @@ commerce.post("/api/loja/pedidos", async (c) => {
     );
   } catch (e) {
   }
+  try {
+    const dueStr = new Date(Date.now() + 5 * 864e5).toLocaleDateString("pt-PT");
+    await db.query(
+      `INSERT INTO financial_invoices(code, title, client_name, client_email, client_nif, payment_method, invoice_type, amount, due_date, status, source_type, source_id, created_at, updated_at)
+       VALUES($1, $2, $3, $4, $5, $6, 'Loja Online', $7, $8, 'pending', 'order', $9, now(), now())`,
+      ["NF #" + orderNumber, "Pedido Loja RACHI: " + orderNumber, name, email2 || "", String(d.nif || d.tax_id || "").trim().slice(0, 40), String(d.payment_method || "MULTICAIXA").toUpperCase().slice(0, 40), total, dueStr, orderId]
+    );
+  } catch (e) {
+  }
   const formattedOrder = {
     id: orderId,
     numero: orderNumber,
@@ -14620,6 +14806,11 @@ commerce.post("/admin/tec/orders/:id/status", async (c) => {
       "UPDATE orders SET status=$1, payment_status=$2, updated_at=now() WHERE id=$3 RETURNING *",
       [finalStatus, finalPay, orderId]
     );
+    if (finalPay === "paid") {
+      await db.query("UPDATE financial_invoices SET status='paid', paid_at=COALESCE(paid_at, now()), updated_at=now() WHERE source_type='order' AND source_id=$1 AND deleted_at IS NULL", [orderId]);
+    } else if (finalStatus === "cancelled") {
+      await db.query("UPDATE financial_invoices SET status='cancelled', updated_at=now() WHERE source_type='order' AND source_id=$1 AND deleted_at IS NULL", [orderId]);
+    }
     return row;
   });
   const statusLabels = { pending: "Pendente", confirmed: "Confirmado", processing: "Em Separa\xE7\xE3o", shipped: "Enviado", delivered: "Entregue", cancelled: "Cancelado" };
@@ -14713,6 +14904,7 @@ commerce.post("/api/orders/:id/paid", async (c) => {
     if (o.status === "cancelled") return fail(409, "Pedido cancelado.");
     await db.query("UPDATE orders SET payment_status='paid',status='processing',updated_at=now() WHERE id=$1", [id]);
     await db.query("UPDATE payments SET status='approved',paid_at=now(),transaction_id=$2,updated_at=now() WHERE order_id=$1", [id, text(d, "transaction_id", 255, false)]);
+    await db.query("UPDATE financial_invoices SET status='paid',paid_at=COALESCE(paid_at,now()),updated_at=now() WHERE source_type='order' AND source_id=$1 AND deleted_at IS NULL", [id]);
   });
   return done(c, {});
 });
@@ -14845,11 +15037,34 @@ commerce.post("/cliente/orcamentos/:id/aprovar", async (c) => {
     if (q.status === "approved") return;
     if (!["sent", "viewed"].includes(q.status) || new Date(q.valid_until).getTime() < new Date((/* @__PURE__ */ new Date()).toISOString().slice(0, 10)).getTime()) return fail(409, "Or\xE7amento expirado ou indispon\xEDvel.");
     await db.query("UPDATE quotes SET status='approved',updated_at=now() WHERE id=$1", [q.id]);
+    let reqTitle = "";
     if (q.service_request_id) {
-      const r = await db.one("SELECT status FROM service_requests WHERE id=$1 FOR UPDATE", [q.service_request_id]);
+      const r = await db.one("SELECT status, title FROM service_requests WHERE id=$1 FOR UPDATE", [q.service_request_id]);
+      reqTitle = r?.title || "";
       await db.query("UPDATE service_requests SET status='approved',updated_at=now() WHERE id=$1", [q.service_request_id]);
       await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at) VALUES($1,$2,$3,'approved','Or\xE7amento aprovado pelo cliente.',now())", [q.service_request_id, u.id, r.status]);
     }
+    try {
+      const existsInv = await db.one("SELECT id FROM financial_invoices WHERE source_type='quote' AND source_id=$1 AND deleted_at IS NULL LIMIT 1", [q.id]);
+      if (!existsInv) {
+        const custInfo = await db.one("SELECT cu.company_name, cu.tax_id, u2.name, u2.email FROM customers cu LEFT JOIN users u2 ON u2.id=cu.user_id WHERE cu.id=$1 LIMIT 1", [q.customer_id]);
+        const dueStr = new Date(Date.now() + 10 * 864e5).toLocaleDateString("pt-PT");
+        await db.query(
+          `INSERT INTO financial_invoices(code, title, client_name, client_email, client_nif, payment_method, invoice_type, amount, due_date, status, source_type, source_id, created_at, updated_at)
+           VALUES($1, $2, $3, $4, $5, 'MULTICAIXA', 'Receita', $6, $7, 'pending', 'quote', $8, now(), now())`,
+          [
+            "NF #" + (q.number || "ORC-" + q.id),
+            "Contrato Aprovado: " + (reqTitle || q.notes || "Servi\xE7o RACHI"),
+            custInfo?.company_name || custInfo?.name || u.name || "Cliente RACHI",
+            custInfo?.email || u.email || "",
+            custInfo?.tax_id || "",
+            Number(q.total || 0),
+            dueStr,
+            q.id
+          ]
+        );
+      }
+    } catch (_) {}
   });
   return done(c, {});
 });
@@ -16007,6 +16222,18 @@ async function buildSitemapResponse(env) {
           });
         }
       }
+      const existingLocs = new Set(urls.map((u) => u.loc));
+      const unitSlugById = { 1: "tec", 2: "print", 4: "capital" };
+      const dynServices = await db.query("SELECT slug, business_unit_id, updated_at FROM services WHERE status='active' AND deleted_at IS NULL AND COALESCE(pricing_type,'fixed') NOT IN ('job','print_item') AND slug NOT LIKE 'vaga-%' AND slug NOT LIKE 'print-prod-%' ORDER BY id");
+      for (const sv of dynServices || []) {
+        const uSlug = unitSlugById[Number(sv.business_unit_id)];
+        if (!uSlug || !sv.slug) continue;
+        const loc = `https://rachi.ao/${uSlug}/servicos/${encodeURIComponent(String(sv.slug))}`;
+        if (!existingLocs.has(loc)) {
+          existingLocs.add(loc);
+          urls.push({ loc, priority: "0.7", changefreq: "monthly", lastmod: sv.updated_at ? String(sv.updated_at).slice(0, 10) : "" });
+        }
+      }
     }
   } catch (e) {}
   const bodyXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -16475,7 +16702,28 @@ var index_default = {
         if (pages[path]) return serveHtml("/pages/" + pages[path] + ".html");
         if (/^\/(tec|capital|print)\/servicos\/[^/]+$/.test(path)) {
           const parts = path.split("/");
-          return serveHtml("/pages/" + parts[1] + "-service-" + parts[3] + ".html");
+          const unitSlug = parts[1];
+          const srvSlug = decodeURIComponent(parts[3]);
+          const staticRes = await serveHtml("/pages/" + unitSlug + "-service-" + parts[3] + ".html");
+          if (staticRes.ok) return staticRes;
+          if (env && env.DB) {
+            try {
+              const db = new D1DB(env.DB);
+              const unitIdMap = { tec: 1, print: 2, capital: 4 };
+              const srv = await db.one(
+                "SELECT * FROM services WHERE slug=$1 AND business_unit_id=$2 AND status='active' AND deleted_at IS NULL LIMIT 1",
+                [srvSlug, unitIdMap[unitSlug] || 1]
+              );
+              if (srv) {
+                const related = await db.query(
+                  "SELECT id, name, slug, short_description, base_price FROM services WHERE business_unit_id=$1 AND id<>$2 AND status='active' AND deleted_at IS NULL AND COALESCE(pricing_type,'fixed') NOT IN ('job','print_item') AND slug NOT LIKE 'vaga-%' AND slug NOT LIKE 'print-prod-%' ORDER BY id DESC LIMIT 4",
+                  [srv.business_unit_id, srv.id]
+                );
+                return html(renderServiceShow(unitSlug, srv, related));
+              }
+            } catch (_) {}
+          }
+          return staticRes;
         }
         if (portals[path]) return Response.redirect(new URL((path.startsWith("/admin") ? "/admin-dashboard#" : "/cliente/dashboard#") + portals[path], url).toString(), 302);
         if (path === "/admin/login") return html(loginPage(false, true));

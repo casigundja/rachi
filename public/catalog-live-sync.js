@@ -48,7 +48,9 @@
   function buildServiceCard(uSlug, s) {
     var cardEl = document.createElement('a');
     cardEl.setAttribute('data-dynamic-service-id', String(s.id));
-    cardEl.href = uSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar';
+    cardEl.href = s.slug
+      ? '/' + uSlug + '/servicos/' + encodeURIComponent(String(s.slug))
+      : (uSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar');
 
     var customImg = (s.image && String(s.image).trim()) ? String(s.image).trim() : '';
     var defaultImg = customImg || (uSlug === 'capital'

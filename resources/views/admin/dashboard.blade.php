@@ -1446,11 +1446,13 @@ html.dark .panze-hdr-pill {
             </div>
 
             <div class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
-              <template x-for="(n, idx) in (notifs || [])" :key="idx">
-                <div @click="n.lida = true"
+              <template x-for="(n, idx) in (notifs || [])" :key="n.id || idx">
+                <div @click="n.lida = true; if (n.page) { setPage(n.page); notifDropdownOpen = false; }"
                      class="px-4 py-3 flex items-start gap-3 transition cursor-pointer hover:bg-slate-50/80 dark:hover:bg-white/[0.03]"
                      :class="n.lida ? 'opacity-60' : 'bg-blue-50/30 dark:bg-[#0050f0]/5'">
-                  <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-sm shrink-0 mt-0.5" x-text="n.icon"></div>
+                  <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-[#0050f0]/15 border border-blue-100 dark:border-[#0050f0]/25 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 mt-0.5">
+                    <i :data-lucide="n.icon || 'bell'" class="w-4 h-4"></i>
+                  </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="n.titulo"></span>
@@ -3460,6 +3462,12 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td class="text-right">
                     <div class="inline-flex items-center justify-end gap-1.5">
+                      <a :href="'/academy/cursos/' + encodeURIComponent(c.slug || '')" target="_blank" rel="noopener"
+                         class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#0050f0]/40 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 text-xs font-semibold transition inline-flex items-center gap-1 !no-underline"
+                         title="Ver curso no site público">
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                        <span class="hidden xl:inline">Ver</span>
+                      </a>
                       <button type="button" @click="openEditCourseModal(c)"
                               class="px-2.5 py-1 rounded-lg border border-[#0050f0]/30 bg-blue-50/70 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:bg-[#0050f0]/10 dark:text-[#38bdf8] dark:hover:bg-[#0050f0] dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="pencil" class="w-3 h-3"></i>
@@ -3816,6 +3824,11 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td class="text-right whitespace-nowrap">
                     <div class="inline-flex items-center justify-end gap-1">
+                      <a href="/loja" target="_blank" rel="noopener"
+                         class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#0050f0]/40 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-slate-500 dark:text-slate-300 transition inline-flex items-center justify-center !no-underline"
+                         title="Ver produto na Loja Pública">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      </a>
                       <button type="button" @click="openEditProductModal(p)"
                               class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 dark:bg-[#0050f0]/15 dark:hover:bg-[#0050f0]/25 text-[#0050f0] dark:text-[#38bdf8] border border-blue-200/70 dark:border-[#0050f0]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1"
                               title="Editar produto">
@@ -4232,6 +4245,12 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td class="text-right">
                     <div class="inline-flex items-center justify-end gap-1.5">
+                      <a href="/print#catalogo-print-dinamico" target="_blank" rel="noopener"
+                         class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#0050f0]/40 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 text-xs font-semibold transition inline-flex items-center gap-1 !no-underline"
+                         title="Ver catálogo gráfico no site">
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                        <span class="hidden xl:inline">Ver</span>
+                      </a>
                       <button type="button" @click="openEditPrintModal(g)"
                               class="px-2.5 py-1 rounded-lg border border-[#0050f0]/30 bg-blue-50/70 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:bg-[#0050f0]/10 dark:text-[#38bdf8] dark:hover:bg-[#0050f0] dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="pencil" class="w-3 h-3"></i>
@@ -4362,6 +4381,12 @@ html.dark .panze-hdr-pill {
                   </td>
                   <td class="text-right">
                     <div class="inline-flex items-center justify-end gap-1.5">
+                      <a :href="servicePublicUrl(srv)" target="_blank" rel="noopener"
+                         class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#0050f0]/40 hover:text-[#0050f0] dark:hover:text-[#38bdf8] text-slate-600 dark:text-slate-300 text-xs font-semibold transition inline-flex items-center gap-1 !no-underline"
+                         title="Abrir serviço no site público">
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                        <span class="hidden xl:inline">Ver</span>
+                      </a>
                       <button @click="editService(srv)" type="button"
                               class="px-2.5 py-1 rounded-lg border border-[#0050f0]/30 bg-blue-50/70 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:bg-[#0050f0]/10 dark:text-[#38bdf8] dark:hover:bg-[#0050f0] dark:hover:text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1">
                         <i data-lucide="pencil" class="w-3 h-3"></i>
@@ -4407,7 +4432,13 @@ html.dark .panze-hdr-pill {
           <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">Gestão Financeira & Faturamento</h1>
           <p class="text-slate-500 text-sm mt-0.5">Controle de receitas de contratos, parcelas, emissão de faturas e liquidações.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button @click="exportFinanceCsv()"
+                  type="button"
+                  class="bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8]"></i>
+            <span>Exportar Extrato</span>
+          </button>
           <button @click="openNewInvoiceModal()" 
                   type="button"
                   class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-xs transition cursor-pointer">
@@ -4548,6 +4579,11 @@ html.dark .panze-hdr-pill {
                                   :disabled="invoiceBusyId === inv.id"
                                   class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer">
                             <span x-text="invoiceBusyId === inv.id ? 'A gravar...' : '✓ Receber'">✓ Receber</span>
+                          </button>
+                          <button @click="downloadReceipt(inv, 'proforma')" 
+                                  type="button"
+                                  class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-medium text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                            Pró-forma
                           </button>
                           <button @click="cancelInvoice(inv)" 
                                   type="button"
@@ -6840,9 +6876,13 @@ html.dark .panze-hdr-pill {
               <input type="text" x-model="newInvoiceForm.cliente" placeholder="Ex: Empresa Angola Lda" class="ia w-full" required>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">E-mail do Cliente</label>
-              <input type="email" x-model="newInvoiceForm.email" placeholder="cliente@empresa.ao" class="ia w-full">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">NIF do Cliente (AGT)</label>
+              <input type="text" x-model="newInvoiceForm.nif" placeholder="Ex: 5417000000" class="ia w-full font-mono">
             </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">E-mail do Cliente</label>
+            <input type="email" x-model="newInvoiceForm.email" placeholder="cliente@empresa.ao" class="ia w-full">
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
@@ -8879,6 +8919,7 @@ function adminApp() {
           this.refreshAdminPrintProducts(),
           this.loadFinancialInvoices(),
           this.loadCapitalJobs(),
+          this.loadAdminNotifications(),
           this.loadOperations(),
           this.loadComplaints()
         ]);
@@ -9480,7 +9521,7 @@ Regras de segurança (não negociáveis):
     serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', image: '', status: 'active', isSubmitting: false },
     showNewInvoiceModal: false,
     invoiceBusyId: null,
-    newInvoiceForm: { titulo: '', cliente: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: '', status: 'pending', isSubmitting: false },
+    newInvoiceForm: { titulo: '', cliente: '', nif: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: '', status: 'pending', isSubmitting: false },
     complaintsList: [],
     complaintFilter: 'all',
     complaintSearch: '',
@@ -11674,6 +11715,7 @@ Regras de segurança (não negociáveis):
       this.refreshAdminServices();
       this.loadFinancialInvoices();
       this.loadCapitalJobs();
+      this.loadAdminNotifications();
       this.loadOperations();
       this.loadComplaints();
       this.loadTalentBank();
@@ -11927,6 +11969,54 @@ Regras de segurança (não negociáveis):
         }
       } catch (e) {}
     },
+    async loadAdminNotifications() {
+      try {
+        const res = await fetch('/admin/notifications/live', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.notifications)) {
+          const readIds = new Set((this.notifs || []).filter(n => n.lida && n.id).map(n => n.id));
+          this.notifs = data.notifications.map(n => ({ ...n, lida: readIds.has(n.id) }));
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (e) {}
+    },
+    servicePublicUrl(srv) {
+      const uid = this.resolveServiceUnitId(srv);
+      const slug = srv && srv.slug ? encodeURIComponent(String(srv.slug)) : '';
+      if (uid === '1') return slug ? `/tec/servicos/${slug}` : '/tec';
+      if (uid === '2') return slug ? `/print/servicos/${slug}` : '/print';
+      if (uid === '3') return '/academy#cursos';
+      if (uid === '4') return slug ? `/capital/servicos/${slug}` : '/capital';
+      return '/';
+    },
+    exportFinanceCsv() {
+      const rows = this.filteredInvoices || [];
+      if (!rows.length) {
+        this.showAlert('warning', 'Sem dados', 'Não existem lançamentos financeiros para exportar.');
+        return;
+      }
+      const escCsv = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const header = ['Codigo', 'Descricao', 'Cliente', 'NIF', 'Email', 'Metodo', 'Tipo', 'Valor (AOA)', 'Vencimento', 'Status'];
+      const lines = [header.map(escCsv).join(';')].concat(rows.map(i => [
+        i.codigo, i.titulo, i.cliente, i.nif || '', i.email || '', i.metodo, i.tipo || 'Receita',
+        Number(i.valor || 0).toFixed(2).replace('.', ','), i.vencimento, i.status
+      ].map(escCsv).join(';')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rachi-financeiro-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      this.showAlert('success', 'Extrato Exportado', `${rows.length} lançamento(s) exportado(s) para Excel/CSV.`);
+    },
     get finStats() {
       const list = this.financialInvoices || [];
       const total = list.reduce((acc, i) => acc + (i.status !== 'CANCELADO' ? Number(i.valor || 0) : 0), 0);
@@ -12069,31 +12159,36 @@ Regras de segurança (não negociáveis):
         this.invoiceBusyId = null;
       }
     },
-    downloadReceipt(inv) {
+    downloadReceipt(inv, mode = 'recibo') {
       if (!inv) return;
+      const isProforma = mode === 'proforma';
       const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const valFmt = 'AOA ' + Number(inv.valor || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const docTitle = isProforma ? 'FATURA PRÓ-FORMA' : 'RECIBO DE LIQUIDAÇÃO';
+      const badgeBg = isProforma ? '#fef3c7' : '#ecfdf5';
+      const badgeColor = isProforma ? '#b45309' : '#047857';
+      const totalLabel = isProforma ? 'TOTAL A LIQUIDAR' : 'VALOR LIQUIDADO';
       const win = window.open('', '_blank', 'width=820,height=900');
       if (!win) {
-        this.showAlert('warning', 'Pop-up bloqueado', 'Permita pop-ups para imprimir/guardar o recibo em PDF.');
+        this.showAlert('warning', 'Pop-up bloqueado', 'Permita pop-ups para imprimir/guardar o documento em PDF.');
         return;
       }
-      win.document.write(`<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Recibo ${esc(inv.codigo)} — RACHI</title>
+      win.document.write(`<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>${docTitle} ${esc(inv.codigo)} — RACHI</title>
       <style>body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#0f172a;padding:40px;max-width:720px;margin:0 auto;}
       .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0050f0;padding-bottom:20px;margin-bottom:28px;}
       .brand{font-size:26px;font-weight:900;color:#071326;letter-spacing:-.5px;} .brand span{color:#0050f0;}
-      .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#ecfdf5;color:#047857;font-weight:800;font-size:12px;}
+      .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:${badgeBg};color:${badgeColor};font-weight:800;font-size:12px;}
       .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;padding:18px;background:#f4f6fb;border-radius:14px;}
       .lbl{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;} .val{font-size:14px;font-weight:700;margin-top:4px;}
       .total{margin-top:24px;padding:20px;border-radius:14px;background:#071326;color:#fff;display:flex;justify-content:space-between;align-items:center;}
       .foot{margin-top:40px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:14px;text-align:center;}
       @media print{button{display:none!important;}}</style></head><body>
-      <div class="top"><div><div class="brand">RACHI<span>.ao</span></div><div style="font-size:12px;color:#475569;margin-top:4px">Ecossistema de Soluções Inteligentes • Luanda, Angola</div><div style="font-size:12px;color:#475569">geral@rachi.ao • +244 972 888 585</div></div>
-      <div style="text-align:right"><div style="font-size:18px;font-weight:900">RECIBO DE LIQUIDAÇÃO</div><div style="font-size:13px;color:#0050f0;font-weight:700;margin-top:4px">${esc(inv.codigo)}</div><div style="margin-top:8px"><span class="badge">${esc(inv.status)}</span></div></div></div>
-      <div class="grid"><div><div class="lbl">Cliente</div><div class="val">${esc(inv.cliente)}</div><div style="font-size:12px;color:#64748b">${esc(inv.email)}</div></div>
+      <div class="top"><div><div class="brand">RACHI<span>.ao</span></div><div style="font-size:12px;color:#475569;margin-top:4px">Ecossistema de Soluções Inteligentes • Luanda, Angola</div><div style="font-size:12px;color:#475569">geral@rachi.ao • +244 972 888 585 (WhatsApp) • +244 972 888 583</div></div>
+      <div style="text-align:right"><div style="font-size:18px;font-weight:900">${docTitle}</div><div style="font-size:13px;color:#0050f0;font-weight:700;margin-top:4px">${esc(inv.codigo)}</div><div style="margin-top:8px"><span class="badge">${esc(inv.status)}</span></div></div></div>
+      <div class="grid"><div><div class="lbl">Cliente</div><div class="val">${esc(inv.cliente)}</div>${inv.nif ? `<div style="font-size:12px;color:#334155;font-weight:600">NIF: ${esc(inv.nif)}</div>` : ''}<div style="font-size:12px;color:#64748b">${esc(inv.email)}</div></div>
       <div><div class="lbl">Método & Vencimento</div><div class="val">${esc(inv.metodo)}</div><div style="font-size:12px;color:#64748b">Vencimento: ${esc(inv.vencimento)}</div></div>
       <div style="grid-column:1/-1"><div class="lbl">Descrição do Serviço / Contrato</div><div class="val">${esc(inv.titulo)}</div></div></div>
-      <div class="total"><div style="font-size:13px;opacity:.85">VALOR LIQUIDADO</div><div style="font-size:24px;font-weight:900">${esc(valFmt)}</div></div>
+      <div class="total"><div style="font-size:13px;opacity:.85">${totalLabel}</div><div style="font-size:24px;font-weight:900">${esc(valFmt)}</div></div>
       <div style="margin-top:24px;text-align:right"><button onclick="window.print()" style="background:#0050f0;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer">Imprimir / Guardar PDF</button></div>
       <div class="foot">Documento emitido eletronicamente pelo Painel Executivo RACHI em ${new Date().toLocaleString('pt-PT')}.</div></body></html>`);
       win.document.close();
@@ -12102,7 +12197,7 @@ Regras de segurança (não negociáveis):
     openNewInvoiceModal() {
       const due = new Date(Date.now() + 15 * 86400000);
       const dueStr = String(due.getDate()).padStart(2, '0') + '/' + String(due.getMonth() + 1).padStart(2, '0') + '/' + due.getFullYear();
-      this.newInvoiceForm = { titulo: '', cliente: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: dueStr, status: 'pending', isSubmitting: false };
+      this.newInvoiceForm = { titulo: '', cliente: '', nif: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: dueStr, status: 'pending', isSubmitting: false };
       this.showNewInvoiceModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -12129,6 +12224,7 @@ Regras de segurança (não negociáveis):
           body: JSON.stringify({
             titulo: this.newInvoiceForm.titulo.trim(),
             cliente: this.newInvoiceForm.cliente.trim(),
+            nif: (this.newInvoiceForm.nif || '').trim(),
             email: (this.newInvoiceForm.email || '').trim(),
             valor: valNum,
             metodo: this.newInvoiceForm.metodo || 'MULTICAIXA',
@@ -15042,12 +15138,7 @@ Regras de segurança (não negociáveis):
       { key: 'capital', lucideIcon: 'briefcase', unit: 'RACHI Human Capital', label: 'Recrutamento & RH', desc: '8 soluções corporativas ativas', count: '8', bg: 'bg-cyan-50 dark:bg-cyan-950/40 text-[#00a3e0] dark:text-[#38bdf8] border-cyan-200/60 dark:border-cyan-900/40' }
     ],
 
-    notifs: [
-      { icon: '📋', ib: 'bg-amber-50 text-amber-600 dark:bg-orange-500/10 dark:text-orange-400', titulo: 'Nova Demanda Corporativa', msg: 'A Empresa Alpha Lda. registou uma nova solicitação de recrutamento de TI.', data: '21/09/2026 09:00', lida: false },
-      { icon: '🎓', ib: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400', titulo: 'Nova Matrícula na Academy', msg: 'Pedro Alves matriculou-se em Cibersegurança e Proteção de Dados.', data: '21/09/2026 08:45', lida: false },
-      { icon: '🛒', ib: 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400', titulo: 'Novo Pedido Loja #154', msg: 'Inov Quimua solicitou compra corporativa de 10 notebooks ThinkPad.', data: '21/09/2026 08:30', lida: false },
-      { icon: '⚠️', ib: 'bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400', titulo: 'Alerta de Stock Mínimo', msg: 'Monitor LG 27" — restam apenas 3 unidades no stock central.', data: '20/09/2026 18:00', lida: false }
-    ]
+    notifs: []
   };
 }
 </script>
