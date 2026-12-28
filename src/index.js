@@ -16298,7 +16298,7 @@ var index_default = {
         if (path === "/login") return html(loginPage(false, host.startsWith("admin.")));
         if (path === "/registro") return html(loginPage(true, false));
         if (path.startsWith("/loja/")) return Response.redirect(new URL("/loja", url).toString(), 302);
-        if (path === "/academy/cursos") return html(catalogPage("courses"));
+        if (path === "/academy/cursos") return Response.redirect(new URL("/academy#cursos", url).toString(), 301);
         if (["/carrinho", "/carrinho.html", "/checkout", "/checkout.html"].includes(path)) return html(cartPage());
         if (/^\/(tec|print|capital)\/(servicos|produtos)$/.test(path)) return html(catalogPage(path.endsWith("produtos") ? "products" : "services"));
         if (/^\/solucoes\/(tec|print|academy|capital)$/.test(path)) return Response.redirect(new URL("/" + path.split("/")[2], url).toString(), 301);
