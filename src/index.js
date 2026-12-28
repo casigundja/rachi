@@ -11704,7 +11704,7 @@ catalog.get("/api/catalog", async (c) => {
     c2.name category_name,
     (SELECT path FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,id LIMIT 1) image FROM products p LEFT JOIN categories c2 ON c2.id=p.category_id WHERE p.status='active' AND p.deleted_at IS NULL ORDER BY p.featured DESC,p.id DESC`);
   const courses = await db.query("SELECT id,name,slug,description,short_description,price,duration_hours,level,thumbnail,business_unit_id FROM courses WHERE status='published' AND deleted_at IS NULL ORDER BY id DESC");
-  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,estimated_days,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL ORDER BY id");
+  const services = await db.query("SELECT id,name,slug,description,short_description,base_price,pricing_type,estimated_days,image,business_unit_id FROM services WHERE status='active' AND deleted_at IS NULL ORDER BY id");
   return c.json({ products, courses, services, units: await db.query("SELECT id,name,slug FROM business_units WHERE status='active' AND deleted_at IS NULL"), categories: await db.query("SELECT id,name,slug,type,business_unit_id FROM categories WHERE deleted_at IS NULL") });
 });
 catalog.get("/api/academy/enrollments", async (c) => {
@@ -12635,7 +12635,9 @@ function formatAdminCourse(courseRow, catName, extra = {}) {
     taxa: Number(extra.taxa ?? 0),
     modulos: Number(extra.modulos ?? courseRow.modulos ?? 0),
     prof: String(extra.prof || "Corpo Docente RACHI"),
-    desc: courseRow.description || courseRow.short_description || ""
+    desc: courseRow.description || courseRow.short_description || "",
+    image: courseRow.thumbnail || "",
+    thumbnail: courseRow.thumbnail || ""
   };
 }
 __name(formatAdminCourse, "formatAdminCourse");
@@ -12655,7 +12657,7 @@ management.get("/admin/academy/courses", async (c) => {
 });
 management.post("/admin/academy/courses/create", async (c) => {
   const currentUser = user(c, "admin");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const nome = text({ nome: d.nome ?? d.titulo ?? d.name }, "nome", 255);
   const preco = Number(d.preco ?? d.price ?? 0);
   if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o curso.");
@@ -12665,6 +12667,8 @@ management.post("/admin/academy/courses/create", async (c) => {
   const prof = String(d.prof ?? "Corpo Docente RACHI").trim() || "Corpo Docente RACHI";
   const desc = String(d.desc ?? d.description ?? "").trim();
   const shortDesc = desc.slice(0, 240);
+  const rawThumb = String(d.image ?? d.thumbnail ?? "").trim();
+  const thumbnail = rawThumb ? await persistProductImage(db, currentUser.id, rawThumb, nome) : null;
   const levelRaw = String(d.level ?? "intermediate").toLowerCase();
   const level = ["beginner", "intermediate", "advanced"].includes(levelRaw) ? levelRaw : "intermediate";
   const statusRaw = String(d.status ?? "published").toLowerCase();
@@ -12686,9 +12690,9 @@ management.post("/admin/academy/courses/create", async (c) => {
     const existingSlug = await db.one("SELECT id FROM courses WHERE slug=$1", [baseSlug]);
     const finalSlug = existingSlug ? baseSlug + "-" + Math.floor(100 + Math.random() * 900) : baseSlug;
     const course = await db.one(
-      `INSERT INTO courses(business_unit_id, category_id, name, slug, description, short_description, price, duration_hours, level, status, published_at, created_at, updated_at)
-       VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, ${dbStatus === "published" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
-      [buId, catRow.id, nome, finalSlug, desc, shortDesc, preco, dur, level, dbStatus]
+      `INSERT INTO courses(business_unit_id, category_id, name, slug, description, short_description, thumbnail, price, duration_hours, level, status, published_at, created_at, updated_at)
+       VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, ${dbStatus === "published" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
+      [buId, catRow.id, nome, finalSlug, desc, shortDesc, thumbnail, preco, dur, level, dbStatus]
     );
     return { course, catName: catRow.name };
   });
@@ -12699,7 +12703,7 @@ management.post("/admin/academy/courses/create", async (c) => {
 management.post("/admin/academy/courses/:id/update", async (c) => {
   const currentUser = user(c, "admin");
   const courseId = integer(c.req.param("id"), "curso");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const existing = await db.one("SELECT * FROM courses WHERE id=$1 AND deleted_at IS NULL", [courseId]);
   if (!existing) return fail(404, "Curso n\xE3o encontrado.");
   const nome = text({ nome: d.nome ?? d.titulo ?? d.name ?? existing.name }, "nome", 255);
@@ -12711,6 +12715,11 @@ management.post("/admin/academy/courses/:id/update", async (c) => {
   const prof = String(d.prof ?? "Corpo Docente RACHI").trim() || "Corpo Docente RACHI";
   const desc = d.desc !== void 0 || d.description !== void 0 ? String(d.desc ?? d.description ?? "").trim() : existing.description || "";
   const shortDesc = desc.slice(0, 240);
+  let nextThumb = existing.thumbnail || null;
+  if (d.image !== void 0 || d.thumbnail !== void 0) {
+    const rawThumb = String(d.image ?? d.thumbnail ?? "").trim();
+    nextThumb = rawThumb ? await persistProductImage(db, currentUser.id, rawThumb, nome) : null;
+  }
   const levelRaw = String(d.level ?? existing.level ?? "intermediate").toLowerCase();
   const level = ["beginner", "intermediate", "advanced"].includes(levelRaw) ? levelRaw : "intermediate";
   const statusRaw = String(d.status ?? existing.status ?? "published").toLowerCase();
@@ -12736,9 +12745,9 @@ management.post("/admin/academy/courses/:id/update", async (c) => {
       if (catRow) catName = catRow.name;
     }
     const course = await db.one(
-      `UPDATE courses SET category_id=$1, name=$2, description=$3, short_description=$4, price=$5, duration_hours=$6, level=$7, status=$8, updated_at=now()
-       WHERE id=$9 RETURNING *`,
-      [catId, nome, desc, shortDesc, preco, dur, level, dbStatus, courseId]
+      `UPDATE courses SET category_id=$1, name=$2, description=$3, short_description=$4, thumbnail=$5, price=$6, duration_hours=$7, level=$8, status=$9, updated_at=now()
+       WHERE id=$10 RETURNING *`,
+      [catId, nome, desc, shortDesc, nextThumb, preco, dur, level, dbStatus, courseId]
     );
     return { course, catName };
   });
@@ -12771,6 +12780,7 @@ function formatPrintItem(s) {
     preco_raw: priceNum,
     prazo: days + (days === 1 ? " dia" : " dias"),
     prazo_dias: days,
+    image: s.image || "",
     status: s.status === "active" ? "Ativo" : "Inativo",
     raw_status: s.status || "active"
   };
@@ -12848,7 +12858,7 @@ management.post("/admin/print/products/sync-catalog", async (c) => {
 });
 management.post("/admin/print/orders/create", async (c) => {
   const currentUser = user(c, "admin");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
   const preco = Number(d.preco ?? d.base_price ?? 0);
   if (!Number.isFinite(preco) || preco < 0) return fail(422, "Informe um pre\xE7o v\xE1lido para o item gr\xE1fico.");
@@ -12857,6 +12867,8 @@ management.post("/admin/print/orders/create", async (c) => {
   const prazoDias = Math.max(1, parseInt(String(d.prazo_dias ?? d.prazo ?? "3").replace(/[^0-9]/g, ""), 10) || 3);
   const statusRaw = String(d.status ?? "active").toLowerCase();
   const dbStatus = ["inactive", "inativo", "archived"].includes(statusRaw) ? "inactive" : "active";
+  const rawImg = String(d.image ?? "").trim();
+  const image = rawImg ? await persistProductImage(db, currentUser.id, rawImg, nome) : null;
   const slugify = /* @__PURE__ */ __name((s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "print-item", "slugify");
   const baseSlug = slugify(nome);
   const created = await db.transaction(async () => {
@@ -12865,9 +12877,9 @@ management.post("/admin/print/orders/create", async (c) => {
     const existingSlug = await db.one("SELECT id FROM services WHERE slug=$1", [baseSlug]);
     const finalSlug = existingSlug ? baseSlug + "-" + Math.floor(100 + Math.random() * 900) : baseSlug;
     return db.one(
-      `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, status, featured, created_at, updated_at)
-       VALUES($1, $2, $3, $4, $5, $6, 'fixed', $7, $8, 0, now(), now()) RETURNING *`,
-      [buId, nome, finalSlug, desc || mat, mat, preco, prazoDias, dbStatus]
+      `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, pricing_type, estimated_days, image, status, featured, created_at, updated_at)
+       VALUES($1, $2, $3, $4, $5, $6, 'fixed', $7, $8, $9, 0, now(), now()) RETURNING *`,
+      [buId, nome, finalSlug, desc || mat, mat, preco, prazoDias, image, dbStatus]
     );
   });
   const item = formatPrintItem(created);
@@ -12878,7 +12890,7 @@ management.post("/admin/print/orders/:id/update", async (c) => {
   const currentUser = user(c, "admin");
   const serviceId = parsePrintId(c.req.param("id"));
   if (!serviceId) return fail(422, "ID de item gr\xE1fico inv\xE1lido.");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const existing = await db.one("SELECT * FROM services WHERE id=$1 AND deleted_at IS NULL", [serviceId]);
   if (!existing) return fail(404, "Item gr\xE1fico n\xE3o encontrado.");
   const nome = text({ nome: d.nome ?? d.name ?? existing.name }, "nome", 255);
@@ -12889,10 +12901,15 @@ management.post("/admin/print/orders/:id/update", async (c) => {
   const prazoDias = d.prazo_dias !== void 0 || d.prazo !== void 0 ? Math.max(1, parseInt(String(d.prazo_dias ?? d.prazo ?? existing.estimated_days ?? "3").replace(/[^0-9]/g, ""), 10) || 3) : Number(existing.estimated_days || 3);
   const statusRaw = String(d.status ?? existing.status ?? "active").toLowerCase();
   const dbStatus = ["inactive", "inativo", "archived"].includes(statusRaw) ? "inactive" : "active";
+  let nextImage = existing.image || null;
+  if (d.image !== void 0) {
+    const rawImg = String(d.image ?? "").trim();
+    nextImage = rawImg ? await persistProductImage(db, currentUser.id, rawImg, nome) : null;
+  }
   const updated = await db.one(
-    `UPDATE services SET name=$1, description=$2, short_description=$3, base_price=$4, estimated_days=$5, status=$6, updated_at=now()
-     WHERE id=$7 RETURNING *`,
-    [nome, desc || mat, mat, preco, prazoDias, dbStatus, serviceId]
+    `UPDATE services SET name=$1, description=$2, short_description=$3, base_price=$4, estimated_days=$5, image=$6, status=$7, updated_at=now()
+     WHERE id=$8 RETURNING *`,
+    [nome, desc || mat, mat, preco, prazoDias, nextImage, dbStatus, serviceId]
   );
   const item = formatPrintItem(updated);
   await logActivity(db, currentUser.id, "print_product_updated", "App\\Models\\Service", serviceId, `Item gr\xE1fico '${updated.name}' atualizado.`, c.req);
@@ -13087,7 +13104,7 @@ management.get("/admin/data/:entity", async (c) => {
 management.get("/admin/services", async (c) => {
   user(c, "admin");
   const rows = await c.get("db").query(
-    `SELECT s.id, s.name, s.slug, s.description, s.short_description, s.base_price, s.pricing_type, s.estimated_days, s.status, s.business_unit_id, bu.name unit_name
+    `SELECT s.id, s.name, s.slug, s.description, s.short_description, s.base_price, s.pricing_type, s.estimated_days, s.status, s.image, s.business_unit_id, bu.name unit_name
      FROM services s LEFT JOIN business_units bu ON bu.id=s.business_unit_id
      WHERE s.deleted_at IS NULL ORDER BY s.id DESC`
   );
@@ -13104,6 +13121,7 @@ management.get("/admin/services", async (c) => {
       valorNum: priceNum,
       prazo: s.estimated_days ? `${s.estimated_days} dias` : "Sob consulta",
       estimated_days: Number(s.estimated_days || 0) || null,
+      image: s.image || "",
       status: s.status === "active" ? "Ativo" : "Inativo",
       icon: "layers"
     };
@@ -13112,17 +13130,33 @@ management.get("/admin/services", async (c) => {
 });
 management.post("/admin/services/create", async (c) => {
   const currentUser = user(c, "admin");
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const nome = text({ nome: d.nome ?? d.name }, "nome", 255);
   const desc = String(d.descricao ?? d.description ?? "Servi\xE7o profissional disponibilizado pela RACHI.").trim();
   const cat = String(d.categoria ?? "TECNOLOGIA & SOFTWARE").trim();
   const rawPrice = String(d.precoBase ?? d.base_price ?? "0").replace(/[^\d.,]/g, "").replace(/\./g, "").replace(",", ".");
   const valorNum = Math.max(0, Number(d.valorNum ?? rawPrice) || 0);
   const estDays = Number(String(d.estimated_days ?? d.prazo ?? "").replace(/[^0-9]/g, "")) || null;
+  let unitId = Number(d.business_unit_id || 0);
+  if (!unitId) {
+    const catUp = cat.toUpperCase();
+    if (catUp.includes("PRINT") || catUp.includes("GR\xC1F") || catUp.includes("GRAF")) unitId = 2;
+    else if (catUp.includes("ACADEMY") || catUp.includes("FORM")) unitId = 3;
+    else if (catUp.includes("CAPITAL") || catUp.includes("RH") || catUp.includes("HUM")) unitId = 4;
+    else unitId = 1;
+  }
+  const buRow = await db.one("SELECT id, name FROM business_units WHERE id=$1 LIMIT 1", [unitId]);
+  const baseSlug = String(nome).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "servico";
+  const slugConflict = await db.one("SELECT id FROM services WHERE slug=$1 LIMIT 1", [baseSlug]);
+  const slug = slugConflict ? `${baseSlug}-${Math.floor(100 + Math.random() * 900)}` : baseSlug;
+  const rawStatus = String(d.status ?? "active").trim().toLowerCase();
+  const dbStatus = ["inactive", "inativo", "archived"].includes(rawStatus) ? "inactive" : "active";
+  const rawImg = String(d.image ?? "").trim();
+  const savedImage = rawImg ? await persistProductImage(db, currentUser.id, rawImg, nome) : null;
   const created = await db.one(
-    `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, estimated_days, pricing_type, status, created_at, updated_at)
-     VALUES($1, $2, $3, $4, $5, $6, $7, 'fixed', 'active', now(), now()) RETURNING *`,
-    [buRow ? buRow.id : 1, nome, slug, desc, desc.slice(0, 250), valorNum, estDays]
+    `INSERT INTO services(business_unit_id, name, slug, description, short_description, base_price, estimated_days, pricing_type, status, image, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, $6, $7, 'fixed', $8, $9, now(), now()) RETURNING *`,
+    [buRow ? buRow.id : unitId, nome, slug, desc, desc.slice(0, 250), valorNum, estDays, dbStatus, savedImage]
   );
   await logActivity(db, currentUser.id, "service_created", "App\\Models\\Service", created.id, `Servi\xE7o '${nome}' criado no cat\xE1logo.`, c.req);
   return c.json({
@@ -13133,12 +13167,13 @@ management.post("/admin/services/create", async (c) => {
       codigo: created.slug.toUpperCase().slice(0, 18),
       descricao: created.short_description || created.description,
       categoria: (buRow?.name || cat).toUpperCase(),
-      business_unit_id: Number(created.business_unit_id || 1),
+      business_unit_id: Number(created.business_unit_id || unitId),
       precoBase: "AOA " + Number(created.base_price || 0).toLocaleString("pt-AO", { minimumFractionDigits: 2 }),
       valorNum: Number(created.base_price || 0),
       prazo: created.estimated_days ? `${created.estimated_days} dias` : "Sob consulta",
       estimated_days: Number(created.estimated_days || 0) || null,
-      status: "Ativo",
+      image: created.image || "",
+      status: created.status === "active" ? "Ativo" : "Inativo",
       icon: "layers"
     }
   });
@@ -13146,7 +13181,7 @@ management.post("/admin/services/create", async (c) => {
 management.post("/admin/services/:id/update", async (c) => {
   const currentUser = user(c, "admin");
   const id = integer(c.req.param("id"));
-  const d = await body(c), db = c.get("db");
+  const d = await body(c, 2 * 1024 * 1024), db = c.get("db");
   const existing = await db.one("SELECT * FROM services WHERE id=$1 AND deleted_at IS NULL", [id]);
   if (!existing) return fail(404, "Servi\xE7o n\xE3o encontrado.");
   const nome = text({ nome: d.nome ?? d.name ?? existing.name }, "nome", 255);
@@ -13155,10 +13190,17 @@ management.post("/admin/services/:id/update", async (c) => {
   const valorNum = Math.max(0, Number(d.valorNum ?? rawPrice) || Number(existing.base_price || 0));
   const nextUnitId = Number(d.business_unit_id || 0) || Number(existing.business_unit_id || 1);
   const estDays = d.estimated_days !== void 0 || d.prazo !== void 0 ? Number(String(d.estimated_days ?? d.prazo ?? "").replace(/[^0-9]/g, "")) || null : existing.estimated_days;
+  const rawStatus = d.status !== void 0 ? String(d.status).trim().toLowerCase() : existing.status;
+  const nextStatus = ["inactive", "inativo", "archived"].includes(rawStatus) ? "inactive" : "active";
+  let nextImage = existing.image || null;
+  if (d.image !== void 0) {
+    const rawImg = String(d.image ?? "").trim();
+    nextImage = rawImg ? await persistProductImage(db, currentUser.id, rawImg, nome) : null;
+  }
   const buRow = await db.one("SELECT id, name FROM business_units WHERE id=$1 LIMIT 1", [nextUnitId]);
   const updated = await db.one(
-    "UPDATE services SET business_unit_id=$1, name=$2, description=$3, short_description=$4, base_price=$5, estimated_days=$6, updated_at=now() WHERE id=$7 RETURNING *",
-    [nextUnitId, nome, desc, desc.slice(0, 250), valorNum, estDays, id]
+    "UPDATE services SET business_unit_id=$1, name=$2, description=$3, short_description=$4, base_price=$5, estimated_days=$6, status=$7, image=$8, updated_at=now() WHERE id=$9 RETURNING *",
+    [nextUnitId, nome, desc, desc.slice(0, 250), valorNum, estDays, nextStatus, nextImage, id]
   );
   await logActivity(db, currentUser.id, "service_updated", "App\\Models\\Service", id, `Servi\xE7o '${nome}' atualizado.`, c.req);
   return c.json({
@@ -13173,10 +13215,94 @@ management.post("/admin/services/:id/update", async (c) => {
       valorNum: Number(updated.base_price || 0),
       prazo: updated.estimated_days ? `${updated.estimated_days} dias` : "Sob consulta",
       estimated_days: Number(updated.estimated_days || 0) || null,
+      image: updated.image || "",
       descricao: updated.short_description || updated.description,
       status: updated.status === "active" ? "Ativo" : "Inativo"
     }
   });
+});
+function formatFinancialInvoice(r) {
+  const st = String(r.status || "pending").toLowerCase();
+  return {
+    id: Number(r.id),
+    codigo: r.code || `NF #${r.id}`,
+    titulo: r.title || "Lan\xE7amento Financeiro",
+    cliente: r.client_name || "Cliente RACHI",
+    email: r.client_email || "",
+    metodo: r.payment_method || "MULTICAIXA",
+    tipo: r.invoice_type || "Receita",
+    valor: Number(r.amount || 0),
+    vencimento: r.due_date || "",
+    status: st === "paid" ? "RECEBIDO" : st === "cancelled" ? "CANCELADO" : "A RECEBER",
+    raw_status: st,
+    paid_at: r.paid_at || null,
+    created_at: r.created_at || null
+  };
+}
+__name(formatFinancialInvoice, "formatFinancialInvoice");
+management.get("/admin/finance/invoices", async (c) => {
+  user(c, "admin");
+  const rows = await c.get("db").query("SELECT * FROM financial_invoices WHERE deleted_at IS NULL ORDER BY id DESC");
+  return c.json({ success: true, invoices: rows.map(formatFinancialInvoice) });
+});
+management.post("/admin/finance/invoices/create", async (c) => {
+  const currentUser = user(c, "admin");
+  const d = await body(c), db = c.get("db");
+  const titulo = text({ titulo: d.titulo ?? d.title }, "titulo", 255);
+  const cliente = text({ cliente: d.cliente ?? d.client_name ?? "Cliente RACHI" }, "cliente", 200);
+  const email = String(d.email ?? d.client_email ?? "").trim().slice(0, 180);
+  const metodo = String(d.metodo ?? d.payment_method ?? "MULTICAIXA").trim().toUpperCase().slice(0, 60) || "MULTICAIXA";
+  const tipo = String(d.tipo ?? d.invoice_type ?? "Receita").trim().slice(0, 60) || "Receita";
+  const rawVal = String(d.valor ?? d.amount ?? "0").replace(/[^\d.,-]/g, "").replace(/\./g, "").replace(",", ".");
+  const valor = Math.max(0, Number(typeof d.valor === "number" ? d.valor : rawVal) || 0);
+  if (!Number.isFinite(valor) || valor <= 0) return fail(422, "Informe um valor v\xE1lido em AOA.");
+  const vencimento = String(d.vencimento ?? d.due_date ?? "").trim().slice(0, 40) || new Date(Date.now() + 15 * 864e5).toLocaleDateString("pt-PT");
+  const rawSt = String(d.status ?? "pending").trim().toLowerCase();
+  const status = rawSt === "paid" || rawSt === "recebido" ? "paid" : "pending";
+  const code = String(d.codigo ?? d.code ?? "").trim() || `NF #ORC-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10).replace(/-/g, "")}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+  const created = await db.one(
+    `INSERT INTO financial_invoices(code, title, client_name, client_email, payment_method, invoice_type, amount, due_date, status, paid_at, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9, ${status === "paid" ? "now()" : "NULL"}, now(), now()) RETURNING *`,
+    [code, titulo, cliente, email, metodo, tipo, valor, vencimento, status]
+  );
+  await logActivity(db, currentUser.id, "invoice_created", "FinancialInvoice", created.id, `Fatura '${created.code}' criada (${valor} AOA).`, c.req);
+  return c.json({ success: true, invoice: formatFinancialInvoice(created) });
+});
+management.post("/admin/finance/invoices/:id/receive", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  const existing = await db.one("SELECT * FROM financial_invoices WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!existing) return fail(404, "Fatura n\xE3o encontrada.");
+  const updated = await db.one(
+    "UPDATE financial_invoices SET status='paid', paid_at=now(), updated_at=now() WHERE id=$1 RETURNING *",
+    [id]
+  );
+  await logActivity(db, currentUser.id, "invoice_received", "FinancialInvoice", id, `Fatura '${updated.code}' liquidada (${updated.amount} AOA).`, c.req);
+  return c.json({ success: true, invoice: formatFinancialInvoice(updated) });
+});
+management.post("/admin/finance/invoices/:id/cancel", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  const existing = await db.one("SELECT * FROM financial_invoices WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!existing) return fail(404, "Fatura n\xE3o encontrada.");
+  const updated = await db.one(
+    "UPDATE financial_invoices SET status='cancelled', updated_at=now() WHERE id=$1 RETURNING *",
+    [id]
+  );
+  await logActivity(db, currentUser.id, "invoice_cancelled", "FinancialInvoice", id, `Fatura '${updated.code}' cancelada.`, c.req);
+  return c.json({ success: true, invoice: formatFinancialInvoice(updated) });
+});
+management.post("/admin/finance/invoices/:id/delete", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const db = c.get("db");
+  const existing = await db.one("SELECT id, code FROM financial_invoices WHERE id=$1 AND deleted_at IS NULL", [id]);
+  if (!existing) return fail(404, "Fatura n\xE3o encontrada.");
+  await db.query("UPDATE financial_invoices SET deleted_at=now(), updated_at=now() WHERE id=$1", [id]);
+  await logActivity(db, currentUser.id, "invoice_deleted", "FinancialInvoice", id, `Fatura '${existing.code}' removida.`, c.req);
+  return c.json({ success: true, id });
 });
 management.post("/admin/services/:id/toggle-status", async (c) => {
   const currentUser = user(c, "admin");

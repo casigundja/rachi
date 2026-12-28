@@ -1404,9 +1404,9 @@ html.dark .panze-hdr-pill {
         <div class="h-full px-2.5 flex items-center gap-1.5">
           <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
           <select aria-label="Filtrar período" x-model="overviewPeriod" class="bg-transparent border-0 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer p-0">
-            <option value="all">Todo o período</option>
-            <option value="30d">Últimos 30 dias</option>
-            <option value="7d">Últimos 7 dias</option>
+            <option value="all" class="dark:bg-[#0c1527]">Todo o período</option>
+            <option value="30" class="dark:bg-[#0c1527]">Últimos 30 dias</option>
+            <option value="7" class="dark:bg-[#0c1527]">Últimos 7 dias</option>
           </select>
         </div>
       </div>
@@ -4325,8 +4325,13 @@ html.dark .panze-hdr-pill {
                 <tr class="group hover:bg-blue-50/40 dark:hover:bg-[#0050f0]/5 transition">
                   <td>
                     <div class="flex items-center gap-3">
-                      <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/15 flex items-center justify-center shrink-0">
-                        <i :data-lucide="srv.icon || 'layers'" class="w-4 h-4"></i>
+                      <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/15 flex items-center justify-center shrink-0 overflow-hidden">
+                        <template x-if="srv.image">
+                          <img :src="srv.image" :alt="srv.nome" class="w-full h-full object-cover">
+                        </template>
+                        <template x-if="!srv.image">
+                          <i :data-lucide="srv.icon || 'layers'" class="w-4 h-4"></i>
+                        </template>
                       </div>
                       <div class="min-w-0">
                         <div class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm truncate max-w-sm group-hover:text-[#0050f0] dark:group-hover:text-[#38bdf8] transition-colors" x-text="srv.nome"></div>
@@ -4400,7 +4405,26 @@ html.dark .panze-hdr-pill {
             <span>Nova Fatura / Lançamento</span>
           </button>
         </div>
-      </div>      
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recebido / Liquidado</div>
+          <div class="mt-1.5 text-xl font-black text-emerald-600 dark:text-emerald-400" style="font-family:Outfit" x-text="finStats.recebidoFormatted">AOA 0,00</div>
+          <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400" x-text="finStats.recebidoCount + ' fatura(s) recebida(s)'"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">A Receber (Pendente)</div>
+          <div class="mt-1.5 text-xl font-black text-[#d97706] dark:text-[#f5a800]" style="font-family:Outfit" x-text="finStats.pendenteFormatted">AOA 0,00</div>
+          <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400" x-text="finStats.pendenteCount + ' fatura(s) pendente(s)'"></div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Volume Faturado Ativo</div>
+          <div class="mt-1.5 text-xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="finStats.totalFormatted">AOA 0,00</div>
+          <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400" x-text="finStats.totalCount + ' registo(s) no financeiro'"></div>
+        </div>
+      </div>
+
       <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
         
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -4439,11 +4463,12 @@ html.dark .panze-hdr-pill {
                      class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-hidden focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
             </div>
             <select x-model="finType" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-800 dark:text-slate-200 focus:outline-hidden focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
-              <option value="all">Todos os tipos</option>
-              <option value="receita">Receita / Contrato</option>
-              <option value="multicaixa">Multicaixa</option>
+              <option value="all" class="dark:bg-[#0c1527]">Todos os tipos</option>
+              <option value="receita" class="dark:bg-[#0c1527]">Receita / Contrato</option>
+              <option value="multicaixa" class="dark:bg-[#0c1527]">Multicaixa</option>
+              <option value="transferencia" class="dark:bg-[#0c1527]">Transferência Bancária</option>
             </select>
-            <button type="button" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition shadow-xs cursor-pointer">Filtrar</button>
+            <button type="button" @click="setTablePage('financeiro', 1, 1); loadFinancialInvoices()" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition shadow-xs cursor-pointer">Atualizar</button>
           </div>
         </div>
 
@@ -4461,7 +4486,7 @@ html.dark .panze-hdr-pill {
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 dark:divide-white/5">
-              <template x-for="inv in filteredInvoices" :key="inv.id">
+              <template x-for="inv in paginateList(filteredInvoices, 'financeiro', 10)" :key="inv.id">
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   
                   <td class="py-3.5 px-4 sm:px-6">
@@ -4510,8 +4535,9 @@ html.dark .panze-hdr-pill {
                         <div class="flex items-center gap-1.5">
                           <button @click="receiveInvoice(inv)" 
                                   type="button"
-                                  class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer">
-                            <span>✓ Receber</span>
+                                  :disabled="invoiceBusyId === inv.id"
+                                  class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-1 transition shadow-xs cursor-pointer">
+                            <span x-text="invoiceBusyId === inv.id ? 'A gravar...' : '✓ Receber'">✓ Receber</span>
                           </button>
                           <button @click="cancelInvoice(inv)" 
                                   type="button"
@@ -4560,6 +4586,14 @@ html.dark .panze-hdr-pill {
               </tr>
             </tbody>
           </table>
+        </div>
+        <div x-show="filteredInvoices.length > 10" class="px-4 py-3 border-t border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 bg-slate-50/40 dark:bg-white/[0.01]">
+          <span class="text-xs text-slate-500 font-medium" x-text="'A mostrar ' + pageInfo(filteredInvoices, 'financeiro', 10).from + '–' + pageInfo(filteredInvoices, 'financeiro', 10).to + ' de ' + filteredInvoices.length + ' registos'"></span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" @click="setTablePage('financeiro', pageInfo(filteredInvoices, 'financeiro', 10).page - 1, pageInfo(filteredInvoices, 'financeiro', 10).totalPages)" :disabled="pageInfo(filteredInvoices, 'financeiro', 10).page <= 1" :class="pageInfo(filteredInvoices, 'financeiro', 10).page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Anterior</button>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] text-xs font-bold" x-text="'Página ' + pageInfo(filteredInvoices, 'financeiro', 10).page + ' de ' + pageInfo(filteredInvoices, 'financeiro', 10).totalPages"></span>
+            <button type="button" @click="setTablePage('financeiro', pageInfo(filteredInvoices, 'financeiro', 10).page + 1, pageInfo(filteredInvoices, 'financeiro', 10).totalPages)" :disabled="pageInfo(filteredInvoices, 'financeiro', 10).page >= pageInfo(filteredInvoices, 'financeiro', 10).totalPages" :class="pageInfo(filteredInvoices, 'financeiro', 10).page >= pageInfo(filteredInvoices, 'financeiro', 10).totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-200/80 dark:hover:bg-white/10 cursor-pointer'" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition">Seguinte</button>
+          </div>
         </div>
       </div>
     </section>
@@ -6672,7 +6706,7 @@ html.dark .panze-hdr-pill {
 
     <div x-show="showServiceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
       <div @click="showServiceModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
-      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
+      <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 text-left">
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
@@ -6726,6 +6760,31 @@ html.dark .panze-hdr-pill {
           </div>
 
           <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Imagem de Capa do Serviço</label>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10">
+              <div class="w-16 h-16 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                <template x-if="serviceForm.image">
+                  <img :src="serviceForm.image" alt="Pré-visualização" class="w-full h-full object-cover">
+                </template>
+                <template x-if="!serviceForm.image">
+                  <i data-lucide="image" class="w-6 h-6 text-slate-400"></i>
+                </template>
+              </div>
+              <div class="flex-1 min-w-0 w-full space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Carregar do PC</span>
+                    <input type="file" accept="image/*" @change="handleGenericImageUpload($event, 'serviceForm', 'image')" class="hidden">
+                  </label>
+                  <button type="button" x-show="serviceForm.image" @click="serviceForm.image = ''" class="px-2.5 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer">Remover</button>
+                </div>
+                <input type="text" x-model="serviceForm.image" placeholder="Ou cole o URL / caminho da imagem (ex: /images/services/...)" class="ia w-full text-xs">
+              </div>
+            </div>
+          </div>
+
+          <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Descrição do Serviço</label>
             <textarea x-model="serviceForm.descricao" rows="3" placeholder="Resumo do serviço, entregáveis e escopo..." class="ia w-full"></textarea>
           </div>
@@ -6735,6 +6794,78 @@ html.dark .panze-hdr-pill {
             <button type="submit" :disabled="serviceForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5">
               <i data-lucide="check" class="w-4 h-4" x-show="!serviceForm.isSubmitting"></i>
               <span x-text="serviceForm.isSubmitting ? 'A guardar...' : (editingServiceId ? 'Guardar Alterações' : 'Criar Serviço')"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div x-show="showNewInvoiceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+      <div @click="showNewInvoiceModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center">
+              <i data-lucide="receipt" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-black text-slate-900 dark:text-white" style="font-family:Outfit">Nova Fatura / Lançamento</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Registar fatura ou recebimento persistido na base de dados.</p>
+            </div>
+          </div>
+          <button type="button" @click="showNewInvoiceModal = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form @submit.prevent="submitNewInvoice()" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Descrição da Fatura / Contrato *</label>
+            <input type="text" x-model="newInvoiceForm.titulo" placeholder="Ex: Contrato Aprovado: Website Corporativo" class="ia w-full" required>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Cliente / Empresa *</label>
+              <input type="text" x-model="newInvoiceForm.cliente" placeholder="Ex: Empresa Angola Lda" class="ia w-full" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">E-mail do Cliente</label>
+              <input type="email" x-model="newInvoiceForm.email" placeholder="cliente@empresa.ao" class="ia w-full">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Valor (AOA) *</label>
+              <input type="number" min="1" step="0.01" x-model="newInvoiceForm.valor" placeholder="250000" class="ia w-full font-bold" required>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Data de Vencimento</label>
+              <input type="text" x-model="newInvoiceForm.vencimento" placeholder="30/12/2026" class="ia w-full">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Método de Pagamento</label>
+              <select x-model="newInvoiceForm.metodo" class="ia w-full">
+                <option value="MULTICAIXA">Multicaixa Express / Ref.</option>
+                <option value="TRANSFERÊNCIA">Transferência Bancária</option>
+                <option value="NUMERÁRIO">Numerário / Presencial</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Estado Inicial</label>
+              <select x-model="newInvoiceForm.status" class="ia w-full">
+                <option value="pending">A Receber (Pendente)</option>
+                <option value="paid">Já Recebido (Liquidado)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-white/10">
+            <button type="button" @click="showNewInvoiceModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" :disabled="newInvoiceForm.isSubmitting" class="bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4" x-show="!newInvoiceForm.isSubmitting"></i>
+              <span x-text="newInvoiceForm.isSubmitting ? 'A guardar...' : 'Emitir Fatura'"></span>
             </button>
           </div>
         </form>
@@ -7378,7 +7509,7 @@ html.dark .panze-hdr-pill {
     
     <div x-show="showCreatePrintModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreatePrintModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
-      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
+      <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 text-left">
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
@@ -7441,6 +7572,31 @@ html.dark .panze-hdr-pill {
             </div>
           </div>
 
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Imagem do Item Gráfico</label>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10">
+              <div class="w-16 h-16 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                <template x-if="newPrint.image">
+                  <img :src="newPrint.image" alt="Pré-visualização" class="w-full h-full object-cover">
+                </template>
+                <template x-if="!newPrint.image">
+                  <i data-lucide="image" class="w-6 h-6 text-slate-400"></i>
+                </template>
+              </div>
+              <div class="flex-1 min-w-0 w-full space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Carregar do PC</span>
+                    <input type="file" accept="image/*" @change="handleGenericImageUpload($event, 'newPrint', 'image')" class="hidden">
+                  </label>
+                  <button type="button" x-show="newPrint.image" @click="newPrint.image = ''" class="px-2.5 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer">Remover</button>
+                </div>
+                <input type="text" x-model="newPrint.image" placeholder="Ou cole o URL / caminho da imagem" class="ia w-full text-xs">
+              </div>
+            </div>
+          </div>
+
           <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-white/10">
             <button type="button" @click="showCreatePrintModal = false" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold cursor-pointer">Cancelar</button>
             <button type="submit" :disabled="newPrint.isSubmitting" class="bap px-5 py-2 cursor-pointer flex items-center gap-1.5">
@@ -7455,7 +7611,7 @@ html.dark .panze-hdr-pill {
     
     <div x-show="showCreateCourseModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="showCreateCourseModal = false" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
-      <div class="relative w-full max-w-xl bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden z-10 text-left">
+      <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl z-10 text-left">
         <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
           <div class="flex items-center gap-3">
@@ -7520,6 +7676,31 @@ html.dark .panze-hdr-pill {
                 <option value="draft">Rascunho</option>
                 <option value="archived">Inativo</option>
               </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Imagem / Capa da Formação</label>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10">
+              <div class="w-16 h-16 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                <template x-if="newCourse.image">
+                  <img :src="newCourse.image" alt="Pré-visualização" class="w-full h-full object-cover">
+                </template>
+                <template x-if="!newCourse.image">
+                  <i data-lucide="image" class="w-6 h-6 text-slate-400"></i>
+                </template>
+              </div>
+              <div class="flex-1 min-w-0 w-full space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold transition cursor-pointer shadow-xs">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Carregar do PC</span>
+                    <input type="file" accept="image/*" @change="handleGenericImageUpload($event, 'newCourse', 'image')" class="hidden">
+                  </label>
+                  <button type="button" x-show="newCourse.image" @click="newCourse.image = ''" class="px-2.5 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer">Remover</button>
+                </div>
+                <input type="text" x-model="newCourse.image" placeholder="Ou cole o URL / caminho da imagem" class="ia w-full text-xs">
+              </div>
             </div>
           </div>
 
@@ -8675,13 +8856,31 @@ function adminApp() {
     isSyncing: false,
     reqFilterStatus: 'all',
     reqSearch: '',
-    refreshSync() {
+    async refreshSync() {
+      if (this.isSyncing) return;
       this.isSyncing = true;
-      setTimeout(() => {
+      try {
+        await Promise.all([
+          this.refreshOverviewData(),
+          this.refreshAdminRequests(),
+          this.refreshAdminServices(),
+          this.refreshAdminProducts(),
+          this.refreshAdminCourses(),
+          this.refreshAdminPrintProducts(),
+          this.loadFinancialInvoices(),
+          this.loadOperations(),
+          this.loadComplaints()
+        ]);
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        this.syncTimeText = `Atualizado ${hh}:${mm}`;
+        this.showAlert('success', 'Sincronização Concluída', 'Todos os dados e métricas foram recarregados da base de dados.', 3000);
+      } catch (_) {
+        this.showAlert('warning', 'Sincronização Parcial', 'Alguns módulos não responderam. Tente novamente.');
+      } finally {
         this.isSyncing = false;
-        this.syncTimeText = 'Atualizado agora •';
-        this.showAlert('success', 'Sincronização Concluída', 'Todos os dados e métricas foram atualizados com sucesso.', 3000);
-      }, 700);
+      }
     },
     get paginatedRequests() {
       let list = this.allRequests || [];
@@ -9267,7 +9466,10 @@ Regras de segurança (não negociáveis):
     _autoSyncedOfficial: false,
     syncingPrintCatalog: false,
     _autoSyncedPrint: false,
-    serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', status: 'active', isSubmitting: false },
+    serviceForm: { nome: '', business_unit_id: '1', precoBase: '', estimated_days: '', descricao: '', image: '', status: 'active', isSubmitting: false },
+    showNewInvoiceModal: false,
+    invoiceBusyId: null,
+    newInvoiceForm: { titulo: '', cliente: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: '', status: 'pending', isSubmitting: false },
     complaintsList: [],
     complaintFilter: 'all',
     complaintSearch: '',
@@ -9378,9 +9580,9 @@ Regras de segurança (não negociáveis):
       isSubmitting: false
     },
     showCreatePrintModal: false,
-    newPrint: { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', isSubmitting: false },
+    newPrint: { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', image: '', status: 'active', isSubmitting: false },
     showCreateCourseModal: false,
-    newCourse: { nome: '', cat: 'Tecnologia & TI', dur: 40, level: 'intermediate', preco: '', prof: 'Corpo Docente RACHI', modulos: 4, desc: '', isSubmitting: false },
+    newCourse: { nome: '', cat: 'Tecnologia & TI', dur: 40, level: 'intermediate', preco: '', prof: 'Corpo Docente RACHI', modulos: 4, desc: '', image: '', status: 'published', isSubmitting: false },
     alerts: [],
     adminReplyDraft: '',
     isSendingAdminReply: false,
@@ -9498,36 +9700,85 @@ Regras de segurança (não negociáveis):
 
     get overviewStats() {
       const clientsList = this.clients || [];
-      const reqs = this.allRequests || [];
-      const prints = this.printRequests || [];
-      const tecs = this.tecRequests || [];
-      const capitals = this.capitalRequests || [];
-      const orders = this.tecOrders || [];
+      const reqsAll = this.allRequests || [];
+      const printsAll = this.printRequests || [];
+      const tecsAll = this.tecRequests || [];
+      const capitalsAll = this.capitalRequests || [];
+      const ordersAll = this.tecOrders || [];
+      const invoicesAll = this.financialInvoices || [];
       const servicesList = this.servicesCatalog || [];
       const convs = this.conversations || [];
 
       const formatKz = (val) => 'AOA ' + Number(val || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+      const parseDateVal = (raw) => {
+        if (!raw) return null;
+        const s = String(raw).trim();
+        const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+        const pt = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+        if (pt) return new Date(Number(pt[3]), Number(pt[2]) - 1, Number(pt[1]));
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? null : d;
+      };
+
+      const periodVal = String(this.overviewPeriod || 'all');
+      const daysLimit = periodVal === '7' ? 7 : (periodVal === '30' ? 30 : null);
+      const now = new Date();
+      const cutoffTs = daysLimit ? (now.getTime() - daysLimit * 86400000) : null;
+      const inPeriod = (rawDate) => {
+        if (!cutoffTs) return true;
+        const dt = parseDateVal(rawDate);
+        if (!dt) return true;
+        return dt.getTime() >= cutoffTs;
+      };
+
+      const orders = ordersAll.filter(o => inPeriod(o.created_at || o.data));
+      const invoices = invoicesAll.filter(i => inPeriod(i.paid_at || i.created_at || i.vencimento));
+      const reqs = reqsAll.filter(r => inPeriod(r.created_at || r.data));
+      const prints = printsAll.filter(r => inPeriod(r.created_at || r.data));
+      const tecs = tecsAll.filter(r => inPeriod(r.created_at || r.data));
+      const capitals = capitalsAll.filter(r => inPeriod(r.created_at || r.data));
+
       const paidOrders = orders.filter(o => o.payment_status === 'paid' || o.status === 'completed' || o.status === 'Concluído');
       const pendingOrdersList = orders.filter(o => o.payment_status !== 'paid' && o.status !== 'cancelled' && o.status !== 'Cancelado');
-      const receivedRevenue = paidOrders.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
-      const pendingRevenue = pendingOrdersList.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0);
+      const paidInvoices = invoices.filter(i => i.status === 'RECEBIDO' || i.raw_status === 'paid');
+      const pendingInvoices = invoices.filter(i => i.status === 'A RECEBER' || i.raw_status === 'pending');
+
+      const receivedRevenue =
+        paidOrders.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0) +
+        paidInvoices.reduce((acc, i) => acc + Number(i.valor || 0), 0);
+      const pendingRevenue =
+        pendingOrdersList.reduce((acc, o) => acc + Number(o.total_raw ?? o.total ?? 0), 0) +
+        pendingInvoices.reduce((acc, i) => acc + Number(i.valor || 0), 0);
 
       const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-      const now = new Date();
       const months = [];
       for (let i = 11; i >= 0; i--) {
         const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
         months.push({ key: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: monthNames[d.getMonth()], received: 0, pending: 0 });
       }
-      orders.forEach(o => {
-        const rawDate = String(o.created_at || o.data || '');
-        const amt = Number(o.total_raw ?? o.total ?? 0);
-        const target = months.find(m => rawDate.startsWith(m.key));
+      const addToMonth = (rawDate, amt, isPaid, isCancelled) => {
+        if (isCancelled || !amt) return;
+        const dt = parseDateVal(rawDate) || now;
+        const key = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+        const target = months.find(m => m.key === key) || months[months.length - 1];
         if (target) {
-          if (o.payment_status === 'paid' || o.status === 'completed') target.received += amt;
-          else if (o.status !== 'cancelled') target.pending += amt;
+          if (isPaid) target.received += amt;
+          else target.pending += amt;
         }
+      };
+      ordersAll.forEach(o => {
+        const amt = Number(o.total_raw ?? o.total ?? 0);
+        const isPaid = o.payment_status === 'paid' || o.status === 'completed' || o.status === 'Concluído';
+        const isCancelled = o.status === 'cancelled' || o.status === 'Cancelado';
+        addToMonth(o.created_at || o.data, amt, isPaid, isCancelled);
+      });
+      invoicesAll.forEach(i => {
+        const amt = Number(i.valor || 0);
+        const isPaid = i.status === 'RECEBIDO' || i.raw_status === 'paid';
+        const isCancelled = i.status === 'CANCELADO' || i.raw_status === 'cancelled';
+        addToMonth(i.paid_at || i.vencimento || i.created_at, amt, isPaid, isCancelled);
       });
       const maxVal = Math.max(100000, ...months.map(m => Math.max(m.received, m.pending)));
       const monthlyRevenue = months.map(m => ({
@@ -11410,6 +11661,7 @@ Regras de segurança (não negociáveis):
       this.refreshAdminCourses();
       this.refreshAdminPrintProducts();
       this.refreshAdminServices();
+      this.loadFinancialInvoices();
       this.loadOperations();
       this.loadComplaints();
       this.loadTalentBank();
@@ -11628,23 +11880,33 @@ Regras de segurança (não negociáveis):
       this.openDeleteConfirm('request', req);
     },
 
-    // FINANÇAS (PRINT 2)
+    // FINANÇAS (PERSISTIDO EM BASE DE DADOS)
     finTab: 'todos',
     finSearch: '',
     finType: 'all',
-    financialInvoices: [
-      { id: 1, codigo: 'NF #ORC-20261123-3JSP', titulo: 'Contrato Aprovado: Realizar Pagamento e gerenciamento d...', cliente: 'Rachi Tech', email: 'rachitecnologia@gmail.com', metodo: 'MULTICAIXA', valor: 150000, vencimento: '01/12/2026', status: 'A RECEBER', raw_status: 'pending' },
-      { id: 2, codigo: 'NF #ORC-20261123-IER4', titulo: 'Contrato Aprovado: Site Institucional e Painel de gerenciam...', cliente: 'INSTITUTO TÉCNICO PRIVADO D...', email: 'eftsparaisodosaber@gmail.com', metodo: 'MULTICAIXA', valor: 3310000, vencimento: '30/11/2026', status: 'A RECEBER', raw_status: 'pending' },
-      { id: 3, codigo: 'NF #ORC-20261123-K3JX', titulo: 'Contrato Aprovado: Desenvolvimento site ecommerce', cliente: 'Cotech Contabilidade', email: 'comercial@cotechcontabilidade.co...', metodo: 'MULTICAIXA', valor: 1800000, vencimento: '30/11/2026', status: 'A RECEBER', raw_status: 'pending' },
-      { id: 4, codigo: 'NF #ORC-20261123-UWGG', titulo: 'Contrato Aprovado: Desenvolvimento site ECOMMERCE', cliente: 'Laurinita Distribuidora Ltda', email: 'te@gmail.com', metodo: 'MULTICAIXA', valor: 2050000, vencimento: '30/11/2026', status: 'RECEBIDO', raw_status: 'paid' }
-    ],
+    financialInvoices: [],
+    async loadFinancialInvoices() {
+      try {
+        const res = await fetch('/admin/finance/invoices', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.invoices)) {
+          this.financialInvoices = data.invoices;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (e) {}
+    },
     get finStats() {
       const list = this.financialInvoices || [];
-      const total = list.reduce((acc, i) => acc + (i.status !== 'CANCELADO' ? i.valor : 0), 0);
-      const recebido = list.filter(i => i.status === 'RECEBIDO').reduce((acc, i) => acc + i.valor, 0);
-      const pendente = list.filter(i => i.status === 'A RECEBER').reduce((acc, i) => acc + i.valor, 0);
+      const total = list.reduce((acc, i) => acc + (i.status !== 'CANCELADO' ? Number(i.valor || 0) : 0), 0);
+      const recebido = list.filter(i => i.status === 'RECEBIDO').reduce((acc, i) => acc + Number(i.valor || 0), 0);
+      const pendente = list.filter(i => i.status === 'A RECEBER').reduce((acc, i) => acc + Number(i.valor || 0), 0);
       const vencido = 0;
-      const fmt = (v) => 'AOA ' + v.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmt = (v) => 'AOA ' + Number(v || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return {
         total,
         totalFormatted: fmt(total),
@@ -11663,68 +11925,205 @@ Regras de segurança (não negociáveis):
       else if (this.finTab === 'recebidos') list = list.filter(i => i.status === 'RECEBIDO');
       else if (this.finTab === 'cancelados') list = list.filter(i => i.status === 'CANCELADO');
 
+      if (this.finType === 'receita') {
+        list = list.filter(i => String(i.tipo || 'Receita').toLowerCase().includes('receita'));
+      } else if (this.finType === 'multicaixa') {
+        list = list.filter(i => String(i.metodo || '').toUpperCase().includes('MULTICAIXA'));
+      } else if (this.finType === 'transferencia') {
+        list = list.filter(i => String(i.metodo || '').toUpperCase().includes('TRANSFER'));
+      }
+
       if (this.finSearch && this.finSearch.trim()) {
         const q = this.finSearch.toLowerCase().trim();
         list = list.filter(i =>
-          i.titulo.toLowerCase().includes(q) ||
-          i.codigo.toLowerCase().includes(q) ||
-          i.cliente.toLowerCase().includes(q) ||
-          i.email.toLowerCase().includes(q)
+          String(i.titulo || '').toLowerCase().includes(q) ||
+          String(i.codigo || '').toLowerCase().includes(q) ||
+          String(i.cliente || '').toLowerCase().includes(q) ||
+          String(i.email || '').toLowerCase().includes(q)
         );
       }
       return list;
     },
-    receiveInvoice(inv) {
-      inv.status = 'RECEBIDO';
-      inv.raw_status = 'paid';
-      this.showAlert('success', 'Fatura Liquidada', `Fatura ${inv.codigo} marcada como recebida com sucesso.`);
+    async receiveInvoice(inv) {
+      if (!inv || this.invoiceBusyId === inv.id) return;
+      this.invoiceBusyId = inv.id;
+      try {
+        const res = await fetch(`/admin/finance/invoices/${inv.id}/receive`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.invoice) {
+          this.showAlert('error', 'Erro ao liquidar', (data && data.message) || 'Não foi possível guardar o recebimento na base de dados.');
+          return;
+        }
+        const idx = this.financialInvoices.findIndex(i => Number(i.id) === Number(inv.id));
+        if (idx !== -1) this.financialInvoices[idx] = Object.assign({}, this.financialInvoices[idx], data.invoice);
+        this.financialInvoices = [...this.financialInvoices];
+        this.showAlert('success', 'Fatura Liquidada', `Fatura ${data.invoice.codigo} gravada como recebida e refletida na Receita Recebida.`);
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.invoiceBusyId = null;
+      }
     },
     async cancelInvoice(inv) {
+      if (!inv || this.invoiceBusyId === inv.id) return;
       if (!(await this.askConfirm({
         title: 'Cancelar Fatura',
         message: 'Tem a certeza que deseja cancelar o lançamento desta fatura?',
         subtitle: inv?.codigo ? `${inv.codigo}${inv.cliente ? ' — ' + inv.cliente : ''}` : '',
         confirmLabel: 'Sim, Cancelar'
       }))) return;
-      inv.status = 'CANCELADO';
-      inv.raw_status = 'cancelled';
-      this.showAlert('info', 'Fatura Cancelada', `A fatura ${inv.codigo} foi cancelada.`);
+      this.invoiceBusyId = inv.id;
+      try {
+        const res = await fetch(`/admin/finance/invoices/${inv.id}/cancel`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.invoice) {
+          this.showAlert('error', 'Erro ao cancelar', (data && data.message) || 'Não foi possível cancelar a fatura.');
+          return;
+        }
+        const idx = this.financialInvoices.findIndex(i => Number(i.id) === Number(inv.id));
+        if (idx !== -1) this.financialInvoices[idx] = Object.assign({}, this.financialInvoices[idx], data.invoice);
+        this.financialInvoices = [...this.financialInvoices];
+        this.showAlert('info', 'Fatura Cancelada', `A fatura ${data.invoice.codigo} foi cancelada e gravada.`);
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.invoiceBusyId = null;
+      }
     },
     async deleteInvoice(inv) {
+      if (!inv || this.invoiceBusyId === inv.id) return;
       if (!(await this.askConfirm({
         title: 'Eliminar Registo Financeiro',
         message: 'Tem a certeza que deseja remover definitivamente este registo financeiro?',
         subtitle: inv?.codigo ? `${inv.codigo}${inv.cliente ? ' — ' + inv.cliente : ''}` : '',
         confirmLabel: 'Sim, Eliminar'
       }))) return;
-      const idx = this.financialInvoices.findIndex(i => i.id === inv.id);
-      if (idx !== -1) {
-        this.financialInvoices.splice(idx, 1);
-        this.showAlert('success', 'Registo Eliminado', 'Lançamento financeiro removido com sucesso.');
+      this.invoiceBusyId = inv.id;
+      try {
+        const res = await fetch(`/admin/finance/invoices/${inv.id}/delete`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao eliminar', (data && data.message) || 'Não foi possível remover o lançamento.');
+          return;
+        }
+        this.financialInvoices = this.financialInvoices.filter(i => Number(i.id) !== Number(inv.id));
+        this.showAlert('success', 'Registo Eliminado', 'Lançamento financeiro removido permanentemente.');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.invoiceBusyId = null;
       }
     },
     downloadReceipt(inv) {
-      this.showAlert('info', 'A Gerar Recibo', `Download do recibo oficial da fatura ${inv.codigo}...`);
+      if (!inv) return;
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const valFmt = 'AOA ' + Number(inv.valor || 0).toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const win = window.open('', '_blank', 'width=820,height=900');
+      if (!win) {
+        this.showAlert('warning', 'Pop-up bloqueado', 'Permita pop-ups para imprimir/guardar o recibo em PDF.');
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>Recibo ${esc(inv.codigo)} — RACHI</title>
+      <style>body{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#0f172a;padding:40px;max-width:720px;margin:0 auto;}
+      .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0050f0;padding-bottom:20px;margin-bottom:28px;}
+      .brand{font-size:26px;font-weight:900;color:#071326;letter-spacing:-.5px;} .brand span{color:#0050f0;}
+      .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#ecfdf5;color:#047857;font-weight:800;font-size:12px;}
+      .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;padding:18px;background:#f4f6fb;border-radius:14px;}
+      .lbl{font-size:11px;text-transform:uppercase;color:#64748b;font-weight:700;} .val{font-size:14px;font-weight:700;margin-top:4px;}
+      .total{margin-top:24px;padding:20px;border-radius:14px;background:#071326;color:#fff;display:flex;justify-content:space-between;align-items:center;}
+      .foot{margin-top:40px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:14px;text-align:center;}
+      @media print{button{display:none!important;}}</style></head><body>
+      <div class="top"><div><div class="brand">RACHI<span>.ao</span></div><div style="font-size:12px;color:#475569;margin-top:4px">Ecossistema de Soluções Inteligentes • Luanda, Angola</div><div style="font-size:12px;color:#475569">geral@rachi.ao • +244 972 888 585</div></div>
+      <div style="text-align:right"><div style="font-size:18px;font-weight:900">RECIBO DE LIQUIDAÇÃO</div><div style="font-size:13px;color:#0050f0;font-weight:700;margin-top:4px">${esc(inv.codigo)}</div><div style="margin-top:8px"><span class="badge">${esc(inv.status)}</span></div></div></div>
+      <div class="grid"><div><div class="lbl">Cliente</div><div class="val">${esc(inv.cliente)}</div><div style="font-size:12px;color:#64748b">${esc(inv.email)}</div></div>
+      <div><div class="lbl">Método & Vencimento</div><div class="val">${esc(inv.metodo)}</div><div style="font-size:12px;color:#64748b">Vencimento: ${esc(inv.vencimento)}</div></div>
+      <div style="grid-column:1/-1"><div class="lbl">Descrição do Serviço / Contrato</div><div class="val">${esc(inv.titulo)}</div></div></div>
+      <div class="total"><div style="font-size:13px;opacity:.85">VALOR LIQUIDADO</div><div style="font-size:24px;font-weight:900">${esc(valFmt)}</div></div>
+      <div style="margin-top:24px;text-align:right"><button onclick="window.print()" style="background:#0050f0;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer">Imprimir / Guardar PDF</button></div>
+      <div class="foot">Documento emitido eletronicamente pelo Painel Executivo RACHI em ${new Date().toLocaleString('pt-PT')}.</div></body></html>`);
+      win.document.close();
+      win.focus();
     },
     openNewInvoiceModal() {
-      const desc = prompt('Descrição do lançamento/fatura:');
-      if (!desc) return;
-      const val = parseFloat(prompt('Valor em AOA:', '250000')) || 250000;
-      const cli = prompt('Nome do cliente:', 'Cliente RACHI') || 'Cliente RACHI';
-      const id = Date.now();
-      this.financialInvoices.unshift({
-        id,
-        codigo: 'NF #ORC-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).substring(2,6).toUpperCase(),
-        titulo: 'Contrato: ' + desc,
-        cliente: cli,
-        email: 'contato@cliente.ao',
-        metodo: 'MULTICAIXA',
-        valor: val,
-        vencimento: '30/12/2026',
-        status: 'A RECEBER',
-        raw_status: 'pending'
-      });
-      this.showAlert('success', 'Fatura Emitida', 'Novo lançamento adicionado ao faturamento.');
+      const due = new Date(Date.now() + 15 * 86400000);
+      const dueStr = String(due.getDate()).padStart(2, '0') + '/' + String(due.getMonth() + 1).padStart(2, '0') + '/' + due.getFullYear();
+      this.newInvoiceForm = { titulo: '', cliente: '', email: '', valor: '', metodo: 'MULTICAIXA', tipo: 'Receita', vencimento: dueStr, status: 'pending', isSubmitting: false };
+      this.showNewInvoiceModal = true;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+    },
+    async submitNewInvoice() {
+      if (!(this.newInvoiceForm.titulo || '').trim() || !(this.newInvoiceForm.cliente || '').trim()) {
+        this.showAlert('warning', 'Campos obrigatórios', 'Preencha a descrição e o nome do cliente.');
+        return;
+      }
+      const valNum = Number(String(this.newInvoiceForm.valor || '').replace(',', '.'));
+      if (!Number.isFinite(valNum) || valNum <= 0) {
+        this.showAlert('warning', 'Valor inválido', 'Informe um valor válido em AOA.');
+        return;
+      }
+      this.newInvoiceForm.isSubmitting = true;
+      try {
+        const res = await fetch('/admin/finance/invoices/create', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+          },
+          body: JSON.stringify({
+            titulo: this.newInvoiceForm.titulo.trim(),
+            cliente: this.newInvoiceForm.cliente.trim(),
+            email: (this.newInvoiceForm.email || '').trim(),
+            valor: valNum,
+            metodo: this.newInvoiceForm.metodo || 'MULTICAIXA',
+            tipo: this.newInvoiceForm.tipo || 'Receita',
+            vencimento: (this.newInvoiceForm.vencimento || '').trim(),
+            status: this.newInvoiceForm.status || 'pending'
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success || !data.invoice) {
+          this.showAlert('error', 'Erro ao emitir fatura', (data && data.message) || 'Não foi possível guardar o lançamento.');
+          return;
+        }
+        this.financialInvoices = [data.invoice, ...(this.financialInvoices || [])];
+        this.showNewInvoiceModal = false;
+        this.showAlert('success', 'Fatura Emitida', `Lançamento ${data.invoice.codigo} gravado na base de dados.`);
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor.');
+      } finally {
+        this.newInvoiceForm.isSubmitting = false;
+      }
     },
 
     // CATÁLOGO DE SERVIÇOS (SEGMENTADO POR UNIDADE)
@@ -11904,10 +12303,49 @@ Regras de segurança (não negociáveis):
         this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
       }
     },
+    handleGenericImageUpload(event, targetObjKey, fieldName = 'image') {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        this.showAlert('warning', 'Formato inválido', 'Selecione uma imagem válida (PNG, JPG ou WebP).');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/webp', 0.82);
+          if (this[targetObjKey]) {
+            this[targetObjKey][fieldName] = compressed.startsWith('data:image/webp') ? compressed : canvas.toDataURL('image/jpeg', 0.82);
+          }
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        };
+        img.onerror = () => {
+          if (this[targetObjKey]) this[targetObjKey][fieldName] = e.target.result;
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      try { event.target.value = ''; } catch (_) {}
+    },
     openNewServiceModal() {
       this.editingServiceId = null;
       const defaultUnit = (this.serviceUnitFilter && this.serviceUnitFilter !== 'all') ? String(this.serviceUnitFilter) : '1';
-      this.serviceForm = { nome: '', business_unit_id: defaultUnit, precoBase: 'AOA 150.000,00', estimated_days: '5', descricao: '', status: 'active', isSubmitting: false };
+      this.serviceForm = { nome: '', business_unit_id: defaultUnit, precoBase: 'AOA 150.000,00', estimated_days: '5', descricao: '', image: '', status: 'active', isSubmitting: false };
       this.showServiceModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -11920,6 +12358,7 @@ Regras de segurança (não negociáveis):
         precoBase: srv.precoBase || '',
         estimated_days: srv.estimated_days != null ? String(srv.estimated_days) : '',
         descricao: srv.descricao || '',
+        image: srv.image || '',
         status: srv.status === 'Inativo' ? 'inactive' : 'active',
         isSubmitting: false
       };
@@ -11952,6 +12391,7 @@ Regras de segurança (não negociáveis):
             precoBase: this.serviceForm.precoBase,
             estimated_days: this.serviceForm.estimated_days ? Number(this.serviceForm.estimated_days) : null,
             descricao: (this.serviceForm.descricao || '').trim(),
+            image: (this.serviceForm.image || '').trim(),
             status: this.serviceForm.status || 'active'
           })
         });
@@ -11963,9 +12403,10 @@ Regras de segurança (não negociáveis):
         if (isEdit) {
           const idx = (this.servicesCatalog || []).findIndex(s => String(s.id) === String(this.editingServiceId));
           if (idx !== -1) Object.assign(this.servicesCatalog[idx], data.service);
-          this.showAlert('success', 'Serviço Atualizado', 'As alterações foram gravadas na base de dados.');
+          this.servicesCatalog = [...this.servicesCatalog];
+          this.showAlert('success', 'Serviço Atualizado', 'As alterações e a imagem foram gravadas na base de dados.');
         } else {
-          this.servicesCatalog.unshift(data.service);
+          this.servicesCatalog = [data.service, ...(this.servicesCatalog || [])];
           this.showAlert('success', 'Serviço Criado', 'Novo serviço registado na base de dados.');
         }
         this.showServiceModal = false;
@@ -13847,7 +14288,7 @@ Regras de segurança (não negociáveis):
 
     openCreatePrintModal() {
       this.editingPrintId = null;
-      this.newPrint = { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', status: 'active', isSubmitting: false };
+      this.newPrint = { nome: '', mat: 'Couché 300g Laminação Fosca', tam: '90x50mm', qtm: 100, preco: '', prazo: '3 dias úteis', desc: '', image: '', status: 'active', isSubmitting: false };
       this.showCreatePrintModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -13865,6 +14306,7 @@ Regras de segurança (não negociáveis):
         preco: precoNum,
         prazo: g.prazo || '3 dias úteis',
         desc: g.desc || '',
+        image: g.image || '',
         status: g.raw_status || (g.status === 'Inativo' ? 'inactive' : 'active'),
         isSubmitting: false
       };
@@ -13935,7 +14377,7 @@ Regras de segurança (não negociáveis):
 
     openCreateCourseModal() {
       this.editingCourseId = null;
-      this.newCourse = { nome: '', cat: 'Tecnologia & TI', dur: 40, level: 'intermediate', preco: '', prof: 'Corpo Docente RACHI', modulos: 4, desc: '', status: 'published', isSubmitting: false };
+      this.newCourse = { nome: '', cat: 'Tecnologia & TI', dur: 40, level: 'intermediate', preco: '', prof: 'Corpo Docente RACHI', modulos: 4, desc: '', image: '', status: 'published', isSubmitting: false };
       this.showCreateCourseModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -13959,6 +14401,7 @@ Regras de segurança (não negociáveis):
         prof: course.prof || 'Corpo Docente RACHI',
         modulos: Number(course.modulos ?? 4),
         desc: course.desc || '',
+        image: course.image || course.thumbnail || '',
         status: statusVal,
         isSubmitting: false
       };

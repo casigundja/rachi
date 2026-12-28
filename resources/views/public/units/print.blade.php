@@ -2485,9 +2485,10 @@
                             .slice(0, 3)
                         : [];
 
+                    const customImg = String(item.image || '').trim();
                     return {
-                        image: match.img,
-                        isContain: match.img.includes('/print-products/'),
+                        image: customImg || match.img,
+                        isContain: !customImg && match.img.includes('/print-products/'),
                         category: match.cat,
                         iconSvg: icons[match.icon] || icons['layers'],
                         chips

@@ -41,9 +41,11 @@
     cardEl.setAttribute('data-dynamic-service-id', String(s.id));
     cardEl.href = unitSlug === 'capital' ? '#solicitar-cotacao' : '#solicitar';
 
-    var defaultImg = unitSlug === 'capital'
-      ? '/images/services/service-consultoria-rh.jpg'
-      : '/images/services/service-digitalizacao-processos.jpg';
+    var defaultImg = (s.image && String(s.image).trim())
+      ? String(s.image).trim()
+      : (unitSlug === 'capital'
+        ? '/images/services/service-consultoria-rh.jpg'
+        : '/images/services/service-digitalizacao-processos.jpg');
     var badgeLabel = unitSlug === 'capital' ? 'RACHI Human Capital' : 'RACHI Tec';
     var desc = s.short_description || s.description || 'Serviço especializado disponibilizado pela RACHI.';
     var arrowSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
@@ -131,6 +133,10 @@
               if (p && (dbItem.short_description || dbItem.description)) {
                 p.textContent = dbItem.short_description || dbItem.description;
               }
+              if (dbItem.image && String(dbItem.image).trim()) {
+                var imgEl = card.querySelector('img');
+                if (imgEl) imgEl.src = String(dbItem.image).trim();
+              }
             }
           }
         });
@@ -168,7 +174,9 @@
             var el = document.createElement('div');
             el.setAttribute('data-dynamic-course-id', String(course.id));
             el.className = 'rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between gap-4';
+            var courseThumb = (course.thumbnail && String(course.thumbnail).trim()) ? String(course.thumbnail).trim() : '';
             el.innerHTML =
+              (courseThumb ? '<div class="w-full h-40 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-white/10"><img src="' + esc(courseThumb) + '" alt="' + esc(course.name) + '" class="w-full h-full object-cover" loading="lazy"></div>' : '') +
               '<div class="space-y-2">' +
                 '<span class="inline-flex items-center text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">RACHI Academy • ' + esc((course.duration_hours || 20) + 'h') + '</span>' +
                 '<h3 class="text-lg font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">' + esc(course.name) + '</h3>' +
