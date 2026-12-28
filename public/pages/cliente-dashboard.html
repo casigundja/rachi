@@ -1277,7 +1277,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
     <!-- ========================================== -->
     <!-- 3. ABA: NOVA SOLICITAÇÃO                   -->
     <!-- ========================================== -->
-    <div x-show="currentPage === 'nova-solicitacao'" x-cloak class="max-w-4xl mx-auto space-y-4">
+    <div x-show="currentPage === 'nova-solicitacao'" x-cloak class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 shadow-xs flex items-center justify-center shrink-0 text-[#0050f0] dark:text-[#38bdf8]">
@@ -1285,78 +1285,234 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
           </div>
           <div>
             <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">Abrir Nova Solicitação</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Preencha os detalhes da sua demanda para análise rápida da nossa equipa.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Escolha a unidade, descreva a sua necessidade e receba protocolo imediato com acompanhamento dedicado.</p>
           </div>
         </div>
+        <button type="button" @click="setPage('solicitacoes')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Minhas Solicitações</span>
+        </button>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-5 shadow-xs">
-        <form @submit.prevent="submitNewRequest()" class="space-y-4">
-          <!-- Seleção da Unidade -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">Selecione a Unidade de Negócio *</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <template x-for="u in units" :key="u.id">
-                <button type="button" @click="newReq.unit_id = u.id"
-                        class="px-3 py-2.5 rounded-xl border text-center cursor-pointer transition select-none flex items-center justify-center gap-2 text-xs font-bold"
-                        :class="newReq.unit_id === u.id ? 'border-[#0050f0] bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] ring-1 ring-[#0050f0]/20' : 'border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] hover:border-[#0050f0]/40 text-slate-600 dark:text-slate-300'">
-                  <span class="truncate" x-text="u.name"></span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Formulário Principal (8 colunas) -->
+        <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+          <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#f5a800]"></div>
+
+          <form @submit.prevent="submitNewRequest()" class="divide-y divide-slate-100 dark:divide-white/5">
+            <!-- Secção 01: Unidade de Negócio -->
+            <div class="p-5 space-y-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">01 &bull; Unidade de Negócio</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecione a área especializada para encaminhamento direto.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <template x-for="u in units" :key="u.id">
+                  <button type="button" @click="newReq.unit_id = u.id"
+                          class="relative p-3 rounded-xl border text-left cursor-pointer transition-all select-none flex flex-col justify-between gap-2 group"
+                          :class="Number(newReq.unit_id) === Number(u.id) ? 'border-[#0050f0] bg-[#0050f0]/[0.06] dark:bg-[#0050f0]/15 ring-2 ring-[#0050f0]/15 shadow-xs' : 'border-slate-200/90 dark:border-white/10 bg-slate-50/40 dark:bg-white/[0.02] hover:border-[#0050f0]/40 hover:bg-white dark:hover:bg-white/[0.04]'">
+                    <div class="flex items-center justify-between gap-2">
+                      <img :src="unitMeta(u).logo" :alt="u.name" class="w-6 h-6 object-contain shrink-0">
+                      <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black transition"
+                            :class="Number(newReq.unit_id) === Number(u.id) ? 'bg-[#0050f0] text-white' : 'border border-slate-300 dark:border-white/20 text-transparent'">✓</span>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold truncate"
+                           :class="Number(newReq.unit_id) === Number(u.id) ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-900 dark:text-white'"
+                           style="font-family:Outfit" x-text="u.name"></div>
+                      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="unitMeta(u).sub"></div>
+                    </div>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Secção 02: Detalhes da Demanda -->
+            <div class="p-5 space-y-4">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">02 &bull; Detalhes da Demanda</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Quanto mais claros os requisitos, mais rápida e precisa será a nossa proposta.</p>
+              </div>
+
+              <!-- Assunto -->
+              <div>
+                <label for="req-title-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Assunto / Título do Pedido *</label>
+                <input id="req-title-input" type="text" x-model="newReq.title" required
+                       :placeholder="unitMeta(selectedUnitObj).placeholder"
+                       class="input-box text-xs sm:text-sm py-2.5">
+              </div>
+
+              <!-- Prioridade (Segmented Pills modernos) -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nível de Prioridade</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <template x-for="p in [{v:'low',l:'Baixa',s:'Sem urgência'},{v:'normal',l:'Normal',s:'Até 24h úteis'},{v:'high',l:'Alta',s:'Prazo curto'},{v:'urgent',l:'Urgente',s:'Imediato'}]" :key="p.v">
+                    <button type="button" @click="newReq.priority = p.v"
+                            class="px-3 py-2 rounded-xl border text-left transition cursor-pointer"
+                            :class="newReq.priority === p.v
+                              ? (p.v === 'urgent' ? 'border-[#f5a800] bg-[#f5a800]/15 text-[#92400e] dark:text-[#fbbf24] ring-1 ring-[#f5a800]/30' : 'border-[#0050f0] bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] ring-1 ring-[#0050f0]/20')
+                              : 'border-slate-200/90 dark:border-white/10 bg-slate-50/40 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/20 text-slate-700 dark:text-slate-300'">
+                      <div class="text-xs font-bold leading-tight" x-text="p.l"></div>
+                      <div class="text-[10px] opacity-75 mt-0.5" x-text="p.s"></div>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Descrição Detalhada -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="req-desc-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Descrição Detalhada da Necessidade *</label>
+                  <span class="text-[10.5px] font-medium text-slate-400" x-text="(newReq.description || '').length + ' caracteres'">0 caracteres</span>
+                </div>
+                <textarea id="req-desc-input" x-model="newReq.description" required rows="5"
+                          placeholder="Descreva os objetivos, quantidades, prazos desejados, tecnologias ou especificações técnicas do projeto..."
+                          class="input-box text-xs sm:text-[13px] leading-relaxed resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Secção 03: Briefing & Anexos -->
+            <div class="p-5 space-y-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">03 &bull; Documentos &amp; Briefing <span class="text-slate-400 font-semibold normal-case tracking-normal">(opcional)</span></p>
+              </div>
+
+              <div @dragover.prevent="reqFileDragging = true"
+                   @dragleave.prevent="reqFileDragging = false"
+                   @drop.prevent="handleDropNewReqFile($event)"
+                   class="rounded-xl border-2 border-dashed p-4 transition-all"
+                   :class="reqFileDragging ? 'border-[#0050f0] bg-[#0050f0]/5' : 'border-slate-200 dark:border-white/15 bg-slate-50/50 dark:bg-white/[0.02] hover:border-[#0050f0]/40'">
+                <div x-show="!newReqFile" class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-800 dark:text-white">Arraste um ficheiro ou clique para anexar</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">PDF, JPG, PNG, WEBP, DOCX, ZIP, AI ou PSD &bull; Máx. 25 MB</p>
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition shrink-0 shadow-2xs">
+                    <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                    <span>Selecionar ficheiro</span>
+                    <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.zip,.ai,.psd" @change="handleNewReqFile($event)">
+                  </label>
+                </div>
+
+                <div x-show="newReqFile" x-cloak class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#0050f0] text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="file-check" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="newReqFile ? newReqFile.name : ''"></p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400" x-text="newReqFile ? ('Pronto para envio • ' + formatFileSize(newReqFile.size)) : ''"></p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <label class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-slate-100 transition">
+                      Trocar
+                      <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.zip,.ai,.psd" @change="handleNewReqFile($event)">
+                    </label>
+                    <button type="button" @click="newReqFile = null" class="px-2.5 py-1.5 rounded-lg bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] text-[11px] font-bold hover:bg-[#f5a800]/25 transition cursor-pointer">Remover</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra de Ação -->
+            <div class="px-5 py-3.5 bg-slate-50/70 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <i data-lucide="shield-check" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8] shrink-0"></i>
+                <span>Protocolo oficial gerado automaticamente após envio.</span>
+              </div>
+              <div class="flex items-center justify-end gap-2.5">
+                <button type="button" @click="setPage('solicitacoes')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition cursor-pointer">Cancelar</button>
+                <button type="submit" :disabled="submitting" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-60">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span x-text="submitting ? 'A submeter...' : 'Enviar Solicitação'">Enviar Solicitação</span>
                 </button>
-              </template>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Painel Lateral Executivo (4 colunas) -->
+        <div class="lg:col-span-4 space-y-4">
+          <!-- Resumo em Tempo Real -->
+          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#071326] via-[#0c1e3d] to-[#071326] text-white p-5 border border-white/10 shadow-sm space-y-4">
+            <div class="absolute -right-8 -top-8 w-36 h-36 bg-[#0050f0]/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-3.5">
+              <div>
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#38bdf8]">Atendimento Dedicado</p>
+                <h3 class="text-base font-black text-white mt-0.5" style="font-family:Outfit">Resumo da Solicitação</h3>
+              </div>
+
+              <div class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Unidade</span>
+                  <span class="font-bold text-white inline-flex items-center gap-1.5">
+                    <img :src="unitMeta(selectedUnitObj).logo" alt="" class="w-4 h-4 object-contain">
+                    <span x-text="selectedUnitObj.name">RACHI Tec</span>
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Prioridade</span>
+                  <span class="font-bold" :class="newReq.priority === 'urgent' ? 'text-[#f5a800]' : 'text-[#38bdf8]'" x-text="priorityMeta(newReq.priority).label">Normal</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Tempo de Resposta</span>
+                  <span class="font-bold text-white" x-text="priorityMeta(newReq.priority).sla">Até 24h úteis</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">Anexo</span>
+                  <span class="font-semibold truncate max-w-[160px]" :class="newReqFile ? 'text-[#38bdf8]' : 'text-slate-400'" x-text="newReqFile ? newReqFile.name : 'Sem anexo'">Sem anexo</span>
+                </div>
+              </div>
+
+              <!-- Fluxo de Atendimento -->
+              <div class="pt-3 border-t border-white/10 space-y-2.5">
+                <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">O que acontece a seguir</p>
+                <div class="space-y-2 text-[11px] text-slate-300">
+                  <div class="flex items-start gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#0050f0] text-white font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span>Recebe protocolo oficial imediato na sua conta.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#00a3e0]/25 text-[#38bdf8] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span>Um especialista da unidade analisa e responde no chat interno.</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#f5a800]/25 text-[#f5a800] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span>Aprova o orçamento e acompanha cada etapa em tempo real.</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Título & Prioridade lado a lado -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <div class="md:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Assunto / Título do Pedido *</label>
-              <input type="text" x-model="newReq.title" required placeholder="Ex.: Consultoria em Transformação Digital / Orçamento de Brindes" class="input-box text-xs sm:text-sm py-2.5">
-            </div>
+          <!-- Apoio Imediato -->
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Prioridade</label>
-              <select x-model="newReq.priority" class="input-box text-xs py-2.5 pr-8 cursor-pointer">
-                <option value="normal">Normal (até 24h úteis)</option>
-                <option value="low">Baixa (sem urgência)</option>
-                <option value="high">Alta (prazo curto)</option>
-                <option value="urgent">Urgente (imediato)</option>
-              </select>
+              <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Canal Direto</p>
+              <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit">Precisa de falar com um consultor?</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Atendimento comercial de Segunda a Sexta, 08h00 às 17h00.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <a href="https://wa.me/244972888585?text=Ol%C3%A1!%20Gostaria%20de%20apoio%20para%20abrir%20uma%20solicita%C3%A7%C3%A3o%20no%20Portal%20do%20Cliente%20RACHI." target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs transition shadow-xs !no-underline">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp (+244 972 888 585)</span>
+              </a>
+              <a href="tel:+244972888583"
+                 class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 font-bold text-xs transition !no-underline">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                <span>Ligar (+244 972 888 583)</span>
+              </a>
             </div>
           </div>
-
-          <!-- Descrição Detalhada -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Descrição Detalhada da Necessidade *</label>
-            <textarea x-model="newReq.description" required rows="5" placeholder="Explique os objetivos, prazos esperados, tecnologias ou especificações do projeto..." class="input-box text-xs resize-none"></textarea>
-          </div>
-
-          <!-- Anexo Opcional -->
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Anexar Briefing, Logótipo ou Documento <span class="text-slate-400 font-normal">(opcional · até 25 MB)</span></label>
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50/60 dark:bg-white/[0.02]">
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition shrink-0">
-                <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-                <span x-text="newReqFile ? 'Trocar ficheiro' : 'Selecionar ficheiro'">Selecionar ficheiro</span>
-                <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.zip,.ai,.psd" @change="handleNewReqFile($event)">
-              </label>
-              <div class="flex-1 min-w-0 text-xs text-slate-500 dark:text-slate-400 truncate" x-show="!newReqFile">
-                PDF, JPG, PNG, WEBP, DOCX, ZIP, AI ou PSD
-              </div>
-              <div class="flex-1 min-w-0 flex items-center justify-between gap-2" x-show="newReqFile" x-cloak>
-                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate" x-text="newReqFile ? (newReqFile.name + ' (' + formatFileSize(newReqFile.size) + ')') : ''"></span>
-                <button type="button" @click="newReqFile = null" class="text-[11px] font-bold text-[#d97706] dark:text-[#fbbf24] hover:underline cursor-pointer shrink-0">Remover</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Botões -->
-          <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
-            <button type="button" @click="setPage('solicitacoes')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition cursor-pointer">Cancelar</button>
-            <button type="submit" :disabled="submitting" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition flex items-center gap-2 shadow-xs cursor-pointer">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span x-text="submitting ? 'A submeter...' : 'Enviar Solicitação'"></span>
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
 
@@ -1779,6 +1935,7 @@ function clienteApp() {
     filterUnit: 'all',
     filterOrderStatus: 'all',
     newReqFile: null,
+    reqFileDragging: false,
     uploadingProofOrderId: null,
     submitting: false,
     submittingPwd: false,
@@ -2213,6 +2370,47 @@ function clienteApp() {
       } finally {
         this.sendingMessage = false;
       }
+    },
+
+    get selectedUnitObj() {
+      return (this.units || []).find(u => Number(u.id) === Number(this.newReq.unit_id)) || { id: 1, name: 'RACHI Tec', slug: 'tec' };
+    },
+
+    unitMeta(u) {
+      const slug = String(u?.slug || '').toLowerCase();
+      const name = String(u?.name || '').toLowerCase();
+      if (slug === 'print' || name.includes('print')) {
+        return { logo: '/images/areas/rachi-print.png', sub: 'Gráfica & Brindes', placeholder: 'Ex.: Orçamento de 100 agendas corporativas e canetas gravadas' };
+      }
+      if (slug === 'academy' || name.includes('academy')) {
+        return { logo: '/images/areas/rachi-academy.png', sub: 'Formação & Cursos', placeholder: 'Ex.: Proposta de formação In Company em Cibersegurança para 15 colaboradores' };
+      }
+      if (slug === 'capital' || name.includes('capital')) {
+        return { logo: '/images/areas/rachi-human-capital.png', sub: 'RH, Contabilidade & INSS', placeholder: 'Ex.: Registo da empresa no INSS e organização contabilística mensal' };
+      }
+      return { logo: '/images/areas/rachi-tec.png', sub: 'TI, Sites & Sistemas', placeholder: 'Ex.: Criação de website corporativo ou suporte técnico de TI com SLA' };
+    },
+
+    priorityMeta(p) {
+      const map = {
+        low: { label: 'Baixa', sla: 'Até 48h úteis' },
+        normal: { label: 'Normal', sla: 'Até 24h úteis' },
+        high: { label: 'Alta', sla: 'Prioritário (mesmo dia)' },
+        urgent: { label: 'Urgente', sla: 'Atendimento imediato' }
+      };
+      return map[p] || map.normal;
+    },
+
+    handleDropNewReqFile(evt) {
+      this.reqFileDragging = false;
+      const file = evt?.dataTransfer?.files?.[0] || null;
+      if (!file) return;
+      if (file.size > 25 * 1024 * 1024) {
+        if (window.RachiToast) RachiToast.error('O ficheiro excede o limite máximo de 25 MB.');
+        return;
+      }
+      this.newReqFile = file;
+      this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
 
     formatFileSize(bytes) {
