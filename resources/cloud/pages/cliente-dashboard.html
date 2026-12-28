@@ -504,11 +504,6 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       <i data-lucide="layout-dashboard" class="si"></i>
       <span class="sl">Visão Geral</span>
     </div>
-    <div @click="setPage('notificacoes')" :class="currentPage==='notificacoes'?'active':''" class="sidebar-item" data-legend="Avisos & Notificações" title="Avisos e Notificações da Equipa RACHI">
-      <i data-lucide="bell" class="si"></i>
-      <span class="sl">Avisos &amp; Notificações</span>
-      <span x-show="unreadNotificationsCount > 0" class="sb2 min-w-[20px] h-5 px-1.5 inline-flex items-center justify-center bg-[#f5a800] text-slate-950 font-bold text-[10px] rounded-full ms-auto" x-text="unreadNotificationsCount"></span>
-    </div>
 
     <div class="sg">Demandas & Serviços</div>
     <div @click="setPage('solicitacoes')" :class="currentPage==='solicitacoes'?'active':''" class="sidebar-item" data-legend="Minhas Solicitações" title="Minhas Solicitações">
@@ -550,16 +545,6 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
       <i data-lucide="user-cog" class="si"></i>
       <span class="sl">Minha Conta & Senha</span>
     </div>
-
-    <!-- Se for Admin, exibir atalho de retorno ao painel administrativo -->
-    <template x-if="user.role_slug === 'admin' || user.role_slug === 'super_admin'">
-      <div class="pt-3 px-2.5">
-        <a href="/admin-dashboard" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-white bg-[#0050f0] hover:bg-[#0040d0] shadow-xs transition !no-underline" data-legend="Painel Admin" title="Painel Executivo Admin">
-          <i data-lucide="shield-check" class="si w-4 h-4 text-white"></i>
-          <span class="sl">Painel Executivo Admin</span>
-        </a>
-      </div>
-    </template>
   </nav>
 
   <!-- Sidebar Footer: Toggle, User & Logout -->
@@ -620,6 +605,69 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 
     <!-- AÇÕES DO CABEÇALHO (limpo e alinhado ao Portal Admin, sem CTA duplicado) -->
     <div class="flex items-center gap-2 shrink-0">
+      <!-- ÍCONE DE AVISOS & NOTIFICAÇÕES (igual ao Portal Admin) -->
+      <div class="relative shrink-0" x-data="{ notifOpen: false }" @click.outside="notifOpen = false">
+        <button type="button"
+                @click="notifOpen = !notifOpen; $nextTick(() => { if (window.lucide) lucide.createIcons(); })"
+                class="hdr-btn relative !px-2.5"
+                :class="(notifOpen || currentPage === 'notificacoes') ? '!border-[#0050f0]/40 !text-[#0050f0] dark:!text-[#38bdf8]' : ''"
+                title="Avisos & Notificações"
+                aria-label="Avisos e Notificações">
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+          <span x-show="unreadNotificationsCount > 0"
+                class="min-w-[16px] h-4 px-1 inline-flex items-center justify-center rounded-full bg-[#f5a800] text-slate-950 font-black text-[9.5px] leading-none"
+                x-text="unreadNotificationsCount"></span>
+        </button>
+
+        <div x-show="notifOpen" x-cloak x-transition.origin.top.right
+             class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 shadow-2xl overflow-hidden z-50 text-left">
+          <div class="px-4 py-3 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-slate-900 dark:text-white" style="font-family:Outfit">Avisos &amp; Notificações</span>
+              <span x-show="unreadNotificationsCount > 0" class="text-[10px] font-bold text-[#0050f0] dark:text-[#38bdf8]" x-text="unreadNotificationsCount + ' nova(s)'"></span>
+            </div>
+            <button type="button" x-show="unreadNotificationsCount > 0" @click="markAllNotificationsRead()"
+                    class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+              Marcar todas lidas
+            </button>
+          </div>
+
+          <div class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+            <template x-for="n in (notifications || []).slice(0, 6)" :key="n.id">
+              <div @click="if (!Number(n.is_read)) markNotificationRead(n); notifOpen = false; setPage('notificacoes');"
+                   class="px-4 py-3 flex items-start gap-2.5 transition cursor-pointer hover:bg-slate-50/80 dark:hover:bg-white/[0.03]"
+                   :class="Number(n.is_read) ? 'opacity-65' : 'bg-blue-50/35 dark:bg-[#0050f0]/5'">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate" x-text="n.title"></span>
+                    <span x-show="!Number(n.is_read)" class="w-1.5 h-1.5 rounded-full bg-[#f5a800] shrink-0"></span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 leading-snug" x-text="n.message"></p>
+                  <div class="text-[10px] text-slate-400 font-medium mt-1" x-text="n.created_at ? String(n.created_at).slice(0, 16).replace('T', ' ') : ''"></div>
+                </div>
+              </div>
+            </template>
+            <div x-show="!notifications || notifications.length === 0" class="px-4 py-8 text-center text-xs text-slate-400">
+              Sem avisos ou notificações no momento.
+            </div>
+          </div>
+
+          <div class="px-4 py-2.5 bg-slate-50/70 dark:bg-white/[0.02] border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
+            <button type="button" @click="notifOpen = false; setPage('notificacoes');"
+                    class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline cursor-pointer">
+              Ver todos os avisos &rarr;
+            </button>
+            <button type="button" @click="notifOpen = false"
+                    class="text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 cursor-pointer">
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- BOTÃO TOGGLE DARK/LIGHT MODE -->
       <button @click="toggleTheme()" class="hdr-btn" :title="theme==='dark'?'Mudar para Modo Claro':'Mudar para Modo Escuro'">
         <i data-lucide="sun" class="w-3.5 h-3.5 text-[#f5a800]" x-show="theme==='dark'"></i>
@@ -647,14 +695,20 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             <p class="text-[10px] text-slate-400 truncate" x-text="user.email"></p>
             <p class="text-[10px] text-[#0050f0] dark:text-[#38bdf8] font-semibold mt-0.5 truncate" x-text="user.empresa || 'Cliente Particular'"></p>
           </div>
-          <a href="#" @click.prevent="setPage('perfil'); open=false;" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium">
+          <a href="#" @click.prevent="setPage('perfil'); open=false;" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium !no-underline">
             <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
             <span>Meus Dados</span>
           </a>
-          <a href="#" @click.prevent="setPage('pedidos'); open=false;" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium">
+          <a href="#" @click.prevent="setPage('pedidos'); open=false;" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-medium !no-underline">
             <i data-lucide="shopping-bag" class="w-4 h-4 text-slate-400"></i>
             <span>Histórico de Compras</span>
           </a>
+          <template x-if="user.role_slug === 'admin' || user.role_slug === 'super_admin'">
+            <a href="/admin-dashboard" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0050f0]/15 text-[#0050f0] dark:text-[#38bdf8] font-bold !no-underline">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Painel Admin</span>
+            </a>
+          </template>
           <div class="border-t border-slate-100 dark:border-white/10 my-1"></div>
           <button @click="logout()" class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-amber-50 dark:hover:bg-amber-950/30 text-amber-600 font-medium cursor-pointer">
             <i data-lucide="log-out" class="w-4 h-4 text-amber-500"></i>
