@@ -5273,7 +5273,7 @@
                             <span class="text-slate-400">Tel:</span> +244 972 888 585
                         </p>
                         <p class="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1 flex items-center gap-1.5">
-                            <span class="text-slate-400">WhatsApp:</span> +244 923 000 001
+                            <span class="text-slate-400">WhatsApp:</span> +244 972 888 585
                         </p>
                         <p class="text-xs text-slate-700 dark:text-slate-300 font-medium mt-1 flex items-center gap-1.5">
                             <span class="text-slate-400">E-mail:</span> geral@rachi.ao

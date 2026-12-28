@@ -789,6 +789,7 @@
         <!-- 1. HERO BANNER: RACHI TEC — TECNOLOGIA PARA CRESCER     -->
         <!-- ======================================================== -->
         <section id="tec-hero-banner" class="relative w-full bg-[#eef2f6] dark:bg-[#030d1c] overflow-hidden select-none transition-colors duration-300">
+            <h1 class="sr-only">RACHI Tec — Tecnologia para Crescer: Digitalização, Sistemas de Gestão, Websites e Suporte Técnico em Angola</h1>
             <!-- 2048 x 710 Aspect Ratio Container -->
             <div class="hero-carousel-container w-full" style="aspect-ratio: 2048 / 710;">
                 

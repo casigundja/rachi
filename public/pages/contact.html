@@ -599,7 +599,7 @@
                 
                 <div class="header-col-nav flex-shrink-0 hidden lg:flex items-center justify-center px-2">
                     <nav class="flex items-center main-nav-capsule flex-shrink-0">
-                        <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
+                        <a href="/#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
@@ -619,7 +619,7 @@
                              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                              x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                              class="header-dropdown absolute top-full left-0 mt-2 w-56 bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-xl dark:shadow-2xl p-2 z-50 text-sm space-y-1 before:absolute before:-top-3 before:left-0 before:right-0 before:h-3">
-                            <a href="#sobre" @click.prevent="scrollToSection('sobre'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/sobre" @click="open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="info" class="w-4 h-4"></i>
                                 </span>
@@ -629,7 +629,7 @@
                                 <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span>
                                 <span class="font-medium text-xs dropdown-title">Especialistas RACHI</span>
                             </a>
-                            <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="layers" class="w-4 h-4"></i>
                                 </span>
@@ -641,13 +641,13 @@
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">O nosso diferencial</span>
                             </a>
-<a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+<a href="/#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="handshake" class="w-4 h-4"></i>
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">Parceiros</span>
                             </a>
-                            <a href="#depoimentos" @click.prevent="scrollToSection('depoimentos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/#depoimentos" @click.prevent="scrollToSection('depoimentos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="message-square" class="w-4 h-4"></i>
                                 </span>
@@ -1833,7 +1833,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <a href="/capital"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir proposta">
+                           title="Pedir proposta"
+                           aria-label="RACHI Human Capital — Pedir proposta">
                            <svg style="width: 15px; height: 15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <line x1="22" y1="2" x2="11" y2="13" />
                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -1889,7 +1890,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <a href="/academy"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir formação">
+                           title="Pedir formação"
+                           aria-label="RACHI Academy — Pedir formação">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -1945,7 +1947,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <a href="/tec"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir orçamento">
+                           title="Pedir orçamento"
+                           aria-label="RACHI Tec — Pedir orçamento">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <rect x="4" y="4" width="16" height="16" rx="2" />
                                <rect x="9" y="9" width="6" height="6" />
@@ -2005,7 +2008,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <a href="/print"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Produção Gráfica & Brindes">
+                           title="Produção Gráfica & Brindes"
+                           aria-label="RACHI Print — Produção Gráfica e Brindes">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <polyline points="6 9 6 2 18 2 18 9" />
                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -2329,7 +2333,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <i data-lucide="chevron-down" class="w-4 h-4 transition-transform shrink-0 ml-3" :class="activeFaq === 1 ? 'rotate-180 text-[#00a3e0]' : ''"></i>
                             </button>
                             <div x-show="activeFaq === 1" x-collapse class="px-4.5 sm:px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3.5">
-                                Para a maioria dos produtos da loja e serviços de consultoria padrão, o orçamento detalhado em PDF e com factura pró-forma é emitido no mesmo dia útil (geralmente em menos de 2 a 4 horas). Projetos complexos de TI, infraestrutura de redes ou grandes tiragens gráficas levam até 24 a 48 horas úteis após o levantamento técnico dos requisitos.
+                                Para a maioria dos produtos da loja e serviços de consultoria padrão, o orçamento detalhado em PDF e com factura pró-forma é emitido em até 24 horas úteis. Projetos complexos de TI, infraestrutura de redes ou grandes tiragens gráficas levam até 48 horas úteis após o levantamento técnico dos requisitos.
                             </div>
                         </div>
 
@@ -2402,7 +2406,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         <span class="text-slate-500 opacity-60">|</span>
                         <button type="button" onclick="setRachiLanguage('en')" data-rachi-lang="en" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="English">EN</button>
                         <span class="text-slate-500 opacity-60">|</span>
-                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="ä¸­æ–‡ (Mandarim)">ä¸­æ–‡</button>
+                        <button type="button" onclick="setRachiLanguage('zh-CN')" data-rachi-lang="zh-CN" class="cursor-pointer opacity-70 hover:opacity-100 hover:text-amber-500 dark:hover:text-amber-400 transition" title="中文 (Mandarim)">中文</button>
                     </div>
                 </div>
             </div>

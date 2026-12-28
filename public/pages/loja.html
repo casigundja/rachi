@@ -2039,15 +2039,15 @@ html:not(.dark) .btn-entrar-nav:hover {
 
                 
                 <button @click="filterOnlyPromo()" class="bubble-item flex flex-col items-center gap-2.5 shrink-0 group focus:outline-none min-w-[76px] sm:min-w-[84px]">
-                    <div class="bubble-circle relative w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 flex items-center justify-center bg-white shadow-sm border border-rose-200/80">
-                        <span class="absolute -top-1 -right-0.5 bg-amber-400 text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm z-10 animate-pulse">HOT</span>
-                        <div class="w-full h-full rounded-full bg-gradient-to-br from-rose-500 via-rose-600 to-pink-600 text-white flex items-center justify-center shadow-md shadow-rose-300/40">
+                    <div class="bubble-circle relative w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 flex items-center justify-center bg-white shadow-sm border border-[#0050f0]/25">
+                        <span class="absolute -top-1 -right-0.5 bg-[#f5a800] text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm z-10">TOP</span>
+                        <div class="w-full h-full rounded-full bg-gradient-to-br from-[#0050f0] to-[#00a3e0] text-white flex items-center justify-center shadow-md shadow-[#0050f0]/25">
                             <i data-lucide="badge-percent" class="w-6 h-6 sm:w-8 sm:h-8 group-hover:scale-110 transition-transform"></i>
                         </div>
                     </div>
                     <div class="flex flex-col items-center">
-                        <span class="text-xs sm:text-[13px] font-black tracking-tight text-rose-600 group-hover:text-rose-700 text-center whitespace-nowrap transition">
-                            Até 30% OFF
+                        <span class="text-xs sm:text-[13px] font-black tracking-tight text-[#0050f0] group-hover:text-[#0040d0] text-center whitespace-nowrap transition">
+                            Ofertas
                         </span>
                     </div>
                 </button>
@@ -2489,7 +2489,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                     <div class="flex justify-between text-slate-500 dark:text-slate-400">
                         <span>Entrega em Luanda:</span>
-                        <span class="text-emerald-600 font-bold">A Combinar / Grátis</span>
+                        <span class="text-emerald-600 font-bold">Grátis na sede · Express 2.500 AOA</span>
                     </div>
                     <div class="border-t border-slate-200 dark:border-slate-700 pt-2 flex justify-between text-sm font-black text-slate-900 dark:text-white">
                         <span>Total Geral:</span>
@@ -2827,7 +2827,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                     <div>
                                         <label class="block font-bold text-slate-700 dark:text-slate-200 mb-1">Província *</label>
-                                        <select x-model="checkoutData.province" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
+                                        <select x-model="checkoutData.province" @change="if (checkoutData.province === 'Luanda') { checkoutData.municipality = 'Talatona'; } else { checkoutData.municipality = ''; }" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
                                             <option value="Luanda">Luanda</option>
                                             <option value="Benguela">Benguela</option>
                                             <option value="Huambo">Huambo</option>
@@ -2839,15 +2839,16 @@ html:not(.dark) .btn-entrar-nav:hover {
                                     </div>
                                     <div>
                                         <label class="block font-bold text-slate-700 dark:text-slate-200 mb-1">Município / Zona *</label>
-                                        <select x-model="checkoutData.municipality" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
+                                        <select x-show="checkoutData.province === 'Luanda'" x-model="checkoutData.municipality" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
                                             <option value="Talatona">Talatona</option>
-                                            <option value="Belas">Belas / Kilamba</option>
+                                            <option value="Belas">Belas (Kilamba)</option>
                                             <option value="Luanda">Luanda (Maianga, Ingombota, Rangel)</option>
                                             <option value="Viana">Viana</option>
                                             <option value="Cacuaco">Cacuaco</option>
                                             <option value="Cazenga">Cazenga</option>
                                             <option value="Kilamba Kiaxi">Kilamba Kiaxi</option>
                                         </select>
+                                        <input x-show="checkoutData.province !== 'Luanda'" x-cloak type="text" x-model="checkoutData.municipality" :required="checkoutData.deliveryType === 'address' && checkoutData.province !== 'Luanda'" placeholder="Ex: Lobito, Benguela, Lubango..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
                                     </div>
                                 </div>
 
@@ -3449,15 +3450,15 @@ html:not(.dark) .btn-entrar-nav:hover {
                             <strong class="font-bold text-slate-900">WhatsApp Oficial</strong>
                             <span class="text-[10px] text-slate-600 mt-0.5">+244 972 888 585</span>
                         </a>
-                        <a href="tel:+244222000000" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
+                        <a href="tel:+244972888585" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
                             <i data-lucide="phone-call" class="w-6 h-6 text-slate-700 mb-1.5"></i>
                             <strong class="font-bold text-slate-900">Linha de Suporte</strong>
-                            <span class="text-[10px] text-slate-600 mt-0.5">+244 222 000 000</span>
+                            <span class="text-[10px] text-slate-600 mt-0.5">+244 972 888 585</span>
                         </a>
-                        <a href="mailto:tec@rachi.ao" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
+                        <a href="mailto:geral@rachi.ao" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-center transition flex flex-col items-center">
                             <i data-lucide="mail" class="w-6 h-6 text-slate-700 mb-1.5"></i>
                             <strong class="font-bold text-slate-900">E-mail Corporativo</strong>
-                            <span class="text-[10px] text-slate-600 mt-0.5">tec@rachi.ao</span>
+                            <span class="text-[10px] text-slate-600 mt-0.5">geral@rachi.ao</span>
                         </a>
                     </div>
 
@@ -4784,7 +4785,7 @@ html:not(.dark) .btn-entrar-nav:hover {
                         } else if (lower.includes('laptop') || lower.includes('computador') || lower.includes('cabo') || lower.includes('tv box') || lower.includes('equipamento') || lower.includes('produto')) {
                             reply = 'Todos os nossos equipamentos informáticos contam com garantia oficial corporativa RACHI. Se desejar uma cotação para lotes empresariais, podemos preparar uma proposta formal de imediato.';
                         } else if (lower.includes('humano') || lower.includes('atendente') || lower.includes('falar') || lower.includes('whatsapp') || lower.includes('ligar')) {
-                            reply = 'Com certeza! Pode falar diretamente com um dos nossos consultores pelo WhatsApp: +244 972 888 585 ou por telefone: +244 222 000 000. Estamos disponíveis de Seg. a Sex. das 08h às 17h.';
+                            reply = 'Com certeza! Pode falar diretamente com um dos nossos consultores pelo WhatsApp ou telefone: +244 972 888 585. Estamos disponíveis de Seg. a Sex. das 08h às 17h.';
                         } else {
                             reply = 'Obrigado pelo seu contacto! A sua solicitação foi registada na nossa central RACHI. Se preferir atendimento imediato em tempo real com o consultor de plantão, pode utilizar o nosso WhatsApp: +244 972 888 585.';
                         }

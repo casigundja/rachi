@@ -451,7 +451,7 @@
             <div class="site-header-inner max-w-7xl mx-auto flex items-center justify-between gap-4">
                 
                 <div class="flex-1 flex items-center justify-start min-w-0">
-                    <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
+                    <a href="/#home" @click.prevent="goToHome(); solutionsOpen = false" class="flex items-center group cursor-pointer transition-transform duration-200 hover:scale-[1.02]">
                         
                         <img src="/images/logo-rachi-light.png" 
                              onerror="this.onerror=null; this.src='/images/logo-rachi-light.png'"
@@ -468,7 +468,7 @@
                 
                 <div class="flex-shrink-0 flex items-center justify-center">
                     <nav class="hidden lg:flex items-center main-nav-capsule">
-                    <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
+                    <a href="/#home" @click.prevent="goToHome(); solutionsOpen = false" class="nav-link cursor-pointer" :class="currentTab === 'home' ? 'active' : ''">
                         <span>Home</span>
                     </a>
                     
@@ -488,7 +488,7 @@
                              x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                              x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                              class="header-dropdown absolute top-full left-0 mt-2 w-56 bg-white/95 dark:bg-[#071326]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 rounded-2xl shadow-xl dark:shadow-2xl p-2 z-50 text-sm space-y-1 before:absolute before:-top-3 before:left-0 before:right-0 before:h-3">
-                            <a href="#sobre" @click.prevent="scrollToSection('sobre'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/sobre" @click="open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="info" class="w-4 h-4"></i>
                                 </span>
@@ -500,7 +500,7 @@
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">Especialistas RACHI</span>
                             </a>
-                            <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="layers" class="w-4 h-4"></i>
                                 </span>
@@ -512,13 +512,13 @@
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">O nosso diferencial</span>
                             </a>
-<a href="#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+<a href="/#parceiros" @click.prevent="scrollToSection('parceiros'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="handshake" class="w-4 h-4"></i>
                                 </span>
                                 <span class="font-medium text-xs dropdown-title">Parceiros</span>
                             </a>
-                            <a href="#depoimentos" @click.prevent="scrollToSection('depoimentos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
+                            <a href="/#depoimentos" @click.prevent="scrollToSection('depoimentos'); open = false; solutionsOpen = false" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-[#0050f0] dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-blue-600/20 transition">
                                 <span class="w-7 h-7 rounded-lg bg-pink-500/15 text-pink-400 flex items-center justify-center shrink-0">
                                     <i data-lucide="message-square" class="w-4 h-4"></i>
                                 </span>
@@ -549,10 +549,10 @@
                         </span>
                     </button>
 
-                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="nav-link" :class="currentTab === 'etica' ? 'active' : ''">
+                    <a href="/#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="nav-link" :class="currentTab === 'etica' ? 'active' : ''">
                         <span>Ética e Compliance</span>
                     </a>
-                    <a href="#loja" @click.prevent="openStore(); solutionsOpen = false" class="nav-link" :class="currentTab === 'loja' ? 'active' : ''">
+                    <a href="/loja" @click.prevent="openStore(); solutionsOpen = false" class="nav-link" :class="currentTab === 'loja' ? 'active' : ''">
                         <span>Loja</span>
                     </a>
                     <a href="/contacto" @click.prevent="openContacto(); solutionsOpen = false" class="nav-link" :class="currentTab === 'contacto' ? 'active' : ''">
@@ -1010,14 +1010,14 @@ html:not(.dark) .btn-entrar-nav:hover {
 
             
             <div x-show="mobileMenuOpen" @click.outside="mobileMenuOpen = false" x-cloak class="header-dropdown lg:hidden bg-[#071326]/95 backdrop-blur-2xl border-t border-white/10 px-6 py-4 space-y-3 shadow-2xl mt-2 rounded-2xl">
-                <a href="#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
+                <a href="/#home" @click.prevent="goToHome(); solutionsOpen = false" class="block font-medium py-1.5 hover:text-[#00a3e0]">Home</a>
                 <div class="border-t border-white/10 pt-2">
                     <span class="text-xs uppercase font-bold text-amber-400 tracking-wider">Sobre Nós</span>
                     <div class="pl-3 mt-1 space-y-1.5">
-                        <a href="#sobre" @click.prevent="scrollToSection('sobre')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Quem somos</a>
-                        <a href="#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">O que fazemos</a>
-                        <a href="#parceiros" @click.prevent="scrollToSection('parceiros')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Parceiros</a>
-                        <a href="#depoimentos" @click.prevent="scrollToSection('depoimentos')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Testemunhos</a>
+                        <a href="/sobre" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Quem somos</a>
+                        <a href="/#o-que-fazemos" @click.prevent="scrollToSection('o-que-fazemos')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">O que fazemos</a>
+                        <a href="/#parceiros" @click.prevent="scrollToSection('parceiros')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Parceiros</a>
+                        <a href="/#depoimentos" @click.prevent="scrollToSection('depoimentos')" class="block text-sm text-slate-600 dark:text-slate-400 hover:text-white">Testemunhos</a>
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2">
@@ -1030,8 +1030,8 @@ html:not(.dark) .btn-entrar-nav:hover {
                     </div>
                 </div>
                 <div class="border-t border-white/10 pt-2 space-y-2">
-                    <a href="#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Ética e Compliance</a>
-                    <a href="#loja" @click.prevent="openStore(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Loja</a>
+                    <a href="/#etica" @click.prevent="scrollToSection('etica'); solutionsOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Ética e Compliance</a>
+                    <a href="/loja" @click.prevent="openStore(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]">Loja</a>
                     <a href="/contacto" @click.prevent="openContacto(); mobileMenuOpen = false" class="block font-medium py-1 hover:text-[#00a3e0]" :class="currentTab === 'contacto' ? 'text-[#00a3e0]' : ''">Contacto</a>
                 </div>
             </div>
@@ -2136,10 +2136,10 @@ html:not(.dark) .btn-entrar-nav:hover {
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-[#b45309] dark:text-[#f5a800] mb-3">Unidades</h4>
                 <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                    <li><a href="/solucoes/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec — Loja de TI</a></li>
-                    <li><a href="/solucoes/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print — Artes &amp; Logótipos</a></li>
-                    <li><a href="/solucoes/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy — Cursos</a></li>
-                    <li><a href="/solucoes/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Capital — Sites &amp; Suporte TI</a></li>
+                    <li><a href="/tec" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Tec — Tecnologia, Sistemas &amp; Suporte TI</a></li>
+                    <li><a href="/print" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Print — Gráfica, Branding &amp; Brindes</a></li>
+                    <li><a href="/academy" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Academy — Formação Executiva &amp; Cursos</a></li>
+                    <li><a href="/capital" class="hover:text-slate-900 dark:hover:text-white transition">RACHI Human Capital — RH, Contabilidade &amp; Legalização</a></li>
                 </ul>
             </div>
             <div>

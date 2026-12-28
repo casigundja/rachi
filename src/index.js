@@ -16163,6 +16163,18 @@ var index_default = {
         return Response.json({ status: "ok", name: "RACHI API", version: "1.0" });
       }
       if (get) {
+        if (path === "/en" || path.startsWith("/en/")) {
+          const rest = path.slice(3) || "/";
+          const target = new URL(rest, url);
+          target.searchParams.set("lang", "en");
+          return Response.redirect(target.toString(), 302);
+        }
+        if (path === "/zh" || path.startsWith("/zh/")) {
+          const rest = path.slice(3) || "/";
+          const target = new URL(rest, url);
+          target.searchParams.set("lang", "zh-CN");
+          return Response.redirect(target.toString(), 302);
+        }
         if (["/toast.js", "/toast.css"].includes(path)) return env.ASSETS.fetch(request);
         if (path === "/up") return Response.json({ status: "ok", runtime: "cloudflare-worker" });
         if (["/etica", "/etica.html", "/ethics", "/ethics.html"].includes(path)) {

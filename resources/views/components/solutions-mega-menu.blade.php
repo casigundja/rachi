@@ -598,7 +598,8 @@
                         <a href="/capital"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir proposta">
+                           title="Pedir proposta"
+                           aria-label="RACHI Human Capital — Pedir proposta">
                            <svg style="width: 15px; height: 15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <line x1="22" y1="2" x2="11" y2="13" />
                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
@@ -654,7 +655,8 @@
                         <a href="/academy"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir formação">
+                           title="Pedir formação"
+                           aria-label="RACHI Academy — Pedir formação">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -710,7 +712,8 @@
                         <a href="/tec"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Pedir orçamento">
+                           title="Pedir orçamento"
+                           aria-label="RACHI Tec — Pedir orçamento">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <rect x="4" y="4" width="16" height="16" rx="2" />
                                <rect x="9" y="9" width="6" height="6" />
@@ -770,7 +773,8 @@
                         <a href="/print"
                            @click="solutionsOpen = false"
                            class="solutions-card-icon-btn"
-                           title="Produção Gráfica & Brindes">
+                           title="Produção Gráfica & Brindes"
+                           aria-label="RACHI Print — Produção Gráfica e Brindes">
                            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                <polyline points="6 9 6 2 18 2 18 9" />
                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
