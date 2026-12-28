@@ -358,8 +358,8 @@ html.dark .hdr-btn:hover {
 .card-box {
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: 16px;
+  padding: 16px;
   box-shadow: var(--card-shadow);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -654,158 +654,179 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
   </header>
 
   <!-- CORPO PRINCIPAL DE CONTEÚDO -->
-  <main class="flex-1 p-6 md:p-8 space-y-8 max-w-7xl w-full mx-auto">
+  <main class="flex-1 p-4 sm:p-5 space-y-5 max-w-[1520px] w-full mx-auto">
     <div id="portal-content" class="sr-only" aria-hidden="true"></div>
     
     <!-- ========================================== -->
     <!-- 1. ABA: VISÃO GERAL (DASHBOARD)            -->
     <!-- ========================================== -->
-    <div x-show="currentPage === 'dashboard'" x-cloak class="space-y-8">
+    <div x-show="currentPage === 'dashboard'" x-cloak class="space-y-3.5">
       <!-- Boas-vindas Banner -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#071326] via-[#0b2144] to-[#071326] p-6 sm:p-8 text-white shadow-xl border border-white/10">
-        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-[#f5a800]/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="space-y-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[#f5a800] text-xs font-bold border border-white/10">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#071326] via-[#0b2144] to-[#071326] p-4 sm:p-5 text-white shadow-sm border border-white/10">
+        <div class="absolute -right-10 -bottom-10 w-52 h-52 bg-[#f5a800]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-[#f5a800] text-[11px] font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00a3e0] animate-pulse"></span>
               Conta Verificada &bull; RACHI Angola
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight" style="font-family:Outfit">
               Olá, <span class="text-[#f5a800]" x-text="user.name ? user.name.split(' ')[0] : 'Cliente'"></span>!
             </h1>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+            <p class="text-xs text-slate-300 max-w-xl leading-relaxed">
               Acompanhe as suas demandas tecnológicas, ordens de serviço, propostas comerciais e formações executivas num só local seguro e integrado.
             </p>
           </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <button @click="setPage('nova-solicitacao')" class="px-5 py-3 rounded-2xl bg-[#f5a800] hover:bg-[#e09800] text-slate-950 font-extrabold text-xs shadow-lg transition flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button @click="setPage('nova-solicitacao')" class="px-4 py-2 rounded-xl bg-[#f5a800] hover:bg-[#e09800] text-slate-950 font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
               <span>Abrir Solicitação</span>
             </button>
-            <a href="/loja" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/20 transition flex items-center gap-2">
-              <i data-lucide="shopping-cart" class="w-4 h-4 text-sky-400"></i>
+            <a href="/loja" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition flex items-center gap-1.5">
+              <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
               <span>Loja RACHI</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- 4 KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- 4 KPI Cards (alinhados ao tamanho compacto do Portal Admin) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <!-- Card 1: Solicitações -->
-        <div class="card-box cursor-pointer hover:border-amber-500/40 transition group" @click="setPage('solicitacoes')">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Solicitações Ativas</span>
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center group-hover:scale-110 transition">
-              <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group" @click="setPage('solicitacoes')">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center shrink-0">
+                <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate">Solicitações Ativas</span>
             </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </div>
-          <div class="text-3xl font-extrabold text-slate-900 dark:text-white" x-text="stats.openRequests"></div>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-2">
-            <span>Em atendimento / análise</span>
-            <span class="text-amber-500 font-bold group-hover:translate-x-0.5 transition">&rarr;</span>
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="stats.openRequests">0</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Em atendimento / análise</span>
           </div>
         </div>
 
         <!-- Card 2: Orçamentos -->
-        <div class="card-box cursor-pointer hover:border-blue-500/40 transition group" @click="setPage('orcamentos')">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Orçamentos Pendentes</span>
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:scale-110 transition">
-              <i data-lucide="receipt" class="w-5 h-5"></i>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group" @click="setPage('orcamentos')">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate">Orçamentos Pendentes</span>
             </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </div>
-          <div class="text-3xl font-extrabold text-slate-900 dark:text-white" x-text="stats.pendingQuotes"></div>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-2">
-            <span>Aguardando sua aprovação</span>
-            <span class="text-blue-500 font-bold group-hover:translate-x-0.5 transition">&rarr;</span>
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="stats.pendingQuotes">0</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Aguardando aprovação</span>
           </div>
         </div>
 
         <!-- Card 3: Pedidos -->
-        <div class="card-box cursor-pointer hover:border-emerald-500/40 transition group" @click="setPage('pedidos')">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Compras na Loja</span>
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center group-hover:scale-110 transition">
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group" @click="setPage('pedidos')">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate">Compras na Loja</span>
             </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </div>
-          <div class="text-3xl font-extrabold text-slate-900 dark:text-white" x-text="orders.length"></div>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-2">
-            <span>Tecnologia & Suprimentos</span>
-            <span class="text-emerald-500 font-bold group-hover:translate-x-0.5 transition">&rarr;</span>
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="orders.length">0</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Tecnologia &amp; Suprimentos</span>
           </div>
         </div>
 
         <!-- Card 4: Cursos -->
-        <div class="card-box cursor-pointer hover:border-blue-500/40 transition group" @click="setPage('cursos')">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Cursos Academy</span>
-            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:scale-110 transition">
-              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-3.5 sm:p-4 shadow-xs hover:border-[#0050f0]/40 transition cursor-pointer group" @click="setPage('cursos')">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              </span>
+              <span class="truncate">Cursos Academy</span>
             </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform shrink-0"></i>
           </div>
-          <div class="text-3xl font-extrabold text-slate-900 dark:text-white" x-text="courses.length"></div>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-2">
-            <span>Formações em andamento</span>
-            <span class="text-blue-500 font-bold group-hover:translate-x-0.5 transition">&rarr;</span>
+          <div class="mt-2.5 flex items-baseline justify-between gap-2 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit" x-text="courses.length">0</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Formações em andamento</span>
           </div>
         </div>
       </div>
 
       <!-- Ações Rápidas por Unidade de Negócio -->
-      <div class="card-box space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Soluções Rápidas RACHI</h3>
-            <p class="text-xs text-slate-500">Inicie um atendimento direto com a equipa especializada de cada área</p>
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-white/5 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            </span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">Soluções Rápidas RACHI</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Inicie um atendimento direto com a equipa especializada de cada área</p>
+            </div>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <!-- Tec -->
-          <div @click="openQuickRequest('tec')" class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-blue-500/50 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="/images/areas/rachi-tec.png" alt="Tec" class="w-7 h-7 object-contain">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Tec</span>
+          <div @click="openQuickRequest('tec')" class="p-3 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <img src="/images/areas/rachi-tec.png" alt="Tec" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Tec</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mb-2">Sistemas de gestão, websites, digitalização e suporte TI.</p>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Sistemas de gestão, websites, digitalização e suporte TI.</p>
-            <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 group-hover:underline flex items-center gap-1">Solicitar TI &rarr;</span>
+            <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] group-hover:underline flex items-center gap-1">Solicitar TI &rarr;</span>
           </div>
 
           <!-- Print -->
-          <div @click="openQuickRequest('print')" class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-amber-500/50 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="/images/areas/rachi-print.png" alt="Print" class="w-7 h-7 object-contain">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Print</span>
+          <div @click="openQuickRequest('print')" class="p-3 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <img src="/images/areas/rachi-print.png" alt="Print" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Print</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mb-2">Produção gráfica, brindes empresariais e papelaria.</p>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Produção gráfica, brindes empresariais e papelaria.</p>
-            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 group-hover:underline flex items-center gap-1">Solicitar Gráfica &rarr;</span>
+            <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] group-hover:underline flex items-center gap-1">Solicitar Gráfica &rarr;</span>
           </div>
 
           <!-- Academy -->
-          <div @click="setPage('cursos')" class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-emerald-500/50 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="/images/areas/rachi-academy.png" alt="Academy" class="w-7 h-7 object-contain">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Academy</span>
+          <div @click="setPage('cursos')" class="p-3 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <img src="/images/areas/rachi-academy.png" alt="Academy" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Academy</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mb-2">Cursos executivos, capacitação de equipas e certificações.</p>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Cursos executivos, capacitação de equipas e certificações.</p>
-            <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline flex items-center gap-1">Ver Cursos &rarr;</span>
+            <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] group-hover:underline flex items-center gap-1">Ver Cursos &rarr;</span>
           </div>
 
           <!-- Capital -->
-          <div @click="openQuickRequest('capital')" class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-amber-500/50 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group">
-            <div class="flex items-center gap-3 mb-2">
-              <img src="/images/areas/rachi-human-capital.png" alt="Capital" class="w-7 h-7 object-contain">
-              <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Capital</span>
+          <div @click="openQuickRequest('capital')" class="p-3 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 bg-slate-50/50 dark:bg-white/[0.02] cursor-pointer transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <img src="/images/areas/rachi-human-capital.png" alt="Capital" class="w-5 h-5 object-contain">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">RACHI Capital</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mb-2">Consultoria de RH, contabilidade, legalização e INSS.</p>
             </div>
-            <p class="text-[11px] text-slate-500 mb-3">Consultoria de RH, contabilidade, legalização e INSS.</p>
-            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400 group-hover:underline flex items-center gap-1">Solicitar Consultoria &rarr;</span>
+            <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] group-hover:underline flex items-center gap-1">Solicitar Consultoria &rarr;</span>
           </div>
         </div>
       </div>
 
       <!-- Duas Tabelas Lado a Lado (Últimas Solicitações e Últimos Pedidos) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         <!-- Tabela 1: Solicitações Recentes -->
         <div class="card-box space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
@@ -1275,9 +1296,9 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 
       <div class="card-box space-y-5">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <template x-for="ord in orders" :key="ord.id">
-            <div class="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] space-y-3">
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2">
@@ -1366,9 +1387,9 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 
       <div class="card-box space-y-5">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <template x-for="q in quotes" :key="q.id">
-            <div class="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] space-y-4">
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] space-y-3">
               <div class="flex items-center justify-between">
                 <div>
                   <span class="font-mono text-xs font-bold text-slate-900 dark:text-white" x-text="q.number"></span>
@@ -1430,9 +1451,9 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 
       <div class="card-box space-y-5">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           <template x-for="c in courses" :key="c.id">
-            <div class="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] flex flex-col justify-between space-y-4">
+            <div class="p-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/[0.02] flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <span class="inline-flex items-center text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="c.enrollment_status === 'active' ? 'Matrícula Ativa' : c.enrollment_status"></span>
                 <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug" x-text="c.name"></h3>
