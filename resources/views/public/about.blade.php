@@ -783,6 +783,13 @@
         @php
             $especialistas = [
                 [
+                    'initials' => 'DL',
+                    'name' => 'David Lussiati',
+                    'role' => 'Proteção Social & Segurança Social',
+                    'badge' => null,
+                    'bio' => 'Mediador credenciado em proteção social, assegurando do início ao fim o registo de empresas e trabalhadores por conta própria no INSS, emissão de números/cartões de segurado, acesso ao portal digital, folhas de remuneração e guias (8% + 3%), certidão de não devedor para concursos, reformas, subsídios e licenças médicas. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
                     'initials' => 'PM',
                     'name' => 'Pedro Modesto',
                     'role' => 'Consultoria Financeira & Avaliação de Imóveis',
@@ -794,34 +801,27 @@
                     'name' => 'Anselmo Pedro',
                     'role' => 'Produção Gráfica, Marketing & Audiovisual',
                     'badge' => null,
-                    'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI — da criação à compra e venda — e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                    'bio' => 'Responsável por toda a materialização dos serviços gráficos da RACHI. Da criação à compra e venda e pela produção de conteúdos de marketing e audiovisual que dão vida à imagem dos nossos clientes. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
                 ],
                 [
-                    'initials' => 'VS',
-                    'name' => 'Especialista RACHI',
+                    'initials' => 'VC',
+                    'name' => 'Valentin Chilala',
                     'role' => 'Vendas & Gestão de Stock',
                     'badge' => null,
                     'bio' => 'Acompanha de perto cada pedido na Loja RACHI, garantindo disponibilidade de produtos e um controlo rigoroso de stock, para que cada cliente receba o que precisa, no prazo certo. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
                 ],
                 [
-                    'initials' => 'PS',
-                    'name' => 'Especialista RACHI',
-                    'role' => 'Proteção Social & Segurança Social',
-                    'badge' => null,
-                    'bio' => 'Mediador credenciado em proteção social: inscrição de trabalhadores por conta própria, registo de empresas no INSS e acompanhamento completo do processo, com conformidade garantida do início ao fim. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
-                ],
-                [
                     'initials' => 'RL',
                     'name' => 'Rodrigues Lussiate',
-                    'role' => 'Redes, Infraestrutura & Cibersegurança',
+                    'role' => 'Redes, Infraestrutura, Cibersegurança & Gestão de Projectos',
                     'badge' => 'Formador',
-                    'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com mais de 5 anos de experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA e CyberOps Associate. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                    'bio' => 'Engenheiro de Mecatrónica e Técnico em Telecomunicações, Redes e Segurança, com experiência em infraestrutura de redes e cibersegurança em ambientes institucionais. Certificado CCNA, CyberOps e CompTIA A+. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
                 ],
                 [
                     'initials' => 'AM',
                     'name' => 'Adão Marques',
                     'role' => 'Direito Comercial & Penal',
-                    'badge' => null,
+                    'badge' => 'Formador',
                     'bio' => 'Advogado especialista em direito comercial e penal, com experiência também na docência jurídica. Garante segurança jurídica em contratos, litígios e conformidade legal. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
                 ],
                 [
@@ -837,6 +837,13 @@
                     'role' => 'Engenharia de Software & Desenvolvimento de Sistemas',
                     'badge' => null,
                     'bio' => 'Formado em Engenharia de Software, com especialização em desenvolvimento de aplicações web e mobile, arquitetura de sistemas, integração de APIs, bases de dados e soluções tecnológicas escaláveis. Experiência na criação, evolução e gestão de produtos digitais, transformando ideias em soluções eficientes e inovadoras para empresas. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
+                ],
+                [
+                    'initials' => 'EH',
+                    'name' => 'Edgar Hama',
+                    'role' => 'Suporte Técnico, Infraestrutura & Videovigilância',
+                    'badge' => null,
+                    'bio' => 'Técnico de informática com experiência em ambientes institucionais e empresariais, abrangendo reparação de equipamentos, montagem e manutenção de sistemas de videovigilância, configuração de redes locais e apoio a servidores. Combina domínio de ferramentas de escritório avançadas e bases tecnológicas para manter os sistemas operacionais em pleno funcionamento. Une rigor técnico e visão estratégica na construção do ecossistema RACHI.'
                 ],
             ];
         @endphp
@@ -883,6 +890,16 @@
                 <p class="text-sm text-slate-600 dark:text-slate-400">
                     Soluções inteligentes em tecnologia, comunicação visual, formação profissional e recursos humanos.
                 </p>
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <a href="https://www.facebook.com/RACHI.Solucoes.Inteligente" target="_blank" rel="noopener noreferrer" aria-label="Facebook oficial da RACHI" title="Facebook RACHI" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:border-[#38bdf8] dark:hover:text-[#38bdf8] text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.7V22h3.3z"/></svg>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://www.instagram.com/rachi_tec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial da RACHI" title="Instagram RACHI" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:border-[#38bdf8] dark:hover:text-[#38bdf8] text-xs font-semibold transition">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
             </div>
             <div>
                 <h4 class="font-bold text-sm tracking-wider uppercase text-[#b45309] dark:text-[#f5a800] mb-3">Unidades</h4>

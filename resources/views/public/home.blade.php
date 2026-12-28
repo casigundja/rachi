@@ -50,8 +50,12 @@
       "url": "https://rachi.ao",
       "logo": "https://rachi.ao/images/logo-rachi-light.png",
       "description": "Ecossistema de serviços empresariais integrados em Angola nas áreas de tecnologia, produção gráfica, capacitação profissional e gestão de pessoas.",
-      "telephone": "+244972888585",
+      "telephone": "+244972888583",
       "email": "geral@rachi.ao",
+      "sameAs": [
+        "https://www.facebook.com/RACHI.Solucoes.Inteligente",
+        "https://www.instagram.com/rachi_tec/"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Rua Ndunduma, Miramar (Por detrás do BFA)",
@@ -5243,6 +5247,16 @@
                             <span class="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Luanda · Angola
                             </span>
+                        </div>
+                        <div class="mt-4 flex flex-wrap items-center gap-2">
+                            <a href="https://www.facebook.com/RACHI.Solucoes.Inteligente" target="_blank" rel="noopener noreferrer" aria-label="Facebook oficial da RACHI" title="Facebook RACHI" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:border-[#38bdf8] dark:hover:text-[#38bdf8] text-xs font-semibold transition">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.5v3.2h2.7V22h3.3z"/></svg>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="https://www.instagram.com/rachi_tec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram oficial da RACHI" title="Instagram RACHI" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-[#0050f0] hover:text-[#0050f0] dark:hover:border-[#38bdf8] dark:hover:text-[#38bdf8] text-xs font-semibold transition">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                <span>Instagram</span>
+                            </a>
                         </div>
                     </div>
                     <div>
