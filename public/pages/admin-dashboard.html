@@ -75,6 +75,7 @@ tailwind.config = {
 
 :root {
   color-scheme: light;
+  --bs-border-color: rgba(15, 23, 42, 0.09);
   --bg-app: #f4f6fb;
   --bg-sidebar: #ffffff;
   --border-sidebar: #e2e8f0;
@@ -95,6 +96,10 @@ tailwind.config = {
 
 html.dark {
   color-scheme: dark;
+  --bs-white-rgb: 12, 21, 39;
+  --bs-body-bg: #060d1b;
+  --bs-body-color: #f8fafc;
+  --bs-border-color: rgba(148, 163, 184, 0.14);
   --bg-app: #060d1b;
   --bg-sidebar: #071326;
   --border-sidebar: rgba(148, 163, 184, 0.14);
@@ -694,6 +699,48 @@ html.dark .bap:hover {
 html.dark .bg-white {
   background-color: var(--bg-card) !important;
 }
+html.dark .bg-white.dark\:bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.dark .bg-white.dark\:bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .bg-white.dark\:bg-white\/\[0\.02\] {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+html.dark .bg-white.dark\:bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+html.dark .bg-white.dark\:bg-\[\#071326\] {
+  background-color: #071326 !important;
+}
+html.dark .bg-white.dark\:bg-\[\#071326\]\/70 {
+  background-color: rgba(7, 19, 38, 0.70) !important;
+}
+html.dark .bg-white.dark\:bg-\[\#081122\] {
+  background-color: #081122 !important;
+}
+html.dark .bg-white.dark\:bg-slate-800 {
+  background-color: #1e293b !important;
+}
+html.dark .bg-white.dark\:bg-\[\#0050f0\] {
+  background-color: #0050f0 !important;
+}
+html.dark .bg-white.dark\:bg-\[\#0050f0\]\/15 {
+  background-color: rgba(0, 80, 240, 0.15) !important;
+}
+html.dark .bg-white.dark\:hover\:bg-white\/5:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.dark .bg-white.dark\:hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
 html.dark .dark\:text-slate-900 {
   color: #0f172a !important;
 }
@@ -701,7 +748,7 @@ html.dark .dark\:text-slate-950 {
   color: #020617 !important;
 }
 html.dark thead tr {
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: var(--table-th-bg);
 }
 
 .hdr-btn {

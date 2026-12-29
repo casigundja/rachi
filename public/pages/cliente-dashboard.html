@@ -72,6 +72,7 @@ tailwind.config = {
 
 :root {
   color-scheme: light;
+  --bs-border-color: rgba(15, 23, 42, 0.09);
   --bg-app: #f4f6fb;
   --bg-sidebar: #ffffff;
   --border-sidebar: #e2e8f0;
@@ -92,6 +93,10 @@ tailwind.config = {
 
 html.dark {
   color-scheme: dark;
+  --bs-white-rgb: 12, 21, 39;
+  --bs-body-bg: #060d1b;
+  --bs-body-color: #f8fafc;
+  --bs-border-color: rgba(148, 163, 184, 0.14);
   --bg-app: #060d1b;
   --bg-sidebar: #071326;
   --border-sidebar: rgba(148, 163, 184, 0.14);
@@ -146,6 +151,72 @@ html.dark select,
 html.dark option {
   background-color: #0c1527;
   color: #f8fafc;
+}
+
+/* Neutralizar sobrescritas !important do Bootstrap 5 no modo escuro */
+html.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+html.dark .bg-white.dark\:bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.dark .bg-white.dark\:bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .bg-white.dark\:bg-white\/\[0\.02\] {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+html.dark .bg-white.dark\:bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+html.dark .bg-white.dark\:bg-\[\#071326\] {
+  background-color: #071326 !important;
+}
+html.dark .bg-white.dark\:bg-\[\#0050f0\] {
+  background-color: #0050f0 !important;
+}
+html.dark .bg-white.dark\:bg-\[\#0050f0\]\/15 {
+  background-color: rgba(0, 80, 240, 0.15) !important;
+}
+html.dark .bg-white.dark\:hover\:bg-white\/5:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html.dark .bg-white.dark\:hover\:bg-white\/10:hover {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+html.dark .border-\[\#0050f0\] {
+  border-color: #0050f0 !important;
+}
+html.dark .border-\[\#0050f0\]\/20,
+html.dark .border-\[\#0050f0\]\/25,
+html.dark .border-\[\#0050f0\]\/30,
+html.dark .border-\[\#0050f0\]\/40,
+html.dark .border-\[\#0050f0\]\/50 {
+  border-color: rgba(0, 80, 240, 0.40) !important;
+}
+html.dark .border-\[\#f5a800\] {
+  border-color: #f5a800 !important;
+}
+html.dark .border-\[\#f5a800\]\/30 {
+  border-color: rgba(245, 168, 0, 0.35) !important;
+}
+html.dark .border-emerald-500\/20 {
+  border-color: rgba(16, 185, 129, 0.30) !important;
+}
+html.dark .dark\:text-slate-900 {
+  color: #0f172a !important;
+}
+html.dark .dark\:text-slate-950 {
+  color: #020617 !important;
+}
+html.dark thead tr {
+  background-color: var(--table-th-bg);
 }
 
 html:not(.dark) ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -491,7 +562,7 @@ html.dark .input-box:focus {
   font-weight: 700;
 }
 .badge-status.new { background-color: rgba(0, 163, 224, 0.12); color: #0284c7; }
-.badge-status.in_analysis { background-color: rgba(245, 168, 0, 0.14); color: #b45309; }
+.badge-status.in_analysis, .badge-status.sent, .badge-status.viewed { background-color: rgba(245, 168, 0, 0.14); color: #b45309; }
 .badge-status.waiting_customer { background-color: rgba(245, 168, 0, 0.18); color: #92400e; }
 .badge-status.quoted { background-color: rgba(0, 80, 240, 0.10); color: #0050f0; }
 .badge-status.approved { background-color: #dcfce7; color: #15803d; }
@@ -500,7 +571,7 @@ html.dark .input-box:focus {
 .badge-status.cancelled { background-color: #fee2e2; color: #991b1b; }
 
 html.dark .badge-status.new { background-color: rgba(0, 163, 224, 0.22); color: #38bdf8; }
-html.dark .badge-status.in_analysis { background-color: rgba(245, 168, 0, 0.2); color: #fbbf24; }
+html.dark .badge-status.in_analysis, html.dark .badge-status.sent, html.dark .badge-status.viewed, html.dark .badge-status.waiting_customer { background-color: rgba(245, 168, 0, 0.22); color: #fbbf24; }
 html.dark .badge-status.quoted { background-color: rgba(0, 80, 240, 0.24); color: #38bdf8; }
 html.dark .badge-status.approved { background-color: rgba(21, 128, 61, 0.25); color: #86efac; }
 html.dark .badge-status.in_progress { background-color: rgba(0, 80, 240, 0.24); color: #38bdf8; }
