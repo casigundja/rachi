@@ -233,6 +233,9 @@ html.dark .dark\:text-slate-950 {
 html.dark thead tr {
   background-color: var(--table-th-bg);
 }
+#req-detail-modal p {
+  margin-bottom: 0;
+}
 
 html:not(.dark) ::-webkit-scrollbar { width: 6px; height: 6px; }
 html:not(.dark) ::-webkit-scrollbar-track { background: transparent; }
@@ -2204,42 +2207,70 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 <!-- ================================================================ -->
 <!-- MODAL DE ATENDIMENTO / CHAT DA SOLICITAÇÃO                       -->
 <!-- ================================================================ -->
-<div x-show="detailModalOpen" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 bg-[#071326]/75 backdrop-blur-sm">
-  <div class="relative bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden" @click.outside="detailModalOpen = false">
-    <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] shrink-0"></div>
-
-    <!-- Modal Header -->
-    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-white/10 flex items-start justify-between gap-4 shrink-0 bg-slate-50/60 dark:bg-[#071326]/50">
-      <div class="min-w-0 space-y-1">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="font-mono text-xs font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="activeRequest.request?.protocol"></span>
-          <span class="badge-status" :class="activeRequest.request?.status" x-text="statusLabels[activeRequest.request?.status] || activeRequest.request?.status"></span>
-          <span class="text-[11px] font-medium text-slate-400" x-show="activeRequest.request?.created_at" x-text="'• Aberto em ' + formatDate(activeRequest.request?.created_at)"></span>
+<div id="req-detail-modal" x-show="detailModalOpen" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-[12px] sm:p-[20px] bg-[#071326]/70 backdrop-blur-sm">
+  <div class="relative bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 rounded-2xl max-w-5xl w-full h-[86vh] max-h-[760px] flex flex-col shadow-2xl overflow-hidden" @click.outside="detailModalOpen = false">
+    <!-- Modal Header Executivo -->
+    <div class="px-[20px] sm:px-[24px] py-[14px] border-b border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c1527] shrink-0 space-y-3">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0 space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-[#0050f0]/[0.08] dark:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/15" x-text="activeRequest.request?.protocol"></span>
+            <span class="badge-status" :class="activeRequest.request?.status" x-text="statusLabels[activeRequest.request?.status] || activeRequest.request?.status"></span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" x-show="requestUnitName(activeRequest.request)" x-text="'• ' + requestUnitName(activeRequest.request)"></span>
+            <span class="text-[11px] font-medium text-slate-400" x-show="activeRequest.request?.created_at" x-text="'• Aberto em ' + formatDate(activeRequest.request?.created_at)"></span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight truncate m-0" style="font-family:Outfit" x-text="activeRequest.request?.title"></h3>
         </div>
-        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate" style="font-family:Outfit" x-text="activeRequest.request?.title"></h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá RACHI! Referente ao protocolo ' + (activeRequest.request?.protocol || '') + ' (' + (activeRequest.request?.title || '') + ').')"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366] text-[#15803d] dark:text-[#25D366] hover:text-white border border-[#25D366]/30 text-[11px] font-bold transition !no-underline">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">WhatsApp</span>
+          </a>
+          <button type="button" @click="detailModalOpen = false"
+                  class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                  aria-label="Fechar modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
-      <button type="button" @click="detailModalOpen = false"
-              class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
-              aria-label="Fechar modal">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+
+      <!-- Barra Compacta de Progresso do Pedido -->
+      <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+        <template x-for="(st, idx) in ['Recebido', 'Em Análise', 'Orçamento', 'Em Execução', 'Concluído']" :key="st">
+          <div class="space-y-1">
+            <div class="h-1.5 rounded-full transition-all"
+                 :class="activeRequest.request?.status === 'cancelled'
+                   ? 'bg-slate-200 dark:bg-white/10'
+                   : (requestProgressStep(activeRequest.request?.status) >= idx ? 'bg-[#0050f0]' : 'bg-slate-200/90 dark:bg-white/10')"></div>
+            <div class="text-[10px] truncate"
+                 :class="requestProgressStep(activeRequest.request?.status) === idx && activeRequest.request?.status !== 'cancelled'
+                   ? 'font-bold text-[#0050f0] dark:text-[#38bdf8]'
+                   : (requestProgressStep(activeRequest.request?.status) > idx && activeRequest.request?.status !== 'cancelled'
+                     ? 'font-semibold text-slate-600 dark:text-slate-300'
+                     : 'font-medium text-slate-400 dark:text-slate-500')"
+                 x-text="st"></div>
+          </div>
+        </template>
+      </div>
     </div>
 
     <!-- Modal Body: 2 Colunas Executivas -->
     <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
       <!-- Coluna Esquerda (5 cols): Detalhes Estruturados + Anexos + Linha do Tempo -->
-      <div class="lg:col-span-5 lg:border-r border-b lg:border-b-0 border-slate-100 dark:border-white/10 p-5 space-y-5 lg:overflow-y-auto bg-slate-50/40 dark:bg-[#071326]/35">
+      <div class="lg:col-span-5 lg:border-r border-b lg:border-b-0 border-slate-200/80 dark:border-white/[0.08] p-[18px] sm:p-[20px] space-y-4 lg:overflow-y-auto bg-slate-50/70 dark:bg-[#071326]/50">
         <!-- Detalhes do Pedido -->
-        <div class="space-y-2.5">
-          <div class="flex items-center gap-2">
+        <div class="space-y-2">
+          <div class="flex items-center gap-1.5">
             <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Detalhes do Pedido</span>
+            <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Detalhes do Pedido</span>
           </div>
-          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5 shadow-2xs">
+          <div class="rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/[0.08] p-[14px] space-y-2 shadow-2xs">
             <template x-if="parsedActiveDescription.fields.length > 0">
               <div class="divide-y divide-slate-100 dark:divide-white/5">
                 <template x-for="(f, idx) in parsedActiveDescription.fields" :key="idx">
-                  <div class="py-2 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3 text-xs">
+                  <div class="py-1.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3 text-xs">
                     <span class="text-slate-500 dark:text-slate-400 font-medium shrink-0" x-text="f.label"></span>
                     <span class="font-bold text-slate-900 dark:text-white text-right break-words" x-text="f.value"></span>
                   </div>
@@ -2248,88 +2279,95 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             </template>
             <template x-if="parsedActiveDescription.notes">
               <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line"
-                 :class="parsedActiveDescription.fields.length > 0 ? 'pt-2.5 border-t border-slate-100 dark:border-white/10' : ''"
+                 :class="parsedActiveDescription.fields.length > 0 ? 'pt-2 border-t border-slate-100 dark:border-white/10' : ''"
                  x-text="parsedActiveDescription.notes"></p>
             </template>
           </div>
         </div>
 
-        <!-- Ficheiros Anexados (se houver) -->
+        <!-- Ficheiros Anexados -->
         <div x-show="activeRequest.files && activeRequest.files.length > 0" class="space-y-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Documentos Anexados</span>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+              <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Documentos Anexados</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400" x-text="(activeRequest.files || []).length"></span>
           </div>
           <div class="space-y-1.5">
             <template x-for="fl in (activeRequest.files || [])" :key="fl.id">
-              <a :href="'/api/requests/' + activeRequest.request?.id + '/files/' + fl.id" target="_blank"
-                 class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 text-xs transition !no-underline">
-                <span class="truncate font-semibold text-slate-700 dark:text-slate-200" x-text="fl.name"></span>
-                <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] shrink-0">Baixar</span>
+              <a :href="'/api/files/' + fl.id" target="_blank"
+                 class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#0050f0]/40 text-xs transition !no-underline group">
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <i data-lucide="file" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8] shrink-0"></i>
+                  <span class="truncate font-semibold text-slate-700 dark:text-slate-200" x-text="fl.name"></span>
+                </span>
+                <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] group-hover:underline shrink-0">Baixar</span>
               </a>
             </template>
           </div>
         </div>
 
         <!-- Linha do Tempo Conectada -->
-        <div class="space-y-3" x-show="publicRequestHistory.length > 0">
+        <div class="space-y-2.5" x-show="publicRequestHistory.length > 0">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <i data-lucide="activity" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-              <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Andamento do Pedido</h4>
+              <h4 class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8] m-0">Andamento do Pedido</h4>
             </div>
-            <span class="text-[10px] font-bold text-slate-400" x-text="publicRequestHistory.length + ' registo(s)'"></span>
+            <span class="text-[10px] font-semibold text-slate-400" x-text="publicRequestHistory.length + ' registo(s)'"></span>
           </div>
-          <div class="relative pl-4 space-y-3.5 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-white/10">
-            <template x-for="(ev, idx) in publicRequestHistory" :key="ev.id">
-              <div class="relative">
-                <span class="absolute -left-[15px] top-1 w-2.5 h-2.5 rounded-full ring-4 ring-white dark:ring-[#0c1527]"
-                      :class="idx === 0 ? 'bg-[#0050f0]' : 'bg-slate-300 dark:bg-slate-600'"></span>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-bold truncate"
-                        :class="idx === 0 ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'"
-                        x-text="statusLabels[ev.new_status] || ev.new_status || 'Atualização'"></span>
-                  <span class="text-[10px] text-slate-400 shrink-0 font-mono" x-text="formatDate(ev.created_at)"></span>
+          <div class="rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/[0.08] p-[14px] shadow-2xs">
+            <div class="relative pl-4 space-y-3 before:content-[''] before:absolute before:left-[4px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-white/10">
+              <template x-for="(ev, idx) in publicRequestHistory" :key="ev.id">
+                <div class="relative">
+                  <span class="absolute -left-[16px] top-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-[#0c1527]"
+                        :class="idx === 0 ? 'bg-[#0050f0]' : 'bg-slate-300 dark:bg-slate-600'"></span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold truncate"
+                          :class="idx === 0 ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'"
+                          x-text="statusLabels[ev.new_status] || ev.new_status || 'Atualização'"></span>
+                    <span class="text-[10px] text-slate-400 shrink-0 font-mono" x-text="formatDate(ev.created_at)"></span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5" x-show="ev.comment" x-text="ev.comment"></p>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5" x-show="ev.comment" x-text="ev.comment"></p>
-              </div>
-            </template>
+              </template>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Coluna Direita (7 cols): Chat Dedicado com Composer Fixo -->
-      <div class="lg:col-span-7 flex flex-col min-h-[340px] lg:min-h-0 lg:overflow-hidden bg-white dark:bg-[#0c1527]">
+      <!-- Coluna Direita (7 cols): Chat Dedicado com Composer Unificado -->
+      <div class="lg:col-span-7 flex flex-col min-h-[360px] lg:min-h-0 lg:overflow-hidden bg-white dark:bg-[#0c1527]">
         <!-- Sub-cabeçalho do Chat -->
-        <div class="px-5 py-3 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="text-xs font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atendimento &amp; Mensagens</span>
-            <span class="text-[11px] text-slate-400" x-text="'(' + ((activeRequest.messages || []).length) + ')'"></span>
+        <div class="px-[18px] sm:px-[20px] py-[11px] border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2 shrink-0 bg-white dark:bg-[#0c1527]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white tracking-tight" style="font-family:Outfit">Atendimento &amp; Mensagens</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-[10px] font-bold text-slate-500 dark:text-slate-400" x-text="(activeRequest.messages || []).length"></span>
           </div>
-          <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá RACHI! Referente ao protocolo ' + (activeRequest.request?.protocol || '') + ' (' + (activeRequest.request?.title || '') + ').')"
-             target="_blank" rel="noopener"
-             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#15803d] dark:text-[#4ade80] border border-[#25D366]/25 text-[11px] font-bold transition !no-underline">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>WhatsApp</span>
-          </a>
+          <span class="text-[11px] text-slate-400 font-medium hidden sm:inline">Canal direto com a equipa RACHI</span>
         </div>
 
-        <!-- Área de Mensagens -->
-        <div class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#f4f6fb]/60 dark:bg-[#060d1b]/45">
+        <!-- Área de Mensagens (sem override do Bootstrap .p-5) -->
+        <div class="flex-1 overflow-y-auto px-[18px] sm:px-[20px] py-[16px] space-y-3 bg-[#f4f6fb]/75 dark:bg-[#060d1b]/55">
           <template x-for="m in activeRequest.messages" :key="m.id">
-            <div class="flex" :class="Number(m.user_id) === Number(user.id) ? 'justify-end' : 'justify-start'">
-              <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs space-y-1 shadow-2xs"
+            <div class="flex items-end gap-2" :class="Number(m.user_id) === Number(user.id) ? 'justify-end' : 'justify-start'">
+              <div x-show="Number(m.user_id) !== Number(user.id)"
+                   class="w-7 h-7 rounded-full bg-[#0050f0]/10 dark:bg-[#0050f0]/25 border border-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] text-[10px] font-black flex items-center justify-center shrink-0"
+                   style="font-family:Outfit"
+                   x-text="(m.name || m.nome || 'R').trim().charAt(0).toUpperCase()"></div>
+              <div class="max-w-[82%] rounded-2xl px-[14px] py-[10px] text-xs space-y-1 shadow-2xs"
                    :class="Number(m.user_id) === Number(user.id)
                      ? 'bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white rounded-br-sm'
-                     : 'bg-white dark:bg-[#0c1527] border border-blue-100 dark:border-blue-900/40 text-slate-800 dark:text-slate-100 rounded-bl-sm'">
+                     : 'bg-white dark:bg-[#0c1527] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-bl-sm'">
                 <div class="flex items-center justify-between gap-4 text-[10px]">
                   <span class="font-bold"
                         :class="Number(m.user_id) === Number(user.id) ? 'text-white/90' : 'text-[#0050f0] dark:text-[#38bdf8]'"
                         x-text="Number(m.user_id) === Number(user.id) ? 'Você' : (m.name || m.nome || 'Equipa RACHI')"></span>
-                  <span :class="Number(m.user_id) === Number(user.id) ? 'text-white/75' : 'text-slate-400'" x-text="m.data || formatDate(m.created_at)"></span>
+                  <span class="font-mono text-[9.5px]" :class="Number(m.user_id) === Number(user.id) ? 'text-white/75' : 'text-slate-400'" x-text="m.data || formatDate(m.created_at)"></span>
                 </div>
-                <p class="leading-relaxed whitespace-pre-line" x-text="m.message || m.text || ''"></p>
+                <p class="leading-relaxed whitespace-pre-line break-words" x-text="m.message || m.text || ''"></p>
               </div>
             </div>
           </template>
@@ -2342,21 +2380,26 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
           </div>
         </div>
 
-        <!-- Composer Fixo no Rodapé -->
-        <form @submit.prevent="sendMessage()" class="p-4 border-t border-slate-100 dark:border-white/10 bg-white dark:bg-[#0c1527] shrink-0 space-y-2.5">
-          <textarea x-model="newMessage" @keydown.ctrl.enter.prevent="sendMessage()" @keydown.meta.enter.prevent="sendMessage()" required rows="2" placeholder="Escreva a sua mensagem para a equipa RACHI... (Ctrl+Enter para enviar)" class="input-box text-xs resize-none"></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-bold transition cursor-pointer"
-                   :class="uploadingChatFile ? 'opacity-60 pointer-events-none' : ''">
-              <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
-              <span x-text="uploadingChatFile ? 'A anexar...' : 'Anexar ficheiro'">Anexar ficheiro</span>
-              <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.zip,.ai,.psd" @change="uploadActiveRequestFile($event)">
-            </label>
-            <button type="submit" :disabled="sendingMessage"
-                    class="px-4 py-2 bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer ms-auto">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span x-text="sendingMessage ? 'A enviar...' : 'Enviar Mensagem'"></span>
-            </button>
+        <!-- Composer Unificado no Rodapé -->
+        <form @submit.prevent="sendMessage()" class="px-[18px] sm:px-[20px] py-[12px] border-t border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c1527] shrink-0">
+          <div class="rounded-xl border border-slate-200/90 dark:border-white/10 bg-slate-50/50 dark:bg-[#071326] focus-within:border-[#0050f0] focus-within:ring-2 focus-within:ring-[#0050f0]/15 transition overflow-hidden">
+            <textarea x-model="newMessage" @keydown.ctrl.enter.prevent="sendMessage()" @keydown.meta.enter.prevent="sendMessage()" required rows="2" placeholder="Escreva a sua mensagem para a equipa RACHI..." class="w-full px-[14px] py-[10px] bg-transparent text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 leading-relaxed resize-none focus:outline-none border-0"></textarea>
+            <div class="px-[10px] py-[8px] border-t border-slate-200/70 dark:border-white/[0.06] bg-white/80 dark:bg-white/[0.02] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 text-[11px] font-semibold transition cursor-pointer"
+                       :class="uploadingChatFile ? 'opacity-60 pointer-events-none' : ''">
+                  <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+                  <span x-text="uploadingChatFile ? 'A anexar...' : 'Anexar ficheiro'">Anexar ficheiro</span>
+                  <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.zip,.ai,.psd" @change="uploadActiveRequestFile($event)">
+                </label>
+                <span class="text-[10px] text-slate-400 hidden sm:inline">Ctrl+Enter para enviar</span>
+              </div>
+              <button type="submit" :disabled="sendingMessage || !newMessage.trim()"
+                      class="px-4 py-1.5 bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white font-bold text-xs rounded-lg shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span x-text="sendingMessage ? 'A enviar...' : 'Enviar'"></span>
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -2916,6 +2959,18 @@ function clienteApp() {
       return list.filter(h => !/^Nota interna:/i.test(String(h.comment || '').trim()));
     },
 
+    requestProgressStep(status) {
+      const map = { new: 0, in_analysis: 1, waiting_customer: 1, quoted: 2, approved: 2, in_progress: 3, in_review: 3, completed: 4 };
+      return map[String(status || 'new')] ?? 0;
+    },
+
+    requestUnitName(req) {
+      if (!req) return '';
+      if (req.unit) return req.unit;
+      const found = (this.units || []).find(u => Number(u.id) === Number(req.business_unit_id));
+      return found ? found.name : '';
+    },
+
     async openRequestDetail(id) {
       try {
         const res = await fetch('/api/requests/' + id);
@@ -3043,7 +3098,7 @@ function clienteApp() {
         const d = await res.json().catch(() => ({}));
         if (res.ok && d.success) {
           RachiToast.success('Ficheiro anexado com sucesso!');
-          await this.openRequestModal(reqId);
+          await this.openRequestDetail(reqId);
         } else {
           RachiToast.error(d.message || 'Não foi possível anexar o ficheiro.');
         }
