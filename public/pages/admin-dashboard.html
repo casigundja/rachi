@@ -96,7 +96,6 @@ tailwind.config = {
 
 html.dark {
   color-scheme: dark;
-  --bs-white-rgb: 12, 21, 39;
   --bs-body-bg: #060d1b;
   --bs-body-color: #f8fafc;
   --bs-border-color: rgba(148, 163, 184, 0.14);
@@ -696,6 +695,9 @@ html.dark .bap:hover {
 }
 
 /* Neutralizar sobrescritas !important do Bootstrap 5 no modo escuro */
+html.dark .text-white {
+  color: #ffffff !important;
+}
 html.dark .bg-white {
   background-color: var(--bg-card) !important;
 }
