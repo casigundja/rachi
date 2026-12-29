@@ -1394,67 +1394,83 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         </button>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Formulário Principal (8 colunas) -->
         <div class="lg:col-span-8 rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-          <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#f5a800]"></div>
+          <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
 
-          <form @submit.prevent="submitNewRequest()" class="divide-y divide-slate-100 dark:divide-white/5">
+          <form @submit.prevent="submitNewRequest()" novalidate class="divide-y divide-slate-100 dark:divide-white/5">
             <!-- Secção 01: Unidade de Negócio -->
-            <div class="p-5 space-y-3">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">01 &bull; Unidade de Negócio</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecione a área especializada para encaminhamento direto.</p>
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">01 &bull; Unidade de Negócio</span>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Selecione a área especializada para encaminhamento imediato.</p>
+                </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <template x-for="u in units" :key="u.id">
-                  <button type="button" @click="newReq.unit_id = u.id"
-                          class="relative p-3 rounded-xl border text-left cursor-pointer transition-all select-none flex flex-col justify-between gap-2 group"
-                          :class="Number(newReq.unit_id) === Number(u.id) ? 'border-[#0050f0] bg-[#0050f0]/[0.06] dark:bg-[#0050f0]/15 ring-2 ring-[#0050f0]/15 shadow-xs' : 'border-slate-200/90 dark:border-white/10 bg-slate-50/40 dark:bg-white/[0.02] hover:border-[#0050f0]/40 hover:bg-white dark:hover:bg-white/[0.04]'">
-                    <div class="flex items-center justify-between gap-2">
-                      <img :src="unitMeta(u).logo" :alt="u.name" class="w-6 h-6 object-contain shrink-0">
-                      <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black transition"
-                            :class="Number(newReq.unit_id) === Number(u.id) ? 'bg-[#0050f0] text-white' : 'border border-slate-300 dark:border-white/20 text-transparent'">✓</span>
+                  <button type="button" @click="newReq.unit_id = u.id; reqError = ''"
+                          class="relative px-3.5 py-3 rounded-xl border text-left cursor-pointer transition-all select-none flex items-center gap-3 group"
+                          :class="Number(newReq.unit_id) === Number(u.id) ? 'border-[#0050f0] bg-[#0050f0]/[0.07] dark:bg-[#0050f0]/15 ring-1 ring-[#0050f0]/25 shadow-xs' : 'border-slate-200/90 dark:border-white/10 bg-slate-50/50 dark:bg-[#071326]/50 hover:border-[#0050f0]/40 hover:bg-white dark:hover:bg-white/[0.04]'">
+                    <div class="w-9 h-9 rounded-xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 flex items-center justify-center shrink-0 p-1.5 shadow-2xs">
+                      <img :src="unitMeta(u).logo" :alt="u.name" class="w-full h-full object-contain">
                     </div>
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-1">
                       <div class="text-xs font-extrabold truncate"
                            :class="Number(newReq.unit_id) === Number(u.id) ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-900 dark:text-white'"
                            style="font-family:Outfit" x-text="u.name"></div>
-                      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="unitMeta(u).sub"></div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" x-text="unitMeta(u).sub"></div>
                     </div>
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 transition"
+                          :class="Number(newReq.unit_id) === Number(u.id) ? 'bg-[#0050f0] text-white shadow-xs' : 'border border-slate-300 dark:border-white/20 text-transparent'">✓</span>
                   </button>
                 </template>
               </div>
             </div>
 
             <!-- Secção 02: Detalhes da Demanda -->
-            <div class="p-5 space-y-4">
+            <div class="p-4 sm:p-5 space-y-4">
               <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">02 &bull; Detalhes da Demanda</p>
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">02 &bull; Detalhes da Demanda</span>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Quanto mais claros os requisitos, mais rápida e precisa será a nossa proposta.</p>
               </div>
 
-              <!-- Assunto -->
-              <div>
-                <label for="req-title-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Assunto / Título do Pedido *</label>
-                <input id="req-title-input" type="text" x-model="newReq.title" required
-                       :placeholder="unitMeta(selectedUnitObj).placeholder"
-                       class="input-box text-xs sm:text-sm py-2.5">
+              <!-- Aviso Inline Elegante (substitui tooltip branco nativo) -->
+              <div x-show="reqError" x-cloak class="px-3.5 py-2.5 rounded-xl bg-[#f5a800]/15 border border-[#f5a800]/40 text-xs font-bold text-[#b45309] dark:text-[#fbbf24] flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+                <span x-text="reqError"></span>
               </div>
 
-              <!-- Prioridade (Segmented Pills modernos) -->
+              <!-- Assunto + Sugestões Rápidas -->
+              <div class="space-y-2">
+                <label for="req-title-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Assunto / Título do Pedido *</label>
+                <input id="req-title-input" type="text" x-model="newReq.title" @input="reqError = ''"
+                       :placeholder="unitMeta(selectedUnitObj).placeholder"
+                       class="input-box text-xs sm:text-sm py-2.5">
+                <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
+                  <span class="text-[10.5px] font-semibold text-slate-400 mr-1">Sugestões:</span>
+                  <template x-for="chip in unitQuickChips" :key="chip">
+                    <button type="button" @click="newReq.title = chip; reqError = ''"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-[#0050f0]/10 dark:bg-white/5 dark:hover:bg-[#0050f0]/20 text-slate-600 hover:text-[#0050f0] dark:text-slate-300 dark:hover:text-[#38bdf8] border border-slate-200/80 dark:border-white/10 transition cursor-pointer"
+                            x-text="chip"></button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Prioridade (Segmented Control Moderno) -->
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nível de Prioridade</label>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="p-1 rounded-xl bg-slate-100/90 dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-1">
                   <template x-for="p in [{v:'low',l:'Baixa',s:'Sem urgência'},{v:'normal',l:'Normal',s:'Até 24h úteis'},{v:'high',l:'Alta',s:'Prazo curto'},{v:'urgent',l:'Urgente',s:'Imediato'}]" :key="p.v">
                     <button type="button" @click="newReq.priority = p.v"
-                            class="px-3 py-2 rounded-xl border text-left transition cursor-pointer"
+                            class="px-3 py-2 rounded-lg text-left transition-all cursor-pointer"
                             :class="newReq.priority === p.v
-                              ? (p.v === 'urgent' ? 'border-[#f5a800] bg-[#f5a800]/15 text-[#92400e] dark:text-[#fbbf24] ring-1 ring-[#f5a800]/30' : 'border-[#0050f0] bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] ring-1 ring-[#0050f0]/20')
-                              : 'border-slate-200/90 dark:border-white/10 bg-slate-50/40 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/20 text-slate-700 dark:text-slate-300'">
-                      <div class="text-xs font-bold leading-tight" x-text="p.l"></div>
-                      <div class="text-[10px] opacity-75 mt-0.5" x-text="p.s"></div>
+                              ? (p.v === 'urgent' ? 'bg-[#f5a800] text-slate-950 shadow-xs' : 'bg-[#0050f0] text-white shadow-xs')
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-white/5'">
+                      <div class="text-xs font-extrabold leading-tight" x-text="p.l"></div>
+                      <div class="text-[10px] mt-0.5" :class="newReq.priority === p.v ? 'opacity-90' : 'text-slate-400'" x-text="p.s"></div>
                     </button>
                   </template>
                 </div>
@@ -1464,33 +1480,31 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="req-desc-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">Descrição Detalhada da Necessidade *</label>
-                  <span class="text-[10.5px] font-medium text-slate-400" x-text="(newReq.description || '').length + ' caracteres'">0 caracteres</span>
+                  <span class="text-[10.5px] font-medium text-slate-400 font-mono" x-text="(newReq.description || '').length + ' car.'">0 car.</span>
                 </div>
-                <textarea id="req-desc-input" x-model="newReq.description" required rows="5"
+                <textarea id="req-desc-input" x-model="newReq.description" @input="reqError = ''" rows="4"
                           placeholder="Descreva os objetivos, quantidades, prazos desejados, tecnologias ou especificações técnicas do projeto..."
                           class="input-box text-xs sm:text-[13px] leading-relaxed resize-none"></textarea>
               </div>
             </div>
 
             <!-- Secção 03: Briefing & Anexos -->
-            <div class="p-5 space-y-3">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">03 &bull; Documentos &amp; Briefing <span class="text-slate-400 font-semibold normal-case tracking-normal">(opcional)</span></p>
-              </div>
+            <div class="p-4 sm:p-5 space-y-2.5">
+              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">03 &bull; Documentos &amp; Briefing <span class="text-slate-400 font-semibold normal-case tracking-normal">(opcional)</span></span>
 
               <div @dragover.prevent="reqFileDragging = true"
                    @dragleave.prevent="reqFileDragging = false"
                    @drop.prevent="handleDropNewReqFile($event)"
-                   class="rounded-xl border-2 border-dashed p-4 transition-all"
-                   :class="reqFileDragging ? 'border-[#0050f0] bg-[#0050f0]/5' : 'border-slate-200 dark:border-white/15 bg-slate-50/50 dark:bg-white/[0.02] hover:border-[#0050f0]/40'">
+                   class="rounded-xl border border-dashed px-4 py-3 transition-all"
+                   :class="reqFileDragging ? 'border-[#0050f0] bg-[#0050f0]/10' : 'border-slate-300/80 dark:border-white/15 bg-slate-50/50 dark:bg-[#071326]/50 hover:border-[#0050f0]/50'">
                 <div x-show="!newReqFile" class="flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
-                      <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                    <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                      <i data-lucide="upload-cloud" class="w-4 h-4"></i>
                     </div>
                     <div class="min-w-0">
                       <p class="text-xs font-bold text-slate-800 dark:text-white">Arraste um ficheiro ou clique para anexar</p>
-                      <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">PDF, JPG, PNG, WEBP, DOCX, ZIP, AI ou PSD &bull; Máx. 25 MB</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">PDF, JPG, PNG, WEBP, DOCX, ZIP, AI ou PSD &bull; Máx. 25 MB</p>
                     </div>
                   </div>
                   <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-white/10 hover:bg-slate-100 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition shrink-0 shadow-2xs">
@@ -1522,14 +1536,14 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             </div>
 
             <!-- Barra de Ação -->
-            <div class="px-5 py-3.5 bg-slate-50/70 dark:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="px-4 sm:px-5 py-3.5 bg-slate-50/70 dark:bg-[#071326]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <i data-lucide="shield-check" class="w-4 h-4 text-[#0050f0] dark:text-[#38bdf8] shrink-0"></i>
                 <span>Protocolo oficial gerado automaticamente após envio.</span>
               </div>
               <div class="flex items-center justify-end gap-2.5">
                 <button type="button" @click="setPage('solicitacoes')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 transition cursor-pointer">Cancelar</button>
-                <button type="submit" :disabled="submitting" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-60">
+                <button type="submit" :disabled="submitting" class="px-5 py-2.5 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-xs transition inline-flex items-center gap-2 shadow-xs cursor-pointer disabled:opacity-60">
                   <i data-lucide="send" class="w-3.5 h-3.5"></i>
                   <span x-text="submitting ? 'A submeter...' : 'Enviar Solicitação'">Enviar Solicitação</span>
                 </button>
@@ -1538,54 +1552,56 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
           </form>
         </div>
 
-        <!-- Painel Lateral Executivo (4 colunas) -->
-        <div class="lg:col-span-4 space-y-4">
+        <!-- Painel Lateral Executivo Sticky (4 colunas) -->
+        <div class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
           <!-- Resumo em Tempo Real -->
-          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#071326] via-[#0c1e3d] to-[#071326] text-white p-5 border border-white/10 shadow-sm space-y-4">
-            <div class="absolute -right-8 -top-8 w-36 h-36 bg-[#0050f0]/20 rounded-full blur-2xl pointer-events-none"></div>
-            <div class="relative z-10 space-y-3.5">
-              <div>
-                <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#38bdf8]">Atendimento Dedicado</p>
-                <h3 class="text-base font-black text-white mt-0.5" style="font-family:Outfit">Resumo da Solicitação</h3>
-              </div>
-
-              <div class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Unidade</span>
-                  <span class="font-bold text-white inline-flex items-center gap-1.5">
-                    <img :src="unitMeta(selectedUnitObj).logo" alt="" class="w-4 h-4 object-contain">
-                    <span x-text="selectedUnitObj.name">RACHI Tec</span>
-                  </span>
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+            <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10.5px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Resumo ao Vivo</span>
+                  <h3 class="text-base font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit">Resumo da Solicitação</h3>
                 </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Prioridade</span>
-                  <span class="font-bold" :class="newReq.priority === 'urgent' ? 'text-[#f5a800]' : 'text-[#38bdf8]'" x-text="priorityMeta(newReq.priority).label">Normal</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Tempo de Resposta</span>
-                  <span class="font-bold text-white" x-text="priorityMeta(newReq.priority).sla">Até 24h úteis</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Anexo</span>
-                  <span class="font-semibold truncate max-w-[160px]" :class="newReqFile ? 'text-[#38bdf8]' : 'text-slate-400'" x-text="newReqFile ? newReqFile.name : 'Sem anexo'">Sem anexo</span>
+                <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center justify-center p-1.5 shrink-0">
+                  <img :src="unitMeta(selectedUnitObj).logo" :alt="selectedUnitObj.name" class="w-full h-full object-contain">
                 </div>
               </div>
 
-              <!-- Fluxo de Atendimento -->
-              <div class="pt-3 border-t border-white/10 space-y-2.5">
-                <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">O que acontece a seguir</p>
-                <div class="space-y-2 text-[11px] text-slate-300">
-                  <div class="flex items-start gap-2">
-                    <span class="w-4 h-4 rounded-full bg-[#0050f0] text-white font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">1</span>
-                    <span>Recebe protocolo oficial imediato na sua conta.</span>
+              <div class="rounded-xl bg-slate-50/80 dark:bg-[#071326]/70 border border-slate-200/70 dark:border-white/10 p-3.5 divide-y divide-slate-200/60 dark:divide-white/5 text-xs">
+                <div class="py-2 first:pt-0 flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Unidade</span>
+                  <span class="font-bold text-slate-900 dark:text-white" x-text="selectedUnitObj.name">RACHI Tec</span>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Prioridade</span>
+                  <span class="font-extrabold" :class="newReq.priority === 'urgent' ? 'text-[#d97706] dark:text-[#f5a800]' : 'text-[#0050f0] dark:text-[#38bdf8]'" x-text="priorityMeta(newReq.priority).label">Normal</span>
+                </div>
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Tempo de Resposta</span>
+                  <span class="font-bold text-slate-900 dark:text-white" x-text="priorityMeta(newReq.priority).sla">Até 24h úteis</span>
+                </div>
+                <div class="py-2 last:pb-0 flex items-center justify-between gap-2">
+                  <span class="text-slate-500 dark:text-slate-400">Anexo</span>
+                  <span class="font-semibold truncate max-w-[160px]" :class="newReqFile ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-400'" x-text="newReqFile ? newReqFile.name : 'Sem anexo'">Sem anexo</span>
+                </div>
+              </div>
+
+              <!-- Fluxo de Atendimento (Timeline Conectada) -->
+              <div class="space-y-3 pt-1">
+                <p class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">O que acontece a seguir</p>
+                <div class="relative pl-5 space-y-3 before:content-[''] before:absolute before:left-[6px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-white/10 text-[11.5px]">
+                  <div class="relative">
+                    <span class="absolute -left-[20px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#0050f0] text-white text-[9px] font-black flex items-center justify-center">1</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Recebe protocolo oficial imediato na sua conta.</span>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="w-4 h-4 rounded-full bg-[#00a3e0]/25 text-[#38bdf8] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                    <span>Um especialista da unidade analisa e responde no chat interno.</span>
+                  <div class="relative">
+                    <span class="absolute -left-[20px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#00a3e0] text-white text-[9px] font-black flex items-center justify-center">2</span>
+                    <span class="text-slate-600 dark:text-slate-300">Um especialista da unidade analisa e responde no chat interno.</span>
                   </div>
-                  <div class="flex items-start gap-2">
-                    <span class="w-4 h-4 rounded-full bg-[#f5a800]/25 text-[#f5a800] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5">3</span>
-                    <span>Aprova o orçamento e acompanha cada etapa em tempo real.</span>
+                  <div class="relative">
+                    <span class="absolute -left-[20px] top-0.5 w-3.5 h-3.5 rounded-full bg-[#f5a800] text-slate-950 text-[9px] font-black flex items-center justify-center">3</span>
+                    <span class="text-slate-600 dark:text-slate-300">Aprova o orçamento e acompanha cada etapa em tempo real.</span>
                   </div>
                 </div>
               </div>
@@ -1594,14 +1610,18 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 
           <!-- Apoio Imediato -->
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs space-y-3">
-            <div>
-              <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Canal Direto</p>
-              <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit">Precisa de falar com um consultor?</h4>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Atendimento comercial de Segunda a Sexta, 08h00 às 17h00.</p>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center shrink-0">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Precisa de falar com um consultor?</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Segunda a Sexta, 08h00 às 17h00.</p>
+              </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+            <div class="grid grid-cols-1 gap-2">
               <a href="https://wa.me/244972888585?text=Ol%C3%A1!%20Gostaria%20de%20apoio%20para%20abrir%20uma%20solicita%C3%A7%C3%A3o%20no%20Portal%20do%20Cliente%20RACHI." target="_blank" rel="noopener noreferrer"
-                 class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs transition shadow-xs !no-underline">
+                 class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs transition shadow-xs !no-underline">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                 <span>WhatsApp (+244 972 888 585)</span>
               </a>
@@ -2427,6 +2447,7 @@ function clienteApp() {
     activeRequest: { request: {}, history: [], messages: [], files: [] },
     orderDetailModal: null,
     uploadingChatFile: false,
+    reqError: '',
     newMessage: '',
     notifications: [],
     operations: [],
@@ -2525,6 +2546,14 @@ function clienteApp() {
     get filteredCourses() {
       const q = (this.searchGlobal || '').trim().toLowerCase();
       return (this.courses || []).filter(c => !q || String(c.name || '').toLowerCase().includes(q));
+    },
+
+    get unitQuickChips() {
+      const id = Number(this.newReq?.unit_id || 1);
+      if (id === 2) return ['Identidade Visual & Logótipo', 'Cartões & Papelaria Corporativa', 'Brindes & Kits VIP', 'Roll-up & Sinalética'];
+      if (id === 3) return ['Formação In-Company', 'Workshop Cibersegurança', 'Capacitação de Equipas'];
+      if (id === 4) return ['Constituição & Legalização', 'Registo INSS & Folhas', 'Organização de Contabilidade', 'Consultoria RH'];
+      return ['Criação de Website Corporativo', 'Sistema de Gestão ERP / AGT', 'Digitalização de Processos', 'Suporte Técnico TI'];
     },
 
     get parsedActiveDescription() {
@@ -3025,6 +3054,19 @@ function clienteApp() {
     },
 
     async submitNewRequest() {
+      this.reqError = '';
+      if (!(this.newReq.title || '').trim()) {
+        this.reqError = 'Informe o assunto ou título do pedido para continuar.';
+        const el = document.getElementById('req-title-input');
+        if (el) el.focus();
+        return;
+      }
+      if (!(this.newReq.description || '').trim()) {
+        this.reqError = 'Descreva os detalhes da sua necessidade antes de enviar.';
+        const el = document.getElementById('req-desc-input');
+        if (el) el.focus();
+        return;
+      }
       this.submitting = true;
       try {
         const res = await fetch('/solicitacoes/nova', {
