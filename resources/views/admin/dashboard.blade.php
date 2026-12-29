@@ -7941,8 +7941,32 @@ html.dark .panze-hdr-pill {
                       class="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
                       :class="selectedOrderModal?.payment_status_key === 'paid' ? 'bg-white/10 hover:bg-white/15 text-emerald-300 border border-emerald-400/30' : 'bg-[#f5a800] hover:bg-[#e09900] text-slate-950 shadow-sm'">
                 <i :data-lucide="selectedOrderModal?.payment_status_key === 'paid' ? 'check-circle-2' : 'credit-card'" class="w-4 h-4 shrink-0"></i>
-                <span x-text="selectedOrderModal?.payment_status_key === 'paid' ? 'Pagamento Confirmado (Reverter)' : 'Confirmar Pagamento'"></span>
+                <span x-text="selectedOrderModal?.payment_status_key === 'paid' ? 'Pagamento Confirmado (Reverter)' : 'Confirmar Pagamento &amp; Liquidar'"></span>
               </button>
+            </div>
+
+            <!-- Comprovativos Enviados pelo Cliente -->
+            <div class="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Comprovativos do Cliente</div>
+                <span class="text-[10px] font-bold text-slate-400" x-text="(selectedOrderModal?.proofs?.length || 0) + ' ficheiro(s)'"></span>
+              </div>
+              <template x-if="selectedOrderModal?.proofs && selectedOrderModal.proofs.length > 0">
+                <div class="space-y-1.5">
+                  <template x-for="pr in (selectedOrderModal?.proofs || [])" :key="pr.id">
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 text-xs">
+                      <span class="truncate font-semibold text-slate-800 dark:text-slate-200" x-text="pr.name"></span>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <a :href="'/api/orders/' + selectedOrderModal.id + '/proof/' + pr.id + '?inline=1'" target="_blank" rel="noopener"
+                           class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] hover:underline !no-underline">Ver</a>
+                        <a :href="'/api/orders/' + selectedOrderModal.id + '/proof/' + pr.id" target="_blank" rel="noopener"
+                           class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white !no-underline">Baixar</a>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+              </template>
+              <p x-show="!selectedOrderModal?.proofs || selectedOrderModal.proofs.length === 0" class="text-[11px] text-slate-400 italic">Nenhum comprovativo anexado pelo cliente.</p>
             </div>
 
             
@@ -11394,7 +11418,9 @@ Regras de segurança (não negociáveis):
         if (this.selectedOrderModal && this.selectedOrderModal.id === order.id) {
           this.selectedOrderModal = Object.assign({}, this.selectedOrderModal, data.order);
         }
-        this.showAlert('success', 'Pedido Atualizado', data.message || 'Estado do pedido atualizado!');
+        this.loadFinancialInvoices();
+        this.loadAdminNotifications();
+        this.showAlert('success', 'Pedido Atualizado', data.message || 'Estado do pedido atualizado e sincronizado com o Financeiro!');
       } catch (e) {
         this.showAlert('error', 'Erro de ligação', 'Falha ao atualizar o pedido.');
       } finally {

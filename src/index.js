@@ -11917,6 +11917,91 @@ catalog.get("/api/academy/enrollments", async (c) => {
     return c.json({ enrollments: [] });
   }
 });
+catalog.get("/certificados/verificar/:code?", async (c) => {
+  const rawCode = String(c.req.param("code") || c.req.query("codigo") || c.req.query("code") || "").trim().toUpperCase();
+  let cert = null;
+  let searched = Boolean(rawCode);
+  if (rawCode && c.get("db")) {
+    const numMatch = rawCode.match(/(\d+)$/);
+    const enrId = numMatch ? parseInt(numMatch[1], 10) : 0;
+    if (enrId > 0) {
+      try {
+        cert = await c.get("db").one(
+          `SELECT e.id, e.status, e.created_at, e.completed_at, u.name student_name, c2.name course_name, c2.duration_hours, c2.level
+           FROM course_enrollments e
+           JOIN customers cu ON cu.id=e.customer_id
+           JOIN users u ON u.id=cu.user_id
+           JOIN courses c2 ON c2.id=e.course_id
+           WHERE e.id=$1 AND u.deleted_at IS NULL AND c2.deleted_at IS NULL LIMIT 1`,
+          [enrId]
+        );
+      } catch (_) {}
+    }
+  }
+  const displayCode = cert ? `RAC-${String(cert.id).padStart(5, "0")}` : rawCode;
+  const issueDate = cert ? new Date(cert.completed_at || cert.created_at || Date.now()).toLocaleDateString("pt-PT") : "";
+  const resultHtml = !searched
+    ? `<div class="rounded-2xl bg-[#f4f6fb] border border-slate-200 p-6 text-center text-sm text-slate-600">Introduza o c\xF3digo oficial impresso no certificado (ex.: <span class="font-mono font-bold text-[#0050f0]">RAC-00001</span>) para confirmar a autenticidade.</div>`
+    : cert
+      ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-black flex items-center justify-center text-lg">\u2713</div>
+            <div>
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-emerald-700">CERTIFICADO AUT\xCANTICO \u2022 RACHI ACADEMY</span>
+              <h2 class="text-xl font-black text-slate-900" style="font-family:'Outfit',sans-serif">${esc(cert.student_name)}</h2>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-emerald-200/80 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-emerald-100"><div class="text-slate-400 font-bold uppercase text-[10px]">Forma\xE7\xE3o Certificada</div><div class="font-bold text-slate-900 mt-0.5 text-sm">${esc(cert.course_name)}</div></div>
+            <div class="p-3 rounded-xl bg-white border border-emerald-100"><div class="text-slate-400 font-bold uppercase text-[10px]">C\xF3digo Oficial</div><div class="font-mono font-extrabold text-[#0050f0] mt-0.5 text-sm">${esc(displayCode)}</div></div>
+            <div class="p-3 rounded-xl bg-white border border-emerald-100"><div class="text-slate-400 font-bold uppercase text-[10px]">Carga Hor\xE1ria</div><div class="font-bold text-slate-900 mt-0.5">${esc(String(cert.duration_hours || 20) + " horas")}</div></div>
+            <div class="p-3 rounded-xl bg-white border border-emerald-100"><div class="text-slate-400 font-bold uppercase text-[10px]">Data de Registo / Emiss\xE3o</div><div class="font-bold text-slate-900 mt-0.5">${esc(issueDate)}</div></div>
+          </div>
+        </div>`
+      : `<div class="rounded-2xl bg-[#f5a800]/10 border border-[#f5a800]/40 p-6 text-center space-y-1.5">
+          <div class="text-sm font-extrabold text-[#b45309]">C\xF3digo n\xE3o localizado na base oficial</div>
+          <p class="text-xs text-slate-600">N\xE3o encontr\xE1mos nenhum registo ativo para <span class="font-mono font-bold">${esc(rawCode)}</span>. Confirme os d\xEDgitos ou contacte <span class="font-semibold text-[#0050f0]">geral@rachi.ao</span>.</p>
+        </div>`;
+  return c.html(`<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificar Certificado | RACHI Academy</title>
+  <link rel="canonical" href="https://rachi.ao/certificados/verificar">
+  <link rel="icon" href="/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;background:#f4f6fb;color:#0f172a}h1,h2{font-family:'Outfit',sans-serif}</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#071326] text-white border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2"><img src="/images/logo-rachi-light.png" alt="RACHI" class="h-8 w-auto"></a>
+      <a href="/academy" class="text-xs font-bold text-slate-300 hover:text-white transition">\u2190 Voltar \xE0 RACHI Academy</a>
+    </div>
+  </header>
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-12">
+    <div class="rounded-3xl bg-white border border-slate-200/90 shadow-xl overflow-hidden">
+      <div class="h-1.5 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-[#0050f0] mb-1">VALIDA\xC7\xC3O OFICIAL \u2022 RACHI ACADEMY</span>
+          <h1 class="text-2xl sm:text-3xl font-black text-[#071326]">Verificar Autenticidade de Certificado</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Consulte em tempo real a validade de diplomas e certifica\xE7\xF5es emitidos pela RACHI em Angola.</p>
+        </div>
+        <form action="/certificados/verificar" method="GET" class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" name="codigo" value="${esc(rawCode)}" required placeholder="Ex: RAC-00001" class="flex-1 px-4 py-3 rounded-xl bg-[#f4f6fb] border border-slate-200 font-mono text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white font-bold text-sm shadow-xs transition cursor-pointer">Verificar C\xF3digo</button>
+        </form>
+        ${resultHtml}
+      </div>
+    </div>
+  </main>
+  <footer class="py-6 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">\xA9 ${new Date().getFullYear()} RACHI Academy \u2022 Luanda, Angola \u2022 geral@rachi.ao</footer>
+</body>
+</html>`);
+});
 catalog.get("/api/courses/:slug", async (c) => {
   const db = c.get("db"), course = await db.one("SELECT id,name,slug,description,price,duration_hours,level,thumbnail FROM courses WHERE slug=$1 AND status='published' AND deleted_at IS NULL", [c.req.param("slug")]);
   if (!course) return fail(404, "Curso n\xE3o encontrado.");
@@ -14795,6 +14880,16 @@ commerce.get("/admin/tec/orders", async (c) => {
     }
     const statusLabels = { pending: "Pendente", confirmed: "Confirmado", processing: "Em Separa\xE7\xE3o", shipped: "Enviado", delivered: "Entregue", cancelled: "Cancelado" };
     const payLabels = { pending: "Pendente", paid: "Pago", refunded: "Reembolsado" };
+    const proofsByOrder = {};
+    if (orderIds.length > 0) {
+      try {
+        const proofs = await db.query(`SELECT id, order_id, name, mime_type, created_at FROM order_payment_proofs WHERE order_id IN (${orderIds.map((id) => Number(id)).join(",")}) ORDER BY id DESC`);
+        for (const pr of proofs || []) {
+          proofsByOrder[pr.order_id] = proofsByOrder[pr.order_id] || [];
+          proofsByOrder[pr.order_id].push(pr);
+        }
+      } catch (_) {}
+    }
     const formatted = orders.map((o) => {
       const st = String(o.status || "pending").toLowerCase();
       const ps = String(o.payment_status || "pending").toLowerCase();
@@ -14813,6 +14908,7 @@ commerce.get("/admin/tec/orders", async (c) => {
         notes: o.notes || "",
         shipping_address: o.shipping_address || "",
         items: itemsByOrder[o.id] || [],
+        proofs: proofsByOrder[o.id] || [],
         data: o.created_at ? new Date(o.created_at).toLocaleString("pt-PT") : "\u2014"
       };
     });
@@ -14925,12 +15021,16 @@ commerce.get("/api/orders/:id/proof/:proofId", async (c) => {
   const ord = await db.one("SELECT o.id, cu.user_id FROM orders o LEFT JOIN customers cu ON cu.id=o.customer_id WHERE o.id=$1", [id]);
   if (!ord) return fail(404, "Pedido n\xE3o encontrado.");
   if (!admin(u) && Number(ord.user_id) !== Number(u.id)) return fail(403, "Acesso n\xE3o autorizado.");
-  const proof = await db.one("SELECT id, name, content FROM order_payment_proofs WHERE id=$1 AND order_id=$2", [proofId, ord.id]);
+  const proof = await db.one("SELECT id, name, mime_type, content FROM order_payment_proofs WHERE id=$1 AND order_id=$2", [proofId, ord.id]);
   if (!proof) return fail(404, "Comprovativo n\xE3o encontrado.");
+  const inline = c.req.query("inline") === "1";
+  const safeInlineTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+  const ct = inline && safeInlineTypes.includes(String(proof.mime_type || "").toLowerCase()) ? proof.mime_type : "application/octet-stream";
+  const disp = inline && ct !== "application/octet-stream" ? "inline" : "attachment";
   return new Response(new Uint8Array(proof.content), {
     headers: {
-      "Content-Type": "application/octet-stream",
-      "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(proof.name)}`,
+      "Content-Type": ct,
+      "Content-Disposition": `${disp}; filename*=UTF-8''${encodeURIComponent(proof.name)}`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff"
     }
