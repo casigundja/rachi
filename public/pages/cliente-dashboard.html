@@ -841,28 +841,28 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
     <!-- ========================================== -->
     <div x-show="currentPage === 'dashboard'" x-cloak class="space-y-3.5">
       <!-- Boas-vindas Banner -->
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#071326] via-[#0b2144] to-[#071326] p-4 sm:p-5 text-white shadow-sm border border-white/10">
-        <div class="absolute -right-10 -bottom-10 w-52 h-52 bg-[#f5a800]/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#f7faff] to-[#edf4ff] dark:from-[#071326] dark:via-[#0b2144] dark:to-[#071326] p-4 sm:p-5 text-slate-900 dark:text-white shadow-xs border border-slate-200/80 dark:border-white/10">
+        <div class="absolute -right-10 -bottom-10 w-52 h-52 bg-[#0050f0]/[0.07] dark:bg-[#00a3e0]/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 text-[#f5a800] text-[11px] font-bold uppercase tracking-wider">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#00a3e0] animate-pulse"></span>
+            <div class="inline-flex items-center gap-1.5 text-[#0050f0] dark:text-[#38bdf8] text-[11px] font-bold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0050f0] dark:bg-[#00a3e0] animate-pulse"></span>
               Conta Verificada &bull; RACHI Angola
             </div>
-            <h1 class="text-lg sm:text-xl font-black tracking-tight" style="font-family:Outfit">
-              Olá, <span class="text-[#f5a800]" x-text="user.name ? user.name.split(' ')[0] : 'Cliente'"></span>!
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white" style="font-family:Outfit">
+              Olá, <span class="text-[#0050f0] dark:text-[#f5a800]" x-text="user.name ? user.name.split(' ')[0] : 'Cliente'"></span>!
             </h1>
-            <p class="text-xs text-slate-300 max-w-xl leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
               Acompanhe as suas demandas tecnológicas, ordens de serviço, propostas comerciais e formações executivas num só local seguro e integrado.
             </p>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
-            <button @click="setPage('nova-solicitacao')" class="px-4 py-2 rounded-xl bg-[#f5a800] hover:bg-[#e09800] text-slate-950 font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            <button @click="setPage('nova-solicitacao')" class="px-4 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] dark:bg-[#f5a800] dark:hover:bg-[#e09800] text-white dark:text-slate-950 font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
               <span>Abrir Solicitação</span>
             </button>
-            <a href="/loja" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/15 transition flex items-center gap-1.5">
-              <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-[#38bdf8]"></i>
+            <a href="/loja" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white font-bold text-xs border border-slate-200 dark:border-white/15 transition flex items-center gap-1.5 shadow-2xs !no-underline">
+              <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
               <span>Loja RACHI</span>
             </a>
           </div>
@@ -2013,32 +2013,32 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         <div class="lg:col-span-5 space-y-5">
           <!-- Cartão de Identidade -->
           <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
-            <div class="relative bg-[#071326] px-6 pt-6 pb-8 overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
+            <div class="relative bg-gradient-to-br from-white via-[#f7faff] to-[#eef4ff] dark:from-[#071326] dark:via-[#0b1d3a] dark:to-[#071326] px-6 py-6 border-b border-slate-100 dark:border-white/10 overflow-hidden">
+              <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-[#0050f0]/[0.07] dark:bg-[#00a3e0]/10 blur-2xl pointer-events-none"></div>
               <div class="flex items-center gap-4 relative z-10">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0050f0] to-[#00a3e0] text-white font-black flex items-center justify-center text-xl shadow-lg shrink-0" style="font-family:Outfit" x-text="user.name ? user.name.charAt(0).toUpperCase() : 'C'"></div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#0050f0] to-[#00a3e0] text-white font-black flex items-center justify-center text-xl shadow-md shadow-[#0050f0]/20 shrink-0" style="font-family:Outfit" x-text="user.name ? user.name.charAt(0).toUpperCase() : 'C'"></div>
                 <div class="min-w-0 flex-1">
-                  <div class="text-base font-black text-white truncate" style="font-family:Outfit" x-text="user.name || 'Cliente RACHI'"></div>
-                  <div class="text-xs text-slate-300 truncate mt-0.5" x-text="user.email || '—'"></div>
-                  <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#38bdf8]">
+                  <div class="text-base font-black text-slate-900 dark:text-white truncate" style="font-family:Outfit" x-text="user.name || 'Cliente RACHI'"></div>
+                  <div class="text-xs text-slate-500 dark:text-slate-300 truncate mt-0.5" x-text="user.email || '—'"></div>
+                  <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8]">
                     <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
                     <span class="truncate" x-text="user.empresa || 'Conta Particular'"></span>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="grid grid-cols-3 divide-x divide-slate-100 dark:divide-white/10 bg-white dark:bg-[#0c1527]">
+            <div class="grid grid-cols-3 divide-x divide-slate-100 dark:divide-white/10 bg-slate-50/50 dark:bg-[#0c1527]">
               <div class="p-3.5 text-center">
                 <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(requests || []).length">0</div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Solicitações</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Solicitações</div>
               </div>
               <div class="p-3.5 text-center">
                 <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(orders || []).length">0</div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pedidos</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pedidos</div>
               </div>
               <div class="p-3.5 text-center">
                 <div class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(courses || []).length">0</div>
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cursos</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cursos</div>
               </div>
             </div>
           </div>
@@ -2403,9 +2403,9 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             </div>
           </template>
         </div>
-        <div class="px-4 py-3 bg-[#071326] text-white flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-300">Total do Pedido</span>
-          <span class="text-lg font-black text-white" style="font-family:Outfit" x-text="formatMoney(orderDetailModal?.total)"></span>
+        <div class="px-4 py-3 bg-blue-50/70 dark:bg-[#071326] border-t border-blue-100 dark:border-white/10 flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Total do Pedido</span>
+          <span class="text-lg font-black text-[#0050f0] dark:text-white" style="font-family:Outfit" x-text="formatMoney(orderDetailModal?.total)"></span>
         </div>
       </div>
 
