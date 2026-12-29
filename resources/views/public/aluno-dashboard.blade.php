@@ -57,7 +57,7 @@
     <!-- Google Fonts: Inter & Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/toast.css">
     <script src="/toast.js"></script>
     <script src="/auth-session.js"></script>
@@ -76,17 +76,20 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Inter"', 'sans-serif'],
-                        heading: ['"Outfit"', '"Inter"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
+                        rachiBlue: '#0050f0',
+                        rachiCyan: '#00a3e0',
+                        rachiNavy: '#071326',
                         aluraBlue: '#0050f0',
                         aluraDarkBlue: '#003eb8',
                         aluraGreen: '#10b981',
-                        aluraBgLight: '#f3f5f9',
-                        aluraBgDark: '#060a12',
-                        aluraCardDark: '#0b1220',
-                        aluraLavenderLight: '#eef2ff',
+                        aluraBgLight: '#f4f6fb',
+                        aluraBgDark: '#071326',
+                        aluraCardDark: '#0c1527',
+                        aluraLavenderLight: '#eef4ff',
                         aluraLavenderDark: '#0e1832',
                         rachiGold: '#f5a800',
                     }
@@ -97,14 +100,14 @@
     <style>
         [x-cloak] { display: none !important; }
         body {
-            background-color: #f3f5f9;
-            color: #1e293b;
-            font-family: 'Inter', sans-serif;
+            background-color: #f4f6fb;
+            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
         html.dark body {
-            background-color: #060a12;
+            background-color: #071326;
             color: #f1f5f9;
         }
         
@@ -180,12 +183,12 @@
     <!-- ================================================================ -->
     <!-- TOP NAVIGATION HEADER (MODELO ALURA)                              -->
     <!-- ================================================================ -->
-    <header class="sticky top-0 z-50 w-full bg-white dark:bg-[#090f1d] border-b border-slate-200/90 dark:border-white/10 shadow-xs transition-colors duration-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-[68px] gap-4 sm:gap-6">
+    <header class="sticky top-0 z-50 w-full bg-white dark:bg-[#071326] border-b border-slate-200/90 dark:border-white/10 shadow-xs transition-colors duration-200">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[68px] gap-4 lg:gap-6">
                 
                 <!-- 1. Esquerda: Logo Alura / RACHI Academy -->
-                <div class="flex items-center gap-4 shrink-0">
+                <div class="flex items-center gap-3 lg:w-64 xl:w-72 shrink-0">
                     <!-- Mobile Hamburger -->
                     <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -201,17 +204,17 @@
                 </div>
 
                 <!-- 2. Centro: Barra de Pesquisa Arredondada (Alura Style) -->
-                <div class="flex-1 max-w-md sm:max-w-lg mx-2 sm:mx-6 relative" @click.away="searchOpen = false">
+                <div class="flex-1 max-w-2xl relative" @click.away="searchOpen = false">
                     <div class="relative w-full flex items-center">
                         <input type="text" 
                                x-model="searchQuery" 
                                @focus="searchOpen = true"
                                @input="searchOpen = true"
                                placeholder="O que você quer aprender?" 
-                               class="w-full bg-[#f1f4f9] dark:bg-[#0c1427] border border-transparent focus:border-blue-400 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-[#080d1a] text-xs sm:text-sm text-slate-800 dark:text-white rounded-full pl-5 pr-12 py-2 sm:py-2.5 outline-none transition placeholder-slate-400 shadow-inner">
+                               class="w-full bg-[#f4f6fb] dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 focus:border-[#0050f0] focus:ring-2 focus:ring-[#0050f0]/20 focus:bg-white dark:focus:bg-[#081122] text-xs sm:text-sm text-slate-800 dark:text-white rounded-full pl-5 pr-12 py-2 sm:py-2.5 outline-none transition placeholder-slate-400">
                         
                         <!-- Botão com ícone de pesquisa circular na extremidade direita -->
-                        <button type="button" @click="searchOpen = true" class="absolute right-1.5 w-8 h-8 rounded-full bg-blue-100/70 dark:bg-white/10 hover:bg-blue-200/80 text-[#0050f0] dark:text-blue-400 flex items-center justify-center transition cursor-pointer">
+                        <button type="button" @click="searchOpen = true" class="absolute right-1.5 w-8 h-8 rounded-full bg-[#0050f0]/10 dark:bg-white/10 hover:bg-[#0050f0]/20 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center transition cursor-pointer">
                             <i data-lucide="search" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                         </button>
                     </div>
@@ -323,7 +326,7 @@
     <!-- ================================================================ -->
     <!-- CORPO PRINCIPAL COM SIDEBAR LATERAL (MODELO ALURA)               -->
     <!-- ================================================================ -->
-    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6 lg:gap-8 items-start">
+    <div class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-5 flex gap-6 items-start">
 
         <!-- Mobile Backdrop Overlay -->
         <div x-show="sidebarOpen" 
@@ -341,7 +344,7 @@
         <!-- MENU LATERAL ESQUERDO (SIDEBAR ALURA)                        -->
         <!-- ============================================================ -->
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-               class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#090f1d] lg:bg-transparent lg:dark:bg-transparent p-5 lg:p-0 border-r lg:border-r-0 border-slate-200 dark:border-white/10 lg:sticky lg:top-24 lg:z-10 lg:w-60 xl:w-64 shrink-0 transition-transform duration-300 ease-in-out overflow-y-auto lg:overflow-visible">
+               class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#0c1527] p-5 lg:p-4 border-r lg:border border-slate-200/80 dark:border-white/10 lg:rounded-2xl lg:shadow-xs lg:sticky lg:top-[88px] lg:z-10 lg:w-64 xl:w-72 lg:min-h-[calc(100vh-116px)] shrink-0 transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col justify-between">
             
             <!-- Mobile Close Button -->
             <div class="flex items-center justify-between mb-4 lg:hidden">
