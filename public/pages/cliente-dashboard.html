@@ -2094,79 +2094,157 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 <!-- ================================================================ -->
 <!-- MODAL DE ATENDIMENTO / CHAT DA SOLICITAÇÃO                       -->
 <!-- ================================================================ -->
-<div x-show="detailModalOpen" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-  <div class="bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" @click.outside="detailModalOpen = false">
+<div x-show="detailModalOpen" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-5 bg-[#071326]/75 backdrop-blur-sm">
+  <div class="relative bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden" @click.outside="detailModalOpen = false">
+    <div class="h-1 w-full bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0] shrink-0"></div>
+
     <!-- Modal Header -->
-    <div class="p-6 border-b border-slate-100 dark:border-white/10 flex items-center justify-between">
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="font-mono text-xs font-bold text-amber-500" x-text="activeRequest.request?.protocol"></span>
+    <div class="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-white/10 flex items-start justify-between gap-4 shrink-0 bg-slate-50/60 dark:bg-[#071326]/50">
+      <div class="min-w-0 space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-mono text-xs font-extrabold text-[#0050f0] dark:text-[#38bdf8]" x-text="activeRequest.request?.protocol"></span>
           <span class="badge-status" :class="activeRequest.request?.status" x-text="statusLabels[activeRequest.request?.status] || activeRequest.request?.status"></span>
+          <span class="text-[11px] font-medium text-slate-400" x-show="activeRequest.request?.created_at" x-text="'• Aberto em ' + formatDate(activeRequest.request?.created_at)"></span>
         </div>
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white" x-text="activeRequest.request?.title"></h3>
+        <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate" style="font-family:Outfit" x-text="activeRequest.request?.title"></h3>
       </div>
-      <button @click="detailModalOpen = false" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg">&times;</button>
+      <button type="button" @click="detailModalOpen = false"
+              class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition cursor-pointer shrink-0"
+              aria-label="Fechar modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
     </div>
 
-    <!-- Modal Body: Chat & Histórico -->
-    <div class="flex-1 overflow-y-auto p-6 space-y-6">
-      <!-- Descrição inicial -->
-      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/5 space-y-1">
-        <span class="text-[10px] font-bold uppercase text-slate-400">Descrição do Pedido</span>
-        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line" x-text="activeRequest.request?.description"></p>
-      </div>
-
-      <!-- Linha do Tempo Pública -->
-      <div class="space-y-2.5" x-show="publicRequestHistory.length > 0">
-        <div class="flex items-center justify-between">
-          <h4 class="text-[10px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Andamento do Pedido</h4>
-          <span class="text-[10px] font-bold text-slate-400" x-text="publicRequestHistory.length + ' atualização(ões)'"></span>
+    <!-- Modal Body: 2 Colunas Executivas -->
+    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
+      <!-- Coluna Esquerda (5 cols): Detalhes Estruturados + Anexos + Linha do Tempo -->
+      <div class="lg:col-span-5 lg:border-r border-b lg:border-b-0 border-slate-100 dark:border-white/10 p-5 space-y-5 lg:overflow-y-auto bg-slate-50/40 dark:bg-[#071326]/35">
+        <!-- Detalhes do Pedido -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Detalhes do Pedido</span>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5 shadow-2xs">
+            <template x-if="parsedActiveDescription.fields.length > 0">
+              <div class="divide-y divide-slate-100 dark:divide-white/5">
+                <template x-for="(f, idx) in parsedActiveDescription.fields" :key="idx">
+                  <div class="py-2 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3 text-xs">
+                    <span class="text-slate-500 dark:text-slate-400 font-medium shrink-0" x-text="f.label"></span>
+                    <span class="font-bold text-slate-900 dark:text-white text-right break-words" x-text="f.value"></span>
+                  </div>
+                </template>
+              </div>
+            </template>
+            <template x-if="parsedActiveDescription.notes">
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line"
+                 :class="parsedActiveDescription.fields.length > 0 ? 'pt-2.5 border-t border-slate-100 dark:border-white/10' : ''"
+                 x-text="parsedActiveDescription.notes"></p>
+            </template>
+          </div>
         </div>
-        <div class="space-y-2.5 max-h-44 overflow-y-auto pr-1">
-          <template x-for="ev in publicRequestHistory" :key="ev.id">
-            <div class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#0050f0] text-white flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5">&rarr;</span>
-              <div class="flex-1 min-w-0">
+
+        <!-- Ficheiros Anexados (se houver) -->
+        <div x-show="activeRequest.files && activeRequest.files.length > 0" class="space-y-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Documentos Anexados</span>
+          </div>
+          <div class="space-y-1.5">
+            <template x-for="fl in (activeRequest.files || [])" :key="fl.id">
+              <a :href="'/api/requests/' + activeRequest.request?.id + '/files/' + fl.id" target="_blank"
+                 class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 hover:border-[#0050f0]/40 text-xs transition !no-underline">
+                <span class="truncate font-semibold text-slate-700 dark:text-slate-200" x-text="fl.name"></span>
+                <span class="text-[11px] font-bold text-[#0050f0] dark:text-[#38bdf8] shrink-0">Baixar</span>
+              </a>
+            </template>
+          </div>
+        </div>
+
+        <!-- Linha do Tempo Conectada -->
+        <div class="space-y-3" x-show="publicRequestHistory.length > 0">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+              <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">Andamento do Pedido</h4>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400" x-text="publicRequestHistory.length + ' registo(s)'"></span>
+          </div>
+          <div class="relative pl-4 space-y-3.5 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-slate-200 dark:before:bg-white/10">
+            <template x-for="(ev, idx) in publicRequestHistory" :key="ev.id">
+              <div class="relative">
+                <span class="absolute -left-[15px] top-1 w-2.5 h-2.5 rounded-full ring-4 ring-white dark:ring-[#0c1527]"
+                      :class="idx === 0 ? 'bg-[#0050f0]' : 'bg-slate-300 dark:bg-slate-600'"></span>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-slate-900 dark:text-white truncate" x-text="statusLabels[ev.new_status] || ev.new_status || 'Atualização'"></span>
+                  <span class="text-xs font-bold truncate"
+                        :class="idx === 0 ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'"
+                        x-text="statusLabels[ev.new_status] || ev.new_status || 'Atualização'"></span>
                   <span class="text-[10px] text-slate-400 shrink-0 font-mono" x-text="formatDate(ev.created_at)"></span>
                 </div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug mt-0.5" x-show="ev.comment" x-text="ev.comment"></p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5" x-show="ev.comment" x-text="ev.comment"></p>
               </div>
-            </div>
-          </template>
-        </div>
-      </div>
-
-      <!-- Conversa Realtime -->
-      <div class="space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Conversação & Histórico</h4>
-        <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
-          <template x-for="m in activeRequest.messages" :key="m.id">
-            <div class="p-3 rounded-2xl text-xs space-y-1" :class="m.user_id === user.id ? 'bg-amber-500/10 border border-amber-500/20 ml-8 text-amber-950 dark:text-amber-100' : 'bg-slate-100 dark:bg-white/5 mr-8 text-slate-800 dark:text-slate-200'">
-              <div class="flex items-center justify-between text-[10px] opacity-70">
-                <span class="font-bold" x-text="m.name || 'Equipa RACHI'"></span>
-                <span x-text="formatDate(m.created_at)"></span>
-              </div>
-              <p class="leading-relaxed" x-text="m.message"></p>
-            </div>
-          </template>
-          <div x-show="!activeRequest.messages || activeRequest.messages.length === 0" class="text-center py-4 text-xs text-slate-400">
-            Nenhuma mensagem enviada ainda. Escreva abaixo para falar com o atendente.
+            </template>
           </div>
         </div>
       </div>
 
-      <!-- Enviar Mensagem -->
-      <form @submit.prevent="sendMessage()" class="space-y-3 pt-2 border-t border-slate-100 dark:border-white/5">
-        <textarea x-model="newMessage" required rows="2" placeholder="Escreva a sua mensagem para a equipa da RACHI..." class="input-box text-xs resize-none"></textarea>
-        <div class="flex justify-end">
-          <button type="submit" :disabled="sendingMessage" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5">
-            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-            <span x-text="sendingMessage ? 'A enviar...' : 'Enviar Mensagem'"></span>
-          </button>
+      <!-- Coluna Direita (7 cols): Chat Dedicado com Composer Fixo -->
+      <div class="lg:col-span-7 flex flex-col min-h-[340px] lg:min-h-0 lg:overflow-hidden bg-white dark:bg-[#0c1527]">
+        <!-- Sub-cabeçalho do Chat -->
+        <div class="px-5 py-3 border-b border-slate-100 dark:border-white/10 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit">Atendimento &amp; Mensagens</span>
+            <span class="text-[11px] text-slate-400" x-text="'(' + ((activeRequest.messages || []).length) + ')'"></span>
+          </div>
+          <a :href="'https://wa.me/244972888585?text=' + encodeURIComponent('Olá RACHI! Referente ao protocolo ' + (activeRequest.request?.protocol || '') + ' (' + (activeRequest.request?.title || '') + ').')"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#15803d] dark:text-[#4ade80] border border-[#25D366]/25 text-[11px] font-bold transition !no-underline">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>WhatsApp</span>
+          </a>
         </div>
-      </form>
+
+        <!-- Área de Mensagens -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#f4f6fb]/60 dark:bg-[#060d1b]/45">
+          <template x-for="m in activeRequest.messages" :key="m.id">
+            <div class="flex" :class="m.user_id === user.id ? 'justify-end' : 'justify-start'">
+              <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs space-y-1 shadow-2xs"
+                   :class="m.user_id === user.id
+                     ? 'bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white rounded-br-sm'
+                     : 'bg-white dark:bg-[#0c1527] border border-blue-100 dark:border-blue-900/40 text-slate-800 dark:text-slate-100 rounded-bl-sm'">
+                <div class="flex items-center justify-between gap-4 text-[10px]">
+                  <span class="font-bold"
+                        :class="m.user_id === user.id ? 'text-white/90' : 'text-[#0050f0] dark:text-[#38bdf8]'"
+                        x-text="m.user_id === user.id ? 'Você' : (m.name || 'Equipa RACHI')"></span>
+                  <span :class="m.user_id === user.id ? 'text-white/75' : 'text-slate-400'" x-text="formatDate(m.created_at)"></span>
+                </div>
+                <p class="leading-relaxed whitespace-pre-line" x-text="m.message"></p>
+              </div>
+            </div>
+          </template>
+          <div x-show="!activeRequest.messages || activeRequest.messages.length === 0" class="h-full min-h-[180px] flex flex-col items-center justify-center text-center px-6 py-8">
+            <div class="w-11 h-11 rounded-2xl bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center mb-3">
+              <i data-lucide="messages-square" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Sem mensagens nesta solicitação</p>
+            <p class="text-[11px] text-slate-400 mt-1 max-w-xs">Envie uma mensagem abaixo para falar diretamente com o especialista responsável pelo seu pedido.</p>
+          </div>
+        </div>
+
+        <!-- Composer Fixo no Rodapé -->
+        <form @submit.prevent="sendMessage()" class="p-4 border-t border-slate-100 dark:border-white/10 bg-white dark:bg-[#0c1527] shrink-0 space-y-2.5">
+          <textarea x-model="newMessage" required rows="2" placeholder="Escreva a sua mensagem para a equipa RACHI..." class="input-box text-xs resize-none"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] text-slate-400 hidden sm:inline">Resposta acompanhada diretamente no seu Portal.</span>
+            <button type="submit" :disabled="sendingMessage"
+                    class="px-4 py-2 bg-[#0050f0] hover:bg-[#0040d0] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer ms-auto">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span x-text="sendingMessage ? 'A enviar...' : 'Enviar Mensagem'"></span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </div>
@@ -2330,6 +2408,23 @@ function clienteApp() {
     get filteredCourses() {
       const q = (this.searchGlobal || '').trim().toLowerCase();
       return (this.courses || []).filter(c => !q || String(c.name || '').toLowerCase().includes(q));
+    },
+
+    get parsedActiveDescription() {
+      const raw = String(this.activeRequest?.request?.description || '').trim();
+      if (!raw) return { fields: [], notes: 'Sem descrição adicional.' };
+      const fields = [];
+      const notes = [];
+      raw.split(/\r?\n/).forEach(line => {
+        const clean = line.replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{20E3}0-9#*\s]+/u, '').trim();
+        const m = clean.match(/^([^:]{2,34}):\s*(.+)$/);
+        if (m && !/^https?$/i.test(m[1])) {
+          fields.push({ label: m[1].trim(), value: m[2].trim() });
+        } else if (line.trim()) {
+          notes.push(line.trim());
+        }
+      });
+      return { fields, notes: notes.join('\n') };
     },
 
     async init() {
