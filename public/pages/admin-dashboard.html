@@ -75,42 +75,42 @@ tailwind.config = {
 
 :root {
   color-scheme: light;
-  --bg-app: #eef2f8;
+  --bg-app: #f4f6fb;
   --bg-sidebar: #ffffff;
-  --border-sidebar: #dce4f0;
-  --bg-header: rgba(255, 255, 255, 0.95);
-  --border-header: #dce4f0;
+  --border-sidebar: #e2e8f0;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --border-header: #e2e8f0;
   --bg-card: #ffffff;
-  --border-card: rgba(15, 23, 42, 0.10);
+  --border-card: rgba(15, 23, 42, 0.09);
   --text-main: #0f172a;
-  --text-muted: #475569;
+  --text-muted: #526277;
   --text-sub: #334155;
   --bg-input: #ffffff;
   --border-input: #cbd5e1;
-  --table-th-bg: #f1f5f9;
-  --table-border: #e2e8f0;
-  --table-hover: #f5f8ff;
-  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px -6px rgba(15, 23, 42, 0.07);
+  --table-th-bg: #f8fafc;
+  --table-border: #eef2f7;
+  --table-hover: #f4f7ff;
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.07);
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-app: #050a14;
+  --bg-app: #060d1b;
   --bg-sidebar: #071326;
   --border-sidebar: rgba(148, 163, 184, 0.14);
-  --bg-header: rgba(7, 19, 38, 0.95);
+  --bg-header: rgba(7, 19, 38, 0.93);
   --border-header: rgba(148, 163, 184, 0.14);
-  --bg-card: #0e182e;
-  --border-card: rgba(148, 163, 184, 0.16);
+  --bg-card: #0c1527;
+  --border-card: rgba(148, 163, 184, 0.15);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --text-sub: #cbd5e1;
-  --bg-input: #091122;
-  --border-input: rgba(148, 163, 184, 0.22);
-  --table-th-bg: #0a1224;
-  --table-border: rgba(148, 163, 184, 0.12);
-  --table-hover: rgba(0, 80, 240, 0.10);
-  --card-shadow: 0 12px 32px -6px rgba(2, 6, 18, 0.78), 0 0 0 1px rgba(148, 163, 184, 0.08);
+  --bg-input: #081122;
+  --border-input: rgba(148, 163, 184, 0.24);
+  --table-th-bg: #081224;
+  --table-border: rgba(148, 163, 184, 0.10);
+  --table-hover: rgba(0, 80, 240, 0.09);
+  --card-shadow: 0 10px 28px -6px rgba(2, 6, 18, 0.72), 0 0 0 1px rgba(148, 163, 184, 0.06);
 }
 
 html {
@@ -433,17 +433,23 @@ html.dark .sidebar-item:hover {
   color: #38bdf8;
 }
 .sidebar-item.active {
-  background: linear-gradient(135deg, rgba(0, 80, 240, 0.14), rgba(0, 163, 224, 0.09));
+  background: linear-gradient(90deg, rgba(0, 80, 240, 0.09) 0%, rgba(0, 163, 224, 0.03) 100%);
   color: #0050f0;
   font-weight: 700;
-  border: 1px solid rgba(0, 80, 240, 0.18);
-  box-shadow: 0 2px 10px rgba(0, 80, 240, 0.08);
+  border-left: 3px solid #0050f0;
+  border-top: 1px solid transparent;
+  border-right: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
 }
 html.dark .sidebar-item.active {
-  background: linear-gradient(135deg, rgba(0, 80, 240, 0.38), rgba(0, 163, 224, 0.22));
+  background: linear-gradient(90deg, rgba(0, 80, 240, 0.22) 0%, rgba(0, 163, 224, 0.07) 100%);
   color: #38bdf8;
-  border: 1px solid rgba(0, 163, 224, 0.4);
-  box-shadow: 0 2px 14px rgba(0, 80, 240, 0.28);
+  border-left: 3px solid #38bdf8;
+  border-top: 1px solid transparent;
+  border-right: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
 }
 
 .si { flex-shrink: 0; width: 18px; height: 18px; }
@@ -511,35 +517,35 @@ html.dark .sidebar-item.active {
 
 .at { width: 100%; border-collapse: separate; border-spacing: 0; }
 .at th {
-  background: #f8fafc;
+  background: var(--table-th-bg);
   padding: 13px 18px;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #64748b;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--table-border);
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 html.dark .at th {
-  background: #091224;
+  background: var(--table-th-bg);
   color: #94a3b8;
-  border-bottom: 1px solid rgba(0, 80, 240, 0.16);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 .at td {
   padding: 14px 18px;
   font-size: 12.5px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--table-border);
   vertical-align: middle;
-  color: #334155;
+  color: var(--text-sub);
 }
 html.dark .at td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: #e2e8f0;
 }
 .at tbody tr { transition: background-color 0.15s ease; }
-.at tbody tr:hover { background-color: rgba(0, 80, 240, 0.035); }
-html.dark .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.08); }
+.at tbody tr:hover { background-color: var(--table-hover); }
+html.dark .at tbody tr:hover { background-color: rgba(0, 80, 240, 0.09); }
 .at.at-compact th { padding: 10px 12px; font-size: 10.5px; }
 .at.at-compact td { padding: 10px 12px; font-size: 12px; }
 
@@ -1855,7 +1861,7 @@ html.dark .panze-hdr-pill {
           <div class="p-3 border-b border-slate-200/70 dark:border-white/5 space-y-2 bg-white/50 dark:bg-[#0c1527]/50">
             <div class="relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input type="text" x-model="messengerSearch" placeholder="Buscar cliente, assunto ou canal..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
+              <input type="text" x-model="messengerSearch" placeholder="Buscar cliente, assunto ou canal..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-[#071326]/80 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] transition">
             </div>
 
             
@@ -2383,7 +2389,7 @@ html.dark .panze-hdr-pill {
               </div>
               <div x-show="aiAgent.showApiKeyInput" x-transition class="mt-3 pt-3 border-t border-slate-200/60 dark:border-white/5 space-y-2">
                 <label class="block text-[10.5px] font-bold text-slate-600 dark:text-slate-400">Chave de API Gemini (Opcional se usar Edge Worker)</label>
-                <input type="password" x-model="aiAgent.apiKey" placeholder="AIzaSy... (Deixe em branco para usar Cloudflare Binding)" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
+                <input type="password" x-model="aiAgent.apiKey" placeholder="AIzaSy... (Deixe em branco para usar Cloudflare Binding)" class="w-full px-3 py-2 text-xs bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
               </div>
             </div>
 
@@ -2476,7 +2482,7 @@ html.dark .panze-hdr-pill {
           </button>
         </div>
       </div>      
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
         
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           
@@ -2678,7 +2684,7 @@ html.dark .panze-hdr-pill {
           <span>Novo Cliente</span>
         </button>
       </div>      
-      <div class="sc2 p-0 overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs">
+      <div class="sc2 p-0 overflow-hidden rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs">
         
         <div class="p-4 border-b border-slate-200/80 dark:border-white/5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           
@@ -3248,12 +3254,12 @@ html.dark .panze-hdr-pill {
             <div class="flex items-center gap-2">
               <button @click="setPage('grafica-orcamentos')" 
                       type="button"
-                      class="border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 cursor-pointer transition shadow-xs">
+                      class="border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0c1527] hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-bold px-3.5 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 cursor-pointer transition shadow-xs">
                 Ver Orçamentos
               </button>
             </div>
           </div>          
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+          <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
             
             <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col sm:flex-row items-center gap-3">
               <div class="relative flex-1 w-full">
@@ -4466,7 +4472,7 @@ html.dark .panze-hdr-pill {
         </div>
       </div>
 
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
+      <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 shadow-xs overflow-hidden">
         
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-white/5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           
@@ -4862,7 +4868,7 @@ html.dark .panze-hdr-pill {
                 <div class="text-xs font-extrabold text-slate-900 dark:text-white">Tema Visual</div>
                 <div class="text-[11px] text-slate-500 mt-0.5" x-text="theme==='light' ? 'Atualmente no Modo Claro (Light Corporativo)' : 'Atualmente no Modo Escuro (Navy RACHI #071326)'"></div>
               </div>
-              <button @click="toggleTheme()" type="button" class="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-xs flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition cursor-pointer">
+              <button @click="toggleTheme()" type="button" class="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#071326] text-slate-800 dark:text-white shadow-xs flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition cursor-pointer">
                 <i data-lucide="sun" class="w-4 h-4 text-[#f5a800]" x-show="theme==='dark'"></i>
                 <i data-lucide="moon" class="w-4 h-4 text-[#0050f0]" x-show="theme==='light'"></i>
                 <span x-text="theme==='light' ? 'Ativar Modo Dark' : 'Ativar Modo Claro'"></span>
@@ -7097,46 +7103,46 @@ html.dark .panze-hdr-pill {
               </button>
             </div>
           </div>
-          <div x-show="showNewTemplateForm" x-cloak class="mb-2.5 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-[#0050f0]/30 flex flex-wrap items-center gap-2">
-            <input type="text" x-model="newTemplateName" placeholder="Nome do novo modelo (ex: Roteador 5G, Impressora...)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:border-[#0050f0] outline-hidden">
+          <div x-show="showNewTemplateForm" x-cloak class="mb-2.5 p-2.5 rounded-xl bg-white dark:bg-[#0c1527] border border-[#0050f0]/30 flex flex-wrap items-center gap-2">
+            <input type="text" x-model="newTemplateName" placeholder="Nome do novo modelo (ex: Roteador 5G, Impressora...)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:border-[#0050f0] outline-hidden">
             <button type="button" @click="saveAsCustomProductTemplate()" class="px-3 py-1.5 rounded-lg bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold cursor-pointer transition">Guardar Modelo</button>
             <button type="button" @click="showNewTemplateForm = false; newTemplateName = ''" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer">Cancelar</button>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" @click="applyProductTemplate('clear')" :class="activeProductTemplate === 'clear' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('clear')" :class="activeProductTemplate === 'clear' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>✨</span>
               <span>Novo Modelo (Do Zero)</span>
             </button>
-            <button type="button" @click="applyProductTemplate('laptop')" :class="activeProductTemplate === 'laptop' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('laptop')" :class="activeProductTemplate === 'laptop' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>💻</span>
               <span>Laptop Corporativo</span>
             </button>
-            <button type="button" @click="applyProductTemplate('smartwatch')" :class="activeProductTemplate === 'smartwatch' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('smartwatch')" :class="activeProductTemplate === 'smartwatch' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>⌚</span>
               <span>Smartwatch Executivo</span>
             </button>
-            <button type="button" @click="applyProductTemplate('fone')" :class="activeProductTemplate === 'fone' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('fone')" :class="activeProductTemplate === 'fone' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>🎧</span>
               <span>Auriculares TWS</span>
             </button>
-            <button type="button" @click="applyProductTemplate('tshirt')" :class="activeProductTemplate === 'tshirt' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('tshirt')" :class="activeProductTemplate === 'tshirt' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>👕</span>
               <span>T-Shirt Geek &amp; Anime</span>
             </button>
-            <button type="button" @click="applyProductTemplate('capa')" :class="activeProductTemplate === 'capa' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('capa')" :class="activeProductTemplate === 'capa' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>📱</span>
               <span>Capa iPhone</span>
             </button>
-            <button type="button" @click="applyProductTemplate('tvbox')" :class="activeProductTemplate === 'tvbox' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('tvbox')" :class="activeProductTemplate === 'tvbox' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>📺</span>
               <span>TV Box 4K</span>
             </button>
-            <button type="button" @click="applyProductTemplate('cabo')" :class="activeProductTemplate === 'cabo' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
+            <button type="button" @click="applyProductTemplate('cabo')" :class="activeProductTemplate === 'cabo' ? 'bg-[#0050f0] text-white border-[#0050f0] shadow-xs' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10 hover:border-[#0050f0] hover:text-[#0050f0]'" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 shadow-2xs">
               <span>🔌</span>
               <span>Cabo de Rede / TI</span>
             </button>
             <template x-for="tpl in customProductTemplates" :key="tpl.id">
-              <div class="inline-flex items-center rounded-xl border transition shadow-2xs overflow-hidden" :class="activeProductTemplate === tpl.id ? 'bg-[#0050f0] text-white border-[#0050f0]' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'">
+              <div class="inline-flex items-center rounded-xl border transition shadow-2xs overflow-hidden" :class="activeProductTemplate === tpl.id ? 'bg-[#0050f0] text-white border-[#0050f0]' : 'bg-white dark:bg-[#071326] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-white/10'">
                 <button type="button" @click="applyCustomProductTemplate(tpl)" class="px-3 py-1.5 text-xs font-bold cursor-pointer flex items-center gap-1.5">
                   <span>📦</span>
                   <span x-text="tpl.label"></span>
@@ -7156,7 +7162,7 @@ html.dark .panze-hdr-pill {
             <div class="lg:col-span-7 flex flex-col min-h-0 lg:h-full lg:overflow-y-auto pr-1 sm:pr-2 pb-4 space-y-3.5 scrollbar-thin">
               
               
-              <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
+              <div class="p-4 rounded-2xl bg-white dark:bg-[#071326]/70 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                     <i data-lucide="tag" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -7167,24 +7173,24 @@ html.dark .panze-hdr-pill {
 
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome Oficial do Produto *</label>
-                  <input type="text" x-model="newProduct.nome" placeholder="Ex: HP EliteBook x360 1040 G8..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden transition">
+                  <input type="text" x-model="newProduct.nome" placeholder="Ex: HP EliteBook x360 1040 G8..." required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-medium focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden transition">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Marca / Fabricante</label>
-                    <input type="text" x-model="newProduct.marca" placeholder="RACHI Tec" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input type="text" x-model="newProduct.marca" placeholder="RACHI Tec" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                   <div>
                     <div class="flex items-center justify-between mb-1">
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Código SKU</label>
                       <button type="button" @click="generateProductSku()" class="text-[10px] text-[#0050f0] font-bold hover:underline cursor-pointer">Auto</button>
                     </div>
-                    <input type="text" x-model="newProduct.sku" placeholder="TEC-LP-1040" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input type="text" x-model="newProduct.sku" placeholder="TEC-LP-1040" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Categoria na Loja</label>
-                    <select x-model="newProduct.cat" @change="if(newProduct.cat === '__custom__'){ newProduct.customCat = ''; }" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <select x-model="newProduct.cat" @change="if(newProduct.cat === '__custom__'){ newProduct.customCat = ''; }" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                       <option value="Laptops &amp; Computadores">Laptops &amp; Computadores</option>
                       <option value="Smartwatches">Smartwatches</option>
                       <option value="Consumíveis &amp; Escritório">Consumíveis &amp; Escritório</option>
@@ -7195,13 +7201,13 @@ html.dark .panze-hdr-pill {
                       <option value="Equipamentos TI">Equipamentos TI</option>
                       <option value="__custom__">+ Nova Categoria (Digitar)...</option>
                     </select>
-                    <input x-show="newProduct.cat === '__custom__'" x-cloak type="text" x-model="newProduct.customCat" placeholder="Nome da nova categoria..." class="mt-2 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[#0050f0]/40 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input x-show="newProduct.cat === '__custom__'" x-cloak type="text" x-model="newProduct.customCat" placeholder="Nome da nova categoria..." class="mt-2 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-[#0050f0]/40 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                 </div>
               </div>
 
               
-              <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
+              <div class="p-4 rounded-2xl bg-white dark:bg-[#071326]/70 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                     <i data-lucide="image" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -7213,7 +7219,7 @@ html.dark .panze-hdr-pill {
                 
                 <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
                   <template x-for="(item, idx) in productImagePresets.slice(0, 11)" :key="idx">
-                    <button type="button" @click="newProduct.image = item.url" :title="item.label" :class="newProduct.image === item.url ? 'ring-2 ring-[#0050f0] border-transparent bg-blue-50/50 dark:bg-blue-950/40' : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900 hover:border-[#0050f0]'" class="h-14 rounded-xl border p-1 flex flex-col items-center justify-center transition cursor-pointer relative group">
+                    <button type="button" @click="newProduct.image = item.url" :title="item.label" :class="newProduct.image === item.url ? 'ring-2 ring-[#0050f0] border-transparent bg-blue-50/50 dark:bg-blue-950/40' : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0c1527] hover:border-[#0050f0]'" class="h-14 rounded-xl border p-1 flex flex-col items-center justify-center transition cursor-pointer relative group">
                       <img :src="item.url" :alt="item.label" class="h-8 w-8 object-contain drop-shadow-2xs transition-transform group-hover:scale-110">
                       <span class="text-[9px] font-medium text-slate-600 dark:text-slate-300 truncate w-full text-center mt-0.5" x-text="item.label.split(' ')[0]"></span>
                     </button>
@@ -7223,20 +7229,20 @@ html.dark .panze-hdr-pill {
                 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1 border-t border-slate-100 dark:border-white/5 items-center">
                   <div class="sm:col-span-5">
-                    <label class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <label class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-dashed border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                       <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#0050f0]"></i>
                       <span>Carregar do PC</span>
                       <input type="file" accept="image/*" @change="handleProductImageUpload($event)" class="hidden">
                     </label>
                   </div>
                   <div class="sm:col-span-7">
-                    <input type="text" x-model="newProduct.image" placeholder="Ou cole URL direta (/images/...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input type="text" x-model="newProduct.image" placeholder="Ou cole URL direta (/images/...)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                 </div>
               </div>
 
               
-              <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
+              <div class="p-4 rounded-2xl bg-white dark:bg-[#071326]/70 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                     <i data-lucide="coins" class="w-3.5 h-3.5 text-[#0050f0]"></i>
@@ -7250,14 +7256,14 @@ html.dark .panze-hdr-pill {
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Preço de Venda (AOA) *</label>
                     <div class="relative">
                       <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">AOA</span>
-                      <input type="number" step="0.01" min="0" x-model="newProduct.preco" @input="calculateProductDiscount()" placeholder="15000" required class="w-full pl-12 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-bold focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                      <input type="number" step="0.01" min="0" x-model="newProduct.preco" @input="calculateProductDiscount()" placeholder="15000" required class="w-full pl-12 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-bold focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                     </div>
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Preço Riscado / Anterior</label>
                     <div class="relative">
                       <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">AOA</span>
-                      <input type="number" step="0.01" min="0" x-model="newProduct.oldPrice" @input="calculateProductDiscount()" placeholder="18000" class="w-full pl-12 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                      <input type="number" step="0.01" min="0" x-model="newProduct.oldPrice" @input="calculateProductDiscount()" placeholder="18000" class="w-full pl-12 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                     </div>
                   </div>
                 </div>
@@ -7265,15 +7271,15 @@ html.dark .panze-hdr-pill {
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Stock Inicial</label>
-                    <input type="number" min="0" x-model="newProduct.est" placeholder="25" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input type="number" min="0" x-model="newProduct.est" placeholder="25" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Stock Mínimo (Alerta)</label>
-                    <input type="number" min="1" x-model="newProduct.min_est" placeholder="5" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <input type="number" min="1" x-model="newProduct.min_est" placeholder="5" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                   </div>
                   <div>
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Badge de Destaque</label>
-                    <select x-model="newProduct.badge" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                    <select x-model="newProduct.badge" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                       <option value="Mais Vendido">Mais Vendido</option>
                       <option value="Lançamento">Lançamento</option>
                       <option value="Destaque">Destaque</option>
@@ -7287,7 +7293,7 @@ html.dark .panze-hdr-pill {
               </div>
 
               
-              <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
+              <div class="p-4 rounded-2xl bg-white dark:bg-[#071326]/70 border border-slate-200/80 dark:border-white/10 shadow-2xs space-y-3">
                 <span class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
                   <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#0050f0]"></i>
                   4. Descrição &amp; Especificações
@@ -7295,12 +7301,12 @@ html.dark .panze-hdr-pill {
 
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Descrição Curta (Aparece no Card da Loja)</label>
-                  <input type="text" x-model="newProduct.shortDesc" placeholder="Ex: Bluetooth 5.3 com estojo USB-C e cancelamento de ruído." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
+                  <input type="text" x-model="newProduct.shortDesc" placeholder="Ex: Bluetooth 5.3 com estojo USB-C e cancelamento de ruído." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden">
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Especificações Técnicas (1 item por linha)</label>
-                  <textarea rows="3" x-model="newProduct.specsText" placeholder="Bluetooth 5.3&#10;Bateria de longa duração até 24h&#10;Cancelamento ativo de ruído" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden resize-none"></textarea>
+                  <textarea rows="3" x-model="newProduct.specsText" placeholder="Bluetooth 5.3&#10;Bateria de longa duração até 24h&#10;Cancelamento ativo de ruído" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#081122] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs font-mono focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0] outline-hidden resize-none"></textarea>
                 </div>
               </div>
 
@@ -7859,7 +7865,7 @@ html.dark .panze-hdr-pill {
                             ? 'bg-[#0050f0] text-white ring-4 ring-[#0050f0]/20'
                             : (['pending','confirmed','processing','shipped','delivered'].indexOf(selectedOrderModal?.status_key) > idx
                                 ? 'bg-[#071326] dark:bg-[#0050f0] text-white'
-                                : 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
+                                : 'bg-white dark:bg-[#071326] border border-slate-300 dark:border-white/15 text-slate-400 group-hover:border-[#0050f0]')"
                           x-text="['pending','confirmed','processing','shipped','delivered'].indexOf(selectedOrderModal?.status_key) > idx ? '✓' : (idx + 1)"></span>
                     <span class="text-[10.5px] font-bold whitespace-nowrap"
                           :class="selectedOrderModal?.status_key === st.k ? 'text-[#0050f0] dark:text-[#38bdf8]' : 'text-slate-600 dark:text-slate-300'"
