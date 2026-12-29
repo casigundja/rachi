@@ -12883,7 +12883,7 @@ management.get("/admin/academy/enrollments", async (c) => {
     enrollments: rows.map((r) => {
       const doneL = Number(r.completed_lessons || 0);
       const totL = Number(r.total_lessons || 0);
-      return { ...r, completed_lessons: doneL, total_lessons: totL, progress_pct: totL > 0 ? Math.min(100, Math.round(doneL / totL * 100)) : 0 };
+      return { ...r, course_id: r.curso_id, completed_lessons: doneL, total_lessons: totL, progress_pct: totL > 0 ? Math.min(100, Math.round(doneL / totL * 100)) : 0 };
     })
   });
 });
@@ -12910,19 +12910,116 @@ management.on(["POST", "DELETE"], "/admin/academy/enrollments/:id/delete", async
   return done(c, {});
 });
 management.post("/admin/academy/enrollments/create", async (c) => {
+  const currentUser = user(c, "admin");
   const d = await body(c), db = c.get("db");
+  const phoneVal = text(d, "phone", 30, false) || "";
+  const courseId = integer(d.course_id);
+  const status = choice(d.status, ["active", "pending"], "active");
+  const paymentStatus = choice(d.payment_status, ["paid", "pending", "scholarship"], "pending");
+  const courseRow = await db.one("SELECT id, name, price, duration_hours FROM courses WHERE id=$1 AND deleted_at IS NULL", [courseId]);
+  if (!courseRow) return fail(422, "Curso inv\xE1lido.");
+
+  let userCreated = false;
+  let generatedPassword = null;
+  let studentName = "";
+  let studentEmail = "";
+  let userId = null;
+
   const row = await db.transaction(async () => {
-    const u = d.user_id ? await db.one("SELECT id FROM users WHERE id=$1 AND deleted_at IS NULL", [integer(d.user_id)]) : await db.one("SELECT id FROM users WHERE lower(email)=$1 AND deleted_at IS NULL", [email(d)]);
-    if (!u) return fail(422, "Crie primeiro o utilizador com uma palavra-passe segura.");
-    await db.query("SELECT id FROM users WHERE id=$1 FOR UPDATE", [u.id]);
-    const cu = await db.one(`INSERT INTO customers(user_id, type, phone, status, created_at, updated_at) VALUES($1, 'individual', $2, 'active', now(), now()) ON CONFLICT(user_id) DO UPDATE SET phone=EXCLUDED.phone, deleted_at=NULL RETURNING id`, [u.id, text(d, "phone", 30, false)]);
-    const course = integer(d.course_id), status = choice(d.status, ["active", "pending"], "pending");
-    if (!await db.one("SELECT id FROM courses WHERE id=$1 AND deleted_at IS NULL", [course])) return fail(422, "Curso inv\xE1lido.");
-    const existing = await db.one("SELECT id FROM course_enrollments WHERE customer_id=$1 AND course_id=$2", [cu.id, course]);
-    if (existing) return fail(409, "Utilizador j\xE1 inscrito.");
-    return db.one("INSERT INTO course_enrollments(course_id, customer_id, status, enrolled_at, created_at, updated_at) VALUES($1, $2, $3, now(), now(), now()) RETURNING id, status", [course, cu.id, status]);
+    let u = d.user_id
+      ? await db.one("SELECT id, name, email, phone FROM users WHERE id=$1 AND deleted_at IS NULL", [integer(d.user_id)])
+      : await db.one("SELECT id, name, email, phone FROM users WHERE lower(email)=$1 AND deleted_at IS NULL", [email(d)]);
+
+    if (!u) {
+      const addr = email(d);
+      const fullName = text(d, "name", 180, false) || addr.split("@")[0];
+      const rawPwInput = String(d.password || "").trim();
+      if (rawPwInput && rawPwInput.length < 8) {
+        return fail(422, "A palavra-passe deve ter pelo menos 8 caracteres (ou deixe vazio para gerar automaticamente).");
+      }
+      const plainPw = rawPwInput || ("Rachi@" + String(Math.floor(100000 + Math.random() * 900000)));
+      const hashedPw = bcryptjs_default.hashSync(plainPw, 10);
+      const roleRow = await db.one("SELECT id FROM roles WHERE slug IN ('student','customer') ORDER BY CASE slug WHEN 'student' THEN 1 ELSE 2 END LIMIT 1");
+      u = await db.one(
+        `INSERT INTO users(name, email, password, phone, role_id, status, created_at, updated_at)
+         VALUES($1, $2, $3, $4, $5, 'active', now(), now()) RETURNING id, name, email, phone`,
+        [fullName, addr, hashedPw, phoneVal || null, roleRow?.id ?? 6]
+      );
+      userCreated = true;
+      generatedPassword = plainPw;
+    }
+
+    userId = u.id;
+    studentName = u.name || text(d, "name", 180, false) || "Aluno RACHI";
+    studentEmail = u.email || "";
+
+    const cu = await db.one(
+      `INSERT INTO customers(user_id, type, phone, whatsapp, status, created_at, updated_at)
+       VALUES($1, 'individual', $2, $2, 'active', now(), now())
+       ON CONFLICT(user_id) DO UPDATE SET phone=COALESCE(NULLIF(EXCLUDED.phone,''), customers.phone), whatsapp=COALESCE(NULLIF(EXCLUDED.whatsapp,''), customers.whatsapp), deleted_at=NULL RETURNING id`,
+      [u.id, phoneVal || u.phone || null]
+    );
+    const existing = await db.one("SELECT id FROM course_enrollments WHERE customer_id=$1 AND course_id=$2 AND status <> 'cancelled'", [cu.id, courseId]);
+    if (existing) return fail(409, "Este utilizador j\xE1 est\xE1 matriculado neste curso.");
+    return db.one(
+      "INSERT INTO course_enrollments(course_id, customer_id, status, enrolled_at, created_at, updated_at) VALUES($1, $2, $3, now(), now(), now()) RETURNING id, status",
+      [courseId, cu.id, status]
+    );
   });
-  return done(c, { enrollment: row });
+
+  if (status === "active" && userId) {
+    try {
+      await ensureCustomerNotificationsTable(db);
+      await db.query(
+        `INSERT INTO customer_notifications(user_id,client_email,client_phone,client_name,unit_slug,title,message,is_read,created_at,updated_at) VALUES($1,$2,$3,$4,'academy',$5,$6,0,now(),now())`,
+        [userId, studentEmail, phoneVal || null, studentName, `Matr\xEDcula Ativada: ${courseRow.name}`, `Bem-vindo \xE0 RACHI Academy! A sua matr\xEDcula no curso "${courseRow.name}" (c\xF3digo RAC-${row.id}) est\xE1 ativa. J\xE1 pode aceder \xE0s aulas na Plataforma do Aluno.`]
+      );
+    } catch (_) {}
+  }
+
+  let invoiceCreated = false;
+  const priceNum = d.amount !== void 0 && d.amount !== null && String(d.amount).trim() !== ""
+    ? Number(String(d.amount).replace(",", ".").replace(/[^0-9.]/g, ""))
+    : Number(courseRow.price || 0);
+  if (paymentStatus !== "scholarship" && Number.isFinite(priceNum) && priceNum > 0) {
+    try {
+      const custTax = await db.one("SELECT tax_id FROM customers WHERE user_id=$1 LIMIT 1", [userId]);
+      const dueStr = new Date(Date.now() + 5 * 864e5).toLocaleDateString("pt-PT");
+      const paidAtSql = paymentStatus === "paid" ? "now()" : "NULL";
+      await db.query(
+        `INSERT INTO financial_invoices(code, title, client_name, client_email, client_nif, payment_method, invoice_type, amount, due_date, status, paid_at, source_type, source_id, created_at, updated_at)
+         VALUES($1, $2, $3, $4, $5, 'MULTICAIXA', 'Receita', $6, $7, $8, ${paidAtSql}, 'enrollment', $9, now(), now())`,
+        [
+          "NF #RAC-" + row.id,
+          "Matr\xEDcula Academy: " + courseRow.name,
+          studentName,
+          studentEmail,
+          custTax?.tax_id || "",
+          priceNum,
+          dueStr,
+          paymentStatus === "paid" ? "paid" : "pending",
+          row.id
+        ]
+      );
+      invoiceCreated = true;
+    } catch (_) {}
+  }
+
+  await logActivity(db, currentUser.id, "enrollment_created", "CourseEnrollment", row.id, `Matr\xEDcula RAC-${row.id} criada para ${studentName} em '${courseRow.name}' (${status}).`, c.req);
+
+  return done(c, {
+    enrollment: { ...row, codigo: "RAC-" + row.id },
+    user_created: userCreated,
+    generated_password: generatedPassword,
+    student_name: studentName,
+    student_email: studentEmail,
+    student_phone: phoneVal,
+    course_name: courseRow.name,
+    invoice_created: invoiceCreated,
+    message: userCreated
+      ? `Conta criada e matr\xEDcula RAC-${row.id} confirmada para ${studentName}!`
+      : `Matr\xEDcula RAC-${row.id} confirmada para ${studentName}!`
+  });
 });
 function formatAdminCourse(courseRow, catName, extra = {}) {
   const levelMap = { beginner: "Iniciante", intermediate: "Interm\xE9dio", advanced: "Avan\xE7ado" };
@@ -14019,6 +14116,92 @@ management.post("/admin/operations/:id/delete", async (c) => {
   await db.query("DELETE FROM unit_operations WHERE id=$1", [id]);
   await logActivity(db, currentUser.id, "operation_deleted", "UnitOperation", id, `Opera\xE7\xE3o '${existing.title}' removida.`, c.req);
   return c.json({ success: true, message: `Registo '${existing.title}' removido.` });
+});
+management.post("/admin/operations/:id/invoice", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const d = await body(c).catch(() => ({}));
+  const db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const op = await db.one("SELECT * FROM unit_operations WHERE id=$1", [id]);
+  if (!op) return fail(404, "Registo operacional n\xE3o encontrado.");
+  const amountNum = d.amount !== void 0 && d.amount !== null && String(d.amount).trim() !== ""
+    ? Number(String(d.amount).replace(",", ".").replace(/[^0-9.]/g, ""))
+    : Number(op.amount || 0);
+  if (!Number.isFinite(amountNum) || amountNum <= 0) {
+    return fail(422, "Defina primeiro um valor em AOA superior a zero neste contrato antes de faturar.");
+  }
+  let meta = {};
+  try { meta = op.meta_json ? JSON.parse(op.meta_json) : {}; } catch {}
+  const clientEmail = String(meta.client_email || "").trim();
+  const userId = Number(meta.user_id || 0) || null;
+  let clientNif = "";
+  if (userId) {
+    const cu = await db.one("SELECT tax_id FROM customers WHERE user_id=$1 LIMIT 1", [userId]);
+    if (cu?.tax_id) clientNif = String(cu.tax_id);
+  }
+  const now = new Date();
+  const tag = String(now.getUTCMonth() + 1).padStart(2, "0") + String(now.getUTCFullYear()).slice(-2);
+  const code = `NF #TEC-${op.id}-${tag}`;
+  const dueStr = op.due_date ? op.due_date.split("-").reverse().join("/") : new Date(Date.now() + 7 * 864e5).toLocaleDateString("pt-PT");
+  const modNames = { contrato_tec: "Suporte & SLA", projeto_tec: "Projeto TI", dominio_tec: "Dom\xEDnio & Hosting" };
+  const invTitle = `${modNames[op.module] || op.service_type || "RACHI Tec"}: ${op.title}`;
+  const inv = await db.one(
+    `INSERT INTO financial_invoices(code, title, client_name, client_email, client_nif, payment_method, invoice_type, amount, due_date, status, source_type, source_id, created_at, updated_at)
+     VALUES($1, $2, $3, $4, $5, 'MULTICAIXA', 'Receita', $6, $7, 'pending', 'operation', $8, now(), now()) RETURNING *`,
+    [code, invTitle, op.client_name || "Cliente RACHI", clientEmail, clientNif, amountNum, dueStr, op.id]
+  );
+  meta.last_invoiced_at = now.toISOString();
+  meta.last_invoice_code = code;
+  await db.query("UPDATE unit_operations SET meta_json=$1, updated_at=now() WHERE id=$2", [JSON.stringify(meta), op.id]);
+  if (userId || clientEmail || op.client_name) {
+    try {
+      await ensureCustomerNotificationsTable(db);
+      await db.query(
+        `INSERT INTO customer_notifications(user_id,client_email,client_phone,client_name,unit_slug,title,message,operation_id,is_read,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,0,now(),now())`,
+        [userId, clientEmail || null, meta.client_phone || null, op.client_name || null, op.unit_slug || "tec", `Fatura Emitida: ${code}`, `Foi emitida a fatura ${code} no valor de AOA ${amountNum.toLocaleString("pt-AO", { minimumFractionDigits: 2 })} referente a "${op.title}" (vencimento: ${dueStr}).`, op.id]
+      );
+    } catch (_) {}
+  }
+  await logActivity(db, currentUser.id, "operation_invoiced", "UnitOperation", op.id, `Fatura ${code} (AOA ${amountNum}) gerada para '${op.title}'.`, c.req);
+  return c.json({ success: true, message: `Fatura ${code} lan\xE7ada no Financeiro com sucesso!`, invoice: inv, operation: { ...op, meta } });
+});
+management.post("/admin/operations/:id/renew", async (c) => {
+  const currentUser = user(c, "admin");
+  const id = integer(c.req.param("id"));
+  const d = await body(c).catch(() => ({}));
+  const db = c.get("db");
+  await ensureUnitOperationsTable(db);
+  const op = await db.one("SELECT * FROM unit_operations WHERE id=$1", [id]);
+  if (!op) return fail(404, "Registo operacional n\xE3o encontrado.");
+  let meta = {};
+  try { meta = op.meta_json ? JSON.parse(op.meta_json) : {}; } catch {}
+  const cycle = String(d.billing_cycle || meta.billing_cycle || (op.module === "dominio_tec" ? "Anual" : "Mensal"));
+  const monthsToAdd = cycle === "Anual" ? 12 : cycle === "Trimestral" ? 3 : 1;
+  const baseDate = op.due_date && !Number.isNaN(new Date(op.due_date + "T00:00:00").getTime())
+    ? new Date(Math.max(new Date(op.due_date + "T00:00:00").getTime(), Date.now()))
+    : new Date();
+  baseDate.setMonth(baseDate.getMonth() + monthsToAdd);
+  const nextDue = baseDate.toISOString().slice(0, 10);
+  meta.billing_cycle = cycle;
+  meta.last_renewed_at = (new Date()).toISOString();
+  const stamp = `[${(new Date()).toISOString().slice(0, 10)}] Renovado (${cycle}) — pr\xF3ximo vencimento: ${nextDue}.`;
+  const nextNotes = op.notes ? `${op.notes}\n${stamp}` : stamp;
+  const updated = await db.one(
+    "UPDATE unit_operations SET due_date=$1, stage='Ativo', status='Ativo', notes=$2, meta_json=$3, updated_at=now() WHERE id=$4 RETURNING *",
+    [nextDue, nextNotes, JSON.stringify(meta), op.id]
+  );
+  if (meta.user_id || meta.client_email || op.client_name) {
+    try {
+      await ensureCustomerNotificationsTable(db);
+      await db.query(
+        `INSERT INTO customer_notifications(user_id,client_email,client_phone,client_name,unit_slug,title,message,operation_id,is_read,created_at,updated_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,0,now(),now())`,
+        [Number(meta.user_id || 0) || null, meta.client_email || null, meta.client_phone || null, op.client_name || null, op.unit_slug || "tec", `Renova\xE7\xE3o Confirmada: ${op.title}`, `O seu servi\xE7o "${op.title}" foi renovado (${cycle}) com validade at\xE9 ${nextDue.split("-").reverse().join("/")}.`, op.id]
+      );
+    } catch (_) {}
+  }
+  await logActivity(db, currentUser.id, "operation_renewed", "UnitOperation", op.id, `Servi\xE7o '${op.title}' renovado (${cycle}) at\xE9 ${nextDue}.`, c.req);
+  return c.json({ success: true, message: `Renovado (${cycle}) at\xE9 ${nextDue.split("-").reverse().join("/")}!`, operation: { ...updated, meta } });
 });
 management.get("/admin/academy/courses/:id/curriculum", async (c) => {
   user(c, "admin");

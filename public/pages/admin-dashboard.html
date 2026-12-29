@@ -5957,90 +5957,169 @@ html.dark .panze-hdr-pill {
     
     <div x-show="showCreateStudentModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog">
       <div @click="closeCreateStudentModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs transition-opacity"></div>
-      <div class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left">
-        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0050f0] to-[#00a3e0]"></div>
+      <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10 rounded-3xl p-6 shadow-2xl z-10 text-left">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0050f0] via-[#00a3e0] to-[#0050f0]"></div>
         
-        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-white/10">
+        <div class="flex items-start justify-between pb-3.5 mb-4 border-b border-slate-100 dark:border-white/10 gap-3">
           <div>
-            <h3 class="text-lg font-black text-slate-900 dark:text-white" style="font-family:Outfit">Matricular Novo Aluno</h3>
-            <p class="text-xs text-slate-500">Pesquise um utilizador existente ou preencha os dados para criar um novo aluno.</p>
+            <span class="block text-[10.5px] font-extrabold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]">RACHI Academy &bull; Gestão de Matrículas</span>
+            <h3 class="text-lg font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="createdStudentResult ? 'Matrícula Confirmada' : 'Matricular Novo Aluno'"></h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" x-text="createdStudentResult ? 'Acesso preparado e sincronizado com a Plataforma do Aluno.' : 'Selecione um utilizador existente ou preencha os dados para criar conta e matricular na hora.'"></p>
           </div>
-          <button @click="closeCreateStudentModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white">
+          <button type="button" @click="closeCreateStudentModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <form @submit.prevent="saveNewStudent()" class="space-y-3.5">
-          <div class="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-500/5 border border-blue-100 dark:border-blue-500/20 space-y-2">
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Pesquisar utilizador registado</label>
+        <!-- Ecrã de Sucesso + Credenciais & WhatsApp -->
+        <div x-show="createdStudentResult" x-cloak class="space-y-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/25 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="(createdStudentResult?.student_name || 'Aluno') + ' • ' + (createdStudentResult?.enrollment?.codigo || '')"></div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5" x-text="'Curso: ' + (createdStudentResult?.course_name || 'RACHI Academy')"></p>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200" x-text="createdStudentResult?.user_created ? 'Nova conta criada automaticamente' : 'Conta existente vinculada'"></span>
+                <span x-show="createdStudentResult?.invoice_created" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20">Lançado no Financeiro</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 p-4 space-y-2.5 text-xs">
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-400">Dados de Acesso do Aluno</div>
+            <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-200/60 dark:border-white/5">
+              <span class="text-slate-500">Portal de Login</span>
+              <span class="font-mono font-bold text-[#0050f0] dark:text-[#38bdf8]">https://rachi.ao/login</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-200/60 dark:border-white/5">
+              <span class="text-slate-500">E-mail</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-white" x-text="createdStudentResult?.student_email"></span>
+            </div>
+            <div x-show="createdStudentResult?.generated_password" class="flex items-center justify-between gap-2 py-1">
+              <span class="text-slate-500">Palavra-passe Temporária</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-black text-slate-900 dark:text-white px-2.5 py-1 rounded-lg bg-white dark:bg-[#0c1527] border border-slate-200 dark:border-white/10" x-text="createdStudentResult?.generated_password"></span>
+                <button type="button" @click="copyEnrollCredentials()" class="px-2.5 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:text-[#38bdf8] text-[11px] font-bold transition cursor-pointer">Copiar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 dark:border-white/10">
+            <a :href="enrollResultWhatsAppUrl()" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold shadow-xs transition inline-flex items-center gap-1.5 !no-underline">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Enviar Acessos no WhatsApp</span>
+            </a>
+            <button type="button" @click="closeCreateStudentModal()" class="px-5 py-2 rounded-xl bg-[#0050f0] hover:bg-[#0040d0] text-white text-xs font-bold shadow-xs transition cursor-pointer">
+              Concluir
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulário de Matrícula (2 Colunas Compactas) -->
+        <form x-show="!createdStudentResult" @submit.prevent="saveNewStudent()" class="space-y-3.5">
+          <div class="p-3 rounded-2xl bg-blue-50/60 dark:bg-[#0050f0]/[0.08] border border-blue-100 dark:border-[#0050f0]/20 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Pesquisar utilizador registado (opcional)</label>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border"
+                    :class="newStudentForm.user_id ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border-[#0050f0]/20'"
+                    x-text="newStudentForm.user_id ? 'Perfil Existente' : 'Criar Conta Automática'"></span>
+            </div>
             <div class="relative">
-              <input type="search" x-model="academyUserSearch" :disabled="!!newStudentForm.user_id" placeholder="Nome ou e-mail do perfil"
-                class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0] disabled:opacity-60">
+              <input type="search" x-model="academyUserSearch" :disabled="!!newStudentForm.user_id" placeholder="Digite nome ou e-mail para vincular conta existente..."
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0] disabled:opacity-60">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             </div>
-            <div x-show="!newStudentForm.user_id && academyUserSearch.trim().length >= 2" x-cloak class="max-h-40 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0d1627]">
+            <div x-show="!newStudentForm.user_id && academyUserSearch.trim().length >= 2" x-cloak class="max-h-36 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0c1527]">
               <template x-for="user in matchingAcademyUsers" :key="user.id">
-                <button type="button" @click="selectRegisteredAcademyUser(user)" class="w-full text-left px-3 py-2.5 border-b last:border-b-0 border-slate-100 dark:border-white/5 hover:bg-blue-50 dark:hover:bg-white/5 transition">
+                <button type="button" @click="selectRegisteredAcademyUser(user)" class="w-full text-left px-3 py-2 border-b last:border-b-0 border-slate-100 dark:border-white/5 hover:bg-blue-50 dark:hover:bg-white/5 transition cursor-pointer">
                   <span class="block text-xs font-bold text-slate-800 dark:text-white" x-text="user.nome"></span>
                   <span class="block text-[11px] text-slate-500" x-text="user.email + (user.telefone ? ' · ' + user.telefone : '')"></span>
                 </button>
               </template>
-              <p x-show="matchingAcademyUsers.length === 0" class="px-3 py-3 text-xs text-slate-500">Nenhum utilizador disponível encontrado.</p>
+              <p x-show="matchingAcademyUsers.length === 0" class="px-3 py-2.5 text-xs text-slate-500">Nenhum perfil encontrado — preencha abaixo para criar a conta automaticamente.</p>
             </div>
             <div x-show="newStudentForm.user_id" x-cloak class="flex items-center justify-between gap-2 text-xs text-emerald-700 dark:text-emerald-300">
-              <span class="font-semibold">Perfil selecionado: <span x-text="selectedAcademyUser?.nome"></span></span>
-              <button type="button" @click="clearRegisteredAcademyUser()" class="font-bold underline">Remover</button>
+              <span class="font-semibold">Perfil vinculado: <span x-text="selectedAcademyUser?.nome"></span></span>
+              <button type="button" @click="clearRegisteredAcademyUser()" class="font-bold underline cursor-pointer">Desvincular</button>
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome Completo *</label>
-            <input type="text" x-model="newStudentForm.name" :readonly="!!newStudentForm.user_id" required placeholder="Nome do aluno"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nome Completo *</label>
+              <input type="text" x-model="newStudentForm.name" :readonly="!!newStudentForm.user_id" required placeholder="Nome do aluno"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefone / WhatsApp *</label>
+              <input type="tel" x-model="newStudentForm.phone" required placeholder="+244 972 888 585"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail *</label>
-            <input type="email" x-model="newStudentForm.email" :readonly="!!newStudentForm.user_id" required placeholder="aluno@email.com"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Telefone / WhatsApp *</label>
-            <input type="tel" x-model="newStudentForm.phone" required placeholder="+244 972 888 585"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">E-mail de Acesso *</label>
+              <input type="email" x-model="newStudentForm.email" :readonly="!!newStudentForm.user_id" required placeholder="aluno@email.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Palavra-passe <span class="font-normal text-slate-400">(se nova conta)</span></label>
+              <input type="text" x-model="newStudentForm.password" :disabled="!!newStudentForm.user_id" placeholder="Vazio = gerar senha automática"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0] disabled:opacity-50">
+            </div>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Formação / Curso *</label>
             <select x-model="newStudentForm.course_id" required
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070f1e] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
               <option value="">Selecione o curso...</option>
               <template x-for="c in (aCourses && aCourses.length ? aCourses : coursesList)" :key="c.id">
-                <option :value="c.id" x-text="c.titulo || c.name"></option>
+                <option :value="c.id" x-text="(c.titulo || c.name) + (c.preco ? ' — ' + c.preco : '') + (c.dur ? ' (' + c.dur + ')' : '')"></option>
               </template>
             </select>
+            <div x-show="selectedEnrollCourseObj" x-cloak class="mt-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">Investimento do Curso: <strong class="text-slate-900 dark:text-white" x-text="selectedEnrollCourseObj?.preco || 'Gratuito'"></strong></span>
+              <span class="font-semibold text-[#0050f0] dark:text-[#38bdf8]" x-text="(selectedEnrollCourseObj?.dur || '') + (selectedEnrollCourseObj?.nivel ? ' • ' + selectedEnrollCourseObj.nivel : '')"></span>
+            </div>
           </div>
-          <p x-show="selectedAcademyUserAlreadyEnrolled" x-cloak class="text-xs font-semibold text-amber-600 dark:text-amber-400">
-            Este utilizador já está matriculado neste curso.
-          </p>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Status da Matrícula</label>
-            <select x-model="newStudentForm.status"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070f1e] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
-              <option value="active">Ativo (Acesso Liberado Imediatamente)</option>
-              <option value="pending">Pendente (Aguardando Confirmação)</option>
-            </select>
+          <div x-show="selectedAcademyUserAlreadyEnrolled" x-cloak class="px-3.5 py-2.5 rounded-xl bg-[#f5a800]/15 border border-[#f5a800]/40 text-xs font-bold text-[#b45309] dark:text-[#fbbf24] flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+            <span>Este aluno já possui uma matrícula ativa neste curso.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Status da Matrícula</label>
+              <select x-model="newStudentForm.status"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+                <option value="active">Ativo (Acesso Imediato)</option>
+                <option value="pending">Pendente (Aguardar Validação)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Situação Financeira</label>
+              <select x-model="newStudentForm.payment_status"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#071326] border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-[#0050f0]">
+                <option value="paid">Pago (Registar Receita no Financeiro)</option>
+                <option value="pending">Pendente (Gerar Fatura no Financeiro)</option>
+                <option value="scholarship">Bolsa 100% / Cortesia (Sem Fatura)</option>
+              </select>
+            </div>
           </div>
 
           <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-100 dark:border-white/10">
             <button type="button" @click="closeCreateStudentModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold transition cursor-pointer">
               Cancelar
             </button>
-            <button type="submit" :disabled="selectedAcademyUserAlreadyEnrolled" class="bap px-5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            <button type="submit" :disabled="selectedAcademyUserAlreadyEnrolled || isSavingStudent" class="bap px-5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
               <i data-lucide="check" class="w-4 h-4"></i>
-              <span>Confirmar Matrícula</span>
+              <span x-text="isSavingStudent ? 'A matricular...' : 'Confirmar Matrícula'"></span>
             </button>
           </div>
         </form>
@@ -8265,7 +8344,7 @@ html.dark .panze-hdr-pill {
       </div>
     </section>
 
-    <section x-show="currentPage==='tec-operacoes'" x-cloak class="space-y-5">
+    <section x-show="currentPage==='tec-operacoes'" x-cloak class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-3.5">
           <div class="w-12 h-12 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/15 p-1.5 shadow-xs flex items-center justify-center shrink-0">
@@ -8273,7 +8352,7 @@ html.dark .panze-hdr-pill {
           </div>
           <div>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white" style="font-family:Outfit">RACHI Tec — Contratos SLA, Projetos &amp; Domínios</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Gestão persistente de contratos de suporte técnico, projetos ERP/Web e renovação de domínios.</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Gestão de contratos de suporte técnico, projetos ERP/Web e renovação de domínios com faturação integrada.</p>
           </div>
         </div>
         <button type="button" @click="openNewOperationModal('tec', tecOpTab === 'all' ? 'contrato_tec' : tecOpTab)"
@@ -8281,6 +8360,52 @@ html.dark .panze-hdr-pill {
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Novo Contrato / Projeto TI</span>
         </button>
+      </div>
+
+      <!-- 4 KPIs Executivos RACHI Tec -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Contratos &amp; Projetos Ativos</span>
+            <span class="w-7 h-7 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center"><i data-lucide="cpu" class="w-3.5 h-3.5"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-2xl font-black text-slate-900 dark:text-white" style="font-family:Outfit" x-text="tecOpsSummary.activeCount">0</span>
+            <span class="text-[11px] font-semibold text-slate-400" x-text="tecOpsSummary.totalCount + ' total'">0 total</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Carteira Ativa (AOA)</span>
+            <span class="w-7 h-7 rounded-lg bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] flex items-center justify-center"><i data-lucide="wallet" class="w-3.5 h-3.5"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-xl font-black text-slate-900 dark:text-white truncate" style="font-family:Outfit" x-text="'AOA ' + tecOpsSummary.totalValue.toLocaleString('pt-AO', {minimumFractionDigits:2})">AOA 0,00</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Renovações em &le; 30 dias</span>
+            <span class="w-7 h-7 rounded-lg bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center"><i data-lucide="clock" class="w-3.5 h-3.5"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-2xl font-black" :class="tecOpsSummary.dueSoonCount > 0 ? 'text-[#d97706] dark:text-[#f5a800]' : 'text-slate-900 dark:text-white'" style="font-family:Outfit" x-text="tecOpsSummary.dueSoonCount">0</span>
+            <span class="text-[11px] font-semibold text-slate-400">A vencer em breve</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 p-4 shadow-xs">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>Vencidos / Ação Urgente</span>
+            <span class="w-7 h-7 rounded-lg bg-[#f5a800]/15 text-[#d97706] dark:text-[#f5a800] flex items-center justify-center"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline justify-between gap-2">
+            <span class="text-2xl font-black" :class="tecOpsSummary.overdueCount > 0 ? 'text-[#d97706] dark:text-[#f5a800]' : 'text-slate-900 dark:text-white'" style="font-family:Outfit" x-text="tecOpsSummary.overdueCount">0</span>
+            <span class="text-[11px] font-semibold text-slate-400" x-text="tecOpsSummary.overdueCount > 0 ? 'Requer renovação' : 'Tudo em dia'"></span>
+          </div>
+        </div>
       </div>
 
       <div class="sc2 p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -8295,7 +8420,7 @@ html.dark .panze-hdr-pill {
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
             <input type="text" x-model="opSearch" placeholder="Buscar cliente, domínio ou contrato..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#0050f0]/20 focus:border-[#0050f0]">
           </div>
-          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('tec', tecOpTab).length + ' registos'"></span>
+          <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap hidden sm:inline" x-text="getUnitOperations('tec', tecOpTab).length + ' registo(s)'"></span>
         </div>
       </div>
 
@@ -8308,7 +8433,7 @@ html.dark .panze-hdr-pill {
                 <th>Cliente</th>
                 <th>Estado / Fase</th>
                 <th>Renovação / Prazo</th>
-                <th>Valor</th>
+                <th>Valor &amp; Ciclo</th>
                 <th class="text-right">Ações</th>
               </tr>
             </thead>
@@ -8317,20 +8442,37 @@ html.dark .panze-hdr-pill {
                 <tr class="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition">
                   <td class="py-3.5 px-4">
                     <div class="font-bold text-slate-900 dark:text-white" x-text="op.title"></div>
-                    <div class="text-[11px] text-slate-500" x-text="op.service_type || op.module"></div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400" x-text="op.service_type || tecModuleLabel(op.module)"></span>
+                      <span x-show="op.meta?.sla_tier" class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-[9.5px] font-bold text-slate-600 dark:text-slate-300" x-text="'SLA ' + op.meta?.sla_tier"></span>
+                    </div>
                   </td>
-                  <td class="py-3.5 px-4 font-semibold text-slate-700 dark:text-slate-200" x-text="op.client_name || '—'"></td>
                   <td class="py-3.5 px-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20" x-text="op.stage"></span>
+                    <div class="font-semibold text-slate-800 dark:text-slate-100 text-xs" x-text="op.client_name || '—'"></div>
+                    <div x-show="op.meta?.client_email" class="text-[10.5px] text-slate-400 truncate max-w-[180px]" x-text="op.meta?.client_email"></div>
                   </td>
                   <td class="py-3.5 px-4">
-                    <span class="text-xs font-semibold" :class="isDueSoon(op.due_date) ? 'text-[#d97706] dark:text-[#fbbf24] font-bold' : 'text-slate-600 dark:text-slate-300'" x-text="op.due_date || '—'"></span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
+                          :class="op.stage === 'Concluído' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20' : (op.stage === 'Em Renovação' ? 'bg-[#f5a800]/15 text-[#b45309] dark:text-[#fbbf24] border-[#f5a800]/30' : 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border-[#0050f0]/20')"
+                          x-text="op.stage"></span>
                   </td>
-                  <td class="py-3.5 px-4 font-bold text-slate-900 dark:text-white" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col gap-1">
+                      <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 font-mono" x-text="op.due_date || '—'"></span>
+                      <span x-show="op.due_date && dueStatusMeta(op.due_date)" class="inline-flex w-fit items-center px-2 py-0.5 rounded-md text-[10px] font-bold border" :class="dueStatusMeta(op.due_date)?.cls" x-text="dueStatusMeta(op.due_date)?.label"></span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="font-bold text-slate-900 dark:text-white text-xs" x-text="op.amount ? ('AOA ' + Number(op.amount).toLocaleString('pt-AO', {minimumFractionDigits:2})) : '—'"></div>
+                    <div class="text-[10px] font-semibold text-slate-400" x-text="op.meta?.billing_cycle || (op.module === 'dominio_tec' ? 'Anual' : (op.module === 'contrato_tec' ? 'Mensal' : 'Projeto Único'))"></div>
+                  </td>
                   <td class="py-3.5 px-4 text-right">
-                    <div class="flex items-center justify-end gap-1.5">
-                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
-                      <button type="button" @click="openEditOperationModal(op)" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">Editar</button>
+                    <div class="flex items-center justify-end gap-1 flex-wrap">
+                      <button type="button" @click="advanceOperationStage(op)" class="px-2 py-1 rounded-lg bg-[#0050f0]/10 hover:bg-[#0050f0] text-[#0050f0] hover:text-white dark:text-[#38bdf8] border border-[#0050f0]/20 text-[11px] font-bold transition cursor-pointer" title="Avançar para próxima fase e notificar cliente">Avançar &rarr;</button>
+                      <button type="button" @click="renewOperation(op)" :disabled="tecOpActionBusyId === op.id" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-[11px] font-bold transition cursor-pointer disabled:opacity-50" title="Renovar prazo pelo ciclo de faturação">Renovar</button>
+                      <button type="button" @click="invoiceOperation(op)" :disabled="tecOpActionBusyId === op.id" class="px-2 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-400 hover:text-white border border-emerald-500/20 text-[11px] font-bold transition cursor-pointer disabled:opacity-50" title="Lançar fatura no Financeiro">Faturar</button>
+                      <button type="button" @click="openNotifyClientModal(op)" class="px-2 py-1 rounded-lg bg-[#f5a800]/15 hover:bg-[#f5a800] text-[#b45309] dark:text-[#fbbf24] hover:text-slate-950 border border-[#f5a800]/30 text-[11px] font-bold transition cursor-pointer inline-flex items-center gap-1" title="Notificar cliente no Portal"><i data-lucide="bell" class="w-3 h-3"></i><span>Avisar</span></button>
+                      <button type="button" @click="openEditOperationModal(op)" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 text-[11px] font-semibold cursor-pointer">Editar</button>
                       <button type="button" @click="deleteOperation(op)" class="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 hover:text-[#b45309] hover:bg-[#f5a800]/10 transition cursor-pointer" title="Excluir"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </td>
@@ -8604,10 +8746,50 @@ html.dark .panze-hdr-pill {
               <input type="text" x-model="operationForm.service_type" placeholder="Ex: Registo INSS, Roll-up, Suporte SLA..." class="ia w-full">
             </div>
           </div>
+          <div x-show="operationForm.unit_slug === 'tec'" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-slate-50/80 dark:bg-[#071326] border border-slate-200/80 dark:border-white/10">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Categoria TI</label>
+              <select x-model="operationForm.module" class="ia w-full">
+                <option value="contrato_tec">Suporte Técnico &amp; SLA</option>
+                <option value="projeto_tec">Projetos Web / ERP</option>
+                <option value="dominio_tec">Domínios &amp; Hosting</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Periodicidade</label>
+              <select x-model="operationForm.meta.billing_cycle" class="ia w-full">
+                <option value="Mensal">Mensal</option>
+                <option value="Trimestral">Trimestral</option>
+                <option value="Anual">Anual</option>
+                <option value="Projeto Único">Projeto Único</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nível SLA</label>
+              <select x-model="operationForm.meta.sla_tier" class="ia w-full">
+                <option value="">Padrão</option>
+                <option value="8x5 Comercial">8×5 Comercial</option>
+                <option value="24x7 Crítico">24×7 Crítico</option>
+                <option value="Sob Demanda">Sob Demanda</option>
+              </select>
+            </div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Etapa / Fase</label>
-              <input type="text" x-model="operationForm.stage" placeholder="Ex: Briefing, Em Análise..." class="ia w-full">
+              <template x-if="operationForm.unit_slug === 'tec'">
+                <select x-model="operationForm.stage" class="ia w-full">
+                  <option value="Proposta">Proposta</option>
+                  <option value="Em Implantação">Em Implantação</option>
+                  <option value="Em Andamento">Em Andamento</option>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Em Renovação">Em Renovação</option>
+                  <option value="Concluído">Concluído</option>
+                </select>
+              </template>
+              <template x-if="operationForm.unit_slug !== 'tec'">
+                <input type="text" x-model="operationForm.stage" placeholder="Ex: Briefing, Em Análise..." class="ia w-full">
+              </template>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Prazo / Vencimento</label>
@@ -9564,7 +9746,8 @@ Regras de segurança (não negociáveis):
     selectedEnrollmentDetail: null,
     academyUserSearch: '',
     selectedAcademyUser: null,
-    newStudentForm: { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' },
+    newStudentForm: { user_id: '', name: '', email: '', phone: '', password: '', course_id: '', status: 'active', payment_status: 'pending' },
+    createdStudentResult: null,
     isSavingStudent: false,
     coursesList: [],
     users: [],
@@ -9639,6 +9822,7 @@ Regras de segurança (não negociáveis):
     opSearch: '',
     rhOpTab: 'all',
     tecOpTab: 'all',
+    tecOpActionBusyId: null,
     printProdStage: 'all',
     autoNotifyOnStageAdvance: true,
     showManualPrintQuoteModal: false,
@@ -9992,7 +10176,7 @@ Regras de segurança (não negociáveis):
         .filter(user => {
           const alreadyEnrolled = (this.academyEnrollments || []).some(enrollment =>
             String(enrollment.user_id || '') === String(user.id) &&
-            String(enrollment.course_id || '') === String(this.newStudentForm.course_id) &&
+            String(enrollment.curso_id || enrollment.course_id || '') === String(this.newStudentForm.course_id) &&
             enrollment.status !== 'cancelled'
           );
           const searchable = `${user.nome || ''} ${user.email || ''} ${user.telefone || ''}`.toLowerCase();
@@ -10001,13 +10185,23 @@ Regras de segurança (não negociáveis):
         .slice(0, 8);
     },
 
+    get selectedEnrollCourseObj() {
+      const cid = String(this.newStudentForm.course_id || '');
+      if (!cid) return null;
+      const src = (this.aCourses && this.aCourses.length) ? this.aCourses : (this.coursesList || []);
+      return src.find(c => String(c.id) === cid) || null;
+    },
+
     get selectedAcademyUserAlreadyEnrolled() {
-      if (!this.newStudentForm.user_id || !this.newStudentForm.course_id) return false;
-      return (this.academyEnrollments || []).some(enrollment =>
-        String(enrollment.user_id || '') === String(this.newStudentForm.user_id) &&
-        String(enrollment.course_id || '') === String(this.newStudentForm.course_id) &&
-        enrollment.status !== 'cancelled'
-      );
+      if (!this.newStudentForm.course_id) return false;
+      const uid = String(this.newStudentForm.user_id || '');
+      const mail = String(this.newStudentForm.email || '').trim().toLowerCase();
+      if (!uid && !mail) return false;
+      return (this.academyEnrollments || []).some(enrollment => {
+        const sameCourse = String(enrollment.curso_id || enrollment.course_id || '') === String(this.newStudentForm.course_id);
+        const sameUser = (uid && String(enrollment.user_id || '') === uid) || (mail && String(enrollment.email || '').trim().toLowerCase() === mail);
+        return sameCourse && sameUser && enrollment.status !== 'cancelled';
+      });
     },
 
     selectRegisteredAcademyUser(user) {
@@ -10016,13 +10210,15 @@ Regras de segurança (não negociáveis):
       this.newStudentForm.name = user.nome || '';
       this.newStudentForm.email = user.email || '';
       this.newStudentForm.phone = user.telefone || '';
+      this.newStudentForm.password = '';
       this.academyUserSearch = '';
     },
 
     openCreateStudentModal() {
       this.selectedAcademyUser = null;
+      this.createdStudentResult = null;
       this.academyUserSearch = '';
-      this.newStudentForm = { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' };
+      this.newStudentForm = { user_id: '', name: '', email: '', phone: '', password: '', course_id: '', status: 'active', payment_status: 'pending' };
       this.showCreateStudentModal = true;
       if (!this.aCourses || this.aCourses.length === 0) this.refreshAdminCourses();
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
@@ -10046,18 +10242,24 @@ Regras de segurança (não negociáveis):
             name: (this.newStudentForm.name || '').trim(),
             email: (this.newStudentForm.email || '').trim(),
             phone: (this.newStudentForm.phone || '').trim(),
+            password: (!this.newStudentForm.user_id && this.newStudentForm.password) ? this.newStudentForm.password.trim() : undefined,
             course_id: Number(this.newStudentForm.course_id),
-            status: this.newStudentForm.status || 'active'
+            status: this.newStudentForm.status || 'active',
+            payment_status: this.newStudentForm.payment_status || 'pending'
           })
         });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data?.success) {
-          this.showAlert('error', 'Não foi possível matricular', (data && data.message) || 'Verifique os dados ou selecione um utilizador registado.');
+          this.showAlert('error', 'Não foi possível matricular', (data && data.message) || 'Verifique os dados informados.');
           return;
         }
-        this.closeCreateStudentModal();
         await this.refreshEnrollments(true);
+        if (data.invoice_created && typeof this.loadFinanceInvoices === 'function') {
+          this.loadFinanceInvoices();
+        }
+        this.createdStudentResult = data;
         this.showAlert('success', 'Aluno Matriculado', data.message || 'Matrícula confirmada com sucesso na RACHI Academy!');
+        this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
       } catch (_) {
         this.showAlert('error', 'Erro de ligação', 'Falha ao comunicar com o servidor para criar a matrícula.');
       } finally {
@@ -10065,11 +10267,30 @@ Regras de segurança (não negociáveis):
       }
     },
 
+    copyEnrollCredentials() {
+      const r = this.createdStudentResult;
+      if (!r) return;
+      const txt = `Acesso RACHI Academy\nPortal: https://rachi.ao/login\nE-mail: ${r.student_email || ''}` + (r.generated_password ? `\nPalavra-passe: ${r.generated_password}` : '');
+      try {
+        navigator.clipboard.writeText(txt);
+        this.showAlert('success', 'Copiado', 'Credenciais copiadas para a área de transferência.');
+      } catch (_) {}
+    },
+
+    enrollResultWhatsAppUrl() {
+      const r = this.createdStudentResult || {};
+      const digits = String(r.student_phone || '').replace(/\D+/g, '');
+      const full = digits ? (digits.startsWith('244') ? digits : '244' + digits) : '';
+      const msg = `Olá ${r.student_name || ''}! A sua matrícula na RACHI Academy foi confirmada (${r.enrollment?.codigo || ''}) para o curso "${r.course_name || ''}".\n\nAcesso: https://rachi.ao/login\nE-mail: ${r.student_email || ''}` + (r.generated_password ? `\nPalavra-passe temporária: ${r.generated_password}` : '') + `\n\nBons estudos! — Equipa RACHI Academy`;
+      return (full ? `https://wa.me/${full}?text=` : 'https://wa.me/?text=') + encodeURIComponent(msg);
+    },
+
     closeCreateStudentModal() {
       this.showCreateStudentModal = false;
       this.selectedAcademyUser = null;
+      this.createdStudentResult = null;
       this.academyUserSearch = '';
-      this.newStudentForm = { user_id: '', name: '', email: '', phone: '', course_id: '', status: 'active' };
+      this.newStudentForm = { user_id: '', name: '', email: '', phone: '', password: '', course_id: '', status: 'active', payment_status: 'pending' };
     },
 
     clearRegisteredAcademyUser() {
@@ -12786,6 +13007,92 @@ Regras de segurança (não negociáveis):
       const diffDays = (d.getTime() - Date.now()) / 86400000;
       return diffDays <= 15;
     },
+    tecModuleLabel(mod) {
+      const m = { contrato_tec: 'Suporte Técnico & SLA', projeto_tec: 'Projeto Web / ERP', dominio_tec: 'Domínio & Hosting' };
+      return m[mod] || 'Operação RACHI Tec';
+    },
+    dueStatusMeta(dueDate) {
+      if (!dueDate) return null;
+      const d = new Date(dueDate + 'T00:00:00');
+      if (isNaN(d.getTime())) return null;
+      const diff = Math.ceil((d.getTime() - Date.now()) / 86400000);
+      if (diff < 0) return { label: `Vencido há ${Math.abs(diff)}d`, cls: 'bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] border-[#f5a800]/40' };
+      if (diff === 0) return { label: 'Vence hoje', cls: 'bg-[#f5a800]/20 text-[#b45309] dark:text-[#fbbf24] border-[#f5a800]/40' };
+      if (diff <= 30) return { label: `Vence em ${diff}d`, cls: 'bg-[#f5a800]/12 text-[#b45309] dark:text-[#fbbf24] border-[#f5a800]/30' };
+      return { label: 'Em dia', cls: 'bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border-[#0050f0]/20' };
+    },
+    get tecOpsSummary() {
+      const list = (this.operationsList || []).filter(o => o.unit_slug === 'tec');
+      let activeCount = 0, totalValue = 0, dueSoonCount = 0, overdueCount = 0;
+      list.forEach(op => {
+        const isDone = String(op.stage || '') === 'Concluído';
+        if (!isDone) {
+          activeCount++;
+          totalValue += Number(op.amount || 0);
+        }
+        if (op.due_date && !isDone) {
+          const d = new Date(op.due_date + 'T00:00:00');
+          if (!isNaN(d.getTime())) {
+            const diff = Math.ceil((d.getTime() - Date.now()) / 86400000);
+            if (diff < 0) overdueCount++;
+            else if (diff <= 30) dueSoonCount++;
+          }
+        }
+      });
+      return { totalCount: list.length, activeCount, totalValue, dueSoonCount, overdueCount };
+    },
+    async invoiceOperation(op) {
+      if (!op || this.tecOpActionBusyId) return;
+      if (!op.amount || Number(op.amount) <= 0) {
+        this.showAlert('warning', 'Defina o valor primeiro', 'Edite este contrato e informe o valor em AOA antes de lançar a fatura no Financeiro.');
+        this.openEditOperationModal(op);
+        return;
+      }
+      this.tecOpActionBusyId = op.id;
+      try {
+        const res = await fetch(`/admin/operations/${op.id}/invoice`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao faturar', (data && data.message) || 'Não foi possível gerar a fatura.');
+          return;
+        }
+        if (data.operation) Object.assign(op, data.operation);
+        if (typeof this.loadFinanceInvoices === 'function') this.loadFinanceInvoices();
+        this.showAlert('success', 'Fatura Gerada', data.message || 'Fatura lançada no Financeiro e cliente notificado!');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      } finally {
+        this.tecOpActionBusyId = null;
+      }
+    },
+    async renewOperation(op) {
+      if (!op || this.tecOpActionBusyId) return;
+      this.tecOpActionBusyId = op.id;
+      try {
+        const res = await fetch(`/admin/operations/${op.id}/renew`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '' },
+          body: JSON.stringify({ billing_cycle: op.meta?.billing_cycle || (op.module === 'dominio_tec' ? 'Anual' : 'Mensal') })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.success) {
+          this.showAlert('error', 'Erro ao renovar', (data && data.message) || 'Não foi possível renovar o contrato.');
+          return;
+        }
+        if (data.operation) Object.assign(op, data.operation);
+        this.showAlert('success', 'Contrato Renovado', data.message || 'Prazo renovado e cliente notificado!');
+      } catch (_) {
+        this.showAlert('error', 'Erro de ligação', 'Não foi possível comunicar com o servidor.');
+      } finally {
+        this.tecOpActionBusyId = null;
+      }
+    },
     selectClientForOperation(clientId) {
       if (!clientId) return;
       const cl = (this.clients || []).find(c => String(c.id) === String(clientId));
@@ -12916,9 +13223,10 @@ Regras de segurança (não negociáveis):
     },
     openNewOperationModal(unitSlug, mod) {
       this.editingOperationId = null;
-      const defaultStage = unitSlug === 'print' ? 'Briefing' : (mod === 'certificado_academy' ? 'Emitido' : (mod === 'processo_rh' ? 'GUE / Admissibilidade' : 'Em Andamento'));
+      const defaultStage = unitSlug === 'print' ? 'Briefing' : (unitSlug === 'tec' ? 'Ativo' : (mod === 'certificado_academy' ? 'Emitido' : (mod === 'processo_rh' ? 'GUE / Admissibilidade' : 'Em Andamento')));
       const defaultTitle = mod === 'certificado_academy' ? ('CERT-RACHI-' + Math.floor(10000 + Math.random() * 90000)) : '';
-      this.operationForm = { unit_slug: unitSlug, module: mod || 'geral', title: defaultTitle, client_name: '', service_type: '', stage: defaultStage, due_date: '', amount: '', status: 'Ativo', notes: '', meta: { client_email: '', client_phone: '', protocol: '', request_id: null }, isSubmitting: false };
+      const defaultCycle = mod === 'dominio_tec' ? 'Anual' : (mod === 'projeto_tec' ? 'Projeto Único' : 'Mensal');
+      this.operationForm = { unit_slug: unitSlug, module: mod || 'geral', title: defaultTitle, client_name: '', service_type: '', stage: defaultStage, due_date: '', amount: '', status: 'Ativo', notes: '', meta: { client_email: '', client_phone: '', protocol: '', request_id: null, billing_cycle: defaultCycle, sla_tier: '' }, isSubmitting: false };
       this.showOperationModal = true;
       this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
     },
@@ -12937,7 +13245,7 @@ Regras de segurança (não negociáveis):
         amount: op.amount != null ? String(op.amount) : '',
         status: op.status || 'Ativo',
         notes: op.notes || '',
-        meta: { client_email: m.client_email || '', client_phone: m.client_phone || '', protocol: m.protocol || '', request_id: m.request_id || null, ...m },
+        meta: { client_email: m.client_email || '', client_phone: m.client_phone || '', protocol: m.protocol || '', request_id: m.request_id || null, billing_cycle: m.billing_cycle || (op.module === 'dominio_tec' ? 'Anual' : 'Mensal'), sla_tier: m.sla_tier || '', ...m },
         isSubmitting: false
       };
       this.showOperationModal = true;
@@ -12980,7 +13288,8 @@ Regras de segurança (não negociáveis):
       if (!op) return;
       const flows = {
         print: ['Briefing', 'Pré-Impressão', 'Prova Digital', 'Aprovado', 'Impressão', 'Acabamento', 'Entregue'],
-        capital: ['GUE / Admissibilidade', 'Pacto Social', 'NIF AGT', 'Registo INSS', 'Alvará SILAC', 'Concluído']
+        capital: ['GUE / Admissibilidade', 'Pacto Social', 'NIF AGT', 'Registo INSS', 'Alvará SILAC', 'Concluído'],
+        tec: ['Proposta', 'Em Implantação', 'Em Andamento', 'Ativo', 'Em Renovação', 'Concluído']
       };
       const seq = flows[op.unit_slug] || ['Novo', 'Em Andamento', 'Em Revisão', 'Concluído'];
       const curIdx = seq.indexOf(op.stage);

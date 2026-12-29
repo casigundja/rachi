@@ -1192,13 +1192,18 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                   <span x-show="op.client_name" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" x-text="'• ' + op.client_name"></span>
                 </div>
                 <h3 class="text-base font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="op.title"></h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="op.service_type || 'Produção Gráfica RACHI'"></p>
+                <div class="flex flex-wrap items-center gap-2 mt-1">
+                  <p class="text-xs text-slate-500 dark:text-slate-400 m-0" x-text="op.service_type || operationModuleLabel(op)"></p>
+                  <span x-show="op.meta?.sla_tier" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-[10px] font-bold text-slate-600 dark:text-slate-300" x-text="'SLA ' + op.meta?.sla_tier"></span>
+                  <span x-show="op.meta?.billing_cycle" class="px-2 py-0.5 rounded-md bg-[#0050f0]/10 text-[#0050f0] dark:text-[#38bdf8] border border-[#0050f0]/20 text-[10px] font-bold" x-text="op.meta?.billing_cycle"></span>
+                </div>
               </div>
               <div class="flex flex-col sm:items-end gap-1 shrink-0">
                 <span class="text-xs font-bold"
-                      :class="op.stage === 'Prova Digital' ? 'text-[#b45309] dark:text-[#fbbf24]' : (op.stage === 'Entregue' || op.stage === 'Aprovado' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#0050f0] dark:text-[#38bdf8]')"
+                      :class="op.stage === 'Prova Digital' || op.stage === 'Em Renovação' ? 'text-[#b45309] dark:text-[#fbbf24]' : (op.stage === 'Entregue' || op.stage === 'Aprovado' || op.stage === 'Concluído' || op.stage === 'Ativo' ? 'text-emerald-700 dark:text-emerald-400' : 'text-[#0050f0] dark:text-[#38bdf8]')"
                       x-text="op.stage"></span>
-                <span x-show="op.due_date" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" x-text="'Prazo previsto: ' + op.due_date"></span>
+                <span x-show="op.due_date" class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold" x-text="(op.unit_slug === 'tec' ? 'Renovação / Prazo: ' : 'Prazo previsto: ') + op.due_date"></span>
+                <span x-show="op.amount && Number(op.amount) > 0" class="text-xs font-extrabold text-slate-900 dark:text-white" style="font-family:Outfit" x-text="formatMoney(op.amount)"></span>
               </div>
             </div>
 
@@ -1211,6 +1216,22 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                            :class="printStageIndex(op.stage) >= idx ? (st === 'Prova Digital' && op.stage === 'Prova Digital' ? 'bg-[#f5a800]' : 'bg-[#0050f0]') : 'bg-slate-200 dark:bg-white/10'"></div>
                       <div class="text-[9.5px] font-bold truncate text-center"
                            :class="printStageIndex(op.stage) >= idx ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'"
+                           x-text="st"></div>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <template x-if="op.unit_slug === 'tec'">
+              <div class="pt-1">
+                <div class="grid grid-cols-6 gap-1.5">
+                  <template x-for="(st, idx) in ['Proposta','Em Implantação','Em Andamento','Ativo','Em Renovação','Concluído']" :key="st">
+                    <div class="space-y-1.5">
+                      <div class="h-2 rounded-full transition-all"
+                           :class="tecStageIndex(op.stage) >= idx ? (st === 'Em Renovação' && op.stage === 'Em Renovação' ? 'bg-[#f5a800]' : 'bg-[#0050f0]') : 'bg-slate-200 dark:bg-white/10'"></div>
+                      <div class="text-[9.5px] font-bold truncate text-center"
+                           :class="tecStageIndex(op.stage) >= idx ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'"
                            x-text="st"></div>
                     </div>
                   </template>
@@ -2893,6 +2914,24 @@ function clienteApp() {
       const stages = ['Briefing','Pré-Impressão','Prova Digital','Aprovado','Impressão','Acabamento','Entregue'];
       const idx = stages.indexOf(stage);
       return idx >= 0 ? idx : 0;
+    },
+
+    tecStageIndex(stage) {
+      const stages = ['Proposta','Em Implantação','Em Andamento','Ativo','Em Renovação','Concluído'];
+      const idx = stages.indexOf(stage);
+      return idx >= 0 ? idx : 2;
+    },
+
+    operationModuleLabel(op) {
+      const map = {
+        contrato_tec: 'Suporte Técnico & SLA',
+        projeto_tec: 'Projeto Web / ERP',
+        dominio_tec: 'Domínio & Hosting',
+        producao_print: 'Produção Gráfica RACHI',
+        certificado_academy: 'Certificado RACHI Academy',
+        processo_rh: 'Processo RACHI Human Capital'
+      };
+      return map[op?.module] || 'Processo Operacional RACHI';
     },
 
     openClientCertificate(op) {
