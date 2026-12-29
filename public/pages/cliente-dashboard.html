@@ -2318,18 +2318,18 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         <!-- Área de Mensagens -->
         <div class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#f4f6fb]/60 dark:bg-[#060d1b]/45">
           <template x-for="m in activeRequest.messages" :key="m.id">
-            <div class="flex" :class="m.user_id === user.id ? 'justify-end' : 'justify-start'">
+            <div class="flex" :class="Number(m.user_id) === Number(user.id) ? 'justify-end' : 'justify-start'">
               <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs space-y-1 shadow-2xs"
-                   :class="m.user_id === user.id
+                   :class="Number(m.user_id) === Number(user.id)
                      ? 'bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white rounded-br-sm'
                      : 'bg-white dark:bg-[#0c1527] border border-blue-100 dark:border-blue-900/40 text-slate-800 dark:text-slate-100 rounded-bl-sm'">
                 <div class="flex items-center justify-between gap-4 text-[10px]">
                   <span class="font-bold"
-                        :class="m.user_id === user.id ? 'text-white/90' : 'text-[#0050f0] dark:text-[#38bdf8]'"
-                        x-text="m.user_id === user.id ? 'Você' : (m.name || 'Equipa RACHI')"></span>
-                  <span :class="m.user_id === user.id ? 'text-white/75' : 'text-slate-400'" x-text="formatDate(m.created_at)"></span>
+                        :class="Number(m.user_id) === Number(user.id) ? 'text-white/90' : 'text-[#0050f0] dark:text-[#38bdf8]'"
+                        x-text="Number(m.user_id) === Number(user.id) ? 'Você' : (m.name || m.nome || 'Equipa RACHI')"></span>
+                  <span :class="Number(m.user_id) === Number(user.id) ? 'text-white/75' : 'text-slate-400'" x-text="m.data || formatDate(m.created_at)"></span>
                 </div>
-                <p class="leading-relaxed whitespace-pre-line" x-text="m.message"></p>
+                <p class="leading-relaxed whitespace-pre-line" x-text="m.message || m.text || ''"></p>
               </div>
             </div>
           </template>

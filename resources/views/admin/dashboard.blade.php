@@ -3153,22 +3153,28 @@ html.dark .panze-hdr-pill {
 
                 
                 <div x-show="reqDetailTab==='conversa'" class="space-y-2.5">
-                  <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                  <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
                     <template x-for="message in (selectedRequest.messages || [])" :key="message.id">
                       <div class="flex" :class="message.is_staff ? 'justify-end' : 'justify-start'">
-                        <div class="max-w-[90%] rounded-2xl px-3 py-2 border" :class="message.is_staff ? 'bg-blue-50 border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20' : 'bg-slate-50 border-slate-200 dark:bg-white/5 dark:border-white/10'">
-                          <div class="flex items-center justify-between gap-4 text-[10px] text-slate-500 mb-0.5">
-                            <span class="font-bold" x-text="message.nome"></span>
-                            <span x-text="message.data"></span>
+                        <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-2xs"
+                             :class="message.is_staff ? 'bg-gradient-to-r from-[#0050f0] to-[#003cb8] text-white rounded-br-sm' : 'bg-white dark:bg-[#0c1527] border border-slate-200/80 dark:border-white/10 text-slate-800 dark:text-slate-100 rounded-bl-sm'">
+                          <div class="flex items-center justify-between gap-4 text-[10px] mb-1">
+                            <span class="font-bold"
+                                  :class="message.is_staff ? 'text-white/90' : 'text-[#0050f0] dark:text-[#38bdf8]'"
+                                  x-text="message.nome || message.sender || message.name || (message.is_staff ? 'Equipa RACHI' : 'Cliente')"></span>
+                            <span :class="message.is_staff ? 'text-white/75' : 'text-slate-400'"
+                                  x-text="message.data || (message.created_at ? new Date(message.created_at).toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')"></span>
                           </div>
-                          <p class="text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words" x-text="message.message"></p>
+                          <p class="text-xs leading-relaxed whitespace-pre-wrap break-words"
+                             :class="message.is_staff ? 'text-white' : 'text-slate-800 dark:text-slate-100'"
+                             x-text="message.message || message.text || ''"></p>
                         </div>
                       </div>
                     </template>
-                    <p x-show="!selectedRequest.messages || selectedRequest.messages.length === 0" class="text-xs text-slate-400 italic">Ainda não há mensagens nesta conversa.</p>
+                    <p x-show="!selectedRequest.messages || selectedRequest.messages.length === 0" class="text-xs text-slate-400 italic py-4 text-center">Ainda não há mensagens nesta conversa.</p>
                   </div>
                   <form @submit.prevent="sendAdminReply()" class="flex items-end gap-2">
-                    <textarea x-model="adminReplyDraft" required maxlength="2000" rows="2" placeholder="Escreva a resposta para o cliente..." class="ia flex-1 resize-none text-xs"></textarea>
+                    <textarea x-model="adminReplyDraft" @keydown.ctrl.enter.prevent="sendAdminReply()" @keydown.meta.enter.prevent="sendAdminReply()" required maxlength="2000" rows="2" placeholder="Escreva a resposta para o cliente..." class="ia flex-1 resize-none text-xs"></textarea>
                     <button type="submit" :disabled="isSendingAdminReply || !adminReplyDraft.trim()" class="bap px-4 py-2.5 text-xs font-bold flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0">
                       <i data-lucide="send" class="w-3.5 h-3.5"></i>
                       <span x-text="isSendingAdminReply ? 'A enviar...' : 'Enviar'"></span>
@@ -11315,14 +11321,25 @@ Regras de segurança (não negociáveis):
             r.timeline = timeline;
             patch.timeline = timeline;
           }
-          if (Array.isArray(data.messages) && data.messages.length > 0 && (!Array.isArray(r.messages) || r.messages.length === 0)) {
-            const mappedMsgs = data.messages.map((m) => ({
-              id: m.id,
-              sender: m.name || 'Utilizador',
-              text: m.message,
-              created_at: m.created_at,
-              fromUser: false
-            }));
+          if (Array.isArray(data.messages)) {
+            const mappedMsgs = data.messages.map((m) => {
+              const dt = m.created_at ? new Date(m.created_at) : null;
+              const dataFmt = m.data || (dt && !Number.isNaN(dt.getTime()) ? dt.toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+              const senderName = m.nome || m.name || m.sender || 'Utilizador';
+              const bodyText = m.message || m.text || '';
+              return {
+                id: m.id,
+                user_id: m.user_id,
+                nome: senderName,
+                sender: senderName,
+                message: bodyText,
+                text: bodyText,
+                data: dataFmt,
+                created_at: m.created_at,
+                is_staff: Boolean(m.is_staff),
+                fromUser: !m.is_staff
+              };
+            });
             r.messages = mappedMsgs;
             patch.messages = mappedMsgs;
           }

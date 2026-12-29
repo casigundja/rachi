@@ -12441,9 +12441,24 @@ requests.get("/api/requests/:id", async (c) => {
   const isInternal = admin(u) || staff(u);
   const rawHistory = await db.query("SELECT h.*, u.name AS actor_name FROM service_request_status_histories h LEFT JOIN users u ON u.id=h.user_id WHERE h.service_request_id=$1 ORDER BY h.id DESC", [r.id]);
   const history = isInternal ? rawHistory : rawHistory.filter((h) => !/^Nota interna:/i.test(String(h.comment || "").trim()));
+  const rawMessages = await db.query("SELECT m.id, m.user_id, m.message, m.created_at, u.name, ro.slug AS role_slug FROM messages m JOIN users u ON u.id=m.user_id LEFT JOIN roles ro ON ro.id=u.role_id WHERE m.service_request_id=$1 ORDER BY m.id", [r.id]);
+  const messages = rawMessages.map((m) => {
+    const roleSlug = String(m.role_slug || "").toLowerCase();
+    const isStaffSender = ["admin", "super_admin", "manager", "employee", "attendant", "staff", "director", "consultant"].includes(roleSlug) || Number(m.user_id) !== Number(r.owner);
+    const dt = m.created_at ? new Date(m.created_at) : null;
+    const dataFmt = dt && !Number.isNaN(dt.getTime()) ? dt.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : String(m.created_at || "");
+    return {
+      ...m,
+      nome: m.name || "Utilizador",
+      sender: m.name || "Utilizador",
+      text: m.message,
+      data: dataFmt,
+      is_staff: isStaffSender
+    };
+  });
   return c.json({
     request: r,
-    messages: await db.query("SELECT m.id,m.message,m.created_at,u.name FROM messages m JOIN users u ON u.id=m.user_id WHERE service_request_id=$1 ORDER BY m.id", [r.id]),
+    messages,
     history,
     files: await db.query("SELECT id,name,mime_type,created_at FROM worker_attachments WHERE service_request_id=$1", [r.id])
   });
@@ -12469,9 +12484,11 @@ requests.post("/solicitacoes/:id/mensagem", async (c) => {
   const u = user(c), d = await body(c), r = await accessible(c, c.req.param("id"));
   const senderName = u.name;
   const uid = u.id;
-  const isStaffSender = staff(u);
-  const m = await c.get("db").one("INSERT INTO messages(service_request_id,user_id,message,created_at,updated_at) VALUES($1,$2,$3,now(),now()) RETURNING id,message,created_at", [r.id, uid, text(d, "message", 3e3)]);
-  return done(c, { message: { ...m, text: m.message, nome: senderName, sender: senderName, is_staff: isStaffSender, fromUser: !isStaffSender } });
+  const isStaffSender = admin(u) || staff(u);
+  const m = await c.get("db").one("INSERT INTO messages(service_request_id,user_id,message,created_at,updated_at) VALUES($1,$2,$3,now(),now()) RETURNING id,user_id,message,created_at", [r.id, uid, text(d, "message", 3e3)]);
+  const dt = m.created_at ? new Date(m.created_at) : new Date();
+  const dataFmt = !Number.isNaN(dt.getTime()) ? dt.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+  return done(c, { message: { ...m, user_id: uid, name: senderName, text: m.message, nome: senderName, sender: senderName, data: dataFmt, is_staff: isStaffSender, fromUser: !isStaffSender } });
 });
 requests.post("/api/requests/:id/status", async (c) => {
   const u = c.get("user"), d = await body(c), db = c.get("db");
