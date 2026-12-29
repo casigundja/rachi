@@ -338,9 +338,7 @@ html.dark .sidebar-item.active {
   z-index: 90;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  gap: 12px;
+  padding: 0;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -589,6 +587,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
 <!-- MAIN CONTENT -->
 <div id="client-main" :class="{'sc': sidebarCollapsed}">
   <header id="client-header">
+    <div class="w-full max-w-[1520px] mx-auto px-4 sm:px-5 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_minmax(280px,460px)_1fr] items-center gap-3">
     <div class="flex items-center gap-2 min-w-0">
       <button @click="mobileMenuOpen=!mobileMenuOpen" class="md:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-slate-400 cursor-pointer shrink-0">
         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -603,15 +602,15 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
     </div>
 
     <!-- SEARCH CENTRALIZADO -->
-    <div class="flex-1 max-w-sm mx-2 hidden lg:block min-w-0">
+    <div class="hidden lg:block w-full min-w-0">
       <div class="relative w-full">
         <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
         <input type="text" x-model="searchGlobal" placeholder="Pesquisar pedidos, solicitações..." class="input-box pl-9 pr-3 w-full py-1.5 text-xs">
       </div>
     </div>
 
-    <!-- AÇÕES DO CABEÇALHO (limpo e alinhado ao Portal Admin, sem CTA duplicado) -->
-    <div class="flex items-center gap-2 shrink-0">
+    <!-- AÇÕES DO CABEÇALHO (alinhadas à direita do container principal) -->
+    <div class="flex items-center justify-end gap-2 shrink-0">
       <!-- ÍCONE DE AVISOS & NOTIFICAÇÕES (igual ao Portal Admin) -->
       <div class="relative shrink-0" x-data="{ notifOpen: false }" @click.outside="notifOpen = false">
         <button type="button"
@@ -687,6 +686,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         <span class="text-[11px] font-bold hidden sm:inline">Site</span>
       </a>
+    </div>
     </div>
   </header>
 
