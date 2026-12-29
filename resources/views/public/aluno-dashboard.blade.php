@@ -184,11 +184,11 @@
     <!-- TOP NAVIGATION HEADER (MODELO ALURA)                              -->
     <!-- ================================================================ -->
     <header class="sticky top-0 z-50 w-full bg-white dark:bg-[#071326] border-b border-slate-200/90 dark:border-white/10 shadow-xs transition-colors duration-200">
-        <div class="w-full px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-[68px] gap-4 lg:gap-6">
                 
                 <!-- 1. Esquerda: Logo Alura / RACHI Academy -->
-                <div class="flex items-center gap-3 lg:w-64 xl:w-72 shrink-0">
+                <div class="flex items-center gap-3 lg:w-64 shrink-0">
                     <!-- Mobile Hamburger -->
                     <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -326,7 +326,7 @@
     <!-- ================================================================ -->
     <!-- CORPO PRINCIPAL COM SIDEBAR LATERAL (MODELO ALURA)               -->
     <!-- ================================================================ -->
-    <div class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-5 flex gap-6 items-start">
+    <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex gap-6 items-start">
 
         <!-- Mobile Backdrop Overlay -->
         <div x-show="sidebarOpen" 
@@ -344,7 +344,7 @@
         <!-- MENU LATERAL ESQUERDO (SIDEBAR ALURA)                        -->
         <!-- ============================================================ -->
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-               class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#0c1527] p-5 lg:p-4 border-r lg:border border-slate-200/80 dark:border-white/10 lg:rounded-2xl lg:shadow-xs lg:sticky lg:top-[88px] lg:z-10 lg:w-64 xl:w-72 lg:min-h-[calc(100vh-116px)] shrink-0 transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col justify-between">
+               class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-[#0c1527] p-5 lg:p-4 border-r lg:border border-slate-200/80 dark:border-white/10 lg:rounded-2xl lg:shadow-xs lg:sticky lg:top-[88px] lg:z-10 lg:w-64 lg:min-h-[calc(100vh-116px)] shrink-0 transition-transform duration-300 ease-in-out overflow-y-auto flex flex-col justify-between">
             
             <!-- Mobile Close Button -->
             <div class="flex items-center justify-between mb-4 lg:hidden">
