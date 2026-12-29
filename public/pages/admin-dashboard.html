@@ -12792,6 +12792,7 @@ Regras de segurança (não negociáveis):
       if (!cl) return;
       this.operationForm.client_name = cl.nome || cl.contato || '';
       if (!this.operationForm.meta) this.operationForm.meta = {};
+      this.operationForm.meta.user_id = cl.user_id || null;
       this.operationForm.meta.client_email = cl.email || '';
       this.operationForm.meta.client_phone = (cl.tel && cl.tel !== '—') ? cl.tel : '';
     },
@@ -12895,8 +12896,9 @@ Regras de segurança (não negociáveis):
             meta: {
               request_id: req.id || null,
               protocol: req.protocol || '',
-              client_email: req.email || '',
-              client_phone: req.tel || req.phone || ''
+              user_id: req.user_id || req.customer_user_id || null,
+              client_email: req.email || req.customer_email || '',
+              client_phone: req.tel || req.phone || req.customer_phone || ''
             }
           })
         });

@@ -1175,6 +1175,10 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
             <p class="text-xs text-slate-500 dark:text-slate-400">Acompanhe em tempo real cada etapa dos seus trabalhos e aprove provas digitais.</p>
           </div>
         </div>
+        <button type="button" @click="refreshClientOperations(true)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-white/10 text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer shrink-0 shadow-2xs">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#0050f0] dark:text-[#38bdf8]"></i>
+          <span>Atualizar</span>
+        </button>
       </div>
 
       <div class="space-y-4">
@@ -1185,6 +1189,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#0050f0] dark:text-[#38bdf8]" x-text="(op.unit_slug || 'print').toUpperCase()"></span>
                   <span x-show="op.meta?.protocol" class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-400" x-text="'• ' + op.meta?.protocol"></span>
+                  <span x-show="op.client_name" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" x-text="'• ' + op.client_name"></span>
                 </div>
                 <h3 class="text-base font-black text-slate-900 dark:text-white mt-0.5" style="font-family:Outfit" x-text="op.title"></h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="op.service_type || 'Produção Gráfica RACHI'"></p>
@@ -1286,7 +1291,7 @@ html.dark .badge-status.cancelled { background-color: rgba(153, 27, 27, 0.25); c
               </div>
               <div class="flex flex-col items-center gap-1">
                 <div class="p-1.5 bg-white border border-slate-200 rounded-xl" x-html="clientCertModal.qrSvg"></div>
-                <span class="text-[9px] font-mono text-slate-400">Validar autenticidade</span>
+                <a :href="'https://rachi.ao/certificados/verificar/' + encodeURIComponent(clientCertModal.code || '')" target="_blank" rel="noopener" class="text-[9.5px] font-mono font-bold text-[#0050f0] hover:underline">Validar autenticidade &nearr;</a>
               </div>
             </div>
           </div>
@@ -2754,9 +2759,24 @@ function clienteApp() {
       if (location.pathname !== target && history.pushState) {
         history.pushState({ page }, '', target);
       }
+      if (page === 'producao') {
+        this.refreshClientOperations(false);
+      }
       this.$nextTick(() => {
         if (window.lucide) lucide.createIcons();
       });
+    },
+
+    async refreshClientOperations(showToast = false) {
+      try {
+        const opRes = await fetch('/api/my/operations?_t=' + Date.now(), { credentials: 'same-origin' });
+        if (opRes.ok) {
+          const d = await opRes.json();
+          this.operations = d.operations || [];
+          if (showToast && window.RachiToast) RachiToast.success('Processos e produção atualizados.');
+          this.$nextTick(() => { if (window.lucide) lucide.createIcons(); });
+        }
+      } catch (_) {}
     },
 
     openQuickRequest(unit) {
@@ -2882,7 +2902,7 @@ function clienteApp() {
       try {
         if (window.qrcode) {
           const qr = window.qrcode(0, 'M');
-          qr.addData('https://rachi.ao/academy?cert=' + encodeURIComponent(code));
+          qr.addData('https://rachi.ao/certificados/verificar/' + encodeURIComponent(code));
           qr.make();
           qrSvg = qr.createSvgTag({ cellSize: 3, margin: 2 });
         }

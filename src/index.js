@@ -12377,7 +12377,7 @@ async function list(c, unitSlug = null) {
   const uid = u.id;
   const eid = u.employee_id;
   const eunit = u.employee_unit;
-  let querySql = `SELECT s.*, cu.company_name, cu.trade_name, cuu.name as customer_name, b.name as unit, eu.name as responsible
+  let querySql = `SELECT s.*, cu.user_id AS customer_user_id, cu.company_name, cu.trade_name, cuu.name as customer_name, cuu.email AS customer_email, cuu.phone AS customer_phone, b.name as unit, b.slug as unit_slug, eu.name as responsible
     FROM service_requests s
     JOIN customers cu ON cu.id = s.customer_id
     JOIN users cuu ON cuu.id = cu.user_id
@@ -12409,6 +12409,10 @@ async function list(c, unitSlug = null) {
     descricao: r.description,
     cliente: r.company_name || r.customer_name,
     empresa: r.company_name || r.trade_name || r.customer_name,
+    user_id: r.customer_user_id,
+    email: r.customer_email || "",
+    tel: r.customer_phone || "",
+    phone: r.customer_phone || "",
     servico: r.unit,
     responsavel: r.responsible || "Por atribuir",
     status_key: r.status,
@@ -12557,6 +12561,12 @@ requests.post("/api/requests/:id/status", async (c) => {
   });
   const all = await list(c);
   const updated = all.find((x) => Number(x.id) === Number(reqId)) || null;
+  if (reqId && ["approved", "in_progress", "in_review", "completed"].includes(status)) {
+    try {
+      const stageForStatus = status === "completed" ? "Entregue" : status === "approved" ? "Briefing" : "Pré-Impressão";
+      await syncPrintOperationForRequest(db, reqId, stageForStatus, status === "completed");
+    } catch (_) {}
+  }
   const history = await db.query("SELECT h.*, u.name AS actor_name FROM service_request_status_histories h LEFT JOIN users u ON u.id=h.user_id WHERE h.service_request_id=$1 ORDER BY h.id DESC", [reqId]);
   return done(c, { status, statusLabel: labels[status], request: updated, history, message: `Estado atualizado para ${labels[status]}.` });
 });
@@ -13808,6 +13818,94 @@ async function ensureUnitOperationsTable(db) {
   await db.query(`CREATE TABLE IF NOT EXISTS unit_operations (id INTEGER PRIMARY KEY AUTOINCREMENT, unit_slug TEXT NOT NULL, module TEXT NOT NULL, title TEXT NOT NULL, client_name TEXT, service_type TEXT, stage TEXT DEFAULT 'Em Andamento', due_date TEXT, amount REAL, status TEXT DEFAULT 'Ativo', notes TEXT, meta_json TEXT, created_at TEXT, updated_at TEXT)`);
 }
 __name(ensureUnitOperationsTable, "ensureUnitOperationsTable");
+async function enrichOperationMeta(db, rawMeta, clientName) {
+  const meta = rawMeta && typeof rawMeta === "object" ? { ...rawMeta } : {};
+  const reqId = Number(meta.request_id || 0);
+  const protocol = String(meta.protocol || "").trim();
+  if ((reqId > 0 || protocol) && (!meta.user_id || !meta.client_email)) {
+    const reqInfo = reqId > 0
+      ? await db.one("SELECT s.id, s.protocol, cu.user_id, cu.company_name, u.name, u.email, u.phone FROM service_requests s JOIN customers cu ON cu.id=s.customer_id JOIN users u ON u.id=cu.user_id WHERE s.id=$1 LIMIT 1", [reqId])
+      : await db.one("SELECT s.id, s.protocol, cu.user_id, cu.company_name, u.name, u.email, u.phone FROM service_requests s JOIN customers cu ON cu.id=s.customer_id JOIN users u ON u.id=cu.user_id WHERE s.protocol=$1 LIMIT 1", [protocol]);
+    if (reqInfo) {
+      if (!meta.request_id) meta.request_id = reqInfo.id;
+      if (!meta.protocol) meta.protocol = reqInfo.protocol || "";
+      if (!meta.user_id && reqInfo.user_id) meta.user_id = Number(reqInfo.user_id);
+      if (!meta.client_email && reqInfo.email) meta.client_email = String(reqInfo.email).trim();
+      if (!meta.client_phone && reqInfo.phone) meta.client_phone = String(reqInfo.phone).trim();
+    }
+  }
+  const cEmail = String(meta.client_email || "").trim().toLowerCase();
+  if (!meta.user_id && cEmail) {
+    const uFound = await db.one("SELECT id, phone FROM users WHERE lower(email)=$1 LIMIT 1", [cEmail]);
+    if (uFound) {
+      meta.user_id = Number(uFound.id);
+      if (!meta.client_phone && uFound.phone) meta.client_phone = String(uFound.phone).trim();
+    }
+  }
+  if (!meta.user_id && clientName) {
+    const cNameLow = String(clientName).trim().toLowerCase();
+    const uByName = await db.one("SELECT u.id, u.email, u.phone FROM users u LEFT JOIN customers c ON c.user_id=u.id WHERE lower(TRIM(COALESCE(u.name,'')))=$1 OR lower(TRIM(COALESCE(c.company_name,'')))=$1 LIMIT 1", [cNameLow]);
+    if (uByName) {
+      meta.user_id = Number(uByName.id);
+      if (!meta.client_email && uByName.email) meta.client_email = String(uByName.email).trim();
+      if (!meta.client_phone && uByName.phone) meta.client_phone = String(uByName.phone).trim();
+    }
+  }
+  return meta;
+}
+__name(enrichOperationMeta, "enrichOperationMeta");
+async function syncPrintOperationForRequest(db, reqId, targetStage = "Briefing", forceStageUpdate = false) {
+  await ensureUnitOperationsTable(db);
+  const reqInfo = await db.one(
+    `SELECT s.id, s.protocol, s.title, s.description, b.slug AS unit_slug, cu.user_id, cu.company_name, u.name, u.email, u.phone
+     FROM service_requests s
+     JOIN business_units b ON b.id=s.business_unit_id
+     JOIN customers cu ON cu.id=s.customer_id
+     JOIN users u ON u.id=cu.user_id
+     WHERE s.id=$1 AND s.deleted_at IS NULL LIMIT 1`,
+    [reqId]
+  );
+  if (!reqInfo || String(reqInfo.unit_slug || "").toLowerCase() !== "print") return null;
+  const rows = await db.query("SELECT * FROM unit_operations WHERE unit_slug='print' ORDER BY id DESC LIMIT 300");
+  const existing = rows.find((row) => {
+    try {
+      const m = row.meta_json ? JSON.parse(row.meta_json) : {};
+      return Number(m.request_id || 0) === Number(reqInfo.id) || (reqInfo.protocol && String(m.protocol || "") === String(reqInfo.protocol));
+    } catch {
+      return false;
+    }
+  });
+  if (existing) {
+    let m = {};
+    try { m = existing.meta_json ? JSON.parse(existing.meta_json) : {}; } catch {}
+    const nextMeta = {
+      ...m,
+      request_id: reqInfo.id,
+      protocol: reqInfo.protocol || m.protocol || "",
+      user_id: Number(m.user_id || reqInfo.user_id || 0) || null,
+      client_email: m.client_email || reqInfo.email || "",
+      client_phone: m.client_phone || reqInfo.phone || ""
+    };
+    const nextStage = forceStageUpdate ? targetStage : existing.stage;
+    await db.query("UPDATE unit_operations SET stage=$1, meta_json=$2, updated_at=now() WHERE id=$3", [nextStage, JSON.stringify(nextMeta), existing.id]);
+    return existing.id;
+  }
+  const meta = {
+    request_id: reqInfo.id,
+    protocol: reqInfo.protocol || "",
+    user_id: Number(reqInfo.user_id || 0) || null,
+    client_email: reqInfo.email || "",
+    client_phone: reqInfo.phone || ""
+  };
+  const clientName = reqInfo.company_name || reqInfo.name || "Cliente RACHI";
+  const created = await db.one(
+    `INSERT INTO unit_operations(unit_slug,module,title,client_name,service_type,stage,due_date,amount,status,notes,meta_json,created_at,updated_at)
+     VALUES('print','producao_print',$1,$2,'Produção Gráfica',$3,NULL,NULL,'Ativo',$4,$5,now(),now()) RETURNING id`,
+    [reqInfo.title || ("Ordem " + reqInfo.protocol), clientName, targetStage, `Originado da solicitação ${reqInfo.protocol}.`, JSON.stringify(meta)]
+  );
+  return created?.id || null;
+}
+__name(syncPrintOperationForRequest, "syncPrintOperationForRequest");
 management.get("/admin/operations", async (c) => {
   user(c, "admin");
   const db = c.get("db");
@@ -13851,14 +13949,15 @@ management.post("/admin/operations/create", async (c) => {
   const amount = Number.isFinite(rawAmt) ? rawAmt : null;
   const status = text(d, "status", 40, false) || "Ativo";
   const notes = String(d.notes || "").trim() || null;
-  const metaJson = d.meta && typeof d.meta === "object" ? JSON.stringify(d.meta) : null;
+  const enrichedMeta = await enrichOperationMeta(db, d.meta, clientName);
+  const metaJson = Object.keys(enrichedMeta).length > 0 ? JSON.stringify(enrichedMeta) : null;
   const row = await db.one(
     `INSERT INTO unit_operations(unit_slug,module,title,client_name,service_type,stage,due_date,amount,status,notes,meta_json,created_at,updated_at)
      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,now(),now()) RETURNING *`,
     [unitSlug, mod, title, clientName, serviceType, stage, dueDate, amount, status, notes, metaJson]
   );
   await logActivity(db, currentUser.id, "operation_created", "UnitOperation", row.id, `Opera\xE7\xE3o '${title}' criada (${unitSlug}/${mod}).`, c.req);
-  return c.json({ success: true, message: `Registo '${title}' guardado com sucesso!`, operation: { ...row, meta: d.meta || {} } });
+  return c.json({ success: true, message: `Registo '${title}' guardado com sucesso!`, operation: { ...row, meta: enrichedMeta } });
 });
 management.post("/admin/operations/:id/update", async (c) => {
   const currentUser = user(c, "admin");
@@ -13880,16 +13979,16 @@ management.post("/admin/operations/:id/update", async (c) => {
   }
   const status = d.status !== void 0 ? String(d.status || "").trim() || existing.status : existing.status;
   const notes = d.notes !== void 0 ? String(d.notes || "").trim() || null : existing.notes;
-  const metaJson = d.meta !== void 0 ? d.meta && typeof d.meta === "object" ? JSON.stringify(d.meta) : null : existing.meta_json;
+  let existingMetaObj = {};
+  try { existingMetaObj = existing.meta_json ? JSON.parse(existing.meta_json) : {}; } catch {}
+  const mergedMetaInput = d.meta !== void 0 ? (d.meta && typeof d.meta === "object" ? { ...existingMetaObj, ...d.meta } : existingMetaObj) : existingMetaObj;
+  const enrichedMeta = await enrichOperationMeta(db, mergedMetaInput, clientName);
+  const metaJson = Object.keys(enrichedMeta).length > 0 ? JSON.stringify(enrichedMeta) : existing.meta_json;
   const row = await db.one(
     `UPDATE unit_operations SET module=$1,title=$2,client_name=$3,service_type=$4,stage=$5,due_date=$6,amount=$7,status=$8,notes=$9,meta_json=$10,updated_at=now() WHERE id=$11 RETURNING *`,
     [mod, title, clientName, serviceType, stage, dueDate, amount, status, notes, metaJson, id]
   );
-  let meta = {};
-  try {
-    meta = row.meta_json ? JSON.parse(row.meta_json) : {};
-  } catch {
-  }
+  const meta = enrichedMeta;
   if (d.notify_client && row.stage !== existing.stage) {
     await ensureCustomerNotificationsTable(db);
     const cEmail = String(meta.client_email || "").trim() || null;
@@ -14128,10 +14227,17 @@ catalog.post("/api/my/notifications/read-all", async (c) => {
 catalog.get("/api/my/operations", async (c) => {
   const u = user(c), db = c.get("db");
   await ensureUnitOperationsTable(db);
+  const isAdminUser = admin(u);
   const emailLow = String(u.email || "").trim().toLowerCase();
   const nameLow = String(u.name || "").trim().toLowerCase();
   const cust = await db.one("SELECT company_name FROM customers WHERE user_id=$1 AND deleted_at IS NULL LIMIT 1", [u.id]);
   const compLow = String(cust?.company_name || "").trim().toLowerCase();
+  const myReqs = isAdminUser ? [] : await db.query(
+    "SELECT s.id, s.protocol FROM service_requests s JOIN customers cu ON cu.id=s.customer_id WHERE cu.user_id=$1 AND s.deleted_at IS NULL",
+    [u.id]
+  );
+  const myReqIds = new Set(myReqs.map((x) => Number(x.id)));
+  const myProtocols = new Set(myReqs.map((x) => String(x.protocol || "").trim().toUpperCase()).filter(Boolean));
   const rows = await db.query("SELECT * FROM unit_operations ORDER BY id DESC LIMIT 300");
   const operations = rows.map((r) => {
     let meta = {};
@@ -14141,10 +14247,15 @@ catalog.get("/api/my/operations", async (c) => {
     }
     return { ...r, meta };
   }).filter((r) => {
+    if (isAdminUser) return true;
     const mEmail = String(r.meta?.client_email || "").trim().toLowerCase();
     const mUid = Number(r.meta?.user_id || 0);
+    const mReqId = Number(r.meta?.request_id || 0);
+    const mProto = String(r.meta?.protocol || "").trim().toUpperCase();
     const cName = String(r.client_name || "").trim().toLowerCase();
     if (mUid > 0 && mUid === Number(u.id)) return true;
+    if (mReqId > 0 && myReqIds.has(mReqId)) return true;
+    if (mProto && myProtocols.has(mProto)) return true;
     if (emailLow && mEmail && mEmail === emailLow) return true;
     if (nameLow && cName && cName === nameLow) return true;
     if (compLow && cName && cName === compLow) return true;
@@ -14170,8 +14281,14 @@ catalog.post("/api/my/operations/:id/proof-decision", async (c) => {
   const compLow = String(cust?.company_name || "").trim().toLowerCase();
   const mEmail = String(meta.client_email || "").trim().toLowerCase();
   const mUid = Number(meta.user_id || 0);
+  const mReqId = Number(meta.request_id || 0);
   const cName = String(op.client_name || "").trim().toLowerCase();
-  const owns = mUid > 0 && mUid === Number(u.id) || emailLow && mEmail && mEmail === emailLow || nameLow && cName && cName === nameLow || compLow && cName && cName === compLow;
+  let ownsViaReq = false;
+  if (mReqId > 0) {
+    const reqOwn = await db.one("SELECT s.id FROM service_requests s JOIN customers cu ON cu.id=s.customer_id WHERE s.id=$1 AND cu.user_id=$2 LIMIT 1", [mReqId, u.id]);
+    ownsViaReq = Boolean(reqOwn);
+  }
+  const owns = admin(u) || ownsViaReq || mUid > 0 && mUid === Number(u.id) || emailLow && mEmail && mEmail === emailLow || nameLow && cName && cName === nameLow || compLow && cName && cName === compLow;
   if (!owns) return fail(403, "Sem permiss\xE3o para responder a esta ordem.");
   const decision = String(d.decision || "").trim().toLowerCase();
   if (!["approve", "revision"].includes(decision)) return fail(422, "Decis\xE3o inv\xE1lida.");
@@ -14185,6 +14302,15 @@ catalog.post("/api/my/operations/:id/proof-decision", async (c) => {
   const notes = op.notes ? `${op.notes}
 ${stamp}` : stamp;
   const updated = await db.one("UPDATE unit_operations SET stage=$1, notes=$2, meta_json=$3, updated_at=now() WHERE id=$4 RETURNING *", [newStage, notes, JSON.stringify(meta), id]);
+  if (mReqId > 0) {
+    try {
+      const reqRow = await db.one("SELECT status FROM service_requests WHERE id=$1 LIMIT 1", [mReqId]);
+      if (reqRow) {
+        const histComment = decision === "approve" ? "Prova Digital aprovada pelo cliente na área de Produção." : `Ajuste solicitado na Prova Digital pelo cliente: ${comment || "Rever arte"}`;
+        await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at) VALUES($1,$2,$3,$4,$5,now())", [mReqId, u.id, reqRow.status, reqRow.status, histComment]);
+      }
+    } catch (_) {}
+  }
   await logActivity(db, u.id, "proof_decision", "UnitOperation", id, `Cliente respondeu \xE0 Prova Digital (${decision}) em '${op.title}'.`, c.req);
   return c.json({
     success: true,
@@ -15201,6 +15327,9 @@ commerce.post("/cliente/orcamentos/:id/aprovar", async (c) => {
       reqTitle = r?.title || "";
       await db.query("UPDATE service_requests SET status='approved',updated_at=now() WHERE id=$1", [q.service_request_id]);
       await db.query("INSERT INTO service_request_status_histories(service_request_id,user_id,old_status,new_status,comment,created_at) VALUES($1,$2,$3,'approved','Or\xE7amento aprovado pelo cliente.',now())", [q.service_request_id, u.id, r.status]);
+      try {
+        await syncPrintOperationForRequest(db, q.service_request_id, "Briefing", false);
+      } catch (_) {}
     }
     try {
       const existsInv = await db.one("SELECT id FROM financial_invoices WHERE source_type='quote' AND source_id=$1 AND deleted_at IS NULL LIMIT 1", [q.id]);
